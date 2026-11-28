@@ -17,6 +17,8 @@
   `sb-beta`、`scratch-beta`、`wirescope-beta`で動かし、human ownerがそこで試す（Stackへの票は`00-hub/2400-gate-stack-instructions_ja.md`）
 - CIのrunnerは`ubuntu-24.04`のまま（hub NOTES 2026-11-10のrunnerの行）
 - 12月1日の0時には、下書きにしたReleaseを公開するだけで済むようにする
+- 最後の候補は、照合が済んだcomponentから凍結する。凍結したら、tagとReleaseの下書きを作ってよい（2026-11-28に足した。
+  Unity箱庭のtagは、下の節のとおり12月1日）。Stackの最後の組での通しは、全部がそろってから
 
 日程：
 
@@ -83,6 +85,10 @@ Stackが検証機で通す。11/30の最後のgoの前にそろえたい。
 返却に足すもの：手元の`main`のcommitしていない変更のfileの名前、旧名があった場所、`v2400.0.0`のtag、Releaseの下書き、
 `manifest.json`、Latestの手順の案（凍結の後と12月1日0時にすること）
 
+2026-11-28：返却を照合し、`release/2400.0.0@551014fc307167f598fe2c21975c318e0c4f7b76`を凍結した（`00-hub/release-gate-notes_ja.md`の
+「最後の候補の照合（2026-11-28〜）」）。返却の手順の案のとおり、tag `v2400.0.0`とReleaseの下書きを作ってよい。返却：tag object、
+tagのCIのrunと、JARが凍結値と合ったか、下書きのURLと付けたfile、`release.yml`のdry runの結果
+
 ## Python（`minecraft-remote-api`）
 
 - base：tag `v2321.1.0`。`2321.2`の範囲には入っていなかった
@@ -97,6 +103,10 @@ Stackが検証機で通す。11/30の最後のgoの前にそろえたい。
 2026-11-20：返却を照合した。mainに入ったもの（PR #13〜#16）と、版が合わないときの例外の文は、`2400`に入れず`2401`で出すと
 human ownerが決めた。この候補（`d0aae00`）を凍結に回す（`00-hub/release-gate-notes_ja.md`の「2026-11-19 `2400`横断release gate」の
 「返却の照合（2026-11-20）」）
+
+2026-11-28：最後の候補`agent/python-2400-final@4548ecb7d3fb15401417e07b031909c1d35c8da1`を照合し（`00-hub/release-gate-notes_ja.md`の
+「最後の候補の照合（2026-11-28〜）」）、凍結した。返却の手順の案のとおり、tag `v2400.0.0`とReleaseの下書きを作ってよい。返却：
+tag object、tagのbuildのrunと、配布物が凍結値と合ったか、下書きのURLと付けたfile
 
 ## Scratch
 

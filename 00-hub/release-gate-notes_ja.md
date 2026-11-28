@@ -1008,6 +1008,48 @@ feedbackの入口）が入っている
   - 判断（human owner 2026-11-28「２１−２３　オッケー」）：toolingも、`541e7b3`の上に版だけを変える1 commitで最後の候補を作る。
     toolingが先に作り、Scratchがその値で`tooling-lock.json`を替えて、最後の候補を作る。返却は2つ一緒でよい。旧名は替えず、
     場所を返す。票は`00-hub/2400-gate-candidate-instructions_ja.md`のtoolingの「最後の候補（2026-11-28に足した）」
+- McRemoteの最後の候補：`release/2400.0.0@551014fc307167f598fe2c21975c318e0c4f7b76`、draft PR #23。返却
+  `handoff-materials/2026-11-28-2400-final-candidate/materials/RETURN_ja.md`（14,923 bytes、
+  `fda044dbe29299aebb7f1b512bda08c080b39998807a2a03b584e3f1a4d34176`。knowledge `82dac3b`を読んだ）
+  - coordinatorがGitHubのAPIで照合した：`d93f521`の上の1 commitで、変えたのは3 file（`+4 / −4`）の版の表記だけ（`2400.0.0rc1`を
+    `2400.0.0`に。`gradle.properties`の`pluginVersion`、`ProtocolInfoTest.java`、`PreAuthTransportTest.java`の2か所）。CI
+    `46143736615`（`workflow_dispatch`、head_shaは候補）は7 jobとも成功。credentialのjobはubuntu-24.04、windows-2025-vs2026、
+    macos-26のJava 21と25、`build-only`は`ubuntu-24.04`。`v2400.0.0`のtagとReleaseは無く、`v2400.0.0rc1`、`v2321.2.0`、`main`
+    （`5fca9f2`）は動いていない
+  - artifact `15261958808`（326,798 bytes、`sha256:7fac0e97eebf1ab42102c74e3999cb3b92129dbf9ebca32d6f0df7b255cd6c4f`、
+    期限2027-02-26）をcoordinatorが取り直して計り、返却と一致した。`source-commit.txt`は候補、JARの`plugin.yml`の`version`は
+    `2400.0.0`。JARの中に、旧名（`unity-sb`、「Unity箱庭」、「Unity Sandbox」）と`rc1`の文字は無い。検証の記録の2つは、担当の
+    手元のfileを計った
+
+    | file | bytes | SHA-256 |
+    | --- | ---: | --- |
+    | `mc-remote-2400.0.0.jar` | 349,791 | `edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc` |
+    | `minecraft-targets.json` | 126 | `8e830732decd6bcde13f91eb6c071d062ba6993342a7edb52e6ea543b9e0c361` |
+    | `mc-remote-verification-1.21.11.json` | 63,249 | `bbbad89163c0a055a8232a27b605fe4598badc0846ef1b3327567f3c75fa56eb` |
+    | `mc-remote-verification-26.3.json` | 63,228 | `0fbd9aac59c44a0aac55b00ba07266822e873deaef5c19f72d625b1ad5418b93` |
+
+  - 担当の検証：Java 21と25で546 tests、SQLiteのprobe 2つ、scriptsのPython 49 tests。`23.x`を断る処理を外すと、17件のうち
+    6件が落ちた。Paper 1.21.11 #132と26.3 #244で、CIのJARの自動の確認（full 9、通常の再起動4のassertion）が通った。helloは
+    `24.0.0`と`{"name":"McRemote","version":"2400.0.0"}`、`23.3.0`は`protocol_mismatch`で断る
+  - 旧名：repo、JAR、Release本文の案のどれにも無い
+  - 手元の`main`（`082df43`）のcommitしていない14 fileは、候補に入れず、触っていない。変えたもの2つ（`README.md`、
+    `docs/recommended-plugins_ja.md`）と、まだGitに無いもの12（`server-starter/`の一式、`docs/paper-server-guide_ja.md`、
+    `mise.toml`、`.gitattributes`、`scripts/test_server_starter.py`）。knowledgeには記録が無い
+  - 公開の手順の案：凍結の後、候補にannotated tag `v2400.0.0`を打ち、tagのCIのJARが凍結値と全桁で合うかを見る。合えば、Releaseを
+    下書き（pre-releaseにしない）で作って検証の記録2つを付け、`release.yml`をdry runで通す。12月1日0時にLatestとして公開し、
+    `release.yml`がJAR、`minecraft-targets.json`、`manifest.json`を付ける。合わなければ、凍結した5つのfileを下書きに付け、
+    `release.yml`を止めて出す（rc1と同じ形）
+  - 判断（human owner 2026-11-28「24，25もオッケーです。」）：最後の組のMcRemoteを、`551014f`と上のJARにする。照合が済んだcomponentから凍結し、tagと
+    Releaseの下書きを先に作ってよい。今はMcRemoteとPython（`4548ecb`）。tagのbuildが凍結値と合うかを、11/30の最後のgoより前に
+    知るため。Unityのtagは、票のとおり12月1日。toolingとScratchは、照合が済んだら同じにする。Stackの最後の組の通しで問題が
+    見つかったら、打ったtagを作り直す
+- C#とTypeScriptの返却（2026-11-28、会話に貼られた。fileは無い）
+  - C#（knowledge `82dac3b`を読んだ）：`main`の`0476136d25232cb986581799122bf536bf0558ab`（親は`7ce6bb2`）。変えたのは
+    `examples/FirstBlock/README_ja.md`の2行で、「McRemoteまたはUnity箱庭」が「McRemoteまたは.NET箱庭」になった。coordinatorが
+    GitHubのAPIで差分を見た。push CI `46137392412`（`build-and-test`、`ubuntu-24.04`）は成功。tagは無い。12月1日の後の実機の
+    確かめが通ったら、このcommitにtagを打つ
+  - TypeScript（読んだknowledgeのcommitは書かれていない）：追跡している37 fileに、旧名は無い。直しのcommitは無く、`main`は
+    `a886515`のまま（coordinatorが見た。tagとReleaseは無い）。tagは`a886515`に打つ
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
 
