@@ -1034,7 +1034,8 @@ feedbackの入口）が入っている
   - 旧名：repo、JAR、Release本文の案のどれにも無い
   - 手元の`main`（`082df43`）のcommitしていない14 fileは、候補に入れず、触っていない。変えたもの2つ（`README.md`、
     `docs/recommended-plugins_ja.md`）と、まだGitに無いもの12（`server-starter/`の一式、`docs/paper-server-guide_ja.md`、
-    `mise.toml`、`.gitattributes`、`scripts/test_server_starter.py`）。knowledgeには記録が無い
+    `mise.toml`、`.gitattributes`、`scripts/test_server_starter.py`）。knowledgeには記録が無い（hub NOTESの「Paper＋プラグイン
+    LANパッケージ」（2026-10-13）に関わるものかは、確かめていない）
   - 公開の手順の案：凍結の後、候補にannotated tag `v2400.0.0`を打ち、tagのCIのJARが凍結値と全桁で合うかを見る。合えば、Releaseを
     下書き（pre-releaseにしない）で作って検証の記録2つを付け、`release.yml`をdry runで通す。12月1日0時にLatestとして公開し、
     `release.yml`がJAR、`minecraft-targets.json`、`manifest.json`を付ける。合わなければ、凍結した5つのfileを下書きに付け、
@@ -1050,6 +1051,94 @@ feedbackの入口）が入っている
     確かめが通ったら、このcommitにtagを打つ
   - TypeScript（読んだknowledgeのcommitは書かれていない）：追跡している37 fileに、旧名は無い。直しのcommitは無く、`main`は
     `a886515`のまま（coordinatorが見た。tagとReleaseは無い）。tagは`a886515`に打つ
+- toolingとScratchの最後の候補（2026-11-28〜29。2つとも、knowledge `36af08c`を読んだ。会話に貼られた1つの返却で、fileは無い）
+  - tooling：`agent/tooling-2400-final@1a6bc1a12baff31dd4ac944dad93c8018da763a8`、draft PR #15（`main`へ）。coordinatorがGitHubの
+    APIで照合した：`541e7b3`の上の1 commitで、変えたのは`packages/live/package.json`と`package-lock.json`の版（`2400.0.0-rc.1`を
+    `2400.0.0`に）だけ。candidate CI `46145513113`（`workflow_dispatch`）とPRのCI `46146068668`は、`ubuntu-24.04`で成功し、
+    head_shaは候補。artifact `15263542240`（114,136,878 bytes、
+    `sha256:cdb4f5ba598336a9a692ed55192ceebd5d90cb760c26ab9b37fb330fd3dc28d5`、期限2027-02-26）をcoordinatorが取り直して計り、
+    4つのfileは返却と一致した
+
+    | file | bytes | SHA-256 |
+    | --- | ---: | --- |
+    | `wirescope-app.zip` | 85,269 | `09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c` |
+    | `wirescope-app.manifest.json` | 2,339 | `105f61b4d2c8bcac382228541c7067bcd901969574e133212ad65cd4ef537091` |
+    | `bridge.oci.tar` | 114,626,048 | `1264bee4ca4c000ba27498e0d6bb804898e495169246d1756790d283967faafa` |
+    | `candidate-manifest.json` | 972 | `20c18f5ee94435eef1126061ba36b12170d20b9c3bf016813ace7987b77cc9e0` |
+
+  - 取り直したものの中：WireScopeのZIPはrc1と同じbytesで、版の文字はZIPに入らない。manifestの`source.commit`は候補。Bridgeの
+    indexは`sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0`（linux/amd64とarm64）。labelの`version`は
+    `v2400.0.0`、`revision`は候補、userは`node`。tarの中のjsonのblobに、`rc1`、`rc.1`、`-rc`の文字は無い
+  - toolingの担当の検証：402 tests（protocol 215、bridge 42、live 145）。旧名は4か所。「Unity箱庭」が`packages/bridge/README.md`の
+    接続先の設定の例、`packages/bridge/test/connection-targets.test.ts`、`schemas/fixtures/connection-targets-v1.json`に、
+    `mc-remote-unity-sandbox`が`packages/live/test/server-diagnostics.test.ts`にある。どれも配布物の画面には出ない
+  - toolingの公開の手順の案：凍結の後、`1a6bc1a`にannotated tag `v2400.0.0`を打ち、Releaseを下書き（pre-releaseにしない）で作って
+    WireScopeのZIPとmanifestなどを付ける。GHCRの`mc-remote-bridge`へ凍結したindexを入れ、`v2400.0.0`のtagを付ける。12月1日0時に
+    Latestとして公開する
+  - Scratch：`agent/scratch-2400-final@39afe827a9d91f652ca428ecf40f7b31b036c011`、PR #41（`develop`へ）。coordinatorがGitHubのAPIで
+    照合した：rc1の`0ae8af4`の上の3 commit（`7d797d3`は版、旧名の文字、ブロック一覧の生成元。`db0fcc4`は`site/`。`39afe82`は
+    `tooling-lock.json`だけ）。差分の81 file（`site/2400.0.0/images/`の55を含む）は、票の範囲（版、文字、`site/`、
+    `tooling-lock.json`）に入る。`tooling-lock.json`は、toolingの候補のcommit、run、artifactのIDとdigest、Bridgeのdigest、4つのfileを
+    全桁で指す。candidate CI `46149067784`と、pushとPRのCI（`46149068104`、`46149073202`、10 jobずつ）は`ubuntu-24.04`で成功し、
+    head_shaは候補
+  - artifact `15265196017`（1,385,551,745 bytes、`sha256:b56f1e6fa7a54bf9eb358cefbe70d084cef38181c872d6f2ea14fbd54a082221`、
+    期限2027-02-26）をcoordinatorが取り直して計り、13 fileは返却と`candidate-manifest.json`（2,664 bytes、
+    `c39dde6dd6d678fd55a1e4ffe0a3684b0bd9b45d3add3c47c46f54222845f144`）に一致した。`bridge.oci.tar`とWireScopeの2つは、toolingの
+    ものと同じbytes。LANの3つのZIPのsidecarは、`source_commit`が候補、`working_tree_dirty`がfalse
+
+    | file | bytes | SHA-256 |
+    | --- | ---: | --- |
+    | `scratch.oci.tar` | 330,517,504 | `1d927de8b4c818ae2c78ed4aae1dc11ad39407022dc2d963479f5e4900db6977` |
+    | `scratch-gui.tar.gz` | 141,184,071 | `a0333bc42c1d33a3e808f33b48d8df6454014adbc2a2cd5e147b50c605c18265` |
+    | `contracts.tar.gz` | 2,641 | `ea16b791383b510de93cce8f43c072b5a9c856df7d23217f825af5cda392eb25` |
+    | `mc-remote-scratch-LAN-2400.0.0-windows-x64.zip` | 264,611,929 | `0adbd469b25ff86f2ac52e8ded2b57b250dff8be814af30b667fd71801b927d0` |
+    | `mc-remote-scratch-LAN-2400.0.0-macos-arm64.zip` | 268,963,590 | `634f8b00602f693dd19ec3dfedfa22e6d02ed73bbed19222970f278dcd31a2b0` |
+    | `mc-remote-scratch-LAN-2400.0.0-linux-x64.zip` | 274,219,646 | `77ed387d82cf2eb31ea95feeeb6d258880452345b7991c637733cd72a573d947` |
+
+  - 取り直したものの中：Scratch OCIのindexは`sha256:6efa2f782cd6e074aaad78890fc0a4d5a8cf6c8d844d04169749e2c39d17ab39`（linux/amd64と
+    arm64）。labelの`version`は`v2400.0.0`、`revision`は候補、userは`101`。`rc`の文字は無い。LinuxのLANのZIPの中の文字に、旧名は
+    無い。一覧の表示名は「Minecraft」と「.NET箱庭」、設定ページの冒頭は「Minecraftサーバー」と「.NET箱庭サーバー」、portの案内と
+    `README_ja.md`は「MinecraftのMcRemote」と「.NET箱庭」で、`2026-11-28-05`のとおりMinecraftの側とそろう。GUIのエラーの文の
+    serverの名前は「.NET箱庭」「.NETはこにわ」「.NET sandbox」
+  - ブロック一覧（coordinatorがGitHubのAPIで取った）：`site/2400.0.0/blocks.json`と入口の`site/blocks.json`は同じbytes（88,681 bytes、
+    `0f4ee8e0922821e857d3ab072bd93f01cb6db4e52e165eed3f0281a50362a2c9`）。`release` `2400.0.0`、`protocol` `24.0.0`、`sourceCommit`は
+    `7d797d3`の全桁、53 block。見える文字は「.NET箱庭」で、「Unity箱庭」と「ユニティ」は`index.html`の検索の語にだけ残る。
+    `7d797d3`の後の2 commitは`site/`と`tooling-lock.json`だけで、ブロックの定義は変わっていない
+  - Scratchの担当の検証：GUIのunit test（590 passed、1 skipped）、`local:test`、`local:lint`、scratch-vmのMcRemoteのtest
+  - Scratchの公開の手順の案：凍結の後、candidateのartifactのIDとdigestを設定し、`39afe82`にtag `v2400.0.0`を打って、Releaseを
+    下書き（pre-releaseにしない）で作る。12月1日0時に公開すると、imageのworkflowが動いてfileを付ける
+  - coordinatorがloginなしでGHCRに聞いた（2026-11-29）：`mc-remote-scratch`と`mc-remote-bridge`の版のtagは`v2400.0.0rc1`までで、
+    `v2400.0.0`と`latest`は無い
+  - 判断（human owner 2026-11-29「進めて」）：toolingの`1a6bc1a`とScratchの`39afe82`を凍結する。上の25のとおり、tagとReleaseの
+    下書きを作ってよい。凍結したBridgeとScratch OCIのindexを、いまGHCRへ`v2400.0.0`のtagで入れる（作り直さない）。Stackが11/30の
+    前の通しで12月1日と同じ取り先を使え、12月1日0時にcomponentの公開を待たずに替えられるため。Scratchは、12月1日にReleaseを
+    公開したときimageのworkflowが作り直さず、digestが凍結値のままであることを示す。toolingの旧名の4か所は、12月1日には替えない
+    （hub NOTESの行）。最後の組は、下の「凍結する最後の組（2026-11-29、`2400-set-2`）」
+
+### 凍結する最後の組（2026-11-29、`2400-set-2`）
+
+human ownerが承認した（2026-11-28「24，25もオッケーです。」、2026-11-29「進めて」）。coordinatorがまとめた。2026-11-29に、候補の
+branchの先頭が下のcommitのままであること、GHCRの候補のtagが下のdigestを指すことを、GitHubのAPIとloginしないRegistry APIで
+確かめた。配布物のbytesとSHA-256は、coordinatorが取り直して計ったもの（上の「最後の候補の照合（2026-11-28〜）」）。protocolは
+`24.0.0`。どれも、`2400-set-1`と同じsourceで、版と、`2026-11-28-04`の文字だけを変えた
+
+- McRemote：`release/2400.0.0@551014fc307167f598fe2c21975c318e0c4f7b76`（draft PR #23）。CI `46143736615`、artifact `15261958808`。
+  `mc-remote-2400.0.0.jar` 349,791 bytes `edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc`
+- Python：`agent/python-2400-final@4548ecb7d3fb15401417e07b031909c1d35c8da1`（draft PR #18）。CI `46100915686`、artifact
+  `15244524705`。wheel 196,387 bytes `37be1235c606be6c779b480ff28e9e4bca91eb37e1cdfc326774b1a472680ee1`、sdist 190,582 bytes
+  `c86f0285220409c77edd820f4936c8b4bf4fdb861ab6d480b6ab57fab75ef1c9`、`manifest.json` 668 bytes
+  `c2d782b79161f56f8a9647aa82c29f2e6753bdb9460ba6befc7e8bf4fb6052ef`
+- Scratch：`agent/scratch-2400-final@39afe827a9d91f652ca428ecf40f7b31b036c011`（PR #41）。CI `46149067784`、artifact `15265196017`。
+  Scratch OCIのindex `sha256:6efa2f782cd6e074aaad78890fc0a4d5a8cf6c8d844d04169749e2c39d17ab39`。LANの3つのZIPとほかのfileは上の表
+- tooling：`agent/tooling-2400-final@1a6bc1a12baff31dd4ac944dad93c8018da763a8`（draft PR #15）。CI `46145513113`、artifact
+  `15263542240`。Bridgeのindex `sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0`、`wirescope-app.zip`
+  85,269 bytes `09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c`、`wirescope-app.manifest.json` 2,339 bytes
+  `105f61b4d2c8bcac382228541c7067bcd901969574e133212ad65cd4ef537091`
+- .NET箱庭とUnity Webアプリ（最新版）：`release/2400.0.0rc1@b28bb5ae7fff03adf8987310b7db1a1b8b32cfba`（draft PR #5）。GHCRの
+  `candidate-b28bb5a`、index `sha256:a34a1b3ff435f6d15ffdda89be3f8ce0022395258e7fabb218b07db1e4500465`。`v2400.0.0`のtagは12月1日に足す
+- LTS（前のまま）：McRemote `v2321.2.0`（出した）。.NET箱庭とUnity Webアプリの`2321.2.0`は、GHCRの`candidate-1594805-2`、index
+  `sha256:0737c28a1753847d8d1c4218a26561af083886def4457c2e3cd64d84f3c76828`。`v2321.2.0`のtagは12月1日に足す
+- Java、TypeScript、C#：範囲の外。tagは12月1日の後の実機の確かめの後
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
 

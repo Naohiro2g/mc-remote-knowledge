@@ -306,6 +306,25 @@ human ownerが決めた（2026-11-28「１８−２０　オッケー」）。�
 2026-11-28：見張りの分が返った（止まっていない。`00-hub/release-gate-notes_ja.md`の「Stackの第4報の見張りの分」）。残りは、最後の
 組での通しの結果と動かしたdigest
 
+## 最後の組（2026-11-29に足した）
+
+最後の組`2400-set-2`を凍結した（`00-hub/release-gate-notes_ja.md`の「凍結する最後の組（2026-11-29、`2400-set-2`）」）。上の
+「第2報（2026-11-28）で決めたこと」のとおり、11/30の最後のgoの前に、検証機でこの組で短くもう一度通す（presetを替え、
+`mcrctl resolve`から`docker compose up --wait`とdoctorまで）。12月1日の公開VPSでも、この値を使う。作り直さない。どの役に
+入れるかは、12月1日の手順のとおり
+
+| もの | 取り先 | 照合する値 |
+| --- | --- | --- |
+| McRemote | McRemoteのCI（run `46143736615`）のartifact `15261958808`の`mc-remote-2400.0.0.jar`。下書きのRelease `v2400.0.0`ができたら、その添付でもよい | 349,791 bytes `edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc` |
+| Scratch | `ghcr.io/naohiro2g/mc-remote-scratch:v2400.0.0`（Scratch担当が入れた後） | `sha256:6efa2f782cd6e074aaad78890fc0a4d5a8cf6c8d844d04169749e2c39d17ab39` |
+| Bridge | `ghcr.io/naohiro2g/mc-remote-bridge:v2400.0.0`（tooling担当が入れた後） | `sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0` |
+| WireScope | toolingのCI（run `46145513113`）のartifact `15263542240`の`wirescope-app.zip`と`wirescope-app.manifest.json`。下書きのReleaseの添付でもよい | 85,269 bytes `09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c`、2,339 bytes `105f61b4d2c8bcac382228541c7067bcd901969574e133212ad65cd4ef537091` |
+| .NET箱庭とUnity Webアプリ（最新版） | `ghcr.io/naohiro2g/mc-remote-unity-sandbox:candidate-b28bb5a`（`v2400.0.0`のtagは12月1日に足す） | `sha256:a34a1b3ff435f6d15ffdda89be3f8ce0022395258e7fabb218b07db1e4500465` |
+| .NET箱庭とUnity Webアプリ（LTS） | 上の「12月1日の一覧の表示名と、LTSのUnity箱庭（2026-11-26に足した）」のまま（`candidate-1594805-2`） | `sha256:0737c28a1753847d8d1c4218a26561af083886def4457c2e3cd64d84f3c76828` |
+
+- ScratchとBridgeの`v2400.0.0`は、GHCRに入ったらcoordinatorが照合して知らせる。それまでは、ほかのもので準備してよい
+- 返却（第4報の残り）：最後の組での通しの結果、動かしたdigestとfileのbytesとSHA-256、doctor。11/30の最後のgoの前に
+
 ## coordinatorがすること
 
 - PRをGitHubのAPIで照合する。候補のdigestと、`-beta`と検証機で動かしたdigestを突き合わせる

@@ -217,6 +217,13 @@ sourceで、版だけを変えて作る。
 WireScopeのZIPとmanifestのbytesとSHA-256（全桁）、`541e7b3`から変えたfileの一覧、testの結果。生成物（fileの名前、manifest、OCIの
 tagとlabel、provenance）に`rc`の文字が残るところ。旧名があった場所。公開の手順の案（凍結の後と12月1日0時にすること）
 
+2026-11-29：返却を照合し、`agent/tooling-2400-final@1a6bc1a12baff31dd4ac944dad93c8018da763a8`を凍結した（`2400-set-2`。
+`00-hub/release-gate-notes_ja.md`の「凍結する最後の組（2026-11-29、`2400-set-2`）」）。返却の手順の案のとおり、tag `v2400.0.0`と
+Releaseの下書きを作ってよい。GHCRの`mc-remote-bridge`へ、凍結したindex
+`sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0`を、いま`v2400.0.0`のtagで入れる（作り直さない）。
+Stackが11/30の前の通しと12月1日に使う。旧名の4か所は替えない（hub NOTESの行）。返却：tag object、下書きのURLと付けたfile、
+GHCRの`v2400.0.0`が指すdigest
+
 ## Unity箱庭
 
 同じsourceから、2つのimageを作る。
@@ -493,6 +500,14 @@ LTSの作り直しの返却で、担当が作った確かめ（`handoff-material
    開いて、設定ページとはじめに.htmlの文字を見る
 
 返却に足すもの：上の1〜3の結果と、変えたfileの一覧。LANのセットで選んだ文字と、並べたMinecraftの側の文字
+
+2026-11-29：返却を照合し、`agent/scratch-2400-final@39afe827a9d91f652ca428ecf40f7b31b036c011`を凍結した（`2400-set-2`。
+`00-hub/release-gate-notes_ja.md`の「凍結する最後の組（2026-11-29、`2400-set-2`）」）。返却の手順の案のとおり、tag `v2400.0.0`と
+Releaseの下書きを作ってよい。GHCRの`mc-remote-scratch`へ、凍結したindex
+`sha256:6efa2f782cd6e074aaad78890fc0a4d5a8cf6c8d844d04169749e2c39d17ab39`を、いま`v2400.0.0`のtagで入れる（作り直さない）。
+Stackが11/30の前の通しと12月1日に使う。12月1日にReleaseを公開したとき、imageのworkflowが作り直さず、GHCRのdigestとReleaseの
+fileが凍結値のままになることを、手順で示す（rc1では、公開の間だけworkflowを止めた）。3はまだ（human ownerがLinuxで開く）。
+返却：tag object、下書きのURLと付けたfile、GHCRの`v2400.0.0`が指すdigest、12月1日0時の手順
 
 ## coordinatorがすること
 
