@@ -1114,6 +1114,19 @@ feedbackの入口）が入っている
     前の通しで12月1日と同じ取り先を使え、12月1日0時にcomponentの公開を待たずに替えられるため。Scratchは、12月1日にReleaseを
     公開したときimageのworkflowが作り直さず、digestが凍結値のままであることを示す。toolingの旧名の4か所は、12月1日には替えない
     （hub NOTESの行）。最後の組は、下の「凍結する最後の組（2026-11-29、`2400-set-2`）」
+- human ownerのLinuxでの確かめ（2026-11-29、`2026-11-28-04`④。Scratchの票の「確かめてほしいこと」の3）：coordinatorがartifact
+  `15265196017`から取り出したLinuxのZIP（274,219,646 bytes、凍結値と一致）を、human ownerが手元のLinuxで展開して起動した
+  - `はじめに.html`：「Unity」は0件、「.NET」は3件（「最初の接続」の初期の一覧、見出し「Minecraftと.NET箱庭を同じPCで使い分ける」、
+    portの文）
+  - 設定ページ（`mc-remote Scratch 2400.0.0`）：「Unity」は0件。冒頭は「Minecraftサーバーの場合は…。.NET箱庭サーバーの場合は…」、
+    一覧は「Minecraft」（127.0.0.1、25575、既定）と「.NET箱庭」（127.0.0.1、25585）、portの案内は「MinecraftのMcRemoteは通常25575、
+    .NET箱庭は通常25585です。」
+  - 端末：Bridgeは`ws://127.0.0.1:8602`、Scratchは`http://127.0.0.1:8601/editor/?extension=mcremote`、設定ページは
+    `http://127.0.0.1:8601/`と出た
+  - Scratch：設定の「接続先」のメニューに、「Minecraft」（127.0.0.1:25575）と「.NET箱庭」（127.0.0.1:25585）が並ぶ。WireScope miniは、
+    設定先を「Minecraft - minecraft」（表示名と`id`）と出す
+  - 気づき（human owner 2026-11-29）は、hub NOTESの「Scratch LANのセットの設定ページと案内の直し」の行。凍結の後なので、`2400.0.0`
+    には入れない（coordinatorの案）
 
 ### 凍結する最後の組（2026-11-29、`2400-set-2`）
 

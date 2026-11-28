@@ -509,6 +509,9 @@ Stackが11/30の前の通しと12月1日に使う。12月1日にReleaseを公開
 fileが凍結値のままになることを、手順で示す（rc1では、公開の間だけworkflowを止めた）。3はまだ（human ownerがLinuxで開く）。
 返却：tag object、下書きのURLと付けたfile、GHCRの`v2400.0.0`が指すdigest、12月1日0時の手順
 
+2026-11-29：3は済んだ。human ownerがLinuxで開き、`はじめに.html`と設定ページに旧名が無いことを見た（`00-hub/release-gate-notes_ja.md`の
+「human ownerのLinuxでの確かめ」）。気づきは、`2401`のLANのセットへ回す（hub NOTESの「Scratch LANのセットの設定ページと案内の直し」）
+
 ## coordinatorがすること
 
 - 返却をGitHubのAPIで照合し、配布物を取り直して計る。Unity箱庭はloginなしでGHCRから取る
