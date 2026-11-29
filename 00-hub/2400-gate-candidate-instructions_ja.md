@@ -89,6 +89,10 @@ Stackが検証機で通す。11/30の最後のgoの前にそろえたい。
 「最後の候補の照合（2026-11-28〜）」）。返却の手順の案のとおり、tag `v2400.0.0`とReleaseの下書きを作ってよい。返却：tag object、
 tagのCIのrunと、JARが凍結値と合ったか、下書きのURLと付けたfile、`release.yml`のdry runの結果
 
+2026-11-29：tag、tagのCIのJAR、下書き、`release.yml`のdry runを照合した（`00-hub/release-gate-notes_ja.md`の「最後の候補の照合
+（2026-11-28〜）」の「tagとReleaseの下書き」）。11/30のgoを待つ。12月1日0時に、下書きをLatestとして公開する。返却：公開のrun、
+5つのassetのbytesとSHA-256（JARは凍結値）、`manifest.json`の中のJARの値、Latestが`v2400.0.0`になり`v2321.2.0`のReleaseが残ること
+
 ## Python（`minecraft-remote-api`）
 
 - base：tag `v2321.1.0`。`2321.2`の範囲には入っていなかった
@@ -107,6 +111,9 @@ human ownerが決めた。この候補（`d0aae00`）を凍結に回す（`00-hu
 2026-11-28：最後の候補`agent/python-2400-final@4548ecb7d3fb15401417e07b031909c1d35c8da1`を照合し（`00-hub/release-gate-notes_ja.md`の
 「最後の候補の照合（2026-11-28〜）」）、凍結した。返却の手順の案のとおり、tag `v2400.0.0`とReleaseの下書きを作ってよい。返却：
 tag object、tagのbuildのrunと、配布物が凍結値と合ったか、下書きのURLと付けたfile
+
+2026-11-29：tagと下書きを照合した（`00-hub/release-gate-notes_ja.md`の「最後の候補の照合（2026-11-28〜）」の「tagとReleaseの
+下書き」）。12月1日0時に、下書きをLatestとして公開し、`pypi`のenvironmentを承認して、PyPIのfileのSHA-256を確かめる
 
 ## Scratch
 
@@ -223,6 +230,10 @@ Releaseの下書きを作ってよい。GHCRの`mc-remote-bridge`へ、凍結し
 `sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0`を、いま`v2400.0.0`のtagで入れる（作り直さない）。
 Stackが11/30の前の通しと12月1日に使う。旧名の4か所は替えない（hub NOTESの行）。返却：tag object、下書きのURLと付けたfile、
 GHCRの`v2400.0.0`が指すdigest
+
+2026-11-29：tagと下書き、GHCRの`v2400.0.0`を照合した（`00-hub/release-gate-notes_ja.md`の「最後の候補の照合（2026-11-28〜）」の
+「tagとReleaseの下書き」）。12月1日0時は、Scratchの手順（下の「最後の候補で替える旧名の文字」のScratchの、2026-11-29の段落）で、
+Scratchと一緒に公開する
 
 ## Unity箱庭
 
@@ -511,6 +522,10 @@ fileが凍結値のままになることを、手順で示す（rc1では、公�
 
 2026-11-29：3は済んだ。human ownerがLinuxで開き、`はじめに.html`と設定ページに旧名が無いことを見た（`00-hub/release-gate-notes_ja.md`の
 「human ownerのLinuxでの確かめ」）。気づきは、`2401`のLANのセットへ回す（hub NOTESの「Scratch LANのセットの設定ページと案内の直し」）
+
+2026-11-29：tagと下書き、GHCRの`v2400.0.0`を照合した（`00-hub/release-gate-notes_ja.md`の「最後の候補の照合（2026-11-28〜）」の
+「tagとReleaseの下書き」）。12月1日0時は返却の手順のとおり、imageのworkflow（`312664341`）を止め、toolingとScratchの下書きを
+Latestとして公開し、imageのrunが無いことを見てから戻す。公開の後、2つのReleaseのfileとGHCRの2つのdigestが凍結値のままかを返す
 
 ## coordinatorがすること
 

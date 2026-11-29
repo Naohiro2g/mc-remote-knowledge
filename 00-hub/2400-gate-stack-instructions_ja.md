@@ -322,8 +322,23 @@ human ownerが決めた（2026-11-28「１８−２０　オッケー」）。�
 | .NET箱庭とUnity Webアプリ（最新版） | `ghcr.io/naohiro2g/mc-remote-unity-sandbox:candidate-b28bb5a`（`v2400.0.0`のtagは12月1日に足す） | `sha256:a34a1b3ff435f6d15ffdda89be3f8ce0022395258e7fabb218b07db1e4500465` |
 | .NET箱庭とUnity Webアプリ（LTS） | 上の「12月1日の一覧の表示名と、LTSのUnity箱庭（2026-11-26に足した）」のまま（`candidate-1594805-2`） | `sha256:0737c28a1753847d8d1c4218a26561af083886def4457c2e3cd64d84f3c76828` |
 
-- ScratchとBridgeの`v2400.0.0`は、GHCRに入ったらcoordinatorが照合して知らせる。それまでは、ほかのもので準備してよい
+- ScratchとBridgeの`v2400.0.0`は、GHCRに入ったらcoordinatorが照合して知らせる。それまでは、ほかのもので準備してよい。
+  2026-11-29に入り、coordinatorが照合して知らせた
 - 返却（第4報の残り）：最後の組での通しの結果、動かしたdigestとfileのbytesとSHA-256、doctor。11/30の最後のgoの前に
+
+### 第4報（2026-11-29）で決めたこと
+
+第4報の残り（knowledge `e7a800e`を読んだ。PR #97、検証機で`2400-set-2`を通した）を照合し、human ownerが決めた（2026-11-29
+「29,30オッケーです。」）。照合は`00-hub/release-gate-notes_ja.md`の「名前の替え（2026-11-28）」の「Stackの第4報の残り」。
+
+- 12月1日の公開VPSでも、0時の前に、McRemoteのJARとWireScopeの2つを、上の表の取り先（McRemoteのCIのartifact `15261958808`、
+  toolingのartifact `15263542240`か下書き）から取って置いておく（検証機と同じ）。`public-web-paper@20`の取り先はRelease
+  `v2400.0.0`のURLで、公開されるまで取れないため。0時に、componentの公開を待たずに替えられる。公開の後、ReleaseのURLのfileが
+  同じbytesかは、coordinatorが照合する
+- PR #97は、11/30のgoの後、12月1日0時の前に、human ownerがmergeする。12月5日に延ばしても、同じPRを使う
+
+返却（12月1日の替えの後）：替えた時刻とかかった時間、動かしたdigestとfileのbytesとSHA-256、doctor（両方の系列、新しい名前と
+旧名）、接続先の一覧の名前と表示名（Minecraftも）、`sb`のMcRemoteのcredentialのfileのmode。うまく行かなかったところと、戻したもの
 
 ## coordinatorがすること
 

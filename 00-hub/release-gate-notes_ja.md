@@ -911,6 +911,51 @@ feedbackの入口）が入っている
     同じ値（版、protocol、`seq`は277と2、`connections`は4と3）
   - 12月1日の表示名は、票のとおりと返った。最後の組での短い通しは、最後の組の値を票に足してから
   - 判断の要るものは無い。11/30の最後のgoの前に確かめる見張りは、済んだ
+- Stackの第4報の残り（2026-11-29、knowledge `e7a800e`を読んだ。会話に貼られた返却で、fileは無い）：最後の組`2400-set-2`で、
+  検証機で短く通した。PR #97（`agent/public-web-paper-20-2400-final@982222b6af6b20e3edc0c58c256473bd10426857`、baseは`main`の
+  `aefd489`、open）で`public-web-paper@20`を足した。StackにCIは無く、担当の手元でpytestとruffが通った
+  - coordinatorがGitHubのAPIで照合した：PR #97が変えたのは4 file（presetのcatalogとpolicy、`public-web-paper/20/preset.toml`、
+    test）。presetのScratchとBridgeのdigest、McRemoteのJARとWireScopeの2つのSHA-256は、`2400-set-2`と全桁同じ。Minecraftの
+    runtime（`69b73187…`）とCaddy（`98eb57d8…`）は第2報と同じ。Paperは26.3 #262（`sb-beta`と同じ。
+    `b2d24a0abe99f481b35504b119e35ac721013f59d9c670aa9a4d05814a81617b`）。McRemoteのJARとWireScopeの取り先は、Release
+    `v2400.0.0`のURLなので、公開されるまで取れない。検証機では、McRemoteのCIのartifactとtoolingの下書きから同じbytesを前もって
+    置き、`mcrctl artifact fetch`がSHA-256を確かめた
+  - 通し：`vps-server@22`（`compose@24`、`unity-sandboxes@3`）と`public-web-paper@20`。lockは
+    `sha256:92da7d12d1d7a5b4eeb007c21effe11becc35d54dc2e21d0e7406617941561d`。8つのcontainerがhealthyになった。検証機の別の
+    serviceとぶつかるMinecraftのportだけを変えた（第2報と同じ）
+
+    | 工程 | 時間 |
+    | --- | ---: |
+    | `mcrctl resolve` | 0.98秒 |
+    | `mcrctl validate` | 1.13秒 |
+    | `mcrctl artifact fetch` | 1.45秒 |
+    | `mcrctl render` | 1.56秒 |
+    | `docker compose pull` | 15.44秒 |
+    | `docker compose up -d --wait` | 32.28秒 |
+    | 合計 | 52.85秒 |
+
+  - 動かしたもの：8つのcontainerの`RepoDigests`のうち、Scratch、Bridge、最新版の.NET箱庭（`candidate-b28bb5a`）、LTSの.NET箱庭
+    （`candidate-1594805-2`）は`2400-set-2`と全桁同じ。`scratch-lts`（`f3bcf6a6…`、GHCRのtagは`v2321.1.0`）、`bridge-lts`
+    （`305d6e38…`、`v2321.0.0`）、Minecraftのruntime、Caddyは第2報と全桁同じ。fileは、McRemoteのJAR（containerの中も）とWireScopeの
+    2つが`2400-set-2`と、LTSのWireScopeのmanifest（`3dd668a2…`）が`v2321.0.0`と同じ
+  - 起動：McRemote `2400.0.0`、認証は有効、credentialのdomainは`HEALTHY`、ERRORの行は0。`session-only`は`700`。helloは`25575`
+    （McRemote `2400.0.0`）、`25585`、`25586`のどれも`auth_required`。Scratchの中のruntime configは`schema_version: 2`
+  - doctor：全項目がhealthyかcurrent。.NET箱庭の項目は、新しい名前と旧名の4つの`/healthz`、`GET /`、`/ws/sync`、2つの302、TCPの
+    `25585`と`25586`。外のGAMEsの`sb-lts`は`auth_required`。`unity-app`と`unity-sb`は`/healthz`が`2400.0.0`と`24.0.0`で、
+    `WebGL.data`は14,208,683 bytes `42bc2371…`（最後の候補で照合した値）。`unity-app-lts`と`unity-sb-lts`は`2321.2.0`と`23.3.0`で、
+    `WebGL.data`は14,208,678 bytes `1040cd82…`
+  - 一覧の表示名：`scratch`と`scratch-beta`は「.NET箱庭サーバー」（`dotnet-sb`）、`scratch-lts`は「.NET箱庭サーバー（LTS）」
+    （`dotnet-sb-lts`）で、「（最新版）」は無い（第3報で決めたとおり）。Minecraftの表示名は、この返却には書かれていない
+  - 確かめられなかったこと：PR #97のmergeと、公開したReleaseのURLから直に取ること。公開VPSでの12月1日の替え。`sb-lts`の
+    credentialのmode（上の「Stackの返却の照合（2026-11-26）」と同じく、直には見られない）。実際のブラウザでの操作（12月1日に
+    human ownerが開く）
+  - 返却にあった検証機の名前とnetworkのinterfaceの名前は書かない
+- 判断（human owner 2026-11-29「29,30オッケーです。」）：12月1日の公開VPSでも、0時の前に、McRemoteのJARとWireScopeの2つを、
+  McRemoteのCIのartifact `15261958808`と、toolingのartifact `15263542240`か下書きから取って置いておく（検証機と同じ）。0時に、
+  componentの公開を待たずに替えられるため（GHCRへ先に`v2400.0.0`を入れたのと同じ理由。下の「toolingとScratchの最後の候補」の
+  判断）。公開の後、ReleaseのURLのfileが同じbytesかを、coordinatorが照合する。PR #97は、11/30のgoの後、12月1日0時の前に
+  human ownerがmergeする（12月5日に延ばしても同じPR）。Stackへの票は`00-hub/2400-gate-stack-instructions_ja.md`の
+  「第4報（2026-11-29）で決めたこと」
 
 ### 最後の候補の照合（2026-11-28〜）
 
@@ -1127,6 +1172,40 @@ feedbackの入口）が入っている
     設定先を「Minecraft - minecraft」（表示名と`id`）と出す
   - 気づき（human owner 2026-11-29）は、hub NOTESの「Scratch LANのセットの設定ページと案内の直し」の行。凍結の後なので、`2400.0.0`
     には入れない（coordinatorの案）
+- tagとReleaseの下書き（2026-11-29。Python、tooling、Scratchは、knowledge `6222d55`を読んだ。会話に貼られた返却で、fileは無い）：
+  coordinatorがGitHubのAPIとloginしないRegistry APIで照合した。tagは3つともannotatedで、凍結したcommitを指す。下書きは
+  `draft=true`、`prerelease=false`。付けたfileのbytesとSHA-256は、GitHubのAPIで照合した。3つの本文に、旧名と`rc`の文字は無い
+
+  | component | tag object | 指すcommit | 下書きのRelease ID | 付けたfile |
+  | --- | --- | --- | --- | ---: |
+  | Python | `f45b74f1a8a1d9a5375d1a71b09d210f23aeae7a` | `4548ecb` | `461689858` | 3 |
+  | tooling | `3bda10d4b85bb0afd3d419984c4cc9e45cdaf8c2` | `1a6bc1a` | `461748656` | 3 |
+  | Scratch | `6d03ce7fe401f46d2d8e6e2ba9d651965e2f0bff` | `39afe82` | `461748774` | 8 |
+
+  - GHCR：`mc-remote-scratch:v2400.0.0`は`sha256:6efa2f782cd6e074aaad78890fc0a4d5a8cf6c8d844d04169749e2c39d17ab39`、
+    `mc-remote-bridge:v2400.0.0`は`sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0`で、凍結値と同じ。
+    `v2400.0.0rc1`の2つは、前のdigestのまま。coordinatorがStackへ知らせる文を書き、human ownerが渡した（2026-11-29）
+  - Python：tagのpushで動くbuildは無い（`ci.yml`にtagのtriggerが無い。返却）。wheelとsdistは凍結値と同じ。`manifest.json`
+    （675 bytes、`eb860b0071ac850473cadf09bed9483d4e3b4aeddc18626cf2bf3eb79c1d6d11`）は、凍結した候補のもの（668 bytes）と
+    `release_tag`だけが違う（`null`が`"v2400.0.0"`に。coordinatorが取り直して比べた。rc1と同じ）。TestPyPIとPyPIに`2400.0.0`は
+    無い（返却）。12月1日0時にLatestとして公開すると`release.yml`が動き、PyPIへ出すjobは`pypi`のenvironmentの承認を待つ
+  - tooling：付けた3つ（`wirescope-app.zip`、`wirescope-app.manifest.json`、`bridge.oci.tar`）は凍結値と同じ。toolingでは、
+    Releaseの公開で動いたrunが今まで無い（coordinatorが見た）
+  - Scratch：付けた8つのうち7つは凍結値と同じ。`manifest.json`（schema v2、2,093 bytes、
+    `23b6fd231efe09c2cfe8e6d9fa6c038879c8910d4e3895b745aa848d3184eb04`）は、`release_tag`が`v2400.0.0`、`source_commit`が`39afe82`の
+    全桁で、OCIの2つのdigestと6つのfileの値は凍結値と同じ。`scratch-gui.tar.gz`はassetにあり、manifestには無い（rc1と同じ形）
+  - Scratchの12月1日0時の手順（返却）：imageのworkflow（`312664341`、`mc-remote-images.yml`。今は`active`）を止め、toolingと
+    Scratchの下書きをLatestとして公開し、imageのrunが無いことを見てから戻す。rc1、`2321.1.0`、`2321.0.0`と同じ。Releaseの公開で
+    ほかに動くのは「GitHub Actions Debug Info」だけ
+  - McRemote（確認票の形の返却。会話に貼られた。knowledge `37beb61`を読んだ。fileは無い）：tag `v2400.0.0`（tag object
+    `e8229273b78aa60122c57bbf9dccf398b8bf3e2a`）は`551014f`を指す。tagのpushのCI `46164505161`は7 jobとも成功し、artifact
+    `15270344733`の`mc-remote-2400.0.0.jar`は349,791 bytes `edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc`で、
+    凍結値と同じ（coordinatorが取り直して計った）。`source-commit.txt`は`551014f`の全桁。下書き（Release ID `462037029`、
+    `draft=true`、`prerelease=false`）には検証の記録の2つが付き、bytesとSHA-256は凍結値と同じ。本文に旧名と`rc`の文字は無い。
+    `release.yml`のdry run `46219291791`（`workflow_dispatch`、`main`の`5fca9f2`、`promote`のjobは`ubuntu-24.04`）は成功。
+    `release.yml`は`main`と`551014f`で同じblob（`239e9b26c241cb6e89f18a65cefc03cf5abd10c6`）なので、12月1日の`release:published`でも
+    同じworkflowが動く。Latestは`v2321.2.0`のまま。12月1日0時にLatestとして公開すると、`release.yml`がtagのCIのartifactから
+    JAR、`minecraft-targets.json`、`manifest.json`を付け、assetは5つになる（rc1、`2321.1.0`と同じ）
 
 ### 凍結する最後の組（2026-11-29、`2400-set-2`）
 
