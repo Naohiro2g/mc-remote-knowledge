@@ -1232,6 +1232,31 @@ branchの先頭が下のcommitのままであること、GHCRの候補のtagが�
   `sha256:0737c28a1753847d8d1c4218a26561af083886def4457c2e3cd64d84f3c76828`。`v2321.2.0`のtagは12月1日に足す
 - Java、TypeScript、C#：範囲の外。tagは12月1日の後の実機の確かめの後
 
+### 最後のgo（2026-11-30）
+
+human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リリースを確定します」。`2026-11-19-01`の「延期なら12月5日」は
+使わない）。goの前にそろったもの：
+
+- 最後の組`2400-set-2`（上の節）。McRemote、Python、tooling、Scratchは、tag `v2400.0.0`とReleaseの下書きを作り、coordinatorが
+  照合した（上の「最後の候補の照合（2026-11-28〜）」の「tagとReleaseの下書き」）。GHCRの`mc-remote-scratch`と`mc-remote-bridge`の
+  `v2400.0.0`は凍結値を指す
+- Stackの、最後の組での検証機の通しとdoctor（上の「名前の替え（2026-11-28）」の「Stackの第4報の残り」）。見張りは止まっていない
+- human ownerが、ScratchのLANのZIPをLinuxで開いた（上の「human ownerのLinuxでの確かめ」）
+
+12月1日0時（JST）からすること。デプロイとホームページの改訂まで、3時間以内に終える（`2026-11-19-01`）：
+
+| だれ | すること |
+| --- | --- |
+| human owner | 0時の前に、StackのPR #97をmergeする。Pythonの`pypi`のenvironmentを承認する。Stackが替えた後、`unity-app`と`unity-app-lts`をブラウザで1回ずつ開く |
+| McRemote | 下書きをLatestとして公開する。`release.yml`が、tagのCIのartifactからJAR、`minecraft-targets.json`、`manifest.json`を付ける |
+| Python | 下書きをLatestとして公開する。`release.yml`がTestPyPIとPyPIへ出す |
+| Scratch（toolingと一緒） | imageのworkflowを止め、toolingとScratchの下書きをLatestとして公開し、imageのrunが無いことを見てから戻す |
+| Unity | GHCRの`mc-remote-unity-sandbox`へ、作り直さずに`v2400.0.0`（`candidate-b28bb5a`のdigest）と`v2321.2.0`（`candidate-1594805-2`のdigest）のtagを足す。Gitのtagと、assetの無いReleaseはrc1と同じ形で、Latestは`v2400.0.0` |
+| Stack | 0時の前に、McRemoteのJARとWireScopeの2つを公開VPSに置く。公開VPSを最後の組へ替え、接続先の一覧の名前と表示名を替える |
+| coordinator | 公開されたものを照合する。ホームページ、`api/24.0.0/`、`/api/scratch/2400.0.0/`を入れ、`api/23.3.0/`の1行を直す |
+
+- Java、TypeScript、C#は、12月1日の後に`2400.0.0`のMcRemoteで実機の確かめをしてから、tagを打つ
+
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
 
 - 搬送票：`handoff-materials/2026-11-20-scratch-notifications/materials/HANDOFF_ja.md`（5,511 bytes、

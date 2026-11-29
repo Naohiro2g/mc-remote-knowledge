@@ -340,6 +340,9 @@ human ownerが決めた（2026-11-28「１８−２０　オッケー」）。�
 返却（12月1日の替えの後）：替えた時刻とかかった時間、動かしたdigestとfileのbytesとSHA-256、doctor（両方の系列、新しい名前と
 旧名）、接続先の一覧の名前と表示名（Minecraftも）、`sb`のMcRemoteのcredentialのfileのmode。うまく行かなかったところと、戻したもの
 
+2026-11-30：human ownerが、12月1日に出すと確定した（`00-hub/release-gate-notes_ja.md`の「最後のgo（2026-11-30）」）。上の
+とおり、0時の前にfileを置き、human ownerがPR #97をmergeしてから、12月1日0時（JST）に替える
+
 ## coordinatorがすること
 
 - PRをGitHubのAPIで照合する。候補のdigestと、`-beta`と検証機で動かしたdigestを突き合わせる
