@@ -11,6 +11,7 @@
 
 ## Inbox
 
+- 2026-12-01 [park] ホームページ：新しい2ページのイラストと、サイドメニュー / human owner 2026-11-30「箱庭とは　最新版とLTS　は、良いですね。リリース後にイラストなど追加で入れたい。」「そろそろ、サイドメニューがほしい感じだが、これは後続。」。12月1日に、`sandbox/`（箱庭とは）と`lts/`（最新版とLTS）を出した / 影響＝`30-広告宣伝/homepage/`（ページの数が増え、上のメニューは7つ） / 再開＝12月1日の公開の後、human ownerがイラストを用意したとき、またはホームページの次の改訂のとき / 閉じる＝イラストとサイドメニューを入れた時
 - 2026-11-30 [park] クライアントの言語の順：Scratch、Python、Rustの次はTypeScript / human owner 2026-11-30「クライアント言語展開、Scratch,Python,Rustを優先、続いてTypeScript。」。`2026-11-26-03`はRustをJava、TypeScript、C#より先にした。このメモは、Rustの次をTypeScriptにして、JavaとC#より先にする。今どこ：メモ / 影響＝`10-protocol/polyglot-client-roadmap_ja.md`、`17-typescript-client/` / 再開＝12月1日の後、TypeScriptの次の作業を決めるとき（coordinatorが、`2026-11-26-03`を改める決定の案を出す） / 閉じる＝決定にした時
 - 2026-11-30 [park] Rustのbackendと、TypeScriptのfrontendで、箱庭の管理アプリを見せる / human owner 2026-11-30「Rustでバックエンド、TSでフロントエンドのマイクラリモコン箱庭管理アプリを提示したい。」。今どこ：メモ。何を管理するか、誰が使うかは決めていない / 影響＝Rust、TypeScript / 再開＝「クライアントの言語の順」の行を決めるとき / 閉じる＝作るものを決めて、スポークか票にした時
 - 2026-11-30 [park] 12月の学習ネタの順と、モジュールに分けること / human owner 2026-11-30「12月の学習ネタ整理、まずは、Scratch/Python/Rustの並行、マイクラ課題による入門。次は、ドットマトリクスによる日付／時計表示。現在はGit/GitHub/マークダウンを織り込んでいるが、分離して単純化。pygame入門、Pyxel入門、Git/GitHub入門、をモジュール化。この中ではPyxel入門をpygame入門と並べて優先。」。今どこ：メモ。2026-11-26の「12月のカリキュラム」の行と、`20-教材/curriculum-design_ja.md`の道筋（①ドットマトリクスから日付つき時計）に重なる / 影響＝`20-教材/`、`mc_remote_samples` / 再開＝12月1日の後、12月の教材の整理を始めるとき（coordinatorが、「12月のカリキュラム」の行とcurriculum-designへまとめる） / 閉じる＝curriculum-designに入れた時

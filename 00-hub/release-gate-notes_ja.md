@@ -1260,6 +1260,54 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
   `1f16918da894c9de29fc1af8cc5b7b1150ca20d4`（親は`aefd489`と`982222b`、treeはPRのheadと同じ
   `1da098597a65a54a576d3213d53d4d2c8555dbd4`）。coordinatorがGitHubのAPIで見た
 
+### 12月1日の公開（2026-12-01）
+
+12月1日0時（JST）から、各担当が公開し、Stackが公開VPSを替えた。coordinatorが照合し、0時18分にホームページとAPIの資料をpushした
+（human owner 2026-11-30「照合がすべて通ったら、「プッシュして」を待たずにpushしてよいです。」）。時刻はJST。
+
+| もの | 公開 | 照合 |
+| --- | --- | --- |
+| McRemote | 0:03:16、Release `462037029`。`release.yml` run `46445835140`（`promote`）が成功 | JAR `mc-remote-2400.0.0.jar`は349,791 bytes、`edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc`で凍結値と同じ。`manifest.json`（1,755 bytes、`bee40ef9bb26d724c291b79f947da115b300be1af25e5bf4b61554e1be864ac6`）はこのJARと2つの検証記録を指す。`minecraft-targets.json`（126 bytes、`8e830732decd6bcde13f91eb6c071d062ba6993342a7edb52e6ea543b9e0c361`）は`v2321.2.0`のものと同じ。検証記録の2つは下書きと同じ |
+| Python | 0:03:17、Release `461689858`。`release.yml` run `46445840999`がTestPyPIとPyPIへ出した（human ownerが`pypi`を承認） | Releaseの3つは下書きと同じ。PyPIの最新は`2400.0.0`で、wheel（`37be1235c606be6c779b480ff28e9e4bca91eb37e1cdfc326774b1a472680ee1`）とsdist（`c86f0285220409c77edd820f4936c8b4bf4fdb861ab6d480b6ab57fab75ef1c9`）はReleaseのfileと同じ |
+| tooling | 0:04:56、Release `461748656` | 3つは下書きと同じ。新しいrunは無い（返却） |
+| Scratch | 0:04:57、Release `461748774`。imageのworkflow `312664341`を止めてから公開し、0:13に戻した | 8つは下書きと同じ。imageのrunは無く、動いたのはreleaseで起きるdebugのworkflowの2つだけ（返却） |
+| Unity | 0:05:30と0:05:31、Release `463534055`（`v2321.2.0`）と`463534079`（`v2400.0.0`、Latest）。assetは無い | Gitのtagは注釈つきで、`v2400.0.0`（tag object `4774c8ffa5131ad58450a4ba806f24e6142e9914`）は`b28bb5ae7fff03adf8987310b7db1a1b8b32cfba`、`v2321.2.0`（`187f5e464b8a1b849aa8968a318e6e455d63c8fd`）は`1594805a047f6023f7e8724b4d1724fdaa009bdb`を指す。GHCRの`v2400.0.0`は`sha256:a34a1b3ff435f6d15ffdda89be3f8ce0022395258e7fabb218b07db1e4500465`、`v2321.2.0`は`sha256:0737c28a1753847d8d1c4218a26561af083886def4457c2e3cd64d84f3c76828`で、作り直していない |
+
+- 4つのrepoとUnityのLatestは`v2400.0.0`で、どれも下書きでもpre-releaseでもない。GHCRの`mc-remote-scratch`と`mc-remote-bridge`の
+  `v2400.0.0`は凍結値のまま。coordinatorは、0時の前に下書きのfileの一覧とdigestを控え、公開の後にGitHubのAPIとPyPIとGHCR（匿名）で
+  比べた。McRemoteの`v2321.2.0`と`v2400.0.0rc1`のReleaseは残っている（返却）
+- Stack（返却）：0:13:53から0:14:38（45.62秒）で、公開VPSを`public-web-paper@19`から`@20`へ替えた（lock
+  `sha256:1772ead880d99c40850793ba08c68950bf140318f5d1e995c6123a61d0146373`から
+  `sha256:7e505dc28db30690e40bd088e97c2cee8fbe8e1e8175b0ab5f181b1bf19f3c87`）。使ったStackは`1f16918`。8つのcontainerを起動し直し、
+  volumeはそのまま。0時の前に、`sb`のDNSの切り替え、McRemoteのJARとWireScopeの2つ、新しいimageを置いた
+  - 動いているdigestは、最後の組のとおり：Scratch `6efa2f7`、Bridge `b3aa637`、.NET箱庭とUnity Webアプリの最新版
+    `candidate-b28bb5a@sha256:a34a1b3…`、LTS `candidate-1594805-2@sha256:0737c28…`、LTSのScratch `2321.1.0`
+    （`sha256:f3bcf6a6e9ae939e8a8781628ad1e9b40507286da34224f91dfba711a4920c67`）、LTSのBridge `2321.0.0`
+    （`sha256:305d6e38b36e195a0e158522f32f3a8c45d39da2aeec7b7e46f785c920406acf`）。VPSの中のJARは349,791 bytesで凍結値と同じ。
+    WireScopeは、最新版の`wirescope-app.zip`（85,269 bytes、`09a62fc0…`）とmanifest（`105f61b4…`）、LTSのmanifest
+    （`3dd668a236463809a4cdc6d19375f3e6d75eea0c8089a616d2b761d3a4a05235`）
+  - doctorはすべてOK（`unity-sandbox=healthy count=2`、`lts-web=current`、`external-targets=healthy count=1`を含む）。
+    15のhost名でTLSの証明書が通った
+  - 外から：`unity-app`と`unity-sb`の`/healthz`は`2400.0.0`／`24.0.0`、`unity-app-lts`と`unity-sb-lts`は`2321.2.0`／`23.3.0`。
+    どれも`/`は200、`/ws/sync`は101。`Build/WebGL.data`は最新版が14,208,683 bytes
+    （`sha256:42bc2371effd9680d969bdce77fa74728f09a6c41ceafbf414e41fd316596da5`）、LTSが14,208,678 bytes
+    （`sha256:1040cd821ec5a6afc5ca518bbaefe0030e18749e64a372da52fae812ac39fc84`）。`dotnet-sb`と`dotnet-sb-lts`は302で
+    `unity-app`と`unity-app-lts`へ送る（hub NOTESの「`dotnet-sb`をブラウザで開いたとき」）。tokenの無いhelloは、`sb:25575`、
+    `sb-lts:25575`、`dotnet-sb:25586`、`dotnet-sb-lts:25585`、旧名の`unity-sb:25586`と`unity-sb-lts:25585`のどれも`auth_required`
+  - 接続先の一覧：`scratch`と`scratch-beta`は「マイクラ箱庭サーバー」（`stable`、`sb`）と「.NET箱庭サーバー」（`dotnet-sb`）。
+    `scratch-lts`は「マイクラ箱庭サーバー（LTS）」と「.NET箱庭サーバー（LTS）」。最新版の一覧の`.NET箱庭サーバー`のportが`25575`
+    なのは、VPSの中では公開の名前がcontainerを指し、containerは中で`25575`を待つため（上の2026-11-21の照合）
+  - `sb`のMcRemoteは`v2400.0.0`で起動し、認証は強制、credentialのdirectoryは700、fileは600
+  - Scratchの`[[notices]]`は、Stackが仮の文（「2400.0.0公開のお知らせ」）を入れた。正式な文は、human ownerが決める
+- TypeScript：0時の後に、手元のMcRemote `2400.0.0`（26.3）で`examples/set-and-get-block.mjs`が通り、注釈つきのtag `v2400.0.0`
+  （tag object `69ef62162dab66d398acdb3ac352a95937e9966b`）を`a886515784e504184e3e7c562249dcb038fd9b7e`に打った。Releaseは無い。
+  coordinatorがGitHubのAPIで見た。JavaとC#は、これから
+- ホームページ（`351efe9`まで）：トップ、新しい`sandbox/`（箱庭とは）と`lts/`（最新版とLTS）、リリース、LAN、移行、ロードマップ、
+  `api/24.0.0/`、`api/scratch/2400.0.0/`、`api/23.3.0/`の1行。サーバーへの同期はhuman owner
+- 残り：human ownerが`unity-app`と`unity-app-lts`をブラウザで開く。GAMEsの`sb-lts`のcredential fileのmode（human owner）。Scratchの
+  `[[notices]]`の正式な文。JavaとC#の実機の確かめとtag。McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
+  toolingのPR #15、ScratchのPR #41。gateを閉じること
+
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
 
 - 搬送票：`handoff-materials/2026-11-20-scratch-notifications/materials/HANDOFF_ja.md`（5,511 bytes、
