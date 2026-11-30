@@ -3,7 +3,7 @@
   "schema_version": 2,
   "protocol": {
     "version": "23.3.0",
-    "applies_to": "McRemote `2321.2.0`（LTS）から、このAPIで応えます。Unity箱庭の`2321.2.0`も同じです。版の先頭は`2321`のままで、`2321.0`と`2321.1`はprotocol 23.2.1です。protocol 23.2.1のPythonとScratch（`2321.1.0`）もつながります。"
+    "applies_to": "McRemote `2321.2.0`（LTS）から、このAPIで応えます。.NET箱庭の`2321.2.0`も同じです。版の先頭は`2321`のままで、`2321.0`と`2321.1`はprotocol 23.2.1です。protocol 23.2.1のPythonとScratch（`2321.1.0`）もつながります。"
   },
   "source": {
     "wire": "10-protocol/wire-format-design_ja.md §4, §7.3",
