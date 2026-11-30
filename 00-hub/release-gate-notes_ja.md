@@ -1256,6 +1256,9 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
 | coordinator | 公開されたものを照合する。ホームページ、`api/24.0.0/`、`/api/scratch/2400.0.0/`を入れ、`api/23.3.0/`の1行を直す |
 
 - Java、TypeScript、C#は、12月1日の後に`2400.0.0`のMcRemoteで実機の確かめをしてから、tagを打つ
+- StackのPR #97：human ownerが2026-11-30 06:14（JST）にmergeした。Stackの`main`は、mergeのcommit
+  `1f16918da894c9de29fc1af8cc5b7b1150ca20d4`（親は`aefd489`と`982222b`、treeはPRのheadと同じ
+  `1da098597a65a54a576d3213d53d4d2c8555dbd4`）。coordinatorがGitHubのAPIで見た
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
 

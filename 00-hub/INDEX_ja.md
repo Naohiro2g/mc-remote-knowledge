@@ -47,7 +47,7 @@ public 正本世代の入口です。ここに載る path は、このリポ内�
 | `00-hub/b8-gate-work-instructions_ja.md` | b8横断release gateの確認票の返却を受けて出す着手依頼（blockerと非blocker、依存順、日程の確認点） |
 | `00-hub/b8-gate-live-test-sheet_ja.md` | b8横断release gateの凍結後、devの通常環境で行う統一実施票（環境準備、live-auto、Python、Scratch、live-human） |
 | `00-hub/terms-glossary_ja.md` | 横断語彙 |
-| `00-hub/sandbox-layers-guide_ja.md` | 考え方の正本「マイクラリモコンの「箱庭」とは何か」の日本語の部分。箱庭、参加アプリ、クライアントの3層（`2026-11-28-01`） |
+| `00-hub/sandbox-layers-guide_ja.md` | 考え方の正本「マイクラリモコンの「箱庭」とは何か」。日本語の部分と英語の部分。箱庭、参加アプリ、クライアントの3層（`2026-11-28-01`、`2026-11-30-01`） |
 | `00-hub/external-facts_ja.md` | 決定が `F-<topic>` で参照する外部事実の生きた台帳（調査日・状態・次回確認を更新する） |
 | `00-hub/domain-knowledge-modules-design_ja.md` | 起案。領域知識を domain knowledge module として分離する方式（`2026-07-02-01` の起案正本） |
 | `00-hub/world-constants-facts_ja.md` | 旧世代 archive から carry。次元×世代別の世界定数実値表（`y_ground`/`y_sea`/`y_lava`/`y_cloud`/`steve_min_y`/`steve_max_y`）。domain knowledge の最初の実体候補 |
