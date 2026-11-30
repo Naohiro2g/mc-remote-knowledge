@@ -20,6 +20,25 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   repoの形、`/ws/sync`を読むcommit、最初のsliceの着手を認めた（human owner 2026-11-28「６，７オッケー」）
 - 最初のsliceの票（2026-11-28）: `00-hub/bevy-app-first-slice-instructions_ja.md`。Slice 0（骨格とCI）とSlice 1（`snapshot`と
   `blockDelta`を受けて描く）
+- Slice 0〜5の返却（2026-11-30）: Bevyのrepoの`handoff-materials/2026-11-30-bevy-app-slices-0-5-return/`。票はSlice 0と1で、
+  Slice 2〜5はhuman ownerの指示で進めた（human owner 2026-11-30「BevyWebアプリ、2〜5は私の指示で進めました。かなりスムーズに
+  進行した。」）。Slice 2と5は歩く、飛ぶ、ぶつかる、16mの照準の枠、9つの区画へのワープ、日本語のHUD。Slice 3と4は日本語のIMEで
+  打てるchat、`/mcremote pair`、`playerPose`の行き来（最大20Hz、`poseSeq`で巻き戻りを防ぐ）
+  - PR #1（Slice 0と1、head `ae53128`）、#2（Slice 2と5、`57adce3`）、#4（Slice 3と4、`c50d01a`）がmainへ入り、mainは
+    `d008d539011550cd8960171014ee64e8aeba0b11`。#3は同じ`c50d01a`をSlice 2と5のbranchへ入れたもの。coordinatorがGitHubのAPIで、
+    3つのheadがmainの祖先で、PRとmainのCIの7つのrunがすべて成功したことを見た（返却の時点で実行中だった`d008d53`の
+    run `46305780791`も、3つのjobが成功した）。repoのworkflowは`ci.yml`だけで、公開の配信もcontainerも無く、`AGENTS.md`は`240c556`のまま
+  - `/ws/sync`は`6ce475e`の契約のまま、足りないものは無かった（返却）。描画、ペアリング、chat、`playerPose`まで、契約の中で通った
+  - wasm（`wasm-release`）：`wasm-opt -Oz`の後で25,749,571 bytes、`gzip -9`で8,071,176 bytes（`c50d01a`。返却の実測）
+  - 日本語のHUDとchatは、Bevyのcanvasの上に薄いHTMLの層を重ねて作る。wasmに日本語のfontを入れず、ブラウザのfontとIMEを使う。
+    nativeの開発用の窓は、ASCIIのBevy UI（返却の決定1。Bevyに閉じる判断）
+  - 別のorigin（手元の別のport）から`?ws=`で.NET箱庭の`/ws/sync`へつながり、viewerの保存のkey（`mc_remote_bevy_viewer_id_v1`）が
+    Unity Webアプリ（`mc_remote_unity_viewer_id_v1`）とぶつからずに、同じブラウザで並べて動いた（返却）
+  - 画角はBevyの既定（縦45°）、軸のガイドは控えめな実線のまま（human owner 2026-11-29、返却）。Unity Webアプリと分けたところの
+    理由は、Bevyのrepoの`docs/local-dev_ja.md` §4
+  - human ownerが手元で、Unity Webアプリ、Bevy Webアプリ、Scratchを並べ、同じ世界の描画、自動の建築、歩くこと、ペアリング、
+    日本語のchatを確かめた（返却）
+  - CIの時間（`ubuntu-24.04`）：cacheが無いときはnativeのbuildが約17〜23分、wasmが約6〜8分。cacheが効くと、それぞれ約1.5分と約3分
 - BevyとRustの版：Bevy `0.20.1`、Rust `1.100.0`。`rust-toolchain.toml`と、commitした`Cargo.lock`で固定する（相談の返却の1）
 - repoの形：Cargo workspace。`crates/sync-core`（Bevyに依存しない。`/ws/sync`のmessage、座標の換算、地形と箱の差分）と
   `crates/bevy-app`（相談の返却の2）
@@ -29,6 +48,9 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   `MC_REMOTE_APP_WS_URL`（hub NOTESの「参加アプリと箱庭の内部の名前」。最初のsliceの票で決めた）
 - 12月：手元で最初のsliceを進め、12月末に何らかのトライアル公開をする（human owner 2026-11-27「平行して、Bevy箱庭の
   ファーストスライスを手元で進める。12末で何らかのトライアル公開。」）。12月末までの教材の整理の優先は変わらない
+- 12月5日：デビューするかもしれない。少なくとも先行デプロイはする（human owner 2026-11-30「12月5日、デビューかも。少なくとも
+  先行デプロイはやる。」）。公開の名前、port、Stack、gateは、12月1日の公開の作業の後に決める（hub NOTESの「Bevy Webアプリの後に
+  決めること」）
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 
@@ -40,7 +62,7 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   Unityなのは表示だけ（`d3539c3`の`docs/unity-sandbox-display-sync_ja.md` §1）。server、世界のモデル、守りの部分（pairing、token、
   上限`2026-11-24-01`）、配る仕組みは、.NET箱庭のものを使う
 - Bevy WebアプリはUnity Webアプリを追いかける。.NET箱庭とUnity Webアプリの作業と公開を止めず、新しい義務を足さない
-- 最初は公開せず、手元で実験する。12月末のトライアル公開の形は、最初のsliceを見て決める
+- 最初は公開せず、手元で実験する。12月末のトライアル公開の形は、最初のsliceを見て決める。Slice 0〜5が通り、12月5日に先行デプロイをする（「現在地」）
 - .NET箱庭とUnity Webアプリは、12月から1月にかけて、blockの種類、太陽と月の運行、世界の拡張、世界の保存を順に出す（human owner
   2026-11-27、hub NOTESの「お楽しみ要素を計画して出す」）。Bevy Webアプリは、その間に変わる`/ws/sync`とUnity Webアプリを追う
 - Unity Webアプリとの関係：外から見える体験は揃え、中の作りは、寄せるか分けるかを協議する（human owner 2026-11-28「これは
@@ -65,15 +87,18 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 
 - Rust箱庭（serverと世界のモデルもRustにするか。`2026-11-28-01`③）。Bevy Webアプリが成り立ってから決める。Bevy担当の案
   （相談の返却の2）は、作るなら別のrepoにし、`/ws/sync`でつなぐ。workspaceの形は、どちらに決まっても困らない
-- 公開の名前、port、gate、Stack（12月末のトライアル公開で、どこまで要るか）
+- 公開の名前、port、gate、Stack（12月5日の先行デプロイで、どこまで要るか）
 - Blenderの扱い（human owner 2026-11-24「Unity箱庭に続いてBevy（＋Blender)箱庭。」）
-- 確かめていないこと（claude.aiの票、2026-11-27）：wasmの大きさ、性能、日本語の入力、CIでbuildできるか。Bevyの現状
+- 確かめていないこと（claude.aiの票、2026-11-27）：wasmの大きさ、性能、日本語の入力、CIでbuildできるか。2026-11-30の返却で、
+  wasmの大きさ（gzipで約8MB）、日本語の入力（HTMLの層）、CIでのbuildは確かめた（「現在地」）。性能は、まだ測っていない。Bevyの現状
   （0.20は2026-10-08、右手系Y-up、公式のeditorはまだ）はwebの記述。右手系Y-upなら、Minecraftの座標
   （`00-hub/world-coordinates-facts_ja.md` §2）を符号を変えずに写せる
 - `/ws/sync`は、つなぐ側のOriginもHostも見ていない（Unity担当が、公開VPSで動いている`1594805`と`6ce475e`のsourceで確かめた。
-  2026-11-28）。別のoriginから開いたBevy Webアプリが実際につながるかは、相談の票で確かめる
+  2026-11-28）。別のoriginから開いたBevy Webアプリが実際につながるかは、相談の票で確かめる。2026-11-30の返却で、手元の別のportから
+  つながった。公開の名前（別のhost）からつなぐことは、先行デプロイで確かめる
 - 日本語のfont：Bevy担当の案は、Noto Sans CJK JPをJIS第1水準ほどに絞る。ほかの人のchatで、入っていない漢字が豆腐になる
-  ことがある。Slice 3の前に確かめる
+  ことがある。Slice 3の前に確かめる。2026-11-30の返却で、Webでは日本語をHTMLの層に出し、ブラウザのfontを使うことにしたので、
+  wasmにfontを入れない。nativeの開発用の窓はASCIIだけ
 
 ## 正本境界
 

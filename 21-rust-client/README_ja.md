@@ -5,7 +5,26 @@
 ## 現在地
 
 `2026-11-26-01`で、repoを作り、担当sessionを呼べるところまで入口を置いた。`2026-11-26-02`で、crate名、edition、toolchainの
-固定のしかた、最初の縦sliceを決めた。buildの骨組みとCIはまだ無い（票はまだ出していない）。
+固定のしかた、最初の縦sliceを決めた。2026-11-30に、担当sessionが、bootstrapから最初の縦slice、`setBlocks`と`getBlocks`と
+`postToChat`、`catalog.get`とcache、starterとJupyterまでを返した（票を出さずに、human ownerの指示で進めた）。
+同期かasyncかは`2026-11-30-02`、定数の投影は`2026-11-30-03`で決めた。
+
+- 返却（2026-11-30、Rust担当の確定搬送票2枚）：mainは`d19ea33b4647841bc3e730b1c55d37fbfdfac74d`。主なcommitは、bootstrap
+  `6f8d5f2`、Slice 1〜4 `34bf2fd`、`setBlocks`／`getBlocks`／`postToChat` `9576f92`、`catalog.get`とcacheとstarterとJupyter `cfdeb60`、
+  入口の整理と日英のREADME `a43d0d1`、crates.ioに出す前の依存の書き方 `d19ea33`。coordinatorがGitHubのAPIで、5つが`d19ea33`の祖先で、
+  CI（`ubuntu-24.04`、job `check`）のrun `46431588290`（`d19ea33`）と`46431008671`（`a43d0d1`）が成功したことを見た。返却によると、
+  CIはRust `1.100.1`で、`cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、27のtest（F1の共有fixtureの66のcaseを含む）
+- 実機（返却）：.NET箱庭（手元、protocol `24.0.0`）とPaper＋McRemote `2400.0.0`（手元、26.3）で、ペアリング、`setBlock`、`getBlock`、
+  `setBlocks`、`getBlocks`、`postToChat`が通った。human ownerが、.NET箱庭とstarterで、`hello`と、VS Codeのevcxr_jupyterの
+  `starter/notebooks/playground.ipynb`を動かし、cacheから`mc_constants.rs`を作って補完と実行を確かめた（human owner 2026-11-30
+  「Rustクライアントも順調です。Jupyterからのはじめる、でかなり出来上がっている。」）
+- starter（Rustのrepoに閉じる決め事。human owner 2026-11-30に了承）：独立したcrate `starter/`。接続先（`src/param.rs`）、サーバーから
+  得た語彙（`src/mc_constants.rs`）、建築コード（`&Client`だけを受け取る関数）を分ける。evcxr_jupyterのnotebookと、CLI（`hello`、
+  `hello2`、`with_constants`。Pythonからの最短の移植と、Rustらしい書き方を並べる）。`param.template.rs`には、接続先を4つ入れ、
+  コメントで切り替える（手元のPaper `25575`、手元の.NET箱庭 `25585`、公式のマイクラ箱庭`sb.mc-remote.com:25575`、公式の.NET箱庭
+  `dotnet-sb.mc-remote.com:25586`）
+- READMEは、日本語の`README.md`と英語の`README_en.md`を行き来できる（starterも同じ）。言語方針の見直しの先行の例（hub NOTESの
+  「言語方針の見直し」）
 
 - repository: `Naohiro2g/minecraft-remote-rust`（human ownerが2026-11-26に作った。public、LICENSEはMIT、default branchは`main`）
 - 入口（2026-11-26、coordinator）: dev-repo protocolの雛形の`AGENTS.md`と、`.gitignore`へoperator-localのfile（`CLAUDE.md`、
@@ -42,8 +61,8 @@ hub NOTESの「Scratch、Python、Rustの線」（2026-11-25）から。
 
 まだ決めないこと:
 
-- 同期にするかasyncにするか（担当sessionが、Bevyから使うことも考えて、理由と合わせて案を返す）
-- crates.ioへ出す時期
+- 同期にするかasyncにするか（担当sessionが、Bevyから使うことも考えて、理由と合わせて案を返す）。2026-11-30に決めた（`2026-11-30-02`）
+- crates.ioへ出す時期。最初の縦sliceは通ったので、版の番号の決め方と一緒に決める（hub NOTESの「Rustをcrates.ioに出すか」）
 
 ## 開発環境
 
@@ -61,6 +80,7 @@ hub NOTESの「Scratch、Python、Rustの線」（2026-11-25）から。
 - 多言語展開の進行: `10-protocol/polyglot-client-roadmap_ja.md`（順番は`2026-11-26-03`）
 - repoと入口: `2026-11-26-01`
 - crate名、edition、toolchain、最初の縦slice: `2026-11-26-02`
+- 同期のclient: `2026-11-30-02`。定数の投影: `2026-11-30-03`（cacheの置き場所は`2026-08-06-04`）
 - 実装、build、Rustに閉じるClient APIの判断: `Naohiro2g/minecraft-remote-rust`
 
 Rustも、ほかの言語のコードを翻訳して作らない。Protocol contractと共有fixtureを主な入力にする。
@@ -72,7 +92,7 @@ Rustも、ほかの言語のコードを翻訳して作らない。Protocol cont
    `21-rust-client/`と`10-protocol/`）
 3. knowledgeが手元のcloneに`CLAUDE.md`（`@AGENTS.md`の1行）を置き、`AGENTS.md`のbootstrap commandが通ることを確かめる
    （human owner 2026-11-26の依頼「ローカルのbootstrapをお願い」）
-4. 担当sessionが、下の「bootstrapで作るもの」を作って返す（票はまだ出していない）
+4. 担当sessionが、下の「bootstrapで作るもの」を作って返す。票は出さず、human ownerの指示で進め、2026-11-30に返した（上の「現在地」）
 
 ## bootstrapで作るもの（案）
 
