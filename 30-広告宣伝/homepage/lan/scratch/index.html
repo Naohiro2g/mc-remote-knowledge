@@ -8,7 +8,7 @@
 	<meta http-equiv="Cache-Control" content="no-cache" />
 	<meta http-equiv="Expires" content="0" />
 	<meta name="robots" content="index, follow" />
-	<meta name="description" content="箱庭サーバーで体験したScratchを、自分のPCや家庭・教室のネットワークのマイクラサーバーで使うためのScratch LANパッケージの案内。" />
+	<meta name="description" content="公式の箱庭で体験したScratchを、自分のマイクラ箱庭（自分のPCや家庭・教室のネットワークのマイクラサーバー）で使うためのScratch LANパッケージの案内。" />
 	<title>Scratch LANパッケージ — マイクラリモコン (mc-remote)</title>
 	<link rel="stylesheet" href="../../styles.css" />
 	<link rel="stylesheet" href="../lan.css" />
@@ -38,10 +38,10 @@
 	<main class="lan-page">
 		<div class="container">
 			<article class="lan-card">
-				<p class="lan-trail"><a href="../../">マイクラリモコン</a>　／　自分のワールドで使う　／　Scratch LANパッケージ</p>
+				<p class="lan-trail"><a href="../../">マイクラリモコン</a>　／　自分の箱庭で使う　／　Scratch LANパッケージ</p>
 				<h1>🐱 Scratch LANパッケージ</h1>
-				<p class="lan-lead">箱庭サーバーで体験したScratchを、自分のPCや、家庭・教室のネットワーク（LAN）で動くマイクラサーバーで使うためのパッケージです。改造版Scratchと、マイクラとの橋渡し、通信を見るWireScopeが一つのZIPに入っていて、ダウンロードして展開すれば動きます。1台のPCですべて動かすこともできます。</p>
-				<p class="lan-version">版：<strong>2321.1.0</strong>（2026年11月9日公開）。手順を覚えておく必要はありません。次に使うときも、このページを見ながら進めてください。</p>
+				<p class="lan-lead">公式の箱庭で体験したScratchを、自分のマイクラ箱庭（自分のPCや、家庭・教室のネットワーク（LAN）で動くマイクラサーバー）で使うためのパッケージです。改造版Scratchと、マイクラとの橋渡し、通信を見るWireScopeが一つのZIPに入っていて、ダウンロードして展開すれば動きます。1台のPCですべて動かすこともできます。</p>
+				<p class="lan-version">版：<strong>2400.0.0</strong>（2026年12月1日公開）。手順を覚えておく必要はありません。次に使うときも、このページを見ながら進めてください。</p>
 
 				<nav class="lan-entrances" aria-label="このページの入口">
 					<a href="#first">🚀 はじめて使う</a>
@@ -54,33 +54,34 @@
 
 					<h3>0. 用意するもの</h3>
 					<ul>
-						<li><strong>McRemoteを入れたマイクラサーバー</strong>が動いていて、マイクラアプリでそのワールドに参加していること。サーバーの準備は<a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemoteのREADME</a>で案内しています。</li>
+						<li><strong>McRemote <code>2400.0.0</code> を入れたマイクラサーバー</strong>が動いていて、マイクラアプリでそのワールドに参加していること。サーバーの準備は<a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemoteのREADME</a>で案内しています。</li>
 						<li>Scratchを使うPC（Windows 11、Apple SiliconのMac、Linuxのどれか）と、Chromeなどのブラウザ。</li>
 					</ul>
+					<p class="lan-small">McRemoteが <code>2321</code> の版（LTS）のときは、このパッケージも <code>2321</code> の版を使います（<a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2321.1.0" target="_blank" rel="noopener"><code>2321.1.0</code>のリリースページ</a>）。版の大きな番号が違うと、つながりません。</p>
 
 					<h3>1. 自分のOSのZIPを一つダウンロードする</h3>
 					<div class="lan-downloads">
 						<div class="lan-download">
-							<a class="btn btn-scratch" href="https://github.com/Naohiro2g/scratch-editor/releases/download/v2321.1.0/mc-remote-scratch-LAN-2321.1.0-windows-x64.zip">Windows用 — Intel／AMD 64ビット</a>
+							<a class="btn btn-scratch" href="https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0/mc-remote-scratch-LAN-2400.0.0-windows-x64.zip">Windows用 — Intel／AMD 64ビット</a>
 							<div class="lan-windows-note">
 								<img src="../../images/lan-windows-unblock.png" alt="ZIPのプロパティの全般タブで「許可する」にチェックした画面" />
 								<p><strong>【重要】Windowsでは、ZIPを展開する前に</strong>、エクスプローラーでZIPを右クリックし、「プロパティ」→「全般」の「許可する」にチェックして「適用」を押します。その後で展開すると、起動ファイルをダブルクリックで起動できます（Smart App ControlをオンにしたWindows 11で確認済み）。</p>
 							</div>
 						</div>
 						<div class="lan-download">
-							<a class="btn btn-scratch" href="https://github.com/Naohiro2g/scratch-editor/releases/download/v2321.1.0/mc-remote-scratch-LAN-2321.1.0-macos-arm64.zip">Mac用 — Apple Silicon（Mシリーズ）</a>
+							<a class="btn btn-scratch" href="https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0/mc-remote-scratch-LAN-2400.0.0-macos-arm64.zip">Mac用 — Apple Silicon（Mシリーズ）</a>
 						</div>
 						<div class="lan-download">
-							<a class="btn btn-scratch" href="https://github.com/Naohiro2g/scratch-editor/releases/download/v2321.1.0/mc-remote-scratch-LAN-2321.1.0-linux-x64.zip">Linux用 — Intel／AMD 64ビット</a>
+							<a class="btn btn-scratch" href="https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0/mc-remote-scratch-LAN-2400.0.0-linux-x64.zip">Linux用 — Intel／AMD 64ビット</a>
 						</div>
 					</div>
-					<p class="lan-small">ZIPは約250MBです。ファイルの一覧と、自分で照合したい人向けのSHA-256は<a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2321.1.0" target="_blank" rel="noopener">リリースページ</a>にあります。</p>
+					<p class="lan-small">ZIPは約270MBです。ファイルの一覧と、自分で照合したい人向けのSHA-256は<a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2400.0.0" target="_blank" rel="noopener">リリースページ</a>にあります。</p>
 
 					<h3>2. 展開して、使い続ける場所へ置く</h3>
 					<p>展開してできたフォルダーの内側にある<code>mc-remote-scratch-LAN</code>フォルダーを、自分のホームフォルダーの<code>mc-remote</code>フォルダーへコピーします（無ければ作ります）。ダウンロードフォルダーに置いたままでも動きますが、マイクラリモコンの標準の置き場所に収めておきましょう。解説に沿って作業するときに迷いや間違いが少なくなり、各言語の作品の置き場所の基準にもなります。</p>
 					<pre><code>ホームフォルダー/mc-remote/
 └─ mc-remote-scratch-LAN/
-   └─ 2321.1.0/
+   └─ 2400.0.0/
       ├─ start-mc-remote.cmd（Macは .command、Linuxは .sh）
       ├─ はじめに.html
       ├─ README_ja.md
@@ -107,21 +108,21 @@
 					<p class="lan-note">起動すると、ターミナル（黒い画面）が開きます。<strong>Scratchを使っている間は閉じないでください。</strong>閉じるとScratchがマイクラにつながらなくなります。終わるときに閉じます。</p>
 
 					<h3>4. 設定画面で接続先を決める</h3>
-					<p>起動すると、ブラウザに設定画面が開きます。「マイクラサーバーは、どのPCで動いていますか？」から選んで保存し、「改造版のScratchを開く」を押します。</p>
+					<p>起動すると、ブラウザに設定画面が開きます。接続先の一覧を確かめて「設定を保存する」を押し、「改造版のScratchを開く」を押します。はじめの一覧は「Minecraft」（<code>127.0.0.1</code>、ポート <code>25575</code>、既定）と「.NET箱庭」（<code>127.0.0.1</code>、ポート <code>25585</code>）です。マイクラサーバーが別のPCで動いているときは、「Minecraft」のホストを、そのPCのIPアドレスかホスト名に変えます。</p>
 					<div class="table-wrap">
 						<table class="lan-table">
 							<thead><tr><th></th><th>このPC</th><th>LAN内の別のPC</th></tr></thead>
 							<tbody>
 								<tr><td>どんなとき</td><td>マイクラサーバーもScratchも、同じPCで動かす</td><td>マイクラサーバー役のPCが別にある。Scratchを使う各PCで、このパッケージを動かす</td></tr>
 								<tr><td>接続先</td><td><code>127.0.0.1</code></td><td>マイクラサーバー役のPCのIPアドレスかホスト名</td></tr>
-								<tr><td>マイクラリモコンのポート</td><td colspan="2">通常<code>25575</code>。マイクラアプリで参加するときのポート（<code>25565</code>）とは別です</td></tr>
+								<tr><td>マイクラリモコンのポート</td><td colspan="2">MinecraftのMcRemoteは通常<code>25575</code>、.NET箱庭は通常<code>25585</code>。マイクラアプリで参加するときのポート（<code>25565</code>）とは別です</td></tr>
 							</tbody>
 						</table>
 					</div>
 					<p>保存した後は、設定画面を閉じてもScratchを使い続けられます。次回からは、保存した接続先でScratchが開きます。</p>
 
 					<h3>5. 接続して、ペアリングする</h3>
-					<p>ここからは箱庭サーバーと同じです。Scratchで「接続する」ブロックを実行すると、WireScope miniに<code>/mcremote pair NNN-NNN</code>というペアリングコマンドが出ます。マイクラのチャットに貼り付けてEnterを押すと、ペアリングが完了します。コマンドの先頭にスペースがあると無効なので注意してください。</p>
+					<p>ここからは公式の箱庭と同じです。Scratchの接続先のメニューで使うサーバーを選び、「接続する」ブロックを実行すると、WireScope miniに<code>/mcremote pair NNN-NNN</code>というペアリングコマンドが出ます。マイクラのチャットに貼り付けてEnterを押すと、ペアリングが完了します。コマンドの先頭にスペースがあると無効なので注意してください。</p>
 					<p>ペアリングは約2時間有効です。切れたら、もう一度「接続する」からペアリングします。</p>
 				</section>
 
@@ -145,6 +146,7 @@
 						<li>新しい版のZIPを取って展開し、<code>mc-remote-scratch-LAN</code>の中に、今の版と並べて置く（上書きしない）。</li>
 						<li>今の版のターミナルを閉じてから、新しい版を起動して確かめる。今の版が動いたままだと、新しい版は起動できません。</li>
 						<li>接続先は版のフォルダーの<code>settings.json</code>に保存されるので、新しい版では接続先をもう一度保存する。</li>
+						<li><code>2321.1.0</code>から替えたときは、接続先ごとにもう一度ペアリングします。</li>
 						<li>ショートカットなど、いつもの入口を新しい版に変える。前の版は、しばらく残しておく。</li>
 					</ol>
 					<p>Scratchのアドレス（<code>127.0.0.1:8601</code>）は版が変わっても同じなので、ブラウザに保存した作品はそのまま開けます。</p>
@@ -219,7 +221,7 @@
 					<p>それでも困ったら、<a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a>で聞いてください。不具合や気づいたことは、<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>から送ってください。</p>
 				</section>
 
-				<p class="lan-back"><a href="../../#lan">← トップページへ戻る</a>　／　<a href="../../#quickstart">箱庭サーバーで試す</a></p>
+				<p class="lan-back"><a href="../../#lan">← トップページへ戻る</a>　／　<a href="../../#quickstart">はじめる</a></p>
 			</article>
 		</div>
 	</main>
