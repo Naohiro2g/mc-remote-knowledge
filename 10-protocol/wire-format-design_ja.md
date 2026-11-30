@@ -198,7 +198,7 @@ build コマンドの座標解釈は符号化の未定（§7④）に**先行し
 - **全軸 origin 相対**：`world.setBlock`/`world.setBlocks`/`world.getBlock`/`world.getBlocks` の `x,y,z` は build origin からのデルタ。
 - **絶対座標＝origin＋デルタ（各軸）**：とくに **絶対 y ＝ origin.y ＋ dy**。**暗黙の Y オフセットは持たない**。
 - **`world_constants.y_sea` は情報定数**：hello result の `world_constants` object 内で `y_sea` として広告するのみで、**座標式に焼かない**（`2026-06-15-04` / `2026-07-02-02`）。`y_sea` は `number | null` で、`null` は不明またはその world/profile では意味を持たないことを示す。
-- **既定**：build未設定時はdimension=`minecraft:overworld`・origin=(200,0,200)。
+- **既定**：build未設定時はdimension=`minecraft:overworld`・origin=(200,0,200)。どの箱庭のserverでも同じで、指定しないまま建てても既定で通す（`2026-12-01-03`）。
 - **Scratch は y 封印**：標準 UI では `origin.y` を編集可能にしない。ただし Y を完全に隠すのではなく固定値 `0` として見せ、`setBuildOrigin` / wire `build.setOrigin` には y=0 を送る（`2026-07-02-03`）。
 - **scope は stream 個別**（`2026-06-24-01`）：build state は接続（stream）ごとに保持。
 

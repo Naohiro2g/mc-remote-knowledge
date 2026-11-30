@@ -50,8 +50,12 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 - 12月：手元で最初のsliceを進め、12月末に何らかのトライアル公開をする（human owner 2026-11-27「平行して、Bevy箱庭の
   ファーストスライスを手元で進める。12末で何らかのトライアル公開。」）。12月末までの教材の整理の優先は変わらない
 - 12月5日：デビューするかもしれない。少なくとも先行デプロイはする（human owner 2026-11-30「12月5日、デビューかも。少なくとも
-  先行デプロイはやる。」）。公開の名前、port、Stack、gateは、12月1日の公開の作業の後に決める（hub NOTESの「Bevy Webアプリの後に
-  決めること」）
+  先行デプロイはやる。」）
+- 2026-12-01：先行デプロイの形を決めた（`2026-12-01-01`。依頼は`00-hub/bevy-advance-deploy-instructions_ja.md`）。公開の名前は
+  `bevy-app.mc-remote.com`（最新版）と`bevy-app-lts.mc-remote.com`（LTS。LTSの.NET箱庭で動くことを確かめてから）。公開VPSで、
+  Caddyが静的に配り、同じhostの`/ws/sync`と`/healthz`を.NET箱庭のcontainerへ中継する。配るものは、GitHubのReleaseのpre-releaseに
+  付けたzipとmanifest。12月5日の.NET箱庭とUnity Webアプリのリリースより前に、別のapplyで出す。デビュー（ホームページに載せる）は、
+  その次の週に、Rustのclientのリリースと合わせるかもしれない（human owner 2026-12-01）
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 
@@ -88,7 +92,8 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 
 - Rust箱庭（serverと世界のモデルもRustにするか。`2026-11-28-01`③）。Bevy Webアプリが成り立ってから決める。Bevy担当の案
   （相談の返却の2）は、作るなら別のrepoにし、`/ws/sync`でつなぐ。workspaceの形は、どちらに決まっても困らない
-- 公開の名前、port、gate、Stack（12月5日の先行デプロイで、どこまで要るか）
+- 版の番号の決め方と、デビューの形（公開の名前、置き場所、gateは`2026-12-01-01`で決めた。hub NOTESの「Bevy Webアプリの後に
+  決めること」）
 - Blenderの扱い（human owner 2026-11-24「Unity箱庭に続いてBevy（＋Blender)箱庭。」）
 - 確かめていないこと（claude.aiの票、2026-11-27）：wasmの大きさ、性能、日本語の入力、CIでbuildできるか。2026-11-30の返却で、
   wasmの大きさ（gzipで約8MB）、日本語の入力（HTMLの層）、CIでのbuildは確かめた（「現在地」）。性能は、まだ測っていない。Bevyの現状
@@ -96,7 +101,8 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   （`00-hub/world-coordinates-facts_ja.md` §2）を符号を変えずに写せる
 - `/ws/sync`は、つなぐ側のOriginもHostも見ていない（Unity担当が、公開VPSで動いている`1594805`と`6ce475e`のsourceで確かめた。
   2026-11-28）。別のoriginから開いたBevy Webアプリが実際につながるかは、相談の票で確かめる。2026-11-30の返却で、手元の別のportから
-  つながった。公開の名前（別のhost）からつなぐことは、先行デプロイで確かめる
+  つながった。先行デプロイでは、開いたhostの`/ws/sync`へつなぐ（同じorigin、`2026-12-01-01`②）。Originは、.NET箱庭ではなく
+  Caddyで絞る（hub NOTESの「Caddyで`/ws/sync`のOriginを絞る」）
 - 日本語のfont：Bevy担当の案は、Noto Sans CJK JPをJIS第1水準ほどに絞る。ほかの人のchatで、入っていない漢字が豆腐になる
   ことがある。Slice 3の前に確かめる。2026-11-30の返却で、Webでは日本語をHTMLの層に出し、ブラウザのfontを使うことにしたので、
   wasmにfontを入れない。nativeの開発用の窓はASCIIだけ

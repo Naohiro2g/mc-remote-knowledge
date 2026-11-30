@@ -1,0 +1,66 @@
+# Bevy Webアプリの先行デプロイの依頼（`bevy-app`と`bevy-app-lts`）
+
+> Bevy Webアプリを、12月5日の.NET箱庭とUnity Webアプリのリリース（`2400.1.0`、`2026-12-01-02`）より前に、公開VPSへ先に出す
+> （`2026-12-01-01`）。ホームページにはまだ載せない。Bevy担当とStack担当への依頼です。参照するknowledge commitは、この依頼が入った
+> mainのcommitです。各担当は、自分の節と「共通」を読んでください。
+
+## 共通
+
+- 出す形（`2026-12-01-01`）
+  - 名前：`https://bevy-app.mc-remote.com/`は最新版の.NET箱庭（`2400.0.0`）へ、`https://bevy-app-lts.mc-remote.com/`はLTSの.NET箱庭
+    （`2321.2.0`）へつなぐ。DNSは、human ownerが公開VPSへのCNAMEを足した
+  - LTSは、BevyがLTSの.NET箱庭で動くことを確かめてから出す。動かなければ、`bevy-app`だけを出す
+  - Caddyが、Bevyのfileを静的に配り、同じhostの`/ws/sync`と`/healthz`を、その組の.NET箱庭のcontainer（`unity-app`と
+    `unity-app-lts`と同じ先）へ中継する。新しいcontainerは足さない。新しいportは無い
+  - 12月5日の入れ替えとは別のapplyで、用意ができ次第出す。公開VPSが約1分止まるのは、今は問題にならない（human owner 2026-12-01）
+- 順
+  1. Bevyが返す
+  2. coordinatorが照合し、Stackへzipの識別（URL、bytes、SHA-256）と、LTSを出すかを渡す
+  3. Stackが、検証機で通してから公開VPSを替え、外から確かめて返す。presetのPRのmergeはhuman owner
+  4. coordinatorが照合する
+  5. human ownerが`bevy-app`と`unity-app`を並べて開く
+- 12月5日の`2400.1.0`で、.NET箱庭のブロックは10種類から86種類に、区画は3×3から5×5（外周は`400`から`800`）になる。Bevyはその前に出すので、知らない
+  ブロックのIDを受けても落ちないことが要る
+- この依頼に入れないもの：ホームページに載せること（デビュー）、Originの制限（Stackには案だけを聞く）、.NET箱庭を直すこと
+
+## Bevy Webアプリ（`Naohiro2g/mc-remote-bevy-app`）
+
+1. つなぐ先の既定を、開いたhostの`/ws/sync`（`wss://<開いたhost>/ws/sync`）にする。`?ws=`で上書きできるのは今のまま
+2. 知らないブロックのID：.NET箱庭から、Bevyが描き方を知らないIDを受けても、落ちずに描き続ける（代わりの見た目など、形はBevyの案）。
+   12月5日に増える86種類の一覧は、Unityの候補の返却をcoordinatorが照合した後に渡す。区画のワープなどを5×5に合わせるのは、
+   デビューまででよい
+3. 手元で、次の2つのimageを動かして確かめる。つながる、世界が描ける、chat、歩く、ブロックを置くと現れる
+   - 最新版：`ghcr.io/naohiro2g/mc-remote-unity-sandbox@sha256:a34a1b3ff435f6d15ffdda89be3f8ce0022395258e7fabb218b07db1e4500465`（`v2400.0.0`）
+   - LTS：`ghcr.io/naohiro2g/mc-remote-unity-sandbox@sha256:0737c28a1753847d8d1c4218a26561af083886def4457c2e3cd64d84f3c76828`（`v2321.2.0`）
+4. 配るもの：tagを打ったcommitから、webのfile（`web/`の中身、wasm、JS）をzipにし、fileごとのbytesとSHA-256を書いたmanifestと
+   一緒に、GitHubのReleaseに付ける。Releaseはpre-releaseにする（Latestにしない）。形はminecraft-remote-toolingのWireScope
+   （`wirescope-app.zip`と`wirescope-app.manifest.json`）に合わせる
+   - tagの名前：版の番号の決め方はデビューのときに決める。今回は日付のtag（例：`preview-20261203`）か、Bevyの案
+   - `AGENTS.md`の「release workflowはknowledgeで決まるまで足さない」は、これで決まったものとする。container imageは足さない
+   - 事前に圧縮したfileをzipに入れるかは、Stackの案（下の2）に合わせる。Stackから求めが無ければ入れない
+5. 返却：tag、commit、CIのrun、ReleaseのURL、zipとmanifestのbytesとSHA-256（全桁）、2つのimageで確かめた結果、知らないIDの
+   扱いと確かめ方、`AGENTS.md`の変更
+
+## Stack（`Naohiro2g/mc-remote-stack`）
+
+1. presetを改める（版の番号はStackが決める）
+   - `bevy-app`と`bevy-app-lts`の2つのhostを足す。今のhostの道筋には触らない
+   - 静的な配信：coordinatorが照合したBevyのzipを、SHA-256でlockに固定し、展開して配る。1つのzipを2つのhostで配る
+   - 中継：`bevy-app`の`/ws/sync`と`/healthz`は最新版の.NET箱庭のcontainerへ、`bevy-app-lts`はLTSのcontainerへ
+   - 圧縮：wasmは約25.7MB（gzipで約8.1MB、Bevyの返却）。事前に圧縮したfileを配るか、Caddyがその場で圧縮するかはStackが決める。
+     事前に圧縮するなら、圧縮したfileを誰が作るか（展開のときにStackが作るか、Bevyのzipに入れるか）も決めて返す
+   - wasmのMIME（`application/wasm`）とcacheのheader
+   - doctorに、2つのhostの確かめを足す
+2. 先に案だけを返してよい（Bevyの返却を待たない）：presetの改め方と、圧縮のしかた
+3. 検証機で通し、今のhostが変わらないことを確かめてから、公開VPSを替える
+4. 外からの確かめ：2つのhostのTLSと200、wasmが圧縮されて届くこと、`/ws/sync`の101、`/healthz`の版（`bevy-app`は`2400.0.0`、
+   `bevy-app-lts`は`2321.2.0`）、今のhost（`unity-app`、`unity-app-lts`、`dotnet-sb`、`dotnet-sb-lts`、`scratch`、`scratch-lts`ほか）が
+   変わっていないこと
+5. Originの制限は、この依頼では入れない。次の4つの案だけを返す（hub NOTESの「Caddyで`/ws/sync`のOriginを絞る」）
+   - 入れる時期（Bevyの後の単独のapplyか、12月5日の入れ替えと一緒か）
+   - Originを送らない接続の扱い
+   - `http://localhost`と`http://127.0.0.1`（portは問わない）を許すか。coordinatorの案は許す
+   - `dotnet-sb`と`dotnet-sb-lts`の`/ws/sync`と`/healthz`を、302のままにするか、.NET箱庭のcontainerへ中継するか
+6. 返却：presetの版とPR、CI、検証機の結果、applyの時刻と止まった時間、doctor、外からの確かめ、5の案
+- Stackの見立ての2つ目と3つ目（2層の形、Unity Webアプリの静的なfile）は、hub NOTESの「Stackの中に残る旧名（`unity-sandbox`）」と
+  「Unity Webアプリの静的なfileを、.NET箱庭のcontainerから出す」の行に置いた
