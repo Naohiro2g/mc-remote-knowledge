@@ -1323,7 +1323,10 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
   し直しは許容、`2026-11-28-02`③）
 - gateを閉じる票（2026-12-01）：`00-hub/2400-gate-close-instructions_ja.md`。出した版をdefault branchへ入れる案と、`handoff-materials`の分類
 - Scratchの`[[notices]]`は、human ownerがStackで直接入れる（human owner 2026-12-01「Stackのお知らせはこちらから直接入れます。」）
-- 残り：GAMEsの`sb-lts`のcredential fileのmode（human owner）。McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
+- `sb-lts`（GAMEs）のcredentialのfileのmodeは、直には見られない（上の2026-11-26の項）。12月1日の起動のlog（02:00:49、McRemote
+  `v2321.2.0`）も、認証は強制、backendは`sqlite-wal-full`、healthは`HEALTHY`で、POSIXのmodeが使えないときのINFO（`2026-11-11-03`⑥）は
+  無い（human owner）。McRemoteが`0600`にして読み戻せたことになるので、ほかに確かめることは無い
+- 残り：McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
   toolingのPR #15、ScratchのPR #41。gateを閉じること
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
