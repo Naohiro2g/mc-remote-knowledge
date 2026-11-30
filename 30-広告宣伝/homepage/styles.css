@@ -348,6 +348,29 @@ nav a:hover {
   line-height: 1.7;
 }
 
+.news-more {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 10px;
+}
+
+.news-more > summary {
+  color: var(--accent-blue);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  border-top: 1px dashed var(--border-color);
+}
+
+.news-more[open] > summary {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
 .news-date {
   display: inline-block;
   min-width: 9.5em;
