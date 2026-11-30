@@ -3,7 +3,8 @@
 > 考え方の正本（`2026-11-28-01`⑤）。human ownerが2026-11-28に書いた「マイクラリモコンの「箱庭」とは何か」。日本語の部分の後に、
 > 英語の部分を置く（2026-11-30に戻した、`2026-11-30-01`）。どちらにも、12月1日の公開に合わせて次のことを足した：.NET箱庭のLTSの例
 > （`dotnet-sb-lts.mc-remote.com`、claude.aiの案）、.NET箱庭とUnity Webアプリが同居していること（`2026-11-28-01`④）、Bevy
-> Webアプリは試作中であること（`2026-11-27-01`）、前の呼び名の「Unity箱庭」。英語の部分の建築コードの文は、日本語の部分に合わせて
+> Webアプリは試作中であること（`2026-11-27-01`）、前の呼び名の「Unity箱庭」、利用者が自分で立てたものも箱庭であること
+> （human owner 2026-11-30。`00-hub/terms-glossary_ja.md`の「箱庭」）。英語の部分の建築コードの文は、日本語の部分に合わせて
 > 「目指す」にした。語の拘束は`00-hub/terms-glossary_ja.md`の「箱庭、参加アプリ、クライアント」。公開の名前は`2026-11-28-02`、
 > repoは`2026-11-28-03`。
 
@@ -48,6 +49,8 @@
 ### 1. 箱庭（世界・サーバー）
 
 リモコン命令で自由にブロックを置いたり動かしたりできる「箱庭＝砂場＝ワールド」と、その状態を管理するサーバーを指します。
+
+C2CC（Code2Create.Club）が公開している「公式の箱庭」だけでなく、利用者が自分で立てたものも箱庭です。たとえば、自分のMinecraftサーバーにmc-remoteプラグインを入れれば、それはマイクラ箱庭です。
 
 * **マイクラ箱庭** ：本家 Minecraft サーバーに、 **mc-remoteプラグイン（サーバー）** を導入した環境。<br>― C2CC（Code2Create.Club）公開環境の例： （最新版）`sb.mc-remote.com`, （LTS版）`sb-lts.mc-remote.com`
 * **.NET箱庭** ：`.NET` で実装された独自の世界サーバーに、**mc-remoteサーバー機能** を統合した環境。<br>― C2CC（Code2Create.Club）公開環境の例： （最新版）`dotnet-sb.mc-remote.com`, （LTS版）`dotnet-sb-lts.mc-remote.com`<br>― 今は、Unity Webアプリと同じリポジトリ（`mc-remote-unity-sandbox`）、イメージ、コンテナに同居していて、.NET箱庭のサーバーがUnity Webアプリも配信しています。
@@ -118,6 +121,8 @@ The **mc-remote** ecosystem is structured into three distinct layers: **Sandbox*
 ### 1. Sandbox (World / Server)
 
 A "sandbox" world where blocks can be freely placed and manipulated via remote commands, along with the server managing its state.
+
+A sandbox is not limited to the "official sandboxes" that C2CC (Code2Create.Club) hosts publicly; one that users set up themselves is also a sandbox. For example, your own Minecraft server with the mc-remote plugin installed is a Minecraft Sandbox.
 
 * **Minecraft Sandbox**: An official Minecraft server running the **mc-remote plugin (server)**.<br>— C2CC (Code2Create.Club) public examples: (Latest) `sb.mc-remote.com`, (LTS) `sb-lts.mc-remote.com`
 * **.NET Sandbox**: A custom world server implemented in `.NET` with integrated **mc-remote server** functionality.<br>— C2CC (Code2Create.Club) public examples: (Latest) `dotnet-sb.mc-remote.com`, (LTS) `dotnet-sb-lts.mc-remote.com`<br>— It currently shares one repository (`mc-remote-unity-sandbox`), image and container with the Unity Web App; the .NET Sandbox server also serves the Unity Web App.
