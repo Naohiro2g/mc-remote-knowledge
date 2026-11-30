@@ -39,6 +39,7 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   - human ownerが手元で、Unity Webアプリ、Bevy Webアプリ、Scratchを並べ、同じ世界の描画、自動の建築、歩くこと、ペアリング、
     日本語のchatを確かめた（返却）
   - CIの時間（`ubuntu-24.04`）：cacheが無いときはnativeのbuildが約17〜23分、wasmが約6〜8分。cacheが効くと、それぞれ約1.5分と約3分
+  - 着地確認OK（2026-12-01、Bevy担当。knowledge `75a2f7e`）。Bevyのrepoの`handoff-materials/`は片付けた
 - BevyとRustの版：Bevy `0.20.1`、Rust `1.100.0`。`rust-toolchain.toml`と、commitした`Cargo.lock`で固定する（相談の返却の1）
 - repoの形：Cargo workspace。`crates/sync-core`（Bevyに依存しない。`/ws/sync`のmessage、座標の換算、地形と箱の差分）と
   `crates/bevy-app`（相談の返却の2）

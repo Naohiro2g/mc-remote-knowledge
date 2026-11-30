@@ -1301,11 +1301,22 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
   - Scratchの`[[notices]]`は、Stackが仮の文（「2400.0.0公開のお知らせ」）を入れた。正式な文は、human ownerが決める
 - TypeScript：0時の後に、手元のMcRemote `2400.0.0`（26.3）で`examples/set-and-get-block.mjs`が通り、注釈つきのtag `v2400.0.0`
   （tag object `69ef62162dab66d398acdb3ac352a95937e9966b`）を`a886515784e504184e3e7c562249dcb038fd9b7e`に打った。Releaseは無い。
-  coordinatorがGitHubのAPIで見た。JavaとC#は、これから
+  coordinatorがGitHubのAPIで見た
+- Java：公開の`sb.mc-remote.com:25575`（McRemote `2400.0.0`、26.3）で、`main`の`0a9ec3fff96220c9984f302353a9bf1271b9b4f8`から
+  作ったJARのhello（protocol `24.0.0`）、ペアリング、`setBlock`と`getBlock`が通り、注釈つきのtag `v2400.0.0`（tag object
+  `e4d2bf8bde53cbd1d2389b804a7d625000394c64`）をそのcommitに打った。Releaseは無い。tagのCI run `46458801912`は成功（返却。tag、
+  Release、CIはcoordinatorがGitHubのAPIで見た）
+- C#：公開の`sb.mc-remote.com:25575`で、`examples/FirstBlock`を2回動かし、ペアリング、hello（`24.0.0`、`2400.0.0`、26.3）、
+  `setBlock`と`getBlock`、closeが通った。human ownerがゲームの画面で金のブロックを見た。注釈つきのtag `v2400.0.0`（tag object
+  `0bcf25821e83a9a93c1a4901064696d6cea8b641`）を`main`の`0476136d25232cb986581799122bf536bf0558ab`に打った。Releaseは無く、NuGetにも
+  出していない。tagのCI run `46462093817`は成功（返却。tag、Release、CIはcoordinatorがGitHubのAPIで見た）。.NET箱庭（`dotnet-sb:25586`）
+  では試していない
 - ホームページ（`351efe9`まで）：トップ、新しい`sandbox/`（箱庭とは）と`lts/`（最新版とLTS）、リリース、LAN、移行、ロードマップ、
-  `api/24.0.0/`、`api/scratch/2400.0.0/`、`api/23.3.0/`の1行。サーバーへの同期はhuman owner
+  `api/24.0.0/`、`api/scratch/2400.0.0/`、`api/23.3.0/`の1行。Stackが、knowledgeの`1f8b8d6`から公開VPSへ同期した（Caddyの
+  containerだけを作り直し、ほかの7つは止めていない）。doctorは`homepage=current`を含めてすべてOKで、外から、8つのページ、API一覧、
+  ブロック一覧と、それらが読む118のfileが、どれもHTTP 200で返った（返却）
 - 残り：human ownerが`unity-app`と`unity-app-lts`をブラウザで開く。GAMEsの`sb-lts`のcredential fileのmode（human owner）。Scratchの
-  `[[notices]]`の正式な文。JavaとC#の実機の確かめとtag。McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
+  `[[notices]]`の正式な文。McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
   toolingのPR #15、ScratchのPR #41。gateを閉じること
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
