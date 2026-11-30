@@ -1315,8 +1315,15 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
   `api/24.0.0/`、`api/scratch/2400.0.0/`、`api/23.3.0/`の1行。Stackが、knowledgeの`1f8b8d6`から公開VPSへ同期した（Caddyの
   containerだけを作り直し、ほかの7つは止めていない）。doctorは`homepage=current`を含めてすべてOKで、外から、8つのページ、API一覧、
   ブロック一覧と、それらが読む118のfileが、どれもHTTP 200で返った（返却）
-- 残り：human ownerが`unity-app`と`unity-app-lts`をブラウザで開く。GAMEsの`sb-lts`のcredential fileのmode（human owner）。Scratchの
-  `[[notices]]`の正式な文。McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
+- human ownerのブラウザ（2026-12-01、画面の写し2枚）：旧名の`unity-sb`と`unity-sb-lts`（同じcontainer）で開いた。最新版の歓迎文は
+  「ようこそ、.NET箱庭へ！ (v2400.0.0)」、LTSは「ようこそ、Unity箱庭へ！ (v2321.2.0)」（`2026-11-28-04`②のとおり旧名）。どちらも
+  ペアリングが通り、クライアントが送った建築（軸を描くブロック。最新版は170個、LTSは126個）が、それぞれの原点（`(100, 0, 100)`と
+  `(-100, 0, -100)`）に出た。続けて新しい名前の`unity-app-lts`と`unity-app`で開き（画面の写し1枚）、同じ世界（最新版は170個、LTSは
+  171個）が出た。どちらも「未ペアリング」と出るのは、originが替わってviewerの記録が別になるため（旧名から移った人のペアリングの
+  し直しは許容、`2026-11-28-02`③）
+- gateを閉じる票（2026-12-01）：`00-hub/2400-gate-close-instructions_ja.md`。出した版をdefault branchへ入れる案と、`handoff-materials`の分類
+- Scratchの`[[notices]]`は、human ownerがStackで直接入れる（human owner 2026-12-01「Stackのお知らせはこちらから直接入れます。」）
+- 残り：GAMEsの`sb-lts`のcredential fileのmode（human owner）。McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
   toolingのPR #15、ScratchのPR #41。gateを閉じること
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
