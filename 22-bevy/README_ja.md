@@ -56,6 +56,20 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   Caddyが静的に配り、同じhostの`/ws/sync`と`/healthz`を.NET箱庭のcontainerへ中継する。配るものは、GitHubのReleaseのpre-releaseに
   付けたzipとmanifest。12月5日の.NET箱庭とUnity Webアプリのリリースより前に、別のapplyで出す。デビュー（ホームページに載せる）は、
   その次の週に、Rustのclientのリリースと合わせるかもしれない（human owner 2026-12-01）
+- 先行デプロイの前の仕上げの返却（2026-12-01）：Bevyのrepoの`handoff-materials/2026-12-01-bevy-app-pre-deploy-polish-return/`
+  （knowledge `5e2d0ff`を読んだ。`2026-12-01-01`より前）。PR #5（head `bbc2dfc`）がmainへ入り、mainは
+  `d9643fd326418a6b3ad3843edb80bbdf0bd2f357`。coordinatorがGitHubのAPIで、PRのCI（`46505446714`）とmainのCI（`46514542927`）の
+  成功を見た
+  - 入れたもの：WebGL2の事前の確かめとエラーの案内、読み込みの進み具合の表示、草の上面のmeshの共有、`?perf=1`の計測、
+    つなぎ直しの待ちの直し（`transport.rs`）と、最初に切れた理由のchatへの通知
+  - つなぐ先を決める順：`?ws=`、任意の`app-config.json`（`defaultWsUrl`）、開いたhostの`/ws/sync`。公開では`app-config.json`を
+    置かない（`00-hub/bevy-advance-deploy-instructions_ja.md`）
+  - human ownerのブラウザで：約60 FPS、Unity Webアプリと並べても40 FPS超。3G相当の回線で、読み込みの進み具合が出る。手元
+    （`http://127.0.0.1:8081`）から`wss://unity-app.mc-remote.com/ws/sync`へ、hostをまたいでつながる。`dotnet-sb`は302なので
+    つながらない
+  - wasm：`wasm-opt -Oz`の後で25,757,935 bytes、`gzip -9`で8,073,537 bytes
+  - 返却の「LTSの系統は設けない」は、human ownerが取り消した（human owner 2026-12-01「bevy LTS有り。単純化しようと思ったが
+    逆に摩擦になりそう。」）。返却で決まっていないとした配る形と`/ws/sync`の道筋は、`2026-12-01-01`で決めた
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 
@@ -96,7 +110,7 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   決めること」）
 - Blenderの扱い（human owner 2026-11-24「Unity箱庭に続いてBevy（＋Blender)箱庭。」）
 - 確かめていないこと（claude.aiの票、2026-11-27）：wasmの大きさ、性能、日本語の入力、CIでbuildできるか。2026-11-30の返却で、
-  wasmの大きさ（gzipで約8MB）、日本語の入力（HTMLの層）、CIでのbuildは確かめた（「現在地」）。性能は、まだ測っていない。Bevyの現状
+  wasmの大きさ（gzipで約8MB）、日本語の入力（HTMLの層）、CIでのbuildは確かめた（「現在地」）。性能は、2026-12-01の返却で、human ownerのブラウザで約60 FPS（Unity Webアプリと並べて40 FPS超）。Bevyの現状
   （0.20は2026-10-08、右手系Y-up、公式のeditorはまだ）はwebの記述。右手系Y-upなら、Minecraftの座標
   （`00-hub/world-coordinates-facts_ja.md` §2）を符号を変えずに写せる
 - `/ws/sync`は、つなぐ側のOriginもHostも見ていない（Unity担当が、公開VPSで動いている`1594805`と`6ce475e`のsourceで確かめた。

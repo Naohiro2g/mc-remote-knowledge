@@ -25,7 +25,8 @@
 
 ## Bevy Webアプリ（`Naohiro2g/mc-remote-bevy-app`）
 
-1. つなぐ先の既定を、開いたhostの`/ws/sync`（`wss://<開いたhost>/ws/sync`）にする。`?ws=`で上書きできるのは今のまま
+1. つなぐ先の既定を、開いたhostの`/ws/sync`（`wss://<開いたhost>/ws/sync`）にする。`?ws=`で上書きできるのは今のまま。
+   `d9643fd`で足した任意の`app-config.json`（`defaultWsUrl`）は、公開では置かない（置くと、開いたhostより先に使われる）
 2. 知らないブロックのID：.NET箱庭から、Bevyが描き方を知らないIDを受けても、落ちずに描き続ける（代わりの見た目など、形はBevyの案）。
    12月5日に増える86種類の一覧は、Unityの候補の返却をcoordinatorが照合した後に渡す。区画のワープなどを5×5に合わせるのは、
    デビューまででよい
@@ -45,7 +46,8 @@
 
 1. presetを改める（版の番号はStackが決める）
    - `bevy-app`と`bevy-app-lts`の2つのhostを足す。今のhostの道筋には触らない
-   - 静的な配信：coordinatorが照合したBevyのzipを、SHA-256でlockに固定し、展開して配る。1つのzipを2つのhostで配る
+   - 静的な配信：coordinatorが照合したBevyのzipを、SHA-256でlockに固定し、展開して配る。1つのzipを2つのhostで配る。
+     `app-config.json`は置かない
    - 中継：`bevy-app`の`/ws/sync`と`/healthz`は最新版の.NET箱庭のcontainerへ、`bevy-app-lts`はLTSのcontainerへ
    - 圧縮：wasmは約25.7MB（gzipで約8.1MB、Bevyの返却）。事前に圧縮したfileを配るか、Caddyがその場で圧縮するかはStackが決める。
      事前に圧縮するなら、圧縮したfileを誰が作るか（展開のときにStackが作るか、Bevyのzipに入れるか）も決めて返す
