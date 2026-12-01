@@ -116,7 +116,7 @@
   "sync_pair_ack": {
     "type": "pairResult",
     "approved": true,
-    "pairCode": "[REDACTED_PAIR_CODE]",
+    "pairCode": "586-694",
     "reason": null,
     "remainingAttempts": 5,
     "activeStream": {
