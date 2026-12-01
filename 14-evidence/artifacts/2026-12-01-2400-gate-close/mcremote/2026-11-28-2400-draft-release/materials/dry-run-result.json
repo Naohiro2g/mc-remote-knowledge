@@ -1,0 +1,15 @@
+{
+  "run_id": 46219291791,
+  "html_url": "https://github.com/Naohiro2g/McRemote/actions/runs/46219291791",
+  "head_branch": "main",
+  "head_sha": "5fca9f21e2fd2cd1579a350dcba74c85a199e610",
+  "event": "workflow_dispatch",
+  "conclusion": "success",
+  "job": {
+    "id": 141210228665,
+    "name": "promote",
+    "conclusion": "success",
+    "runner_image": "ubuntu-24.04",
+    "runner_version": "20261122.23.1"
+  }
+}

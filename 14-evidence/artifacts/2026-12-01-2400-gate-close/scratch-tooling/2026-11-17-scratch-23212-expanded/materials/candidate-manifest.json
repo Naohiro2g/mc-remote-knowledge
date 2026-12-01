@@ -1,0 +1,86 @@
+{
+  "schema": "mc-remote.candidate-manifest",
+  "schema_version": 1,
+  "version": "2321.2.0",
+  "source": {
+    "repository": "https://github.com/Naohiro2g/scratch-editor",
+    "commit": "05f7326663627dc9429f0513a2b832e797ad47f5"
+  },
+  "tooling": {
+    "repository": "Naohiro2g/minecraft-remote-tooling",
+    "commit": "37a4e79f7536b4b4a5cc9eeb7a2470b1d622a726"
+  },
+  "artifacts": [
+    {
+      "role": "scratch-gui",
+      "kind": "file",
+      "file": "scratch-gui.tar.gz",
+      "bytes": 141146067,
+      "sha256": "7595eb9133f2eeb42a70beea48f02bf25867c0024fb3bbdd3c7b020cb78837f3"
+    },
+    {
+      "role": "scratch",
+      "kind": "oci-archive",
+      "file": "scratch.oci.tar",
+      "bytes": 330439680,
+      "sha256": "626015e456af2e11f671e8d7b5da9004f579d4a71c8ba040b81c30c6273c0cde",
+      "digest": "sha256:830710e6f743579b6dc46ab90c790c6dde1cbd9df470364f32d746c0d094955f"
+    },
+    {
+      "role": "bridge",
+      "kind": "oci-archive",
+      "file": "bridge.oci.tar",
+      "bytes": 114626048,
+      "sha256": "6ae3201893676278939ccefb096ce74030aaa69050a8801cfc181aec3d9f3452",
+      "digest": "sha256:ae63f463f37eda03ca3442ae848aea03ea57eee9b0fdbc09b91c549370b19acb"
+    },
+    {
+      "role": "wirescope",
+      "kind": "file",
+      "file": "wirescope-app.zip",
+      "bytes": 85269,
+      "sha256": "09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c"
+    },
+    {
+      "role": "wirescope-manifest",
+      "kind": "file",
+      "file": "wirescope-app.manifest.json",
+      "bytes": 2339,
+      "sha256": "fe5f589872d2d64c83082d13b11f60ec302176e7760decde8de22e3ce59a7e99"
+    },
+    {
+      "role": "contracts",
+      "kind": "file",
+      "file": "contracts.tar.gz",
+      "bytes": 2641,
+      "sha256": "ea16b791383b510de93cce8f43c072b5a9c856df7d23217f825af5cda392eb25"
+    },
+    {
+      "role": "scratch-local",
+      "kind": "file",
+      "os": "windows",
+      "arch": "x64",
+      "file": "mc-remote-scratch-LAN-2321.2.0-windows-x64.zip",
+      "bytes": 264511615,
+      "sha256": "1b75f50e2ccfbf3767c5ddeac014df8defeb0700c59127a6c01185dce85a2eaf"
+    },
+    {
+      "role": "scratch-local",
+      "kind": "file",
+      "os": "macos",
+      "arch": "arm64",
+      "file": "mc-remote-scratch-LAN-2321.2.0-macos-arm64.zip",
+      "bytes": 268863280,
+      "sha256": "8193e35c8e377e494ffa18dfe03f33b3036db6a90be5f1291c0c98e2118aced3"
+    },
+    {
+      "role": "scratch-local",
+      "kind": "file",
+      "os": "linux",
+      "arch": "x64",
+      "file": "mc-remote-scratch-LAN-2321.2.0-linux-x64.zip",
+      "bytes": 274119333,
+      "sha256": "651541f704cff1a392977d81da0cf4f6f99a006f5ac33297877d5f54b803bb20"
+    }
+  ]
+}

@@ -71,15 +71,14 @@ repo担当は自repoの事実と根拠を返し、他repoの着手、shared環�
 - non-claim: PyPI.orgへの公開はしない。mature判定はしない。Windowsでは検証していない
 - coordinator判定／human release owner承認: human ownerがpost2のsetへの組み入れを判定（2026-09-26、`2026-09-27-01`）。coordinatorはchange coneが閉じていることを確認し、単独更新gateを通過とする（2026-09-28）。**CLOSED**
 
-## 2026-11-19 `2400`横断release gate
+## 2026-11-19 `2400`横断release gate（CLOSED）
 
 - gate coordinator: knowledge担当session（Claude Code）。人間による明示handoffなしに他担当へ移さない
 - human release owner: プロジェクトオーナー
-- current phase: 予行演習（2026-11-19に開いた。2026-11-25に`2400-set-1`を凍結した。下の「凍結するexact set（2026-11-25、`2400-set-1`）」）。
-  2026-11-27に人間の試験を終え、human ownerが12月1日の公開を維持すると決めた（下の「人間の試験（2026-11-26〜27）」）。
-  2026-11-28に、「Unity箱庭」を.NET箱庭とUnity Webアプリに分けて呼び、新しい名前で出すと決めた。12月1日のままか、延期して
-  12月5日かは、11/30の最後のgoでhuman ownerが決める（下の「名前の替え（2026-11-28）」）。最後の候補は、下の「最後の候補の照合
-  （2026-11-28〜）」
+- current phase: **CLOSED**（2026-12-01、human ownerの判断）。2026-11-19に開き、2026-11-25に`2400-set-1`を凍結してrc1をpre-releaseで出し、
+  2026-11-29に`2400-set-2`を凍結した。2026-12-01の0時に、McRemote、Python、tooling、Scratch、Unity箱庭の`2400.0.0`をLatestと
+  PyPI.orgへ出し、公開VPSを最新版とLTSの2つの組へ替え、ホームページを同期した（下の「12月1日の公開（2026-12-01）」）。閉じた時の
+  ことは、下の「gate close（2026-12-01）」
 - 位置づけ: protocolのmajorを`24`へ進める区切り（`2026-11-05-01`）。中身は`2321.2`のために作ったもので、版を付け直す
   （`2026-11-19-01`）。同じ時に、`2321`の系列をLTSの名前で出す（`2026-11-19-02`、上の`2321.2`の節）
 - 日付: 12月1日0時（JST）。デプロイとホームページの改訂まで3時間以内。延期するかは11月27日に決め、延期なら12月5日
@@ -1326,8 +1325,44 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
 - `sb-lts`（GAMEs）のcredentialのfileのmodeは、直には見られない（上の2026-11-26の項）。12月1日の起動のlog（02:00:49、McRemote
   `v2321.2.0`）も、認証は強制、backendは`sqlite-wal-full`、healthは`HEALTHY`で、POSIXのmodeが使えないときのINFO（`2026-11-11-03`⑥）は
   無い（human owner）。McRemoteが`0600`にして読み戻せたことになるので、ほかに確かめることは無い
-- 残り：McRemoteの`release/2400.0.0`とPR #22、#23の扱い、UnityのPR #4、#5、
-  toolingのPR #15、ScratchのPR #41。gateを閉じること
+- 残りは、下の「gate close（2026-12-01）」で済んだ
+
+### gate close（2026-12-01）
+
+依頼は`00-hub/2400-gate-close-instructions_ja.md`（knowledge `10c1b71`）。どの担当も返した。human ownerが「ゲートを閉じる」と言い
+（2026-12-01）、`2321.2`のgateも一緒に閉じた（human owner 2026-12-01「やっていたね　閉じてください。」）。
+
+- default branch：human ownerがmerge commitで入れ、coordinatorがGitHubのAPIで、どのtagのcommitもdefault branchの祖先になった
+  ことを見た
+
+  | repo | 入れたもの | default branch | 祖先になったtag |
+  | --- | --- | --- | --- |
+  | McRemote | PR #23（#22はその中に含まれ、GitHubがmergedにした） | main `13be3d2` | `v2321.2.0`、`v2400.0.0rc1`、`v2400.0.0` |
+  | Python | PR #18（#17は同じく含まれた） | main `d6d83e4` | `v2400.0.0rc1`、`v2400.0.0` |
+  | scratch-editor | PR #41（#39と#40は含まれた） | develop `797160b` | `v2400.0.0rc1`、`v2400.0.0` |
+  | minecraft-remote-tooling | PR #15（#13は含まれ、#14は閉じた） | main `1466faa` | `v2400.0.0rc1`、`v2400.0.0` |
+  | Unity | PR #5を#4のbranchへ（`0d3ad16`）、PR #4をmainへ | main `8464a1a` | `v2321.2.0`、`v2400.0.0rc1`、`v2400.0.0` |
+  | Java、TypeScript、C# | なし（`v2400.0.0`はmainのcommit） | `0a9ec3f`、`a886515`、`0476136` | `v2400.0.0` |
+  | Stack | なし（開いているPRは無い） | main `1f16918` | （tagなし） |
+
+  - Python：mainの`2401`のもの（PR #13〜#16）と5つのfileで衝突したので、Python担当が#18のbranchへmainを取り込むmerge commit
+    `75e2772`（親は`4548ecb`と`70be741`）を足した。版は`2400.0.0`、protocolは`24.0.0`のまま。`v23.2.1`の共有fixtureを再生する
+    testは、test側でprotocolを`23.2.1`に固定した（付け直しはhub NOTESの「共有fixtureを`24.0.0`で付け直す」）。PRのCI
+    `46532108973`は5つのjobとも成功
+  - Unity：CIは無い（`AGENTS.md`）。返却は手元の`dotnet test` 37/37と、pushの前の2段の確かめ。GitHubが#5と#4をstackにする案を
+    出したが、使わなかった（下のPRを入れると上のbranchが自動でrebaseされ、tagのcommitが祖先にならなくなる）
+- handoff-materials：①はMcRemote 23、Python 9、Scratch／tooling 22、Stack 11の65 file。coordinatorが収容した
+  （`14-evidence/records/2026-12-01-2400-gate-close_ja.md`。分類の表もそこにある）。Unity、Java、TypeScript、C#は①が無い
+- 返却の横断する発見の行き先：建築原点は`2026-12-01-03`、toolingの担当は`2026-12-01-04`。hub NOTESには、荒らし対策の行
+  （Unity）、helloの例のkeyの行（TypeScript）、Stackの旧名の行（見張り）、`2321.1`の片付けの行（旧image）に書き足し、新しい行
+  （コンソールのclientの表示、共有fixtureの付け直し、McRemoteのPaperのstarter）を足した。C#の手元の古い搬送票3件は着地させない
+- 台帳：`2400.0`と`2321.2`を「公開」にした
+- hub NOTES：このgateで閉じる条件が来た行を、Closedへ移した（12月1日の名前の切り替え、McRemoteの次のrelease、公開Unity箱庭へ
+  進む、`dotnet-sb`をブラウザで開いたとき、公開のScratchのブロック一覧のmethodの名前）。credentialのDBの行は、modeを確かめた
+  ので（上の12月1日の公開）、残りを書き直して残した。「12月1日の後」や「`2400`を出した後」を再開の条件にした行は、「棚卸しの
+  2段目と、条件が来たまま動いていない行の振り分け」の行で、coordinatorが表を作ってhuman ownerに見せる
+- 後続：12月5日の`2400.1.0`（`00-hub/unity-2400-1-release-instructions_ja.md`）、Bevy Webアプリの先行デプロイ
+  （`00-hub/bevy-advance-deploy-instructions_ja.md`）、Originの制限（`2026-12-01-05`）
 
 ### Scratchの搬送票：操作のエラーの知らせ方（2026-11-20）
 
@@ -1339,16 +1374,15 @@ human ownerが、12月1日に出すと確定した（2026-11-30「12月1日リ�
   human ownerが確認版の動きを見た（2026-11-20）。実serverでの意図した切断とイベントの取りこぼしは、まだ試していない
 - 予行演習の試験の票に、miniだけに出るものと上部にも出るものの両方を入れる
 
-## 2026-11-15 `2321.2`横断release gate
+## 2026-11-15 `2321.2`横断release gate（CLOSED）
 
 - gate coordinator: knowledge担当session（Claude Code）。人間による明示handoffなしに他担当へ移さない
 - human release owner: プロジェクトオーナー
-- current phase: LTSとして出す準備（2026-11-15に開き、2026-11-17に範囲を広げた（`2026-11-17-01`）。2026-11-18に`2321.2-set-1`を
-  凍結した。2026-11-19に、`2400.0.0`を12月1日に出すと決め、この版はLTSとしてMcRemoteとUnity箱庭を出すことにした（`2026-11-19-01`、
-  `2026-11-19-02`）。ScratchとtoolingのUnity箱庭に向けた変更は`2400`へ移した。Unity箱庭はUnity WebのIMEを直して作り直す。
-  McRemoteの人間の試験（残りの8〜11は、LTSの組み合わせ）を続ける。下の「範囲を広げる（2026-11-17）」、「凍結するexact set
-  （2026-11-18、`2321.2-set-1`）」、「ScratchとUnity箱庭の人間の試験（2026-11-18〜19）」と、上の「2026-11-19 `2400`横断release gate」）。2026-11-21に、McRemoteの`2321.2.0`は11月25日に出し、同じ日に有料GAMEsの`sb-lts`へ
-  入れると改めた。Unity箱庭は12月1日のまま（`2026-11-21-01`）
+- current phase: **CLOSED**（2026-12-01、human ownerの判断）。2026-11-15に開き、2026-11-18に`2321.2-set-1`を凍結した。2026-11-19に、
+  この版はLTSとしてMcRemoteとUnity箱庭を出すことにした（`2026-11-19-01`、`2026-11-19-02`）。McRemote `2321.2.0`は2026-11-26に、
+  Unity箱庭`2321.2.0`は2026-12-01に出した。McRemoteの人間の試験は、0〜11をすべて終えた（下の「人間の試験（McRemote、
+  2026-11-17〜）」の2026-11-26）。default branchとhandoff-materialsは、`2400`のgate close（上の「gate close（2026-12-01）」）で
+  一緒に扱った
 - 位置づけ: 初回stableの後の2回目の機能のrelease。betaを挟まない（`2026-10-22-03`）。番号は台帳
   （`00-hub/release-train-notes_ja.md`）で予約した（`2026-11-05-02`）
 - contract: protocolを`23.3.0`にする（`2026-11-15-03`）。wire「7.3 エラー設計」の`out_of_bounds`（`2026-11-14-02`、

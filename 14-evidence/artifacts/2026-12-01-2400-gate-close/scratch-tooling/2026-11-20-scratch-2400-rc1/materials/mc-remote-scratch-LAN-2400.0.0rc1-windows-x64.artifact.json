@@ -1,0 +1,11 @@
+{
+  "role": "scratch-local",
+  "kind": "file",
+  "file": "mc-remote-scratch-LAN-2400.0.0rc1-windows-x64.zip",
+  "os": "windows",
+  "arch": "x64",
+  "bytes": 264584655,
+  "sha256": "d49e1bac359d43caa1d2cbd8e31e47dc54cede0923ec7dee25d24821a30f12ea",
+  "source_commit": "0ae8af418d095bac734f37bfca35804810ec1cae",
+  "working_tree_dirty": false
+}

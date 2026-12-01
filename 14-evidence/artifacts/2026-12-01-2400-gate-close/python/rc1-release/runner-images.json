@@ -1,0 +1,38 @@
+[
+  {
+    "run": "44486884399",
+    "job_name": "build-candidate",
+    "job_id": 135432649180,
+    "image": "ubuntu-24.04",
+    "version": "20261111.127.1"
+  },
+  {
+    "run": "45606692264",
+    "job_name": "promote",
+    "job_id": 139179280804,
+    "image": "ubuntu-24.04",
+    "version": "20261116.376.1"
+  },
+  {
+    "run": "45606692264",
+    "job_name": "prepare-publication",
+    "job_id": 139179385988,
+    "image": "ubuntu-24.04",
+    "version": "20261116.376.1"
+  },
+  {
+    "run": "45606692264",
+    "job_name": "publish-testpypi",
+    "job_id": 139179460586,
+    "image": "ubuntu-24.04",
+    "version": "20261116.133.1"
+  },
+  {
+    "run": "45606692264",
+    "job_name": "publish-pypi",
+    "job_id": 139179460706,
+    "status": "waiting",
+    "image": null,
+    "version": null
+  }
+]

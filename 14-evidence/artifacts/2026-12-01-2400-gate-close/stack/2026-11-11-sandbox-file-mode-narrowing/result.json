@@ -1,0 +1,233 @@
+{
+  "knowledge_contract_commit": "562b5c008c7a4e391f04a79ed4496bbd44670896",
+  "change_started_at_utc": "2026-11-11T09:41:09.163520+00:00",
+  "change_completed_at_utc": "2026-11-11T09:41:09.570420+00:00",
+  "changed_generated_file_count": 2,
+  "changed_credential_file_count": 4,
+  "changed_credential_directory_count": 4,
+  "immediate_stat_confirmed": true,
+  "runtime_inode_owner_group_size_mtime_unchanged_at_chmod": true,
+  "generated_content_inode_mtime_unchanged": true,
+  "first_post_change_doctor": {
+    "phase": "first-post-change-doctor",
+    "observed_at_utc": "2026-11-11T12:32:59.660752+00:00",
+    "elapsed_since_change_seconds": 10310.090332,
+    "generated": [
+      {
+        "role": "生成Compose",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0644",
+        "mode": "0600",
+        "content_inode_mtime_unchanged": true
+      },
+      {
+        "role": "生成render manifest",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0644",
+        "mode": "0600",
+        "content_inode_mtime_unchanged": true
+      }
+    ],
+    "runtime": [
+      {
+        "role": "credential専用ルート",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "authority DB専用directory",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "authority DB",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      },
+      {
+        "role": "旧authority専用directory",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "旧authority manifest",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      },
+      {
+        "role": "snapshot専用directory",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "旧snapshot",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      },
+      {
+        "role": "snapshot DB",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      }
+    ],
+    "absent_sidecar_roles": [
+      "snapshot DB-wal",
+      "snapshot DB-shm",
+      "snapshot DB-journal",
+      "authority DB-wal",
+      "authority DB-shm",
+      "authority DB-journal"
+    ],
+    "doctor_exit_code": 0,
+    "credential_error_counts_since_change": {
+      "credential_store_unavailable": 0,
+      "credential_backend_failure": 0,
+      "sqlite_failure": 0
+    },
+    "service_ids_started_at_restart_counts_unchanged": true,
+    "minecraft_healthy": true,
+    "shared_parent_metadata_unchanged": true,
+    "all_target_modes_owner_only": true,
+    "credential_contents_read": false
+  },
+  "delayed": {
+    "phase": "delayed",
+    "observed_at_utc": "2026-11-11T12:59:03.349056+00:00",
+    "elapsed_since_change_seconds": 11873.778636,
+    "generated": [
+      {
+        "role": "生成Compose",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0644",
+        "mode": "0600",
+        "content_inode_mtime_unchanged": true
+      },
+      {
+        "role": "生成render manifest",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0644",
+        "mode": "0600",
+        "content_inode_mtime_unchanged": true
+      }
+    ],
+    "runtime": [
+      {
+        "role": "credential専用ルート",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "authority DB専用directory",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "authority DB",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      },
+      {
+        "role": "旧authority専用directory",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "旧authority manifest",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      },
+      {
+        "role": "snapshot専用directory",
+        "kind": "d",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0775",
+        "mode": "0700"
+      },
+      {
+        "role": "旧snapshot",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      },
+      {
+        "role": "snapshot DB",
+        "kind": "f",
+        "owner_matches_execution_user": true,
+        "group_matches_execution_group": true,
+        "before_mode": "0664",
+        "mode": "0600"
+      }
+    ],
+    "absent_sidecar_roles": [
+      "snapshot DB-wal",
+      "snapshot DB-shm",
+      "snapshot DB-journal",
+      "authority DB-wal",
+      "authority DB-shm",
+      "authority DB-journal"
+    ],
+    "doctor_exit_code": 0,
+    "credential_error_counts_since_change": {
+      "credential_store_unavailable": 0,
+      "credential_backend_failure": 0,
+      "sqlite_failure": 0
+    },
+    "service_ids_started_at_restart_counts_unchanged": true,
+    "minecraft_healthy": true,
+    "shared_parent_metadata_unchanged": true,
+    "all_target_modes_owner_only": true,
+    "credential_contents_read": false
+  },
+  "private_ops_procedure_and_metadata_saved": true,
+  "credential_bytes_read_by_stack": false,
+  "sidecar_recreation_mode_guaranteed": false,
+  "plugin_fix_deployed": false,
+  "private_ops_record_commit": "9f6b897c6b6c92bddc1109c3d759c42dc47e3614",
+  "private_ops_record_remote_main_verified": true
+}

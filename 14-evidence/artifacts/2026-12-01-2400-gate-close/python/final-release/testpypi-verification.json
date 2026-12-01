@@ -1,0 +1,14 @@
+{
+  "minecraft_remote_api-2400.0.0-py3-none-any.whl": {
+    "size": 196387,
+    "sha256": "37be1235c606be6c779b480ff28e9e4bca91eb37e1cdfc326774b1a472680ee1",
+    "yanked": false,
+    "url": "https://test-files.pythonhosted.org/packages/46/e0/6a74658656971492e57e91bbbe0d33efcd2caf4a6ccf7a80414848037965/minecraft_remote_api-2400.0.0-py3-none-any.whl"
+  },
+  "minecraft_remote_api-2400.0.0.tar.gz": {
+    "size": 190582,
+    "sha256": "c86f0285220409c77edd820f4936c8b4bf4fdb861ab6d480b6ab57fab75ef1c9",
+    "yanked": false,
+    "url": "https://test-files.pythonhosted.org/packages/9b/37/60dd0ff157fe45e00f85e3914ee6b297ac243f9e0c1e9613afcdc47c93c3/minecraft_remote_api-2400.0.0.tar.gz"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "knowledge_commit": "cb1441fc864ced6bec939764628b431a15be15d9",
+  "instructions_path": "00-hub/2400-gate-rc1-release-instructions_ja.md",
+  "candidate_runs": {
+    "tooling": {
+      "run_id": 44621700308,
+      "job_id": 135904786419,
+      "runner_image": "ubuntu-24.04",
+      "runner_version": "20261111.370.1",
+      "artifact_id": 14578100932,
+      "artifact_digest": "sha256:c85de11b1fde25378dce4f6dfa055348f5e1749ba4fe5c3be72e4452ca523eaf"
+    },
+    "scratch": {
+      "run_id": 44650257207,
+      "job_id": 136003094607,
+      "runner_image": "ubuntu-24.04",
+      "runner_version": "20261116.376.1",
+      "artifact_id": 14590773440,
+      "artifact_digest": "sha256:76ff9210e5c2ef099ad2e7e594af087114dca5c4fe758284dcf6de579ed0edb5"
+    }
+  },
+  "tooling": {
+    "repo": "Naohiro2g/minecraft-remote-tooling",
+    "tag": "v2400.0.0rc1",
+    "tag_object_sha": "dacd860be79884db9de5d93eb19175555858001a",
+    "target_commit": "541e7b3bd3a5653d4a5d2c48f464805782bad9fb",
+    "release_id": 458103995,
+    "release_url": "https://github.com/Naohiro2g/minecraft-remote-tooling/releases/tag/v2400.0.0rc1",
+    "draft": false,
+    "prerelease": true,
+    "latest_tag": "v2321.0.0",
+    "main_before": "62f95f4a72db90cdfb2e759150f8488b6a264a49",
+    "main_after": "62f95f4a72db90cdfb2e759150f8488b6a264a49",
+    "pr14_state": "open",
+    "bridge_oci_digest": "sha256:d8b7024475c5d1f6a855e1d8be84c2fec7136d6e992cb8464091ebc63a548aa9",
+    "assets": [
+      {
+        "name": "bridge.oci.tar",
+        "size": 114625024,
+        "digest": "sha256:dcc7360e9362859a9f0a42a6ef2d1e66f021c1ffef04958f65e01d16d64e7161",
+        "browser_download_url": "https://github.com/Naohiro2g/minecraft-remote-tooling/releases/download/v2400.0.0rc1/bridge.oci.tar"
+      },
+      {
+        "name": "wirescope-app.manifest.json",
+        "size": 2339,
+        "digest": "sha256:6a2de3d3f4cf9024ffd6d1316347c07a2471eef822262da931ae2314b8709603",
+        "browser_download_url": "https://github.com/Naohiro2g/minecraft-remote-tooling/releases/download/v2400.0.0rc1/wirescope-app.manifest.json"
+      },
+      {
+        "name": "wirescope-app.zip",
+        "size": 85269,
+        "digest": "sha256:09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c",
+        "browser_download_url": "https://github.com/Naohiro2g/minecraft-remote-tooling/releases/download/v2400.0.0rc1/wirescope-app.zip"
+      }
+    ]
+  },
+  "scratch": {
+    "repo": "Naohiro2g/scratch-editor",
+    "tag": "v2400.0.0rc1",
+    "tag_object_sha": "f859adf147386e58969317e9ea2aa7c86f8702db",
+    "target_commit": "0ae8af418d095bac734f37bfca35804810ec1cae",
+    "release_id": 458109304,
+    "release_url": "https://github.com/Naohiro2g/scratch-editor/releases/tag/v2400.0.0rc1",
+    "draft": false,
+    "prerelease": true,
+    "latest_tag": "v2321.1.0",
+    "develop_before": "8895313602301cf9561ab9ad9180582db1d5dad1",
+    "develop_after": "8895313602301cf9561ab9ad9180582db1d5dad1",
+    "pr40_state": "open",
+    "workflow_312664341_state": "active",
+    "workflow_312664341_runs_before": [
+      38525643511,
+      37270517123,
+      37113933602,
+      34097110427,
+      34050884023,
+      34030012112,
+      34028113510,
+      34027727508,
+      34000646484,
+      33999632116
+    ],
+    "workflow_312664341_runs_after": [
+      38525643511,
+      37270517123,
+      37113933602,
+      34097110427,
+      34050884023,
+      34030012112,
+      34028113510,
+      34027727508,
+      34000646484,
+      33999632116
+    ],
+    "scratch_oci_digest": "sha256:a24be219c79d8fa5273bc0a82df0ec94fcc3da3a2114e5577cde5a3f5d7780a9",
+    "manifest_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/manifest.json",
+    "manifest_bytes": 2105,
+    "manifest_sha256": "6a5cb5956768a00162e786c8a0670547cbf57cb77a1e906a8d4841d912fa497a",
+    "assets": [
+      {
+        "name": "contracts.tar.gz",
+        "size": 2641,
+        "digest": "sha256:ea16b791383b510de93cce8f43c072b5a9c856df7d23217f825af5cda392eb25",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/contracts.tar.gz"
+      },
+      {
+        "name": "manifest.json",
+        "size": 2105,
+        "digest": "sha256:6a5cb5956768a00162e786c8a0670547cbf57cb77a1e906a8d4841d912fa497a",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/manifest.json"
+      },
+      {
+        "name": "mc-remote-scratch-LAN-2400.0.0rc1-linux-x64.zip",
+        "size": 274192377,
+        "digest": "sha256:35a576583fc0c61729ec044336d4167f8d448b56339db2031417a0e1baad130b",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/mc-remote-scratch-LAN-2400.0.0rc1-linux-x64.zip"
+      },
+      {
+        "name": "mc-remote-scratch-LAN-2400.0.0rc1-macos-arm64.zip",
+        "size": 268936322,
+        "digest": "sha256:8b1f272835f0e5297fa14e048e8c80f1d60c1267ba1af44d3e5ace227a592834",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/mc-remote-scratch-LAN-2400.0.0rc1-macos-arm64.zip"
+      },
+      {
+        "name": "mc-remote-scratch-LAN-2400.0.0rc1-windows-x64.zip",
+        "size": 264584655,
+        "digest": "sha256:d49e1bac359d43caa1d2cbd8e31e47dc54cede0923ec7dee25d24821a30f12ea",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/mc-remote-scratch-LAN-2400.0.0rc1-windows-x64.zip"
+      },
+      {
+        "name": "scratch-gui.tar.gz",
+        "size": 141185544,
+        "digest": "sha256:04879de729e04ce13d4ef90d139c49b67ffc14977c35dc60f096739ecd867529",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/scratch-gui.tar.gz"
+      },
+      {
+        "name": "wirescope-app.manifest.json",
+        "size": 2339,
+        "digest": "sha256:6a2de3d3f4cf9024ffd6d1316347c07a2471eef822262da931ae2314b8709603",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/wirescope-app.manifest.json"
+      },
+      {
+        "name": "wirescope-app.zip",
+        "size": 85269,
+        "digest": "sha256:09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c",
+        "browser_download_url": "https://github.com/Naohiro2g/scratch-editor/releases/download/v2400.0.0rc1/wirescope-app.zip"
+      }
+    ]
+  }
+}

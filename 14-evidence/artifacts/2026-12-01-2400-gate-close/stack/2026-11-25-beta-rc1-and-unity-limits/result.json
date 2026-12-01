@@ -1,0 +1,198 @@
+{
+  "target_repo": "Naohiro2g/mc-remote-stack",
+  "knowledge_contract_path": "00-hub/2400-gate-stack-instructions_ja.md",
+  "knowledge_commit": "776c7963f363fc4d66a299d49dba499d8e794548",
+  "pr": {
+    "number": 95,
+    "url": "https://github.com/Naohiro2g/mc-remote-stack/pull/95",
+    "branch": "agent/public-web-paper-19-2400-rc1",
+    "head_sha": "6c84f1ec3d6fdaf83ad9417578227bcbce85d82f",
+    "base_sha": "d3bf22ade00a09d5bba12b15468c2568baa44392",
+    "state": "OPEN"
+  },
+  "stack_checks": {
+    "pytest_passed": 736,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "ruff_check": "All checks passed!",
+    "preset_catalog_check": "OK preset catalog status=unchanged"
+  },
+  "deployment": {
+    "name": "public-beta-2400-20261125",
+    "profile": "vps-server@21",
+    "renderer": "compose@23",
+    "preset": "public-web-paper@19",
+    "lts_web_preset": "public-web-paper@18",
+    "lock_sha256": "sha256:442dec691bee39f8d5af87fd00609dc29236dd6bb2101943f7bab30ec8edcd00",
+    "world_identity": "world",
+    "legacy_volume_preserved": "public-stable-2321-20261101-minecraft-data"
+  },
+  "running_digests": {
+    "mcremote_sb_beta_jar_sha256": "9583b7e9db16e3062cfb8ea5be1c7b5330e1df92eaeea1dd7b2fdb77a75d457a",
+    "scratch_beta_oci": "sha256:a24be219c79d8fa5273bc0a82df0ec94fcc3da3a2114e5577cde5a3f5d7780a9",
+    "bridge_beta_oci": "sha256:d8b7024475c5d1f6a855e1d8be84c2fec7136d6e992cb8464091ebc63a548aa9",
+    "wirescope_beta_zip_sha256": "09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c",
+    "wirescope_beta_manifest_sha256": "6a2de3d3f4cf9024ffd6d1316347c07a2471eef822262da931ae2314b8709603",
+    "unity_sb_25586_oci": "sha256:e39109f0e3ff6bbc9ef2a0f4fb6048735817fa250a5226b404430ace52101097",
+    "unity_sb_lts_25585_oci": "sha256:9bd2ec444d5cea362729bacbea4d1b8ccd6905b169a467aaa57cdb4b4d05e24a",
+    "scratch_lts_oci": "sha256:f3bcf6a6e9ae939e8a8781628ad1e9b40507286da34224f91dfba711a4920c67",
+    "bridge_lts_oci": "sha256:305d6e38b36e195a0e158522f32f3a8c45d39da2aeec7b7e46f785c920406acf"
+  },
+  "paper_and_plugins": {
+    "paper": {
+      "version": "26.3-262",
+      "sha256": "b2d24a0abe99f481b35504b119e35ac721013f59d9c670aa9a4d05814a81617b",
+      "source_page": "https://papermc.io/downloads/paper"
+    },
+    "geyser": {
+      "version": "2.12.1-b1310",
+      "sha256": "ff6897b08e4fb8dd5b1a23ba0f7386c0b583c0598a94de7d2bf91955be2ec44f",
+      "source_page": "https://geysermc.org/download"
+    },
+    "floodgate": {
+      "version": "2.2.5-b141",
+      "sha256": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e",
+      "source_page": "https://geysermc.org/download"
+    },
+    "viaversion": {
+      "version": "5.12.4-SNAPSHOT+1136",
+      "sha256": "2ae20b8ad618c79d5575cb493e82d95f99a7d5a1bd2bee64a0e6c14e9cb382ae",
+      "source_page": "https://hangar.papermc.io/ViaVersion/ViaVersion/versions?channel=Snapshot"
+    },
+    "viabackwards": {
+      "version": "5.12.3-SNAPSHOT+675",
+      "sha256": "f2d7e5a799dcff57e4c24be83c8b21c2f8d8518acecc5502bafb813e586a5f2f",
+      "source_page": "https://hangar.papermc.io/ViaVersion/ViaBackwards/versions?channel=Snapshot"
+    },
+    "luckperms": {
+      "version": "5.5.91",
+      "sha256": "2a6834c51830b133ec8763703391b20240f7a3b4748746503251a45d70cf1b39",
+      "source_page": "https://luckperms.net/download"
+    },
+    "worldedit": {
+      "version": "7.4.6",
+      "sha256": "e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91",
+      "source_page": "https://modrinth.com/plugin/worldedit/versions?l=bukkit"
+    },
+    "advanced_portals": {
+      "version": "2.8.1",
+      "sha256": "003d1700776f9a8e78afdf61c17cc828bb95707e66ce0f1653c4c4a33a970109",
+      "source_page": "https://dev.bukkit.org/projects/advanced-portals/files"
+    },
+    "discordsrv": {
+      "version": "1.30.5",
+      "sha256": "ef2fa1f2eb146c7c77412b7190a7dd33f1fc91282683fe45407739554c8aefef",
+      "source_page": "https://www.spigotmc.org/resources/discordsrv.18494/"
+    },
+    "server_backup": {
+      "version": "2.10.0",
+      "sha256": "961e77895a31980b129307f14081231b6b12e84f064a8b74765478d526d4fc1e",
+      "source_page": "https://www.spigotmc.org/resources/79320/"
+    }
+  },
+  "unity_hello_checks": {
+    "25585_lts": {
+      "protocol": "23.3.0",
+      "server_name": "mc-remote-unity-sandbox",
+      "server_version": "2321.2.0"
+    },
+    "25586_latest": {
+      "protocol": "24.0.0",
+      "server_name": "mc-remote-unity-sandbox",
+      "server_version": "2400.0.0rc1"
+    }
+  },
+  "unity_self_attacks_25586": {
+    "test_0_guarded_40_tcp": {
+      "connected": 32,
+      "timed_out": 8,
+      "mid_hold_hello_ok": false,
+      "post_close_hello_ms": 19.91,
+      "post_close_hello_reason": "auth_required"
+    },
+    "test_1_open_tcp_flood": {
+      "executed": true,
+      "attempted": 1100,
+      "held_12s": 32,
+      "connected_then_server_closed": 1068,
+      "elapsed_sec": 12.09,
+      "mid_hold_hello_ms": 19.53,
+      "mid_hold_hello_reason": "EOF",
+      "post_hello_25586_ms": 21.5,
+      "post_hello_25585_ms": 19.97,
+      "unity_latest_restarts": 0,
+      "unity_latest_oom": false,
+      "unity_latest_mid_mem_mib": 67.37,
+      "restored_firewall_mode": "guarded (limit 32)"
+    },
+    "test_2_pair_begin_burst": {
+      "attempted": 30,
+      "succeeded": 19,
+      "closed_without_reply": 11,
+      "prior_calls_in_window": 1,
+      "effective_limit_hit": 20
+    },
+    "test_3_unterminated_tcp_line": {
+      "sent_bytes": 81920,
+      "termination": "BrokenPipeError:[Errno 32] Broken pipe",
+      "elapsed_sec": 0.1
+    },
+    "test_4_ws_sync_frame_limit": {
+      "32768B": "accepted",
+      "65536B": "accepted",
+      "65537B": "ws_close:1009:message too big",
+      "1048576B": "SSLEOFError"
+    },
+    "all_8_containers_restarts": 0,
+    "all_8_containers_oom": false
+  },
+  "unity_lts_1594805_webgl_defect": {
+    "url": "https://unity-sb-lts.mc-remote.com/",
+    "reproduces_in_incognito": true,
+    "rc1_6ce475e_healthy": true,
+    "rolled_back": false,
+    "console_errors": [
+      "WebGL.framework.js:2 The referenced script (Unknown) on this Behaviour is missing!",
+      "WebGL.framework.js:2 The referenced script on this Behaviour (Game Object 'Local Sandbox Demo') is missing!"
+    ],
+    "image_comparison": {
+      "candidate-f7d0f9a": {
+        "webgl_data_bytes": 14208678,
+        "webgl_data_sha256": "beb2edb6cfb901bab38cbb74091a27463134d17f90b60a6af966cfebd63abe90",
+        "webgl_wasm_bytes": 17257995,
+        "webgl_wasm_sha256": "2e2dbe830e8e52b1d7785423e9070315c65d64a87c287ed9de4da9628e35a0f8"
+      },
+      "candidate-6ce475e": {
+        "webgl_data_bytes": 14208716,
+        "webgl_data_sha256": "8ba1065f3a7d1762b9cac9591aa7246411bfd6b89e27926ed898864533b130f1",
+        "webgl_wasm_bytes": 17257995,
+        "webgl_wasm_sha256": "655775cd95b027d10b1ffc4e215a3d29894c16a131762bf1110afd7518cf9a35"
+      },
+      "candidate-1594805": {
+        "webgl_data_bytes": 14207012,
+        "webgl_data_sha256": "54625694b8cb6fed8de56ba85d023c5a0cc124ef74eb7396a715c013658f23e5",
+        "webgl_wasm_bytes": 17257995,
+        "webgl_wasm_sha256": "2e2dbe830e8e52b1d7785423e9070315c65d64a87c287ed9de4da9628e35a0f8"
+      }
+    }
+  },
+  "doctor_all_ok": true,
+  "unity_sandbox_watch_installed": true,
+  "session_only_permissions_ok": true,
+  "sb_lts_games_session_only_check": {
+    "checked": false,
+    "reason": "No SFTP on XServer GAMEs and plugins/McRemote/session-only/ is not visible in the file manager"
+  },
+  "viaversion_exploitable_warnings": 0,
+  "startup_log_errors": 0,
+  "web_target_labels": {
+    "scratch": [
+      {"id": "stable", "label": "安定版"},
+      {"id": "unity-lts", "label": "Unity箱庭（LTS）"}
+    ],
+    "scratch_beta": [
+      {"id": "beta", "label": "公開ベータ"},
+      {"id": "unity", "label": "Unity箱庭（最新版）"}
+    ]
+  }
+}

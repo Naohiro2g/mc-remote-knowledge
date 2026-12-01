@@ -1,0 +1,46 @@
+{
+  "candidate_manifest": {
+    "bytes": 2676,
+    "sha256": "94a0e2bed7fa8c5a52632c3ba9e5dc8ca6d6ef834b8edb9d2484db1710adc7c3",
+    "schema": "mc-remote.candidate-manifest",
+    "schema_version": 1,
+    "version": "2400.0.0rc1",
+    "source_commit": "0ae8af418d095bac734f37bfca35804810ec1cae",
+    "roles": [
+      "scratch-gui",
+      "scratch",
+      "bridge",
+      "wirescope",
+      "wirescope-manifest",
+      "contracts",
+      "scratch-local",
+      "scratch-local",
+      "scratch-local"
+    ]
+  },
+  "release_manifest": {
+    "bytes": 2105,
+    "sha256": "6a5cb5956768a00162e786c8a0670547cbf57cb77a1e906a8d4841d912fa497a",
+    "schema": "mc-remote.release-manifest",
+    "schema_version": 2,
+    "release_tag": "v2400.0.0rc1",
+    "source_commit": "0ae8af418d095bac734f37bfca35804810ec1cae",
+    "roles": [
+      "scratch",
+      "bridge",
+      "wirescope",
+      "wirescope-manifest",
+      "contracts",
+      "scratch-local",
+      "scratch-local",
+      "scratch-local"
+    ]
+  },
+  "differences": [
+    "schema changed from mc-remote.candidate-manifest (v1) to mc-remote.release-manifest (v2)",
+    "version/source.commit replaced with release_tag (v2400.0.0rc1) and top-level source_commit (0ae8af418d095bac734f37bfca35804810ec1cae); tooling metadata block omitted in v2",
+    "scratch and bridge artifacts changed from kind=oci-archive (file/bytes/sha256/digest) to kind=oci (locator + digest)",
+    "wirescope, wirescope-manifest, contracts, and scratch-local artifacts changed from kind=file to kind=https-file with identical file/bytes/sha256",
+    "scratch-gui (scratch-gui.tar.gz) is present in candidate-manifest.json and attached as a GitHub Release asset, but omitted from release-manifest v2 artifacts per buildReleaseManifest"
+  ]
+}

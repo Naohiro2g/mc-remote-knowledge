@@ -1,0 +1,17 @@
+[
+  {
+    "file": "mc-remote-scratch-LAN-2400.0.0rc1-linux-x64.artifact.json",
+    "bytes": 339,
+    "sha256": "53f8c1a4ed7afb89ca3d83507eed21fd24bcaeca174ad27bc9747f2959783d75"
+  },
+  {
+    "file": "mc-remote-scratch-LAN-2400.0.0rc1-macos-arm64.artifact.json",
+    "bytes": 343,
+    "sha256": "7ac519d74088cf1b5de24b92c4b1814bc97dd4b7294259bf7ee1198b6b205e96"
+  },
+  {
+    "file": "mc-remote-scratch-LAN-2400.0.0rc1-windows-x64.artifact.json",
+    "bytes": 343,
+    "sha256": "0c71083eb6e7f17e5e40079ce047cb880bca310175420afab59a4a96c1b6d833"
+  }
+]

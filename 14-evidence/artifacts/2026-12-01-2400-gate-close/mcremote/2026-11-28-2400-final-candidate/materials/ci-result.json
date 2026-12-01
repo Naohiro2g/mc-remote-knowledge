@@ -1,0 +1,123 @@
+{
+  "run_id": 46143736615,
+  "html_url": "https://github.com/Naohiro2g/McRemote/actions/runs/46143736615",
+  "head_sha": "551014fc307167f598fe2c21975c318e0c4f7b76",
+  "event": "workflow_dispatch",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 140975135856,
+      "name": "Credentials (windows-2025-vs2026, Java 21)",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005564",
+      "labels": [
+        "windows-2025-vs2026"
+      ]
+    },
+    {
+      "id": 140975135946,
+      "name": "Credentials (ubuntu-24.04, Java 25)",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005565",
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "id": 140975135992,
+      "name": "Credentials (macos-26, Java 25)",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005566",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 140975136018,
+      "name": "Credentials (windows-2025-vs2026, Java 25)",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005568",
+      "labels": [
+        "windows-2025-vs2026"
+      ]
+    },
+    {
+      "id": 140975136061,
+      "name": "Credentials (macos-26, Java 21)",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005569",
+      "labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "id": 140975136070,
+      "name": "Credentials (ubuntu-24.04, Java 21)",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005567",
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "id": 140975594628,
+      "name": "build-only",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000005570",
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15262982581,
+      "name": "credential-tests-ubuntu-24.04-java-25",
+      "size_in_bytes": 36549,
+      "digest": "sha256:8e6b7931cf49c402d6328c1d79511cd45baeaa7c467a879a726b62de36aa5e81",
+      "expires_at": "2027-02-26T12:15:24Z"
+    },
+    {
+      "id": 15262677598,
+      "name": "credential-tests-windows-2025-vs2026-java-25",
+      "size_in_bytes": 30214,
+      "digest": "sha256:01b6dde3efa59c0c80bda783ac100c26d5af11979dbbfcb4c7c4c3629d74ab22",
+      "expires_at": "2027-02-26T12:15:24Z"
+    },
+    {
+      "id": 15262464087,
+      "name": "credential-tests-macos-26-java-25",
+      "size_in_bytes": 36785,
+      "digest": "sha256:4c6e96ac9e5485cd2e985af909dffe64c972e55031215343220582883e26db2c",
+      "expires_at": "2027-02-26T12:15:24Z"
+    },
+    {
+      "id": 15262384503,
+      "name": "credential-tests-windows-2025-vs2026-java-21",
+      "size_in_bytes": 29935,
+      "digest": "sha256:2c16057f5600897f6634436cdfabf5f6d1a49ce0beef7c41eef1ee84161a2c92",
+      "expires_at": "2027-02-26T12:15:24Z"
+    },
+    {
+      "id": 15262287973,
+      "name": "credential-tests-macos-26-java-21",
+      "size_in_bytes": 35744,
+      "digest": "sha256:984cf54034518457ed3ceff8a46e1d5846750642c8de48599abe813214e1f8f3",
+      "expires_at": "2027-02-26T12:15:24Z"
+    },
+    {
+      "id": 15262144778,
+      "name": "credential-tests-ubuntu-24.04-java-21",
+      "size_in_bytes": 35065,
+      "digest": "sha256:629468bb80021f806f9a1cb4b3f814d5ac84383db7191f548c1c7414ea8f4b1e",
+      "expires_at": "2027-02-26T12:15:24Z"
+    },
+    {
+      "id": 15261958808,
+      "name": "mc-remote-candidate",
+      "size_in_bytes": 326798,
+      "digest": "sha256:7fac0e97eebf1ab42102c74e3999cb3b92129dbf9ebca32d6f0df7b255cd6c4f",
+      "expires_at": "2027-02-26T12:15:24Z"
+    }
+  ]
+}

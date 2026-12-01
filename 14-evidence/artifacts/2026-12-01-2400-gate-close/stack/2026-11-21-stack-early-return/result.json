@@ -1,0 +1,118 @@
+{
+  "knowledge_commit": "873f3f50e349f37988d3c5b46906fe977e18ff4e",
+  "target_repo": "Naohiro2g/mc-remote-stack",
+  "backstage_commit": "7b6f64bd527a57275481b2238caa1698c4dbbbbf",
+  "geyser_b1305_verification": {
+    "build": "2.12.1-b1305 (git-master-1760ffb)",
+    "official_api_url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1305/downloads/spigot",
+    "official_sha256": "590802b7811176b1ccb23d65ae09f4848f32e4262fb76f18869c1698a46b3057",
+    "container_plugin_mount_sha256": "590802b7811176b1ccb23d65ae09f4848f32e4262fb76f18869c1698a46b3057",
+    "container_data_plugin_sha256": "590802b7811176b1ccb23d65ae09f4848f32e4262fb76f18869c1698a46b3057",
+    "size_bytes": 52219091,
+    "exact_match": true,
+    "geyser_v1_join": {
+      "http_status": 200,
+      "protocol": 2225,
+      "version": "26.65",
+      "transport_layer": 2
+    },
+    "java_slp": {
+      "version": "Paper 26.3",
+      "protocol": 770
+    }
+  },
+  "viaversion_block_versions": {
+    "decision": "DEC 2026-11-21-04",
+    "target_file": "/data/plugins/ViaVersion/config.yml",
+    "file_mode": "0644",
+    "owner_uid_gid": "1000:1000",
+    "pre_restart_players_online": 0,
+    "block_versions": [
+      "1.20.5-1.20.6",
+      "1.21-1.21.1",
+      "1.21.2-1.21.3",
+      "1.21.4"
+    ],
+    "container_healthy_after_seconds": 39,
+    "before_exploitable_warning_present": true,
+    "after_exploitable_warning_count": 0,
+    "doctor_all_ok": true,
+    "session_only_modes_intact": {
+      "directories": "0700",
+      "files": "0600",
+      "owner_uid_gid": "1000:1000"
+    },
+    "stack_default_distribution_proposal": "Include 4 essential compatibility plugins (Geyser, Floodgate, ViaVersion, ViaBackwards) plus ViaVersion config block-versions as examples/ template and public VPS preparation guide item, rather than hardcoding ViaVersion config in mcrctl render.py."
+  },
+  "unity_watch_1131_samples": {
+    "samples": 1131,
+    "window_jst": "2026-11-21 04:46:01 .. 2026-11-21 23:35:02",
+    "anomalies": 0,
+    "min_host_avail_mib": 1745,
+    "max_host_swap_mib": 199,
+    "unity_lts_25585": {
+      "peak_mem_mib": 72.5,
+      "peak_cpu_pct": 1.63,
+      "peak_pids": 18,
+      "restarts": 0,
+      "oom_killed": false,
+      "hello_failures": 0,
+      "max_hello_ms": 9.7,
+      "peak_ws": 4,
+      "peak_tcp_estab": 9,
+      "peak_unique_sources": 2,
+      "peak_single_source_conns": 7
+    },
+    "unity_latest_25586": {
+      "peak_mem_mib": 60.5,
+      "peak_cpu_pct": 0.77,
+      "peak_pids": 19,
+      "restarts": 0,
+      "oom_killed": false,
+      "hello_failures": 0,
+      "max_hello_ms": 3.1,
+      "peak_ws": 2,
+      "peak_tcp_estab": 6,
+      "peak_unique_sources": 1,
+      "peak_single_source_conns": 6
+    },
+    "minecraft_25565": {
+      "peak_mem_mib": 3397.6,
+      "peak_pids": 143,
+      "restarts": 0,
+      "oom_killed": false
+    },
+    "firewall_timeline_jst": {
+      "04_46_to_05_30": "guarded (limit 32)",
+      "05_31_to_23_34": "closed",
+      "drops_observed_during_closed": {
+        "port_25585_packets": 127,
+        "port_25585_bytes": 5188,
+        "port_25586_packets": 1,
+        "port_25586_bytes": 40
+      },
+      "from_23_35": "guarded (limit 32)",
+      "reopened_external_hello_25585": "auth_required",
+      "reopened_external_hello_25586": "auth_required"
+    }
+  },
+  "games_bridge_code_check": {
+    "checked_renderer": "compose@22 (src/mc_remote_stack/render.py)",
+    "dns_only_sufficient": false,
+    "blockers": [
+      "Local minecraft service receives non-Unity sandbox hostnames in networks.app.aliases (line 1153), hijacking internal Bridge resolution even if external DNS changes.",
+      "Bridge service only attaches to internal-only app network (lines 1394, 1445) and cannot establish outbound TCP 25575 connections to external hosts."
+    ],
+    "games_management_interface": "control_panel_file_manager_and_sftp_only",
+    "games_session_only_mode_check": "SFTP ls -ln / file manager permissions inspection",
+    "vps_world_11_25": "undecided_owner"
+  },
+  "stack_pr_91": {
+    "number": 91,
+    "url": "https://github.com/Naohiro2g/mc-remote-stack/pull/91",
+    "branch": "agent/private-ops-guide",
+    "head_sha": "836182296a0cea44dfc6eff45374a99f85965e6c",
+    "status": "open",
+    "tests_passed": 688
+  }
+}

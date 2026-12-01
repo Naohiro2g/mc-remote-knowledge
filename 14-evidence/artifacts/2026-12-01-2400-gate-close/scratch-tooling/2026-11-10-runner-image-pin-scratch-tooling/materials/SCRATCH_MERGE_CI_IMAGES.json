@@ -1,0 +1,221 @@
+{
+  "repository": "Naohiro2g/scratch-editor",
+  "run": {
+    "id": 42664658122,
+    "name": "CI",
+    "event": "push",
+    "head_sha": "24876896e8f47245dff43be336a0eaf5899e3436",
+    "head_branch": "develop",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122"
+  },
+  "fetched_at": "2026-11-09T19:27:27.649853+00:00",
+  "jobs": [
+    {
+      "id": 129324967574,
+      "name": "Build",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129324967574",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:26:40.6144383Z Image: ubuntu-24.04",
+        "2026-11-09T17:26:40.6145366Z Version: 20261101.360.1",
+        "2026-11-09T17:26:40.6147688Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:26:40.6150375Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109506,
+      "name": "Test / Test scratch-render",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109506",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.5182075Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.5182616Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.5184115Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.5185468Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109529,
+      "name": "Test / Test scratch-paint",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109529",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.3323094Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.3323547Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.3324635Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.3326160Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109562,
+      "name": "Test / Test task-herder",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109562",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:54.9069699Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:54.9070052Z Version: 20261101.360.1",
+        "2026-11-09T17:33:54.9070924Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:54.9072226Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109582,
+      "name": "Test / Test scratch-gui",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109582",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.3978224Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.3978740Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.3980233Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.3981543Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109606,
+      "name": "Test / Test scratch-vm",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109606",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.0209044Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.0209684Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.0211485Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.0213886Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109627,
+      "name": "Test / Test scratch-storage",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109627",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.4694132Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.4694860Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.4696184Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.4698404Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109663,
+      "name": "Test / Test scratch-svg-renderer",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109663",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.7458643Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.7459254Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.7460739Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.7463089Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129329109760,
+      "name": "Test / Test scratch-media-lib-scripts",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129329109760",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:33:55.9335548Z Image: ubuntu-24.04",
+        "2026-11-09T17:33:55.9336125Z Version: 20261101.360.1",
+        "2026-11-09T17:33:55.9337701Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:33:55.9339219Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129333532967,
+      "name": "Test / Test Results",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/Naohiro2g/scratch-editor/actions/runs/42664658122/job/129333532967",
+      "runner_allocated": true,
+      "image": "ubuntu-24.04",
+      "image_version": "20261101.360.1",
+      "runner_image_lines": [
+        "2026-11-09T17:41:38.1424515Z Image: ubuntu-24.04",
+        "2026-11-09T17:41:38.1424882Z Version: 20261101.360.1",
+        "2026-11-09T17:41:38.1425973Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md",
+        "2026-11-09T17:41:38.1426901Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360"
+      ]
+    },
+    {
+      "id": 129333658040,
+      "name": "Test Results",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [],
+      "url": "https://github.com/Naohiro2g/scratch-editor/runs/129333658040",
+      "runner_allocated": false,
+      "image": null,
+      "image_version": null,
+      "runner_image_lines": [],
+      "reason": "reporting check without an allocated runner: runner_id=null, labels=[], steps=[]"
+    }
+  ],
+  "all_allocated_jobs_use_ubuntu_24_04": true,
+  "raw_job_logs_persisted": false
+}

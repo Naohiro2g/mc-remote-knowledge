@@ -66,3 +66,20 @@
 6. 返却：presetの版とPR、CI、検証機の結果、applyの時刻と止まった時間、doctor、外からの確かめ、5の案
 - Stackの見立ての2つ目と3つ目（2層の形、Unity Webアプリの静的なfile）は、hub NOTESの「Stackの中に残る旧名（`unity-sandbox`）」と
   「Unity Webアプリの静的なfileを、.NET箱庭のcontainerから出す」の行に置いた
+
+## Stackの先の案の照合（2026-12-01）
+
+Stackが、Bevyの返却を待たずに、Stackの節の2と5の案を返した（knowledge `7fe1184`を読んだ。codeと公開VPSはまだ変えていない）。
+human ownerが、どちらも案のとおりにした（human owner 2026-12-01「49, 50、オッケー」）。
+
+- 2（presetと圧縮）：凍結した`public-web-paper@20`は変えない。profileを`vps-server@23`にし、Bevyは、.NET箱庭と同じく任意の入力
+  （`bevy-web@1`、`operator/bevy-web/bevy.toml`）にする。入力には、zipとmanifestのURLとSHA-256、hostと.NET箱庭の組（`routes`）を書く。
+  LTSの有り無しは`routes`で出し分ける
+  - resolveでlockに固定し、取得はSHA-256で確かめる（WireScopeと同じ）。展開は、path traversalを拒み、manifestの全fileのbytesと
+    SHA-256を照合する。zipかmanifestに`app-config.json`があれば拒む
+  - 圧縮：Bevyのzipには、圧縮していない元のfileとmanifestだけを入れる。Stackが展開のときにgzipのfileを作り（毎回同じbytes）、
+    Caddyはそれをそのまま送る（`precompressed gzip`と`encode zstd gzip`）
+  - wasmは`application/wasm`。file名が変わらない間は`Cache-Control: no-cache`（ETagで、変わっていなければ304）
+  - doctor：hostごとに、200、`/healthz`、`/ws/sync`の101、wasmがgzipで届くこと
+  - zipとmanifestのfile名は、入力で受ける（Stackの例は`bevy-app-web.zip`と`bevy-app-web.manifest.json`）
+- 5（Originの制限）：`2026-12-01-05`。12月5日の後に安定してから、単独のapplyで入れる。この依頼には入れない

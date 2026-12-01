@@ -1,0 +1,11 @@
+{
+  "role": "scratch-local",
+  "kind": "file",
+  "file": "mc-remote-scratch-LAN-2400.0.0rc1-macos-arm64.zip",
+  "os": "macos",
+  "arch": "arm64",
+  "bytes": 268936322,
+  "sha256": "8b1f272835f0e5297fa14e048e8c80f1d60c1267ba1af44d3e5ace227a592834",
+  "source_commit": "0ae8af418d095bac734f37bfca35804810ec1cae",
+  "working_tree_dirty": false
+}

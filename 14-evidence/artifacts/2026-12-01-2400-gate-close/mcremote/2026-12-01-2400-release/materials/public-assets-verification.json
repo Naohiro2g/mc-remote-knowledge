@@ -1,0 +1,87 @@
+{
+  "release_tag": "v2400.0.0",
+  "release_id": 462037029,
+  "assets": [
+    {
+      "file": "manifest.json",
+      "bytes": 1755,
+      "sha256": "bee40ef9bb26d724c291b79f947da115b300be1af25e5bf4b61554e1be864ac6",
+      "matches_frozen": null
+    },
+    {
+      "file": "mc-remote-2400.0.0.jar",
+      "bytes": 349791,
+      "sha256": "edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc",
+      "matches_frozen": true
+    },
+    {
+      "file": "mc-remote-verification-1.21.11.json",
+      "bytes": 63249,
+      "sha256": "bbbad89163c0a055a8232a27b605fe4598badc0846ef1b3327567f3c75fa56eb",
+      "matches_frozen": true
+    },
+    {
+      "file": "mc-remote-verification-26.3.json",
+      "bytes": 63228,
+      "sha256": "0fbd9aac59c44a0aac55b00ba07266822e873deaef5c19f72d625b1ad5418b93",
+      "matches_frozen": true
+    },
+    {
+      "file": "minecraft-targets.json",
+      "bytes": 126,
+      "sha256": "8e830732decd6bcde13f91eb6c071d062ba6993342a7edb52e6ea543b9e0c361",
+      "matches_frozen": true
+    }
+  ],
+  "manifest": {
+    "schema": "mc-remote.release-manifest",
+    "schema_version": 2,
+    "release_tag": "v2400.0.0",
+    "source_commit": "551014fc307167f598fe2c21975c318e0c4f7b76",
+    "artifacts": [
+      {
+        "role": "jar",
+        "kind": "https-file",
+        "file": "mc-remote-2400.0.0.jar",
+        "sha256": "edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc",
+        "bytes": 349791
+      }
+    ],
+    "minecraft_compatibility": {
+      "declaration": {
+        "path": "release/minecraft-targets.json",
+        "sha256": "8e830732decd6bcde13f91eb6c071d062ba6993342a7edb52e6ea543b9e0c361",
+        "minecraft_versions": [
+          "1.21.11",
+          "26.3"
+        ]
+      },
+      "verifications": [
+        {
+          "minecraft_version": "1.21.11",
+          "paper_build": 132,
+          "server_sha256": "5ffef465eeeb5f2a3c23a24419d97c51afd7dbb4923ff42df9a3f58bba1ccfba",
+          "java_version": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+          "jar_sha256": "edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc",
+          "result": "PASS",
+          "record": {
+            "file": "mc-remote-verification-1.21.11.json",
+            "sha256": "bbbad89163c0a055a8232a27b605fe4598badc0846ef1b3327567f3c75fa56eb"
+          }
+        },
+        {
+          "minecraft_version": "26.3",
+          "paper_build": 244,
+          "server_sha256": "9601f9a26a2a52a0f2c807cf1abf691f96ee4fb287878313b601cebc2c51eabf",
+          "java_version": "openjdk version \"25.0.5\" 2026-10-20 LTS",
+          "jar_sha256": "edd4ea797660af21873e89bc6d69a2281f839c5796c837d1eb01b3111e52b9fc",
+          "result": "PASS",
+          "record": {
+            "file": "mc-remote-verification-26.3.json",
+            "sha256": "0fbd9aac59c44a0aac55b00ba07266822e873deaef5c19f72d625b1ad5418b93"
+          }
+        }
+      ]
+    }
+  }
+}

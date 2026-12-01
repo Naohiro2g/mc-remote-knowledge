@@ -1,0 +1,15 @@
+--- a/mc-remote/local/launcher.mjs
++++ b/mc-remote/local/launcher.mjs
+@@ -45,12 +45,6 @@
+ };
+ 
+ export const normalizeSettings = value => {
+-    if (value && typeof value === 'object' && !Array.isArray(value) && 'host' in value) {
+-        const endpoint = validateTarget(value);
+-        return {schema_version: 1,
+-            default_target_id: 'local',
+-            targets: [{id: 'local', label: 'Minecraft', ...endpoint}]};
+-    }
+     return validateConnectionTargets(value);
+ };
+ 

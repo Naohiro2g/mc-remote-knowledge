@@ -1,0 +1,72 @@
+{
+  "knowledge_commit": "cb1441fc864ced6bec939764628b431a15be15d9",
+  "release_tag": "v2400.0.0rc1",
+  "annotated_tag_object_sha": "68d7c3c95e70de0e44e53b6fcd2802611a3fa4d7",
+  "peeled_commit_sha": "d93f5212d189650cd1c7c7fb2aa14c8a73934fc1",
+  "release_url": "https://github.com/Naohiro2g/McRemote/releases/tag/v2400.0.0rc1",
+  "title": "McRemote 2400.0.0rc1 (Minecraft 1.21.11, 26.3)",
+  "is_prerelease": true,
+  "is_draft": false,
+  "latest_release_tag": "v2321.1.0",
+  "remote_main_sha": "5fca9f21e2fd2cd1579a350dcba74c85a199e610",
+  "pr_22": {
+    "state": "OPEN",
+    "head_ref_oid": "d93f5212d189650cd1c7c7fb2aa14c8a73934fc1"
+  },
+  "runs": {
+    "tag_ci": {
+      "run_id": 45600673395,
+      "url": "https://github.com/Naohiro2g/McRemote/actions/runs/45600673395",
+      "build_only_job_id": 139164576251,
+      "build_only_runner_image": "ubuntu-24.04",
+      "build_only_runner_version": "20261116.133.1"
+    },
+    "release_dry_run": {
+      "run_id": 45607332882,
+      "url": "https://github.com/Naohiro2g/McRemote/actions/runs/45607332882",
+      "promote_job_id": 139181501564,
+      "runner_image": "ubuntu-24.04",
+      "runner_version": "20261116.376.1"
+    },
+    "release_promote": {
+      "run_id": 45607855766,
+      "url": "https://github.com/Naohiro2g/McRemote/actions/runs/45607855766",
+      "promote_job_id": 139183299469,
+      "runner_image": "ubuntu-24.04",
+      "runner_version": "20261116.133.1"
+    }
+  },
+  "assets": [
+    {
+      "name": "mc-remote-2400.0.0rc1.jar",
+      "bytes": 349793,
+      "sha256": "9583b7e9db16e3062cfb8ea5be1c7b5330e1df92eaeea1dd7b2fdb77a75d457a",
+      "matches_frozen": true
+    },
+    {
+      "name": "minecraft-targets.json",
+      "bytes": 126,
+      "sha256": "8e830732decd6bcde13f91eb6c071d062ba6993342a7edb52e6ea543b9e0c361",
+      "matches_frozen": true
+    },
+    {
+      "name": "mc-remote-verification-1.21.11.json",
+      "bytes": 63255,
+      "sha256": "aa4d4807dff3d90295363edcd592a6dfc3ac0cd1ce86fb47a6cb1115e868fb2e",
+      "matches_frozen": true
+    },
+    {
+      "name": "mc-remote-verification-26.3.json",
+      "bytes": 63234,
+      "sha256": "979c71adeda625a687fd7040cb11d1e39a359f0d99fe3cf8d6a82df9327337dd",
+      "matches_frozen": true
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 1761,
+      "sha256": "fa168391b4d38814b9f21240ee6a22f763497f32e85449c2f132ca319f7819b4",
+      "release_tag": "v2400.0.0rc1",
+      "source_commit": "d93f5212d189650cd1c7c7fb2aa14c8a73934fc1"
+    }
+  ]
+}

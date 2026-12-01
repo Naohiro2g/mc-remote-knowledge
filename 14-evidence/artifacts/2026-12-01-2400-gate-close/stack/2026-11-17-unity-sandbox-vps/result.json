@@ -1,0 +1,256 @@
+{
+  "healthz": {
+    "unity-sb.mc-remote.com": {
+      "status": "ok",
+      "version": "2321.2.0",
+      "protocol": "23.3.0",
+      "worldEpoch": 1,
+      "seq": 0,
+      "connections": 0,
+      "tcpPort": 25575
+    },
+    "unity-sb-lts.mc-remote.com": {
+      "status": "ok",
+      "version": "2321.2.0",
+      "protocol": "23.3.0",
+      "worldEpoch": 1,
+      "seq": 0,
+      "connections": 0,
+      "tcpPort": 25575
+    }
+  },
+  "root_pages": {
+    "unity-sb.mc-remote.com": {
+      "status": 200,
+      "bytes": 6895
+    },
+    "unity-sb-lts.mc-remote.com": {
+      "status": 200,
+      "bytes": 6895
+    }
+  },
+  "third_party_notices": {
+    "unity-sb.mc-remote.com": {
+      "status": 200,
+      "bytes": 8661,
+      "sha256": "b8473eb944d98f2b38d65353ff163f1c0fd5b21c5049df4bb68c41988f2164e0",
+      "has_ofl_1_1": true
+    },
+    "unity-sb-lts.mc-remote.com": {
+      "status": 200,
+      "bytes": 8661,
+      "sha256": "b8473eb944d98f2b38d65353ff163f1c0fd5b21c5049df4bb68c41988f2164e0",
+      "has_ofl_1_1": true
+    }
+  },
+  "scratch_runtime_configs": {
+    "scratch.mc-remote.com": {
+      "bridge_url": "wss://bridge.mc-remote.com",
+      "default_sandbox": "sb.mc-remote.com",
+      "connection_targets": [
+        {
+          "id": "stable",
+          "label": "安定版",
+          "sandbox": "sb.mc-remote.com"
+        },
+        {
+          "id": "beta",
+          "label": "公開ベータ",
+          "sandbox": "sb-beta.mc-remote.com"
+        },
+        {
+          "id": "unity",
+          "label": "Unity箱庭（最新版）",
+          "sandbox": "unity-sb.mc-remote.com"
+        },
+        {
+          "id": "unity-lts",
+          "label": "Unity箱庭（LTS）",
+          "sandbox": "unity-sb-lts.mc-remote.com"
+        }
+      ],
+      "connection_enabled": true,
+      "notices": [
+        {
+          "heading": "11月の接続先",
+          "body": "接続先一覧から安定版（sb）または公開ベータ（sb-beta）を選べます。11月中はどちらもPaper 26.3の安定版へ接続します。",
+          "link": {
+            "href": "https://mc-remote.com/",
+            "label": "公式サイトを見る"
+          }
+        }
+      ],
+      "wirescope_url": "https://wirescope.mc-remote.com/",
+      "schema_version": 1
+    },
+    "scratch-beta.mc-remote.com": {
+      "bridge_url": "wss://bridge.mc-remote.com",
+      "default_sandbox": "sb-beta.mc-remote.com",
+      "connection_targets": [
+        {
+          "id": "beta",
+          "label": "公開ベータ",
+          "sandbox": "sb-beta.mc-remote.com"
+        },
+        {
+          "id": "stable",
+          "label": "安定版",
+          "sandbox": "sb.mc-remote.com"
+        }
+      ],
+      "connection_enabled": true,
+      "notices": [
+        {
+          "heading": "11月の接続先",
+          "body": "接続先一覧から安定版（sb）または公開ベータ（sb-beta）を選べます。11月中はどちらもPaper 26.3の安定版へ接続します。",
+          "link": {
+            "href": "https://mc-remote.com/",
+            "label": "公式サイトを見る"
+          }
+        }
+      ],
+      "wirescope_url": "https://wirescope-beta.mc-remote.com/",
+      "schema_version": 1
+    }
+  },
+  "sync_pair_ack": {
+    "type": "pairResult",
+    "approved": true,
+    "pairCode": "[REDACTED_PAIR_CODE]",
+    "reason": null,
+    "remainingAttempts": 5,
+    "activeStream": {
+      "streamId": "<redacted>",
+      "dimension": "minecraft:overworld",
+      "origin": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "live_ws_and_rpc": {
+    "sync_snapshot_unity_sb": {
+      "type": "snapshot",
+      "worldEpoch": 1,
+      "seq": 0
+    },
+    "sync_snapshot_unity_sb_lts": {
+      "type": "snapshot",
+      "worldEpoch": 1,
+      "seq": 0
+    },
+    "unauthenticated_hello_error": {
+      "code": -32000,
+      "message": "auth required",
+      "data": {
+        "reason": "auth_required"
+      }
+    },
+    "pair_code_approved_and_redacted": true,
+    "authenticated_hello_unity_sb": {
+      "protocol": "23.3.0",
+      "mc_version": "1.21.11",
+      "supported_mc_versions": [
+        "1.21.11"
+      ],
+      "catalogHash": "a4dba7ad80318919f30255f454497563ce6c136e8f0947930b5cf6a94e7d1b23",
+      "world_constants": {
+        "y_sea": 62
+      },
+      "session": "<redacted>",
+      "player": "<redacted>",
+      "dimension": "minecraft:overworld",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "permissions": {
+        "online": true,
+        "offline": true,
+        "buildRange": 1000
+      },
+      "server": {
+        "name": "mc-remote-unity-sandbox",
+        "version": "2321.2.0"
+      }
+    },
+    "authenticated_hello_unity_sb_lts": {
+      "protocol": "23.3.0",
+      "mc_version": "1.21.11",
+      "supported_mc_versions": [
+        "1.21.11"
+      ],
+      "catalogHash": "a4dba7ad80318919f30255f454497563ce6c136e8f0947930b5cf6a94e7d1b23",
+      "world_constants": {
+        "y_sea": 62
+      },
+      "session": "<redacted>",
+      "player": "<redacted>",
+      "dimension": "minecraft:overworld",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "permissions": {
+        "online": true,
+        "offline": true,
+        "buildRange": 1000
+      },
+      "server": {
+        "name": "mc-remote-unity-sandbox",
+        "version": "2321.2.0"
+      }
+    },
+    "cross_host_block_delta_unity_sb": {
+      "type": "blockDelta",
+      "worldEpoch": 1,
+      "seq": 1,
+      "streamId": "<redacted>",
+      "bounds": {
+        "min": [
+          0,
+          70,
+          0
+        ],
+        "max": [
+          0,
+          70,
+          0
+        ]
+      },
+      "block": {
+        "block_id": "minecraft:gold_block",
+        "state": {}
+      }
+    },
+    "cross_host_block_delta_unity_sb_lts": {
+      "type": "blockDelta",
+      "worldEpoch": 1,
+      "seq": 1,
+      "streamId": "<redacted>",
+      "bounds": {
+        "min": [
+          0,
+          70,
+          0
+        ],
+        "max": [
+          0,
+          70,
+          0
+        ]
+      },
+      "block": {
+        "block_id": "minecraft:gold_block",
+        "state": {}
+      }
+    },
+    "restored_block": {
+      "block_id": "minecraft:air",
+      "state": {}
+    }
+  }
+}

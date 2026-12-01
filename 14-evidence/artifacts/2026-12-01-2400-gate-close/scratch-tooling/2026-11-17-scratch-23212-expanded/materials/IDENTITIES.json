@@ -1,0 +1,232 @@
+{
+  "version": "2321.2.0",
+  "source": {
+    "repository": "https://github.com/Naohiro2g/scratch-editor",
+    "commit": "05f7326663627dc9429f0513a2b832e797ad47f5"
+  },
+  "tooling": {
+    "repository": "Naohiro2g/minecraft-remote-tooling",
+    "commit": "37a4e79f7536b4b4a5cc9eeb7a2470b1d622a726"
+  },
+  "run": 44096287207,
+  "artifact": 14334227788,
+  "artifact_bytes": 1385149482,
+  "artifact_digest": "sha256:8ce65baa9ec64c2c938ac47de3a4b03dd02292c66af18c9d8ff95bac03396b2c",
+  "scratch_digest": "sha256:830710e6f743579b6dc46ab90c790c6dde1cbd9df470364f32d746c0d094955f",
+  "bridge_digest": "sha256:ae63f463f37eda03ca3442ae848aea03ea57eee9b0fdbc09b91c549370b19acb",
+  "files": [
+    {
+      "file": "bridge.oci.tar",
+      "bytes": 114626048,
+      "sha256": "6ae3201893676278939ccefb096ce74030aaa69050a8801cfc181aec3d9f3452"
+    },
+    {
+      "file": "candidate-manifest.json",
+      "bytes": 2664,
+      "sha256": "0772be11c1ae61405ef2cb5cc8d70e114439a106449edcd0372fb76c34f5be3d"
+    },
+    {
+      "file": "contracts.tar.gz",
+      "bytes": 2641,
+      "sha256": "ea16b791383b510de93cce8f43c072b5a9c856df7d23217f825af5cda392eb25"
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-linux-x64.artifact.json",
+      "bytes": 336,
+      "sha256": "c7a42a827ca3b3a4379bd5fc92e9192f3f433da1b93b1c85622ca5951e86daf3"
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-linux-x64.zip",
+      "bytes": 274119333,
+      "sha256": "651541f704cff1a392977d81da0cf4f6f99a006f5ac33297877d5f54b803bb20"
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-macos-arm64.artifact.json",
+      "bytes": 340,
+      "sha256": "03c536329c2e4b7239f0f4d411778a790fb36a19b7f19cee9fd94f65dce6a335"
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-macos-arm64.zip",
+      "bytes": 268863280,
+      "sha256": "8193e35c8e377e494ffa18dfe03f33b3036db6a90be5f1291c0c98e2118aced3"
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-windows-x64.artifact.json",
+      "bytes": 340,
+      "sha256": "10ed1bf73cf8a2a56947653c42ddc783bc266793c3925339cd03acbd95d05491"
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-windows-x64.zip",
+      "bytes": 264511615,
+      "sha256": "1b75f50e2ccfbf3767c5ddeac014df8defeb0700c59127a6c01185dce85a2eaf"
+    },
+    {
+      "file": "scratch-gui.tar.gz",
+      "bytes": 141146067,
+      "sha256": "7595eb9133f2eeb42a70beea48f02bf25867c0024fb3bbdd3c7b020cb78837f3"
+    },
+    {
+      "file": "scratch.oci.tar",
+      "bytes": 330439680,
+      "sha256": "626015e456af2e11f671e8d7b5da9004f579d4a71c8ba040b81c30c6273c0cde"
+    },
+    {
+      "file": "wirescope-app.manifest.json",
+      "bytes": 2339,
+      "sha256": "fe5f589872d2d64c83082d13b11f60ec302176e7760decde8de22e3ce59a7e99"
+    },
+    {
+      "file": "wirescope-app.zip",
+      "bytes": 85269,
+      "sha256": "09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c"
+    }
+  ],
+  "scratch_configs": [
+    {
+      "architecture": "amd64",
+      "created": "2026-11-17T13:44:37Z",
+      "labels": {
+        "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+        "org.opencontainers.image.created": "2026-02-05T23:35:44.434Z",
+        "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+        "org.opencontainers.image.licenses": "AGPL-3.0-only",
+        "org.opencontainers.image.revision": "05f7326663627dc9429f0513a2b832e797ad47f5",
+        "org.opencontainers.image.source": "https://github.com/Naohiro2g/scratch-editor",
+        "org.opencontainers.image.title": "McRemote Scratch editor",
+        "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+        "org.opencontainers.image.version": "v2321.2.0"
+      },
+      "app_layer_mtime": {
+        "files": 1734,
+        "min": 1794923536,
+        "max": 1794923536,
+        "unique_values": 1
+      }
+    },
+    {
+      "architecture": "arm64",
+      "created": "2026-11-17T13:44:37Z",
+      "labels": {
+        "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+        "org.opencontainers.image.created": "2026-02-05T23:35:44.434Z",
+        "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+        "org.opencontainers.image.licenses": "AGPL-3.0-only",
+        "org.opencontainers.image.revision": "05f7326663627dc9429f0513a2b832e797ad47f5",
+        "org.opencontainers.image.source": "https://github.com/Naohiro2g/scratch-editor",
+        "org.opencontainers.image.title": "McRemote Scratch editor",
+        "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+        "org.opencontainers.image.version": "v2321.2.0"
+      },
+      "app_layer_mtime": {
+        "files": 1734,
+        "min": 1794923536,
+        "max": 1794923536,
+        "unique_values": 1
+      }
+    }
+  ],
+  "lan": [
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-windows-x64.zip",
+      "identity": {
+        "schema": "mc-remote.scratch-local",
+        "schema_version": 1,
+        "version": "2321.2.0",
+        "os": "windows",
+        "arch": "x64",
+        "source": {
+          "repository": "https://github.com/Naohiro2g/scratch-editor",
+          "commit": "05f7326663627dc9429f0513a2b832e797ad47f5",
+          "working_tree_dirty": false,
+          "archive": "data/source/scratch-source.tar.gz",
+          "archive_sha256": "f8d1992d9b36392303fb205d76c0a51fb1ca7473b1c7413ac6a9ad5d01f7eaea"
+        },
+        "tooling": {
+          "repository": "Naohiro2g/minecraft-remote-tooling",
+          "commit": "37a4e79f7536b4b4a5cc9eeb7a2470b1d622a726",
+          "bridge_digest": "sha256:ae63f463f37eda03ca3442ae848aea03ea57eee9b0fdbc09b91c549370b19acb",
+          "bridge_archive_sha256": "6ae3201893676278939ccefb096ce74030aaa69050a8801cfc181aec3d9f3452",
+          "wirescope_archive_sha256": "09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c",
+          "wirescope_manifest_sha256": "fe5f589872d2d64c83082d13b11f60ec302176e7760decde8de22e3ce59a7e99"
+        },
+        "runtime": {
+          "name": "Node.js",
+          "version": "24.19.0",
+          "url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-win-x64.zip",
+          "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73"
+        }
+      },
+      "zip_mtime_values": [
+        "(1980, 1, 1, 0, 0, 0)"
+      ]
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-macos-arm64.zip",
+      "identity": {
+        "schema": "mc-remote.scratch-local",
+        "schema_version": 1,
+        "version": "2321.2.0",
+        "os": "macos",
+        "arch": "arm64",
+        "source": {
+          "repository": "https://github.com/Naohiro2g/scratch-editor",
+          "commit": "05f7326663627dc9429f0513a2b832e797ad47f5",
+          "working_tree_dirty": false,
+          "archive": "data/source/scratch-source.tar.gz",
+          "archive_sha256": "f8d1992d9b36392303fb205d76c0a51fb1ca7473b1c7413ac6a9ad5d01f7eaea"
+        },
+        "tooling": {
+          "repository": "Naohiro2g/minecraft-remote-tooling",
+          "commit": "37a4e79f7536b4b4a5cc9eeb7a2470b1d622a726",
+          "bridge_digest": "sha256:ae63f463f37eda03ca3442ae848aea03ea57eee9b0fdbc09b91c549370b19acb",
+          "bridge_archive_sha256": "6ae3201893676278939ccefb096ce74030aaa69050a8801cfc181aec3d9f3452",
+          "wirescope_archive_sha256": "09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c",
+          "wirescope_manifest_sha256": "fe5f589872d2d64c83082d13b11f60ec302176e7760decde8de22e3ce59a7e99"
+        },
+        "runtime": {
+          "name": "Node.js",
+          "version": "24.19.0",
+          "url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-darwin-arm64.tar.gz",
+          "archive_sha256": "8294b7aa9b03997481c06babf1e8b270c859358f27da57a11509afe537ac381d"
+        }
+      },
+      "zip_mtime_values": [
+        "(1980, 1, 1, 0, 0, 0)"
+      ]
+    },
+    {
+      "file": "mc-remote-scratch-LAN-2321.2.0-linux-x64.zip",
+      "identity": {
+        "schema": "mc-remote.scratch-local",
+        "schema_version": 1,
+        "version": "2321.2.0",
+        "os": "linux",
+        "arch": "x64",
+        "source": {
+          "repository": "https://github.com/Naohiro2g/scratch-editor",
+          "commit": "05f7326663627dc9429f0513a2b832e797ad47f5",
+          "working_tree_dirty": false,
+          "archive": "data/source/scratch-source.tar.gz",
+          "archive_sha256": "f8d1992d9b36392303fb205d76c0a51fb1ca7473b1c7413ac6a9ad5d01f7eaea"
+        },
+        "tooling": {
+          "repository": "Naohiro2g/minecraft-remote-tooling",
+          "commit": "37a4e79f7536b4b4a5cc9eeb7a2470b1d622a726",
+          "bridge_digest": "sha256:ae63f463f37eda03ca3442ae848aea03ea57eee9b0fdbc09b91c549370b19acb",
+          "bridge_archive_sha256": "6ae3201893676278939ccefb096ce74030aaa69050a8801cfc181aec3d9f3452",
+          "wirescope_archive_sha256": "09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c",
+          "wirescope_manifest_sha256": "fe5f589872d2d64c83082d13b11f60ec302176e7760decde8de22e3ce59a7e99"
+        },
+        "runtime": {
+          "name": "Node.js",
+          "version": "24.19.0",
+          "url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-linux-x64.tar.gz",
+          "archive_sha256": "f625d97cd707df4ff96254916fbc5ff014f09c09effe5a1e0ca8f6d41a8789d4"
+        }
+      },
+      "zip_mtime_values": [
+        "(1980, 1, 1, 0, 0, 0)"
+      ]
+    }
+  ]
+}

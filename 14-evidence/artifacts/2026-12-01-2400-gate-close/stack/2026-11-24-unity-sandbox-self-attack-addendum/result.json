@@ -1,0 +1,129 @@
+{
+  "target_repo": "Naohiro2g/mc-remote-stack",
+  "knowledge_contract_path": "00-hub/2400-gate-stack-instructions_ja.md",
+  "knowledge_commit": "552867744f2043ec1c258353e9b9722e220bbeec",
+  "target_service": {
+    "hostname": "unity-sb.mc-remote.com",
+    "tcp_port": 25586,
+    "ws_path": "/ws/sync",
+    "version": "2400.0.0rc1",
+    "candidate_tag": "candidate-1dc3cbd"
+  },
+  "pre_test_baseline": {
+    "samples": 4697,
+    "window_jst": "2026-11-21 04:46:01 .. 2026-11-24 11:01:01",
+    "anomalies": 0,
+    "min_host_avail_mib": 1603,
+    "max_host_swap_mib": 390,
+    "unity_lts_25585_peak_mem_mib": 98.2,
+    "unity_latest_25586_peak_mem_mib": 75.8,
+    "minecraft_25565_peak_mem_mib": 4154.4
+  },
+  "tests": {
+    "test_0_guarded_connlimit_32": {
+      "firewall_mode": "guarded (limit 32)",
+      "attempted": 40,
+      "connected": 32,
+      "timed_out": 8,
+      "mid_hold_hello_ms": 5012.37,
+      "mid_hold_hello_ok": false,
+      "post_close_hello_ms": 36.67,
+      "post_close_hello_reason": "auth_required",
+      "fw_drop_packets_25586": 29,
+      "fw_drop_bytes_25586": 1740,
+      "fw_drop_packets_25585": 0,
+      "unity_latest_mem_mib": 62.19,
+      "unity_latest_restarts": 0,
+      "unity_latest_oom": false
+    },
+    "test_1_open_tcp_hold_1100": {
+      "firewall_mode": "open (temporary, immediately restored to guarded)",
+      "attempted": 1100,
+      "connected": 1100,
+      "timed_out": 0,
+      "elapsed_sec": 14.72,
+      "unity_latest_restarts": 1,
+      "unity_latest_oom": false,
+      "unity_latest_auto_recovered": true,
+      "mid_hold_mem_mib": 44.64,
+      "post_mem_mib": 46.52,
+      "mid_hold_external_hello_ms": 174.95,
+      "mid_hold_external_hello_reason": "auth_required",
+      "post_close_external_hello_ms": 23.97,
+      "post_close_external_hello_reason": "auth_required"
+    },
+    "test_2_pair_begin_burst_5000": {
+      "firewall_mode": "guarded (limit 32)",
+      "requested": 5000,
+      "ok": 5000,
+      "errors": 0,
+      "io_errors": 0,
+      "elapsed_sec": 6.84,
+      "req_per_sec": 731.06,
+      "unity_latest_mem_before_mib": 62.19,
+      "unity_latest_mem_after_mib": 65.57,
+      "unity_latest_restarts": 0,
+      "unity_latest_oom": false
+    },
+    "test_3_unterminated_tcp_line": {
+      "firewall_mode": "guarded (limit 32)",
+      "max_attempted_mib": 600,
+      "sent_bytes": 68157440,
+      "sent_mib": 65.0,
+      "termination": "BrokenPipeError:[Errno 32] Broken pipe",
+      "elapsed_sec": 3.88,
+      "unity_latest_peak_mem_mib": 329.3,
+      "unity_latest_restarts": 0,
+      "unity_latest_oom": false,
+      "post_external_hello_25586_ms": 21.49,
+      "post_external_hello_25585_ms": 19.99
+    },
+    "test_4_ws_sync_big_frame": {
+      "firewall_mode": "guarded (limit 32)",
+      "frames": [
+        {"size_mib": 1, "handshake_status": 101, "sent_mib": 1.0, "termination": "server_frame_opcode:1", "elapsed_sec": 0.15},
+        {"size_mib": 10, "handshake_status": 101, "sent_mib": 10.0, "termination": "server_frame_opcode:1", "elapsed_sec": 2.59},
+        {"size_mib": 64, "handshake_status": 101, "sent_mib": 64.0, "termination": "server_frame_opcode:1", "elapsed_sec": 3.4},
+        {"size_mib": 256, "handshake_status": 101, "sent_mib": 138.5, "termination": "SSLEOFError:EOF occurred in violation of protocol", "elapsed_sec": 6.64}
+      ],
+      "unity_latest_mem_after_mib": 206.2,
+      "unity_latest_restarts": 0,
+      "unity_latest_oom": false
+    }
+  },
+  "collateral_impact_other_containers": {
+    "unity_sandbox_lts_restarts": 0,
+    "unity_sandbox_lts_oom": false,
+    "minecraft_restarts": 0,
+    "minecraft_oom": false,
+    "caddy_restarts": 0,
+    "caddy_oom": false,
+    "bridge_restarts": 0,
+    "bridge_oom": false
+  },
+  "evaluation": {
+    "host_and_sibling_isolation_verified": true,
+    "effective_controls": [
+      "guarded connlimit 32 blocks 33rd+ connections from a single source IP before reaching the container",
+      "ulimits.nofile=1024 + restart: unless-stopped recovers unity-latest autonomously after 1100-socket saturation with zero impact on sibling containers",
+      "Single oversized TCP line (65.0 MiB) and WebSocket frame (138.5 MiB) terminate at connection level within 512m without OOM"
+    ],
+    "remaining_app_layer_gaps": [
+      "Distributed multi-IP connections below 32 per IP can saturate nofile=1024 and wipe in-memory pairing tokens on restart",
+      "Unlimited auth.pairBegin rate (731.06 req/s observed) allows memory exhaustion over sustained bursts",
+      "Concurrent oversized inputs across multiple connections can push memory to the 512m limit"
+    ]
+  },
+  "post_test_restoration": {
+    "firewall_mode": "guarded (limit 32)",
+    "summary_samples": 4773,
+    "summary_window_jst": "2026-11-21 04:46:01 .. 2026-11-24 12:17:01",
+    "mcrctl_doctor_all_ok": true,
+    "lock_sha256": "sha256:a5d69bf032885361affc09d14d458e8510827c37cecef4e02e51dc53d520a0d8"
+  },
+  "knowledge_questions": {
+    "unity_rc1_connection_plan": "Run unity-sandbox-latest (unity-sb.mc-remote.com, external TCP 25586, internal app TCP 25575) alongside unity-sandbox-lts (25585); include unity-sb.mc-remote.com in scratch-beta (2400.0.0rc1) during 11/25-30 rehearsal, and update 25586 to 2400.0.0 on 12/1.",
+    "remove_sb_beta_from_scratch_list": "pending_scratch_check",
+    "remove_sb_beta_notes": "Stack (vps-server@21 / Bridge / doctor) supports either keeping or removing sb-beta. Client-side switch-and-return behavior on protocol_mismatch is outside Stack scope and should be confirmed with the Scratch agent."
+  }
+}

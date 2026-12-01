@@ -1,0 +1,110 @@
+{
+  "run": {
+    "id": 43678473697,
+    "head_sha": "2ccf0b1aba6008c314abe6df4d19b6fffb60ff58",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/Naohiro2g/McRemote/actions/runs/43678473697"
+  },
+  "jobs": [
+    {
+      "id": 132703717577,
+      "name": "Credentials (macos-26, Java 25)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132703717652,
+      "name": "Credentials (windows-2025-vs2026, Java 21)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132703717724,
+      "name": "Credentials (ubuntu-24.04, Java 25)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132703717745,
+      "name": "Credentials (ubuntu-24.04, Java 21)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132703717757,
+      "name": "Credentials (macos-26, Java 21)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132703717816,
+      "name": "Credentials (windows-2025-vs2026, Java 25)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 132704153219,
+      "name": "build-only",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 14147865172,
+      "name": "credential-tests-ubuntu-24.04-java-21",
+      "size_in_bytes": 34969,
+      "digest": "sha256:85ea85e3fe2199b23377f2f279809195a721a98f017bd67ca4f65722a82928d6",
+      "expired": false
+    },
+    {
+      "id": 14147621833,
+      "name": "credential-tests-macos-26-java-25",
+      "size_in_bytes": 36736,
+      "digest": "sha256:d24439979be7fa5fe38398e882b104b95dc4b0cd64f674f0f32e24d3653c2068",
+      "expired": false
+    },
+    {
+      "id": 14147481410,
+      "name": "credential-tests-windows-2025-vs2026-java-21",
+      "size_in_bytes": 30056,
+      "digest": "sha256:fff4fa39a4c1f49b950e5fa22fba4d5b6ee50f82851d13c2699e505c6864c3e1",
+      "expired": false
+    },
+    {
+      "id": 14147411478,
+      "name": "credential-tests-ubuntu-24.04-java-25",
+      "size_in_bytes": 36490,
+      "digest": "sha256:00eaaa91b6f57954693c37294db3416e1c651972d7ce8b5b17cf8c70418c3476",
+      "expired": false
+    },
+    {
+      "id": 14147162978,
+      "name": "credential-tests-macos-26-java-21",
+      "size_in_bytes": 35370,
+      "digest": "sha256:4a8e72a07736bbce530def5b415e4ae720eb370f72267c5e4aba06770462c9d0",
+      "expired": false
+    },
+    {
+      "id": 14147053531,
+      "name": "mc-remote-candidate",
+      "size_in_bytes": 325685,
+      "digest": "sha256:fe4eeaa73fe7b8de06401e3260cb96ba39a3d6466775c2948e2f1281dbb5e646",
+      "expired": false
+    },
+    {
+      "id": 14147003514,
+      "name": "credential-tests-windows-2025-vs2026-java-25",
+      "size_in_bytes": 30260,
+      "digest": "sha256:59b4fbd334e7b15c9c85b659c1233f60fa9366ea4ef15317c0ffd0d9f0d8bd02",
+      "expired": false
+    }
+  ],
+  "build_log_excerpt": [
+    "2026-11-15T04:53:28.7195431Z > Task :test",
+    "2026-11-15T04:53:28.7224676Z BUILD SUCCESSFUL in 36s",
+    "2026-11-15T04:53:28.7614312Z -rw-r--r-- 1 runner runner 348720 Nov 15 04:53 mc-remote-2321.2.0.jar"
+  ]
+}

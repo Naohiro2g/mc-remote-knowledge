@@ -1,0 +1,49 @@
+{
+  "knowledge_commit": "cb1441fc864ced6bec939764628b431a15be15d9",
+  "knowledge_contract_path": "00-hub/2400-gate-rc1-release-instructions_ja.md",
+  "repo": "Naohiro2g/minecraft-remote-api",
+  "source_branch": "agent/python-2400-rc1",
+  "source_commit": "d0aae0092ee44400b44b56087ec7f9eb49ef8dac",
+  "pr_number": 17,
+  "pr_state": "OPEN",
+  "main_head": "70be7410b453bc56e92e4c588e07a54af3cb1e51",
+  "tag_name": "v2400.0.0rc1",
+  "tag_object_sha": "cc67fa907cf69a846a1820d78435c180e3bef2fe",
+  "tag_target_commit_sha": "d0aae0092ee44400b44b56087ec7f9eb49ef8dac",
+  "release": {
+    "id": 458032236,
+    "name": "minecraft-remote-api 2400.0.0rc1",
+    "url": "https://github.com/Naohiro2g/minecraft-remote-api/releases/tag/v2400.0.0rc1",
+    "prerelease": true,
+    "draft": false,
+    "published_at": "2026-11-25T11:40:55Z",
+    "latest_release_tag_after": "v2321.1.0"
+  },
+  "candidate_ci_run_id": 44486884399,
+  "candidate_artifact_id": 14510823109,
+  "release_workflow_run": {
+    "id": 45606692264,
+    "url": "https://github.com/Naohiro2g/minecraft-remote-api/actions/runs/45606692264",
+    "event": "release",
+    "status": "waiting",
+    "publish_pypi_job_id": 139179460706,
+    "publish_pypi_status": "waiting"
+  },
+  "assets": {
+    "minecraft_remote_api-2400.0.0rc1-py3-none-any.whl": {
+      "bytes": 196455,
+      "sha256": "1e54fa253a397ffd4cfef6ba623260386b2414d3543dcbbc1246e1061bf71dc2",
+      "frozen_match": true
+    },
+    "minecraft_remote_api-2400.0.0rc1.tar.gz": {
+      "bytes": 190594,
+      "sha256": "1ab6f8c5e43bf1eb50d172572462156141ee0f79877f1b0e921c2e838955e426",
+      "frozen_match": true
+    },
+    "manifest.json": {
+      "bytes": 684,
+      "sha256": "6f8b9e748fbc8704ac8d9d4fb330f388a0a4772e9f98dd1de16f19e7f68c2a63",
+      "candidate_manifest_diff": "release_tag: null -> v2400.0.0rc1 only"
+    }
+  }
+}

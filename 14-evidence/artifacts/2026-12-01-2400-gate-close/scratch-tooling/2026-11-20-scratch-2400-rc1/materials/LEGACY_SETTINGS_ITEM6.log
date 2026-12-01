@@ -1,0 +1,57 @@
+Scratch 2400 rc1 item 6 | legacy LAN settings migration
+knowledge: fd47fbe540cbd3029bbe7c0b550fafe4ebefc6f8
+candidate: 0ae8af418d095bac734f37bfca35804810ec1cae
+node: v22.23.3
+command: node --test --test-name-pattern '^first launch opens setup, and saved settings open setup followed by the editor with McRemote$' mc-remote/local/launcher.test.mjs
+source: two copies extracted from the same candidate via git archive
+mutation: remove only legacy host/port handling in normalizeSettings; see LEGACY_SETTINGS_ITEM6.patch
+
+=== Original ===
+TAP version 13
+# Subtest: first launch opens setup, and saved settings open setup followed by the editor with McRemote
+ok 1 - first launch opens setup, and saved settings open setup followed by the editor with McRemote
+  ---
+  duration_ms: 252.316207
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 884.318278
+
+exit_code=0
+
+=== Legacy migration removed ===
+TAP version 13
+# Subtest: first launch opens setup, and saved settings open setup followed by the editor with McRemote
+not ok 1 - first launch opens setup, and saved settings open setup followed by the editor with McRemote
+  ---
+  duration_ms: 119.883137
+  type: 'test'
+  location: '/tmp/scratch-2400-item6.o6TZa1/no-migration/mc-remote/local/launcher.test.mjs:98:1'
+  failureType: 'testCodeFailure'
+  error: 'settings.jsonを読み取れません: 接続先一覧と既定の接続先を指定してください。'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readTarget (file:///tmp/scratch-2400-item6.o6TZa1/no-migration/mc-remote/local/launcher.mjs:56:15)
+    async createLocalServer (file:///tmp/scratch-2400-item6.o6TZa1/no-migration/mc-remote/local/launcher.mjs:89:25)
+    async TestContext.<anonymous> (file:///tmp/scratch-2400-item6.o6TZa1/no-migration/mc-remote/local/launcher.test.mjs:103:23)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 793.952574
+
+exit_code=1

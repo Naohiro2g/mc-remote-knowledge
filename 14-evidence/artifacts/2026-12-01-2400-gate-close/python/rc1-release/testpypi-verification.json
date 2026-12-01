@@ -1,0 +1,18 @@
+{
+  "url": "https://test.pypi.org/pypi/minecraft-remote-api/2400.0.0rc1/json",
+  "version": "2400.0.0rc1",
+  "files": {
+    "minecraft_remote_api-2400.0.0rc1-py3-none-any.whl": {
+      "bytes": 196455,
+      "sha256": "1e54fa253a397ffd4cfef6ba623260386b2414d3543dcbbc1246e1061bf71dc2",
+      "yanked": false,
+      "upload_time_iso_8601": "2026-11-25T11:41:35.366428Z"
+    },
+    "minecraft_remote_api-2400.0.0rc1.tar.gz": {
+      "bytes": 190594,
+      "sha256": "1ab6f8c5e43bf1eb50d172572462156141ee0f79877f1b0e921c2e838955e426",
+      "yanked": false,
+      "upload_time_iso_8601": "2026-11-25T11:41:34.157327Z"
+    }
+  }
+}

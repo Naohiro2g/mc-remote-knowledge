@@ -1,0 +1,216 @@
+{
+  "knowledge_commit": "ce1517a787f7cce56b984ad2a27e60d35eab66cb",
+  "updated_utc": "2026-11-20T21:40:00Z",
+  "stack_pr": {
+    "number": 92,
+    "url": "https://github.com/Naohiro2g/mc-remote-stack/pull/92",
+    "head_sha": "27eb7be644b6bb0021836546527f9ef38283e604",
+    "merge_sha": "2a0a3d0b4630ea55a563fbb07b27c8eea49d96cc",
+    "tests_passed": 702
+  },
+  "deployment": {
+    "profile": "vps-server@20",
+    "renderer": "compose@22",
+    "preset": "public-web-paper@18",
+    "plan_id": "sha256:64ca20a2052fd3b13271fb8ea9f649881c81db1cb84ba3fe33cb6e672bce28e1",
+    "source_lock": "sha256:d134074a9d51e50a8c51f88bd16e01c0a4f7786398b869f3e1f31eb2b9435f93",
+    "target_lock": "sha256:a5d69bf032885361affc09d14d458e8510827c37cecef4e02e51dc53d520a0d8",
+    "bridge_internal_sandbox_port": 25575,
+    "retained_rollback_digest": "sha256:eef8787de7f61f17e155742900a25013057e06a3b6c879f17d724e490b13460c"
+  },
+  "unity_containers": {
+    "lts": {
+      "external_tcp_port": 25585,
+      "internal_tcp_port": 25575,
+      "hostname": "unity-sb-lts.mc-remote.com",
+      "tag": "candidate-f7d0f9a",
+      "digest": "sha256:b11d435f2cd327d66d1af0a424d130970044eeeb55cb2838ff5ad763e008bfc0",
+      "user": "1654",
+      "isolation": {
+        "memory_bytes": 536870912,
+        "memory_swap_bytes": 536870912,
+        "nano_cpus": 500000000,
+        "pids_limit": 256,
+        "nofile_soft": 1024,
+        "nofile_hard": 1024,
+        "log_driver": "json-file",
+        "log_max_size": "10m",
+        "log_max_file": "3",
+        "restart_policy": "unless-stopped"
+      }
+    },
+    "latest": {
+      "external_tcp_port": 25586,
+      "internal_tcp_port": 25575,
+      "hostname": "unity-sb.mc-remote.com",
+      "tag": "candidate-1dc3cbd",
+      "digest": "sha256:563f55f456eab1aae90cb522b23e34ed7b0d79b4f9c29b8c9b43bb279ecf67a0",
+      "user": "1654",
+      "isolation": {
+        "memory_bytes": 536870912,
+        "memory_swap_bytes": 536870912,
+        "nano_cpus": 500000000,
+        "pids_limit": 256,
+        "nofile_soft": 1024,
+        "nofile_hard": 1024,
+        "log_driver": "json-file",
+        "log_max_size": "10m",
+        "log_max_file": "3",
+        "restart_policy": "unless-stopped"
+      }
+    }
+  },
+  "firewall_status": {
+    "mode": "guarded",
+    "active_in_production": true,
+    "verified_date": "2026-11-21",
+    "connlimit_per_src_ipv4": 32,
+    "match_module": "conntrack --ctorigdstport",
+    "protected_ports": [25585, 25586],
+    "modes_available": ["guarded", "open", "closed"]
+  },
+  "healthz": {
+    "unity-sb-lts.mc-remote.com": {
+      "status": "ok",
+      "version": "2321.2.0",
+      "protocol": "23.3.0",
+      "tcpPort": 25575
+    },
+    "unity-sb.mc-remote.com": {
+      "status": "ok",
+      "version": "2400.0.0rc1",
+      "protocol": "24.0.0",
+      "tcpPort": 25575
+    }
+  },
+  "external_tcp_hello": {
+    "unity-sb-lts.mc-remote.com:25585": {
+      "unauth_hello_23_3_0": "auth_required",
+      "pair_approved_via_wss": true,
+      "authenticated_hello": {
+        "protocol": "23.3.0",
+        "mc_version": "1.21.11",
+        "server": {
+          "name": "mc-remote-unity-sandbox",
+          "version": "2321.2.0"
+        },
+        "world_constants": {
+          "y_sea": 62
+        }
+      }
+    },
+    "unity-sb.mc-remote.com:25586": {
+      "unauth_hello_23_3_0": "protocol_mismatch",
+      "mismatch_reported_server_protocol": "24.0.0",
+      "unauth_hello_24_0_0": "auth_required",
+      "pair_approved_via_wss": true,
+      "authenticated_hello": {
+        "protocol": "24.0.0",
+        "mc_version": "1.21.11",
+        "server": {
+          "name": "mc-remote-unity-sandbox",
+          "version": "2400.0.0rc1"
+        },
+        "world_constants": {
+          "y_sea": 62
+        }
+      }
+    }
+  },
+  "scratch_selections": {
+    "current_2026_11_20_to_11_24": {
+      "scratch.mc-remote.com": {
+        "default_target": "stable",
+        "target_ids": ["stable", "beta", "unity-lts"]
+      },
+      "scratch-beta.mc-remote.com": {
+        "default_target": "beta",
+        "target_ids": ["beta", "stable", "unity"],
+        "note": "scratch-beta is still 2321.1.0 (protocol 23.x) until 11/25, so selecting unity (24.0.0) returns protocol_mismatch"
+      }
+    },
+    "rehearsal_2026_11_25_to_11_30": {
+      "rule": "DEC 2026-11-19-02 item 3 (same protocol family per group only)",
+      "scratch.mc-remote.com": {
+        "protocol_family": "23.x",
+        "default_target": "stable",
+        "target_ids": ["stable", "unity-lts"],
+        "removed_targets": ["beta"]
+      },
+      "scratch-beta.mc-remote.com": {
+        "protocol_family": "24.0.0 (2400.0.0rc1)",
+        "schema_version": 2,
+        "default_target": "beta",
+        "target_ids": ["beta", "unity"],
+        "removed_targets": ["stable"]
+      }
+    },
+    "release_2026_12_01": {
+      "scratch.mc-remote.com": {
+        "protocol_family": "24.0.0",
+        "default_target": "sb.mc-remote.com",
+        "targets": ["sb.mc-remote.com", "unity-sb.mc-remote.com"]
+      },
+      "scratch-lts.mc-remote.com": {
+        "protocol_family": "23.x",
+        "default_target": "sb-lts.mc-remote.com",
+        "targets": ["sb-lts.mc-remote.com", "unity-sb-lts.mc-remote.com"]
+      },
+      "scratch-beta.mc-remote.com": {
+        "protocol_family": "24.0.0",
+        "targets_family_only": ["sb-beta.mc-remote.com", "unity-sb.mc-remote.com"]
+      }
+    }
+  },
+  "baseline_watch_snapshot_utc": "2026-11-20T18:38:34Z",
+  "baseline_counts": {
+    "host_avail_mib": 2225,
+    "host_swap_used_mib": 40,
+    "unity_lts_mem_usage": "56.31MiB / 512MiB",
+    "unity_lts_pids": 17,
+    "unity_lts_restart_count": 0,
+    "unity_lts_oom_killed": false,
+    "unity_lts_healthz_ws_connections": 1,
+    "unity_latest_mem_usage": "45.97MiB / 512MiB",
+    "unity_latest_pids": 17,
+    "unity_latest_restart_count": 0,
+    "unity_latest_oom_killed": false,
+    "unity_latest_healthz_ws_connections": 1,
+    "minecraft_restart_count": 0
+  },
+  "watch_summary_43_samples": {
+    "samples": 43,
+    "window_jst": "2026-11-21 03:55:52 .. 2026-11-21 04:37:01",
+    "anomalies": 0,
+    "min_host_avail_mib": 2034,
+    "max_host_swap_mib": 41,
+    "unity_lts": {
+      "peak_mem_mib": 62.6,
+      "max_cpu_pct": 0.01,
+      "max_pids": 17,
+      "restarts": 0,
+      "oom_killed": false,
+      "hello_failures": 0,
+      "max_hello_ms": 6.0,
+      "max_ws_connections": 1
+    },
+    "unity_latest": {
+      "peak_mem_mib": 55.1,
+      "max_cpu_pct": 0.09,
+      "max_pids": 15,
+      "restarts": 0,
+      "oom_killed": false,
+      "hello_failures": 0,
+      "max_hello_ms": 2.8,
+      "max_ws_connections": 1
+    },
+    "minecraft": {
+      "peak_mem_mib": 3215.4,
+      "max_cpu_pct": 28.44,
+      "max_pids": 133,
+      "restarts": 0,
+      "oom_killed": false
+    }
+  },
+  "self_attack_test_status": "scheduled_after_break_addendum_counts_only"
+}

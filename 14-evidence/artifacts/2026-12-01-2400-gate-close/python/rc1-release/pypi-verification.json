@@ -1,0 +1,48 @@
+{
+  "knowledge_commit": "e70a3ae3d384c77d3bd9513827f10133f1663ee1",
+  "coordinator_rc1_verification_commit": "776c796",
+  "release_workflow_run": {
+    "id": 45606692264,
+    "url": "https://github.com/Naohiro2g/minecraft-remote-api/actions/runs/45606692264",
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-11-25T12:38:09Z",
+    "publish_pypi_job": {
+      "id": 139179460706,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-25T12:38:01Z",
+      "completed_at": "2026-11-25T12:38:08Z",
+      "runner_image": "ubuntu-24.04",
+      "runner_image_version": "20261116.376.1"
+    }
+  },
+  "pypi": {
+    "release_json_url": "https://pypi.org/pypi/minecraft-remote-api/2400.0.0rc1/json",
+    "project_json_url": "https://pypi.org/pypi/minecraft-remote-api/json",
+    "rc1_version": "2400.0.0rc1",
+    "default_latest_version": "2321.1.0",
+    "files": {
+      "minecraft_remote_api-2400.0.0rc1-py3-none-any.whl": {
+        "bytes": 196455,
+        "sha256": "1e54fa253a397ffd4cfef6ba623260386b2414d3543dcbbc1246e1061bf71dc2",
+        "yanked": false,
+        "upload_time_iso_8601": "2026-11-25T12:38:06.392786Z",
+        "frozen_match": true
+      },
+      "minecraft_remote_api-2400.0.0rc1.tar.gz": {
+        "bytes": 190594,
+        "sha256": "1ab6f8c5e43bf1eb50d172572462156141ee0f79877f1b0e921c2e838955e426",
+        "yanked": false,
+        "upload_time_iso_8601": "2026-11-25T12:38:05.465360Z",
+        "frozen_match": true
+      }
+    }
+  },
+  "fresh_uv_check": {
+    "python_version": "3.13.13",
+    "command": "uv add \"minecraft-remote-api==2400.0.0rc1\"",
+    "output": "2400.0.0rc1 Minecraft",
+    "passed": true
+  }
+}

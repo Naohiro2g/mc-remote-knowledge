@@ -1,0 +1,139 @@
+{
+  "run": {
+    "id": 44524127846,
+    "head_sha": "d93f5212d189650cd1c7c7fb2aa14c8a73934fc1",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "html_url": "https://github.com/Naohiro2g/McRemote/actions/runs/44524127846"
+  },
+  "jobs": [
+    {
+      "id": 135560105746,
+      "name": "Credentials (ubuntu-24.04, Java 25)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000005187"
+    },
+    {
+      "id": 135560106115,
+      "name": "Credentials (ubuntu-24.04, Java 21)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000005189"
+    },
+    {
+      "id": 135560106223,
+      "name": "Credentials (macos-26, Java 21)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "macos-26"
+      ],
+      "runner_name": "GitHub Actions 1000005190"
+    },
+    {
+      "id": 135560106261,
+      "name": "Credentials (windows-2025-vs2026, Java 21)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "windows-2025-vs2026"
+      ],
+      "runner_name": "GitHub Actions 1000005188"
+    },
+    {
+      "id": 135560106318,
+      "name": "Credentials (macos-26, Java 25)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "macos-26"
+      ],
+      "runner_name": "GitHub Actions 1000005191"
+    },
+    {
+      "id": 135560106470,
+      "name": "Credentials (windows-2025-vs2026, Java 25)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "windows-2025-vs2026"
+      ],
+      "runner_name": "GitHub Actions 1000005192"
+    },
+    {
+      "id": 135561068373,
+      "name": "build-only",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_name": "GitHub Actions 1000005193"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 14529761476,
+      "name": "credential-tests-ubuntu-24.04-java-21",
+      "size_in_bytes": 35066,
+      "digest": "sha256:972d960ce76877ac60dc9533a6f157b8a027a4405f035f759f2faded39f7e1b8",
+      "expired": false
+    },
+    {
+      "id": 14529661986,
+      "name": "credential-tests-macos-26-java-25",
+      "size_in_bytes": 36893,
+      "digest": "sha256:04b4a0f606a5756f101dc9846c3dd12f1f020b9d2d6739652fe47012155d7ab4",
+      "expired": false
+    },
+    {
+      "id": 14529373048,
+      "name": "mc-remote-candidate",
+      "size_in_bytes": 326813,
+      "digest": "sha256:ba190fb2f0ec9be9d0e3d2d7590ee6dd086e93081b27511bf36b83e42ef5dc1d",
+      "expired": false
+    },
+    {
+      "id": 14529367284,
+      "name": "credential-tests-windows-2025-vs2026-java-25",
+      "size_in_bytes": 30186,
+      "digest": "sha256:a1502961e43ab11cbf6161ea6accde449328452b531cb90221dd69cdcd3587bb",
+      "expired": false
+    },
+    {
+      "id": 14529192830,
+      "name": "credential-tests-ubuntu-24.04-java-25",
+      "size_in_bytes": 36576,
+      "digest": "sha256:e901dce28d0ccca875ac2db39e620151929a7bf3676cb51464c974c4894954fd",
+      "expired": false
+    },
+    {
+      "id": 14528862839,
+      "name": "credential-tests-windows-2025-vs2026-java-21",
+      "size_in_bytes": 29980,
+      "digest": "sha256:90476a84dd10fadb2aa1b765d82e880297e3c3c1d75edb07cc6b1c53d0b4d21f",
+      "expired": false
+    },
+    {
+      "id": 14528463320,
+      "name": "credential-tests-macos-26-java-21",
+      "size_in_bytes": 35563,
+      "digest": "sha256:ff87ecf6eb10760574202fc3645cefb67b94356da6af1cd2b7126e257bea989c",
+      "expired": false
+    }
+  ],
+  "build_log_excerpt": [
+    "build-only\tUNKNOWN STEP\t2026-11-19T12:30:45.8547718Z > Task :testClasses",
+    "build-only\tUNKNOWN STEP\t2026-11-19T12:31:03.1818116Z > Task :test",
+    "build-only\tUNKNOWN STEP\t2026-11-19T12:31:03.1834323Z BUILD SUCCESSFUL in 31s",
+    "build-only\tUNKNOWN STEP\t2026-11-19T12:31:03.2094162Z -rw-r--r-- 1 runner runner 349793 Nov 19 12:30 mc-remote-2400.0.0rc1.jar"
+  ]
+}

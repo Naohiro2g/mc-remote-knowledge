@@ -1,0 +1,11 @@
+{
+  "source_commit": "2ccf0b1aba6008c314abe6df4d19b6fffb60ff58",
+  "branch": "release/2321.2.0",
+  "ci_run_id": 43678473697,
+  "artifact_id": 14147053531,
+  "artifact_zip_bytes": 325685,
+  "artifact_zip_sha256": "fe4eeaa73fe7b8de06401e3260cb96ba39a3d6466775c2948e2f1281dbb5e646",
+  "jar_name": "mc-remote-2321.2.0.jar",
+  "jar_bytes": 348720,
+  "jar_sha256": "16e927a79ea9b9ae9f1aa544cd5101eb3a6c39228ef9c0da7175853d100703f8"
+}
