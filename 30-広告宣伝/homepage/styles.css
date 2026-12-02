@@ -440,6 +440,63 @@ nav a:hover {
   max-width: 300px;
 }
 
+.image-zoom-trigger {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.image-zoom-hint {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.image-zoom-dialog {
+  position: fixed;
+  inset: 0;
+  max-width: 96vw;
+  max-height: 96vh;
+  margin: auto;
+  padding: 44px 12px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+.image-zoom-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.82);
+}
+
+.image-zoom-dialog img {
+  display: block;
+  max-width: 92vw;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+}
+
+.image-zoom-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
 .scratch-stack-image {
   max-width: 360px;
 }

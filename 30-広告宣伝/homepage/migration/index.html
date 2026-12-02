@@ -40,11 +40,11 @@
 			<article class="lan-card">
 				<p class="lan-trail"><a href="../">マイクラリモコン</a>　／　移行</p>
 				<h1>🔄 移行</h1>
-				<p class="lan-lead">2026年10月までのマイクラリモコンを使っていた方への案内です。新しいマイクラリモコンは、マイクラとプログラムの間の通信の決まり（プロトコル）が新しくなり、旧版とはつながりません。旧版のまま使える期間と、新しい版へ移る手順をまとめました。</p>
+				<p class="lan-lead">2026年10月までのマイクラリモコンを使っていた方への案内です。新しいマイクラリモコンは、マイクラとプログラムの間の通信の決まり（プロトコル）が新しくなり、旧版とはつながりません。箱庭サーバーを切り替えた経過と、新しい版へ移る手順をまとめました。</p>
 
 				<nav class="lan-entrances" aria-label="このページの入口">
 					<a href="#who">🙋 対象の方</a>
-					<a href="#schedule">📅 移行スケジュール</a>
+					<a href="#schedule">📅 移行の経過</a>
 					<a href="#bedrock">📱 統合版のポート</a>
 					<a href="#python">🐍 Python</a>
 					<a href="#scratch">🐱 Scratch</a>
@@ -95,10 +95,10 @@
 				</section>
 
 				<section id="schedule">
-					<h2>📅 移行スケジュール</h2>
-					<p>初回Stableを公開した2026年11月1日に、箱庭サーバーの名前を切り替えました。<code>sb.mc-remote.com</code>は新しいプロトコルの安定版になり、旧プロトコルのサーバーは<code>sb-retro.mc-remote.com</code>として11月末まで動かします。12月から、箱庭サーバーは新しいプロトコルに一本化します。</p>
-					<p>11月の間は、<code>sb.mc-remote.com</code>と<code>sb-beta.mc-remote.com</code>のどちらにつないでも、同じサーバーにつながります。12月1日からは、<code>sb.mc-remote.com</code>は最新版（<code>2400</code>）、<code>sb-lts.mc-remote.com</code>はLTS（<code>2321</code>）のマイクラ箱庭サーバーです（<a href="../lts/">最新版とLTS</a>）。</p>
-					<p>11月1日からは、旧版のPython（<code>1214</code>系）で<code>sb.mc-remote.com</code>につなごうとしても、つながりません。旧版を使い続ける間は、つなぎ先を<code>sb-retro.mc-remote.com</code>に変えてください。旧版のScratchは自分のPCのマイクラにつなぐので、この切り替えの影響はありません。</p>
+					<h2>📅 移行の経過</h2>
+					<p>初回Stableを公開した2026年11月1日に、箱庭サーバーの名前を切り替えました。<code>sb.mc-remote.com</code>は新しいプロトコルの安定版になり、旧プロトコルのサーバーは<code>sb-retro.mc-remote.com</code>として11月末まで動かしました。12月1日に、箱庭サーバーを新しいプロトコルに一本化しました。</p>
+					<p>11月の間は、<code>sb.mc-remote.com</code>と<code>sb-beta.mc-remote.com</code>のどちらにつないでも、同じサーバーにつながりました。12月1日からは、<code>sb.mc-remote.com</code>は最新版（<code>2400</code>）、<code>sb-lts.mc-remote.com</code>はLTS（<code>2321</code>）のマイクラ箱庭サーバーです（<a href="../lts/">最新版とLTS</a>）。</p>
+					<p>11月1日から、旧版のPython（<code>1214</code>系）は<code>sb.mc-remote.com</code>につながらなくなりました。11月の間は、つなぎ先を<code>sb-retro.mc-remote.com</code>に変えて使えましたが、<code>sb-retro.mc-remote.com</code>は11月末で引退しました。旧版のScratchは自分のPCのマイクラにつなぐので、この切り替えの影響はありません。</p>
 					<div class="table-wrap">
 						<table class="lan-table">
 							<thead>
@@ -172,11 +172,11 @@
 				<section id="python">
 					<h2>🐍 Python</h2>
 
-					<h3>何が変わるか</h3>
-					<p>初回Stableの公開から、版を指定しない<code>pip install minecraft-remote-api</code>や<code>uv add minecraft-remote-api</code>で入るのは、新しい版（今は<code>2321.1.0</code>）です。新しい版は旧プロトコルのサーバーにはつながりません。また、旧版のプログラムは、接続のしかたなどが変わるため、そのままでは動かないものがあります。</p>
+					<h3>何が変わったか</h3>
+					<p>初回Stableの公開から、版を指定しない<code>pip install minecraft-remote-api</code>や<code>uv add minecraft-remote-api</code>で入るのは、新しい版になりました（今は最新版の<code>2400.0.0</code>。LTSは<code>2321.1.0</code>）。新しい版は旧プロトコルのサーバーにはつながりません。また、旧版のプログラムは、接続のしかたなどが変わるため、そのままでは動かないものがあります。</p>
 
-					<h3>旧版を使い続ける（2026年11月まで）</h3>
-					<p>旧プロトコルの箱庭サーバーや、旧版のmodを入れたサーバーにつなぐ間は、旧版を版を指定して入れてください。11月1日からは、箱庭サーバーのつなぎ先を<code>sb-retro.mc-remote.com</code>に変えてください。</p>
+					<h3>旧版を使い続けた方へ</h3>
+					<p>11月の間は、旧版を版を指定して入れ、箱庭サーバーのつなぎ先を<code>sb-retro.mc-remote.com</code>に変えて使えました。<code>sb-retro.mc-remote.com</code>は11月末で引退し、旧版でつなげる箱庭サーバーはなくなりました。旧プロトコルのサーバーを自分で動かしている間は、旧版を版を指定して入れます。</p>
 					<pre><code>pip install "minecraft-remote-api==1214.10.13"</code></pre>
 
 					<h3>新しい版へ移る</h3>
@@ -197,13 +197,13 @@
 						<li><strong>箱庭サーバーで使う</strong>：ブラウザで<a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener">箱庭のScratch</a>を開きます。手順は<a href="../#quickstart">はじめる</a>にあります。</li>
 						<li><strong>自分のワールドで使う</strong>：<a href="../lan/scratch/">Scratch LANパッケージ</a>を使います。</li>
 					</ul>
-					<p>箱庭のScratchは、2026年11月1日から<code>scratch.mc-remote.com</code>で開きます。12月1日から、LTSのScratchは<code>scratch-lts.mc-remote.com</code>で開きます。</p>
+					<p>箱庭のScratchは、2026年11月1日から<code>scratch.mc-remote.com</code>で開くようになりました。12月1日からは、LTSのScratchが<code>scratch-lts.mc-remote.com</code>で開くようになりました。</p>
 					<p>ブラウザに保存した作品は、開いたアドレスごとに分かれています。<code>scratch-lts.mc-remote.com</code>で保存した作品を<code>scratch.mc-remote.com</code>で使うときは、<code>scratch-lts.mc-remote.com</code>で開いて「ファイル」→「コンピューターに保存する」で書き出し、<code>scratch.mc-remote.com</code>の「ファイル」→「コンピューターから読み込む」で読み込みます。最新版とLTSを行き来するときは、いつもこの方法です。</p>
 				</section>
 
 				<section id="server">
 					<h2>🖥️ マイクラサーバー</h2>
-					<p>Forgeのmod（RemoteControllerMod）、JuicyRaspberryPie、旧版のMcRemote（<code>v1.21.8-1.4.0</code>など）から、Paperサーバーと、そこへ入れる新しいプラグイン<strong><a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a></strong>（今は<code>2321.1.0</code>）へ移ります。対応するマイクラの版は1.21.11と26.3です。PaperのJavaは、Temurinの21（マイクラ1.21.11）と25（26.3）を使い、最新のパッチを勧めます。準備のしかたは<a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemoteのREADME</a>にあります。</p>
+					<p>Forgeのmod（RemoteControllerMod）、JuicyRaspberryPie、旧版のMcRemote（<code>v1.21.8-1.4.0</code>など）から、Paperサーバーと、そこへ入れる新しいプラグイン<strong><a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a></strong>（今は最新版の<code>2400.0.0</code>。LTSは<code>2321.2.0</code>）へ移ります。対応するマイクラの版は1.21.11と26.3です。PaperのJavaは、Temurinの21（マイクラ1.21.11）と25（26.3）を使い、最新のパッチを勧めます。準備のしかたは<a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemoteのREADME</a>にあります。</p>
 					<p>統合版でも遊べるようにGeyserを入れている場合は、Geyserを新しい版にして、TCPとUDPの両方で<code>19132</code>を開けます（<a href="https://geysermc.org/blog/preparing-for-nethernet/" target="_blank" rel="noopener">Geyserの案内</a>）。XServer GAMEsの無料サーバーでは、統合版も使いたいときに制約があります。統合版26.60のマイクラをつなぐには、26.60に対応したGeyserの版が要ります。</p>
 				</section>
 

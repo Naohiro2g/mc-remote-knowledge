@@ -252,13 +252,22 @@
 					<p>WireScope miniに表示される
 						ペアリングコマンド <code>/mcremote pair NNN-NNN</code>
 						をゲーム内チャットに貼り付け、Enterを押すと認証が完了。コマンド先頭にスペースがあると無効なので注意。</p>
-					<img src="images/scratch-MC-connect.png" alt="scratch MC connection"
-						class="scratch-connect-image" />
+					<button class="image-zoom-trigger" type="button" aria-label="Scratchとマイクラの接続画面を拡大"
+						aria-haspopup="dialog">
+						<img src="images/scratch-MC-connect.png" alt="Scratchとマイクラの接続画面"
+							class="scratch-connect-image" />
+					</button>
+					<p class="image-zoom-hint">画像をクリックすると拡大します</p>
 				</div>
 				<p>Scratchの接続先のメニューで「.NET箱庭サーバー」を選ぶと、.NET箱庭にもつなげます。.NET箱庭は <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Webアプリ</a>（<code>https://unity-app.mc-remote.com/</code>）で見て、ペアリングのコマンドはUnity Webアプリのチャットに貼ります。</p>
 				<p>マイクラリモコンのブロックの使い方は、<a href="api/scratch/">Scratchブロック一覧</a>で調べられます。</p>
 				<h4>Scratchのはじめの一歩：</h4>
-				<img src="images/scratch-stack.png" alt="scratch first step" class="scratch-stack-image" />
+				<button class="image-zoom-trigger" type="button" aria-label="Scratchのはじめの一歩を拡大"
+					aria-haspopup="dialog">
+					<img src="images/scratch-stack.png" alt="Scratchのはじめの一歩"
+						class="scratch-stack-image" />
+				</button>
+				<p class="image-zoom-hint">画像をクリックすると拡大します</p>
 				<div class="server-guide-box">
 					<h4>📍 建築原点とは？</h4>
 					マイクラリモコン内の座標は、全て建築原点からの相対計算になります。そのため、建築コードを共有したとき、原点さえずらせば、ピラミッドの横に大寺院を共存させられたり、同じワールドにたくさんの参加者が入った場合にも、独立した自由な建築、あるいは同じ領域でのコラボレーションが可能になります。例えば、上の例のように建築原点（200,
@@ -549,6 +558,31 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 			</p>
 		</div>
 	</footer>
+
+	<dialog class="image-zoom-dialog" id="image-zoom-dialog" aria-label="画像の拡大表示">
+		<button class="image-zoom-close" type="button" aria-label="閉じる">×</button>
+		<img class="image-zoom-preview" src="images/scratch-MC-connect.png" alt="" />
+	</dialog>
+
+	<script>
+		const imageZoomTriggers = document.querySelectorAll(".image-zoom-trigger");
+		const imageZoomDialog = document.querySelector("#image-zoom-dialog");
+		const imageZoomPreview = imageZoomDialog.querySelector(".image-zoom-preview");
+		const imageZoomClose = imageZoomDialog.querySelector(".image-zoom-close");
+
+		imageZoomTriggers.forEach((trigger) => {
+			const image = trigger.querySelector("img");
+			trigger.addEventListener("click", () => {
+				imageZoomPreview.src = image.src;
+				imageZoomPreview.alt = image.alt;
+				imageZoomDialog.showModal();
+			});
+		});
+		imageZoomClose.addEventListener("click", () => imageZoomDialog.close());
+		imageZoomDialog.addEventListener("click", (event) => {
+			if (event.target === imageZoomDialog) imageZoomDialog.close();
+		});
+	</script>
 
 </body>
 
