@@ -2,9 +2,9 @@
 
 人間参加・複数 repo 横断など、再現コストが高い検証を後から監査できる形で残します。
 
-## Test class
+## 観測の種類
 
-- `unit/deterministic`: test code + PASS command + commit で足りる
+- 手元：何を、どこで、どのidentity（commit、digest）で動かし、何が見えたかを返却に書く。testが通ったことは根拠にしない（`2026-12-01-07`）
 - `live-auto`: 実 server smoke。release gate の根拠に使う回は transcript を保存する
 - `live-human`: pairing 等の人間操作・実機状態を含む。正式根拠は record + sanitized artifact を作る
 
@@ -20,4 +20,4 @@ raw は `14-evidence/raw/` に一時配置できるが gitignore 対象であり
 
 b5／b6 plugin APIの横断的な検証範囲は
 [beta release train横断検証設計](beta-verification-design_ja.md)を参照します。これは未実施の結果を
-evidence化する文書ではなく、実行後にrecordへ残す主張とtest classの境界です。
+evidence化する文書ではなく、実行後にrecordへ残す主張と観測の種類の境界です。

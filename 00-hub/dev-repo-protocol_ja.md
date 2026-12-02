@@ -38,19 +38,18 @@ learning design、および McRemote 固有の判断理由に依存する挙動�
 指示として読んでください。取得元ファイル全体を会話へ出力してはいけません。
 
 ```bash
-protocol_source="$(mktemp)"
 knowledge_commit="$(gh api repos/Naohiro2g/mc-remote-knowledge/commits/main -q .sha)"
-gh api "repos/Naohiro2g/mc-remote-knowledge/contents/00-hub/dev-repo-protocol_ja.md?ref=$knowledge_commit" \
-  -q .content | base64 -d > "$protocol_source"
-if [ "$(grep -Fxc '<!-- BEGIN: DEV-AGENT-RUNTIME -->' "$protocol_source")" -ne 1 ] || \
-   [ "$(grep -Fxc '<!-- END: DEV-AGENT-RUNTIME -->' "$protocol_source")" -ne 1 ]; then
+protocol_text="$(gh api "repos/Naohiro2g/mc-remote-knowledge/contents/00-hub/dev-repo-protocol_ja.md?ref=$knowledge_commit" \
+  -q .content | base64 -d)"
+if [ "$(printf '%s\n' "$protocol_text" | grep -Fxc '<!-- BEGIN: DEV-AGENT-RUNTIME -->')" -ne 1 ] || \
+   [ "$(printf '%s\n' "$protocol_text" | grep -Fxc '<!-- END: DEV-AGENT-RUNTIME -->')" -ne 1 ]; then
   echo "dev agent runtime marker missing or duplicated" >&2
   exit 1
 fi
 printf 'knowledge commit: %s\n' "$knowledge_commit"
-awk '/^<!-- BEGIN: DEV-AGENT-RUNTIME -->$/{reading=1;next} \
+printf '%s\n' "$protocol_text" | awk '/^<!-- BEGIN: DEV-AGENT-RUNTIME -->$/{reading=1;next} \
      /^<!-- END: DEV-AGENT-RUNTIME -->$/{reading=0} \
-     reading' "$protocol_source"
+     reading'
 ```
 
 SSOT リポジトリへアクセスできない場合は、作業を止め、その旨を明示してください。この
@@ -92,7 +91,7 @@ Claude Code は `AGENTS.md` を自動では読まないため、各開発リポ�
 ## Dev agent runtime protocol（knowledge 中央・on-demand）
 
 以下の marker 間だけが、各 dev agent が McRemote 固有作業の開始時に読む runtime block の正本。
-`AGENTS.md` の bootstrap command は本ファイル全文を一時ファイルへ取得し、この block だけを出力する。
+`AGENTS.md` の bootstrap command は本ファイル全文をshellの変数へ取得し、この block だけを出力する（fileを作らない。`2026-12-01-06`）。
 
 ````markdown
 <!-- BEGIN: DEV-AGENT-RUNTIME -->
@@ -116,6 +115,7 @@ Claude Code は `AGENTS.md` を自動では読まないため、各開発リポ�
   `NOTES_ja.md`／`DECISIONS_ja.md`へ搬送し、devリポの公開履歴へ複製しない。
 - `CLAUDE.md`または`NOTES_ja.md`が追跡、stage、ローカルcommitされていることを発見した場合は、
   push前に停止して状態を報告する。既存commitを推測で書き換えない。
+- testやscriptが作る一時物は、終わりに消すか、testの道具が片付ける場所に置く（`2026-12-01-06`）。
 
 ## セッションプロトコル（on-demand 参照）
 - 設計・決定の根拠が要るときは INDEX を入口に、関連スポークの該当ファイルだけ読む。知識リポを丸読みしない。
@@ -153,27 +153,30 @@ Claude Code は `AGENTS.md` を自動では読まないため、各開発リポ�
   candidate deployはcoordinatorがexact setと`authorized next action`を示してから行う。coordinatorまたは許可済みの
   次操作が不明な場合は、推測で進めず事実を返して停止する（DECISIONS `2026-08-21-04`）。
 
-- 検証は仕様成熟度とchange coneに応じる（DECISIONS `2026-08-23-01`）。探索・仕様形成中の既定は
-  targeted static／unit／共有fixtureと軽量横断pulseであり、各candidateで全repo回帰、exact artifact固定、
-  formal evidence、live-humanを自動的に要求しない。repo担当は「テストを厳重に」だけから最大suiteを選ばず、
-  変更したcontract／component／artifactと実行したtestの対応を返す。全回帰はshared foundation、release
-  candidate、RC等、その範囲が必要な局面で行う。
+- testに頼らない（DECISIONS `2026-12-01-07`）。判断の根拠は、本物を本物の場所で見たこと（何を、どこで、
+  どのidentityで動かし、何が見えたか）にし、「testが全て通った」は根拠にしない。見つかった不具合は原因を直して
+  同じことが起きない形にし、直ったことを一度見て返す。新しいtestは足さない。今あるtestは手入れせず、邪魔に
+  なったら直さずに消す。upstreamが持つtestには触らない。
+- 検証は仕様成熟度とchange coneに応じる（DECISIONS `2026-08-23-01`）。探索・仕様形成中の既定は、変えたものを
+  手元で動かして見ることと軽量横断pulseであり、各candidateで全repoの確かめ、exact artifact固定、formal evidence、
+  live-humanを自動的に要求しない。repo担当は、変更したcontract／component／artifactと、それを動かして見たことを
+  返す。広い範囲の確かめは、shared foundation、release candidate、RC等、その範囲が必要な局面で行う。
 
 - candidate identityが変わればexact setは失効するが、非影響の観測事実まで無条件に破棄しない。
-  gate coordinatorが元の主張／identity、不変とする依存、non-claimを明示した場合はPASSを再利用できる。
+  gate coordinatorが元の主張／identity、不変とする依存、non-claimを明示した場合はその観測を再利用できる。
   repo担当が独自に「非影響」を横断確定せず、影響候補と根拠を返す。
 
 - 横断gateのknowledge SHA、tag target、remote commit、artifact digestは、自由文の手転記を信用せず
   Git／provider API／artifact本体から存在と一致を検証する。gate manifestが提示されている場合はそれを入力にし、
   typoや過期限identityの場合は実在する「最新」を自動代用せずcoordinatorへ返す。
 
-- テスト証跡は再現コストで3階級に分ける（DECISIONS `2026-07-06-03`）。`unit/deterministic` はテストコード＋PASS
-  コマンド＋commit を証跡とし、JSON 保存を必須にしない。`live-auto` は実サーバ相手だが人間操作なしの smoke で、
-  通常は script＋PASS summary で足りるが、protocol ratify / release gate の根拠に使う回は transcript を保存する。
+- 観測の証跡は再現コストで3つに分ける（DECISIONS `2026-07-06-03`、`2026-12-01-07`）。手元での観測は、何を
+  どのidentityで動かし何が見えたかを返却に書き、保存を必須にしない。`live-auto` は実サーバ相手だが人間操作なしの
+  smoke で、通常は script と見えたことの要約で足りるが、protocol ratify / release gate の根拠に使う回は transcript を保存する。
   `live-human`（`/mcremote pair` 等、人間操作・端末・実機状態を含む）は、正式根拠にする回では knowledge リポ
   `14-evidence/records/<test_id>_ja.md` に構造化サマリを作り、token / `pairing_id` / private host / UUID 等を redact
   した sanitized artifact を `14-evidence/artifacts/<test_id>/` へ置く。raw は `14-evidence/raw/`（gitignore・剪定可）
-  または外部/private 保管＋hash 参照。搬送票・確認票の `根拠/検証` には test class、evidence record path、artifact
+  または外部/private 保管＋hash 参照。搬送票・確認票の `根拠/検証` には観測の種類、evidence record path、artifact
   path、commit/SHA を明記する。ローカル未追跡ファイル名だけを正式証跡として扱わない。開発フェーズ終端・milestone・
   公開準備では、再現コストだけでなく token cost と redaction / 移管コストも見て棚卸しする。pair codeと表示用
   `/mcremote pair NNN-NNN`はcredentialではなく、通常log、transcript、公開evidenceへ収録できる。これらを

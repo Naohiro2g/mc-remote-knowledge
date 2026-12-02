@@ -19,16 +19,16 @@ contractと照合します。shared環境へのcandidate deployと人間参加�
 - gate coordinator:
 - human release owner:
 - current phase:
-- contract maturity / required test tier:
+- contract maturity / required tier:
 - knowledge contract path:
 - knowledge contract commit:
 - gate manifest identity:
 - change cone:
-- reused PASS / rationale:
+- reused observation / rationale:
 - exact compatibility set / freeze status:
 - target deployment / profile / lock:
 - authorized next action:
-- test class: unit/deterministic / live-auto / live-human
+- observation: local / live-auto / live-human（何を、どこで、どのidentityで動かし、何が見えたか。testが通ったことは根拠にしない。`2026-12-01-07`）
 - 実行した command / 手順:
 - 結果:
 - evidence record / artifact:
@@ -41,7 +41,7 @@ contractと照合します。shared環境へのcandidate deployと人間参加�
 
 repo担当は自repoの事実と根拠を返し、他repoの着手、shared環境へのdeploy、人間参加試験、横断判定を
 開始しません。candidate identityが変わった場合は旧exact setを失効させ、gate coordinatorへ戻します。
-ただし旧setの観測事実まで自動的に破棄せず、`2026-08-23-01`のchange coneとPASS再利用条件で再評価します。
+ただし旧setの観測事実まで自動的に破棄せず、`2026-08-23-01`のchange coneと観測の再利用条件で再評価します。
 仕様形成中はTier 0〜2を既定とし、人間参加・全回帰・capacity／soakをrelease候補より前へ自動的に持ち込みません。
 
 ## 単独更新の記録書式

@@ -140,12 +140,12 @@ release運用では、物理host、deployment、実装、進行、最終批准�
 | --- | --- | --- |
 | 物理host | 実在するmachineと、backstageで管理するinventory／SSH aliasのidentity | deployment、environment、profile、channelをhost名から推測しない |
 | private opsリポ | 利用者が自分のprivateな運用情報（handoff値、deployment project、inventoryの記述など）を置く非公開リポ。Stackの仕組みで立ち上げる。公式運用では`mc-remote-backstage`がこれにあたる（`2026-09-29-01`） | 公開テンプレートリポから複製するものではない。`backstage`を一般名詞として使わない |
-| component担当 | 一つの開発repoで実装、決定論的test、push済みcandidate、artifact、事実票を所有するrole | 他repoの着手、shared環境deploy、横断GREENを所有しない |
+| component担当 | 一つの開発repoで実装、手元での観測、push済みcandidate、artifact、事実票を所有するrole | 他repoの着手、shared環境deploy、横断GREENを所有しない |
 | deployment担当 | Stackのprofile／order／lock、artifact取得、apply、doctor、deployment evidenceを所有するrole | component候補やproduct contractを独自に選ばない |
 | gate coordinator | 一つの横断release gateでscope、依存順、exact set、統一実施票、evidence集約、横断判定を一人で進行するrole | 全実装・全操作の実行者、human release owner、複数repoのcomponent担当と同義にしない |
 | human release owner | 公開tag、release、registry publish、public deploy等の最終外部操作を批准する人間role | componentの自己申告だけで技術gateをGREENにするroleではない |
-| test tier | 仕様成熟度と必要な主張に応じて、targeted testからRC総合受入までを0〜4に分ける進行段階 | `unit/deterministic`／`live-auto`／`live-human`というtest classと同義にしない |
-| change cone | 一つの変更からrelease主張へ至る、contract・component・artifact・environment・assertionの影響範囲 | exact set失効を、過去の全PASSが無条件に失効することと混同しない |
+| test tier | 仕様成熟度と必要な主張に応じて、変えたものを手元で動かして見ることからRC総合受入までを0〜4に分ける進行段階（`2026-08-23-01`、`2026-12-01-07`） | 手元／`live-auto`／`live-human`という観測の種類と同義にしない |
+| change cone | 一つの変更からrelease主張へ至る、contract・component・artifact・environment・assertionの影響範囲 | exact set失効を、過去の観測が無条件に失効することと混同しない |
 | 単独更新のrelease gate | change coneが一つのcomponent内で閉じるreleaseを、横断gateを開かずに判定する形。結果は「基準set＋差し替え」として記録する | 横断release gateの省略版ではない。影響が他componentへ及べば横断gateにする |
 | 通常dev integration harness | 人間とagentが代表的な横断確認に共用する、必要時起動・対話的・再利用可能なserver暖機 | public deployment、ケータリングprofile、特定host、Docker／systemdと同義にしない |
 | gate manifest | knowledge commit、component／artifact identity、maturity、change cone、必要tier、再利用PASS、環境、許可済み操作を一gateへ束ねる機械可読投影 | DECISIONS、component source、Stack lock、formal evidenceに代わる新しい二重正本にしない |

@@ -44,7 +44,6 @@ gateを開くときと閉じるときに、coordinatorがこの一覧を見て�
 ```bash
 python3 tools/build-api-reference.py
 python3 tools/build-api-reference.py --check
-python3 -m unittest tools/test_build_api_reference.py
 ```
 
 ホームページのAPI一覧（`30-広告宣伝/homepage/api/<protocol>/`の`index.html`と`api.json`、入口の`api/index.html`）を
