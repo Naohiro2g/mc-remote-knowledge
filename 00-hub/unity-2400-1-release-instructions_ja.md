@@ -9,7 +9,7 @@
 - 範囲（`2026-12-01-02`①）
   - Unity Webアプリが送る姿勢のJSONの直し（`playerPose`。hub NOTESの「Unity Webで歩いても、Scratchのプレイヤーの位置と向きが
     変わらない」）
-  - ブロックを10種類から86種類に
+  - ブロックを10種類から86種類に（2026-12-04に39種類へ改めた。`2026-12-04-01`）
   - 区画を3×3から5×5に、外周を`400`から`800`に
   - target HUD（試作で実装済み）
   - buildを省いたときの原点を`(0, 0, 0)`から`(200, 0, 200)`に（`2026-12-01-03`）
@@ -85,3 +85,52 @@ knowledge `7fe1184`を読んだ。Scratch（エディター、Bridge、LANパッ
 - 外周`800`：エディターは、`out_of_bounds`の`data`の外周を、serverの応答のまま出す。外周や座標の上限を持たない
 - 原点：新しくつなぐときのhelloは`build`を送らず、応答の`origin`を使う。同じsessionのつなぎ直しでだけ、最後に確かめた`build`を
   送る（`2026-12-01-03`と合う）
+
+### Unityの返却と照合（2026-12-04）
+
+Unityが返した（参照したknowledge commitは`a3c20e3`）。human ownerとの試しで、ブロックを39種類に組み換えた（`2026-12-04-01`）。
+
+- PR #6（`feat/2400-1-phase1-upgrade`からmainへ）。head `91a9f8a4e71ab5e795715705aad440c1c7099eb0`、base `main@8464a1a2b9b60eca13357339c6c3bf11f2a49ac5`。
+  まだmergeしていない
+- 候補のimage：`ghcr.io/naohiro2g/mc-remote-unity-sandbox:candidate-91a9f8a`
+
+  | 何 | digest |
+  | --- | --- |
+  | OCI index | `sha256:6d7b501fc023f497f50c97b1ecb2928f45e332455fd21012c44f9e41783d0dd4` |
+  | `linux/amd64` | `sha256:55ab9737e5b3c1a0b37ba37667a62e69c3aee45bd6287350ddcb10279b6d4fb7` |
+  | attestation | `sha256:59c15f5ca1b52896d0225fb033ad5cb28c78591b201ff8a21785fa91614b3505` |
+  | config | `sha256:df45b064883619c53de55aa533ec8456ec18d8243bd3fbc878b23fd9a65175de` |
+
+- ブロックの39種類（`catalog.get`の`block`の全部。返却のfileは817 bytes、
+  `d9e85c1e93e01e974cc0416ccfe2eb22e99c3c4bf94acbdca5fe2ba797082987`）：
+  - 今の10種類：`air`、`stone`、`dirt`、`grass_block`、`glass`、`gold_block`、`iron_block`、`diamond_block`、`sea_lantern`、`tnt`
+  - ウール16色：`white_wool`、`light_gray_wool`、`gray_wool`、`black_wool`、`brown_wool`、`red_wool`、`orange_wool`、`yellow_wool`、
+    `lime_wool`、`green_wool`、`cyan_wool`、`light_blue_wool`、`blue_wool`、`purple_wool`、`magenta_wool`、`pink_wool`
+  - 透けるものと特別なもの：`tinted_glass`、`ice`、`packed_ice`、`blue_ice`、`slime_block`、`honey_block`
+  - レンガ：`bricks`、`stone_bricks`、`deepslate_bricks`、`mud_bricks`、`quartz_bricks`、`prismarine_bricks`、`end_stone_bricks`
+
+  IDは全て`minecraft:`が付く。statesがあるのは、今までどおり`grass_block`（`snowy`）と`tnt`（`unstable`）だけ。レンガは、
+  Unityが作った模様で描く（Mojangの素材を使わない）。`catalogHash`は`f5d3af41641642e84ec8fce0f81d78c670a78b00821dbbb6d96e6b027b35ebac`
+- Unityが本物を動かして見たこと（返却）：
+  - 2段の確かめ（(a)のbuildの中身と、(b)のChromeでの通常とシークレット×日本語と英語の4つ）が通った。歓迎文は
+    `ようこそ、.NET箱庭へ！ (v2400.1.0)`
+  - `playerPose`：直す前（`v2400.0.0`、`sha256:a34a1b3f…`）は、歩いても区画0へワープしても`player.getPos`と`getDirection`が
+    変わらなかった。直した候補では、歩くと北へ2.0進み、ワープすると位置と向きの両方が変わった
+  - `out_of_bounds`の`data`の外周は、中心`(0, 0)`、大きさ`800.0`。歩く人は、x、zが±399.70で止まり、yが-100以下で初期位置
+    `(100.5, 63.04, 114.5)`の北向きへ戻る
+  - `build`を省いたhelloの`origin`は`[200, 0, 200]`（区画24、南東の角）。初期位置は変えていない
+  - `hello`と`/healthz`の版は`2400.1.0`、protocolは`24.0.0`。`23.3.0`は拒む。上限の3つ（TCPとWSの65,537 bytes、`pairBegin`の21回目）
+    で切れた
+  - 5×5の重さ：GPUを使わない描画（SwiftShader）で2 fps、Chrome全体のRSSは834.6 MiB。GPUのある機械の目安にはならない
+- 画面の小さな変更（返却）：HUDと切り替えボタンの札を`脚 L`と`照準 +`（英語は`Legs L`と`Target +`）にした。右下の区画のボタンを
+  縦に広げ、操作の案内を折りたためるようにした。Bevy Webアプリは`[脚]`と`[照準]`のまま
+- coordinatorが見たこと（2026-12-04、外から）：
+  - PR #6は開いたままで、headとbaseは上のとおり（GitHubのAPI）
+  - GHCRからloginなしで、`candidate-91a9f8a`のindex、`linux/amd64`、attestation、configのdigestが上の表と一致した。configの
+    `User`は`1654`、labelの版は`2400.1.0`、revisionは`91a9f8a`
+  - 今あるtagは変わっていない：`v2400.0.0`と`candidate-b28bb5a`は`a34a1b3f…`、`v2321.2.0`と`candidate-1594805-2`は`0737c28a…`、
+    `v2400.0.0rc1`は`e39109f0…`
+  - ブロックの一覧のfileは39行で、内訳は返却の内訳と合う
+
+残り：Bevyが同じ候補で確かめる。human ownerが候補を見る。PR #6のmerge（human owner、見た後）。Stackが検証機で通し、12月5日12時に
+最新版の.NET箱庭だけを替える。Unityがtag、Release、GHCRのtagを出す。
