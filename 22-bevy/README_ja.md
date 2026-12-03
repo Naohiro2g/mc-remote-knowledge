@@ -75,7 +75,8 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   human ownerが最新版とLTSの両方の.NET箱庭のimageで動くのを見たので、`bevy-app`と`bevy-app-lts`の両方を出す。Stackへ渡す
 - Stackのapply（2026-12-03）：PR #98（`fb4dbe4`）で、公開VPSへ2026-12-03 17:37（JST）にapplyした。coordinatorが外から、2つの
   hostのfile、gzip、`/healthz`、`/ws/sync`を照合した（`00-hub/bevy-advance-deploy-instructions_ja.md`の「Stackの返却と照合
-  （2026-12-03）」）。human ownerの確認を待つ
+  （2026-12-03）」）。2026-12-04に、human ownerがブラウザで4つのhostを並べて確かめた
+  （`14-evidence/records/2026-12-04-bevy-advance-deploy-live-human_ja.md`）
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 

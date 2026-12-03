@@ -151,4 +151,6 @@ coordinatorが見たこと（2026-12-03、外から）：
   書いた。決まっているのは`2026-12-01-05`②の「拒む（403）」。PythonやRustなどは、`/ws/sync`ではなくTCPでつなぐ。単独のapplyの票では、
   `2026-12-01-05`のとおりに入れる
 
-残り：human ownerが、2つのhostでBevyを開いて確かめる。
+human ownerの確認（2026-12-04）：4つのhostを並べて開き、Scratchから各組のBevyとペアリングしてブロックを置き、chatを送った。
+ブロックとchatは同じ組のUnity Webアプリにだけ現れ、`/healthz`のseqは置いた組だけが進んだ（記録は
+`14-evidence/records/2026-12-04-bevy-advance-deploy-live-human_ja.md`）。この依頼の残りは無い。
