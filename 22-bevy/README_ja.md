@@ -77,6 +77,8 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   hostのfile、gzip、`/healthz`、`/ws/sync`を照合した（`00-hub/bevy-advance-deploy-instructions_ja.md`の「Stackの返却と照合
   （2026-12-03）」）。2026-12-04に、human ownerがブラウザで4つのhostを並べて確かめた
   （`14-evidence/records/2026-12-04-bevy-advance-deploy-live-human_ja.md`）
+- 出し方（2026-12-04）：デビューまで、用意ができ次第、公開のreleaseとぶつからない時（金曜と土曜を避ける）に出し続ける。
+  デビューのときに、Unity Webアプリと仕様を揃え、その後は.NET箱庭が変わるときに同じ週のreleaseで合わせる（`2026-12-04-02`）
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 
