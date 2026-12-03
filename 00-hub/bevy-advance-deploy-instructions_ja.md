@@ -110,3 +110,45 @@ Bevyが、pre-release `preview-20261203`を出して返した（Bevyのrepoの`h
   にする（`2026-12-01-07`。返却が挙げた、足したtestは根拠にしない）
 - `AGENTS.md`：公開の配信をGitHubのReleaseのpre-releaseのzipとmanifestにし、container imageは足さないとした
 - Stackへ渡すもの：上の表の2つのURL、bytes、SHA-256と、LTSも出すこと（`routes`に`bevy-app`と`bevy-app-lts`の両方）
+
+## Stackの返却と照合（2026-12-03）
+
+Stackが、検証機で通してから公開VPSへapplyし、返した。Stackの返却にあったこと：
+
+- preset、profile、入力：`public-web-paper@20`は変えず、`vps-server@23`（`compose@25`）と任意の入力`bevy-web@1`。入力は、上の表の
+  zipとmanifest
+- 圧縮：Stackが展開のときにgzipのfileを作った（`app-config.json`は無い）
+
+  | file | bytes | SHA-256 |
+  | --- | --- | --- |
+  | `dist/bevy-app.js.gz` | 16,305 | `afd3277ec05683fda8dbb05b13dc06fd6a67c15eb50a3373bc5fa630f07a7c85` |
+  | `dist/bevy-app_bg.wasm.gz` | 8,065,917 | `4d00e5c9f37d65ef21a96f6cf7e8efb6c1333c7ead6957b26bf61b46a124fd57` |
+
+- PR #98（head `b22827349fd5425ef6170e430ccbd9497e8b9752`、merge commit `fb4dbe4099f21a9baf373364217c0d20ebe9a8ea`）。Stackには、PRで
+  動くCIは無い
+- 検証機：`vps-server@22`と`@23`で作った設定の差は、Caddyfileに2つのhostの節が増えたこと（と先頭のcomment）と、composeでCaddyに
+  Bevyのfileを読み取りだけでmountしたこと（とlockのlabel）だけだった。.NET箱庭の最新版とLTSのimageと一緒に起動し、2つのhostで、
+  `/`の200、`/app-config.json`の404、wasmがgzipで届き、ETagで304になること、`/healthz`の版、`/ws/sync`の101を見た。今のhostも
+  変わらなかった。見た後に片付けた
+- 公開VPSへのapply：2026-12-03 17:37:06（JST）に始め、止めてから全containerが動くまで43.995秒（終わりまで50.845秒）。lockは
+  `sha256:e701d1507e4c231d4abe2c2b14d3dcf1ce1f2a91395bd053c4cb20e7a8b254e8`から
+  `sha256:6f671f2b3f9230cff757e33f2372a922a7e45db5a4db6bbd5cd10b08e6c7b432`へ（plan `sha256:8e40acc2ef07b68c65676790a878c55a30144a948785d2e4ce6c9680e9095e85`）。
+  doctorは11行が全てOKで、`bevy-web=healthy count=2`を含む。containerの数は変わらない
+- 外から：Stackの管理端末から、2つのhostのTLS（Let's Encrypt、2027年3月3日まで）、上の5つのfileとgzipのfile、`/healthz`、
+  `/ws/sync`の101と、今のhost（`unity-app`、`unity-app-lts`、`dotnet-sb`と`dotnet-sb-lts`の302、`scratch`、`scratch-beta`、`scratch-lts`、
+  WireScopeの3つ、ホームページ）、TCPのhello（`sb`、`unity-sb`、`unity-sb-lts`）を見た
+- 運用の控えは、Stackがbackstageに入れた
+
+coordinatorが見たこと（2026-12-03、外から）：
+
+- PR #98はmerge済みで、mainの先頭は`fb4dbe4`（GitHubのAPI）
+- `bevy-app`と`bevy-app-lts`の両方で、5つのfileを圧縮なしで取り、bytesとSHA-256がmanifestに全て一致した。gzipを求めると、
+  `dist/bevy-app.js`は16,305 bytes、`dist/bevy-app_bg.wasm`は8,065,917 bytesが`Content-Encoding: gzip`で届き、SHA-256は上の表と一致し、
+  展開するとmanifestの値になった
+- `/bevy-app-web.manifest.json`は2,407 bytesで`cfe0103a…`、`/app-config.json`は404
+- `/healthz`は、`bevy-app`が`2400.0.0`（protocol `24.0.0`）、`bevy-app-lts`が`2321.2.0`（`23.3.0`）。`/ws/sync`は両方とも101
+- Originの制限の案（Stackの節の5）：Stackは返却で、Originを送らない接続を「ブラウザでないclientや直接の確かめを妨げない扱い」と
+  書いた。決まっているのは`2026-12-01-05`②の「拒む（403）」。PythonやRustなどは、`/ws/sync`ではなくTCPでつなぐ。単独のapplyの票では、
+  `2026-12-01-05`のとおりに入れる
+
+残り：human ownerが、2つのhostでBevyを開いて確かめる。
