@@ -6,9 +6,11 @@
 
 - Xは、protocolのmajorに`00`を付けたもの（`2400`から、`2026-11-05-01`）。`2321`は、それより前の付け方（protocol `23.2.1`を
   つなげたもの）のまま、major 23の終わりまで使う。protocolが`23.3.0`になっても`2321`のまま（`2026-11-15-03`）
-- Yは全component（McRemote、Python、Scratch、minecraft-remote-tooling、Java、TypeScript、C#、Unity箱庭）で共通（Unity箱庭は
-  `2026-11-15-04`から）。機能を足すreleaseは、同じXの中でいちばん大きいYの次を使う。同じ時期に出すものは、中身が
-  関係しなくても1つのX.Yにまとめてよい
+- Yは全component（McRemote、Python、Scratch、minecraft-remote-tooling、Java、TypeScript、C#、Unity箱庭、Rust、
+  Bevy Webアプリ）で共通（Unity箱庭は`2026-11-15-04`から、RustとBevy Webアプリは`2026-12-03-02`から。Bevy Webアプリの
+  最初の番号はデビューのときに取る）。対象は、X.Y.Zの版で利用者に配るものを出すcomponentで、毎週のreleaseに参加するかは
+  基準にしない。機能を足すreleaseは、同じXの中でいちばん大きいYの次を使う。同じ時期に出すものは、中身が関係しなくても
+  1つのX.Yにまとめてよい
 - Zはバグの修正だけで、componentごとに上げる。この台帳には書かない
 - 出さなかったcomponentは、直前の版のまま、そのX.Yのセットに入る
 - protocolの外にあるcomponent同士の約束（ScratchとBridge、Stackのpresetとimage、credentialの運用など）を変えたX.Yでは、
@@ -16,6 +18,8 @@
 
 ## 番号の取り方
 
+12月から当面、公開のreleaseは毎週土曜の12時（JST）までに出し、出すものがある週だけ番号を取る（`2026-12-03-01`）。週の
+番号（ISOの週、#49など）は通称で、版の番号ではない。
 出す前に、coordinatorがこの表に行を足して番号を取る（状態は「予約」）。一緒に出すcomponentは、番号を取る時点で決める。
 出したら状態を「公開」にし、日付を入れる。出すのをやめたら「取り消し」にし、行は消さない（そのYは使わない）。
 
