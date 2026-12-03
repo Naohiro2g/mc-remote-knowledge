@@ -70,6 +70,9 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   - wasm：`wasm-opt -Oz`の後で25,757,935 bytes、`gzip -9`で8,073,537 bytes
   - 返却の「LTSの系統は設けない」は、human ownerが取り消した（human owner 2026-12-01「bevy LTS有り。単純化しようと思ったが
     逆に摩擦になりそう。」）。返却で決まっていないとした配る形と`/ws/sync`の道筋は、`2026-12-01-01`で決めた
+- 先行デプロイの返却（2026-12-03）：pre-release `preview-20261203`（`674a5003327bbc72aea4ebbfe22a755517db213b`、PR #6のmerge commit）。
+  zip（8,124,853 bytes）とmanifestの全桁と照合は、`00-hub/bevy-advance-deploy-instructions_ja.md`の「Bevyの返却と照合（2026-12-03）」。
+  human ownerが最新版とLTSの両方の.NET箱庭のimageで動くのを見たので、`bevy-app`と`bevy-app-lts`の両方を出す。Stackへ渡す
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 

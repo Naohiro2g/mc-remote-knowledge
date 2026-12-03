@@ -83,3 +83,30 @@ human ownerが、どちらも案のとおりにした（human owner 2026-12-01�
   - doctor：hostごとに、200、`/healthz`、`/ws/sync`の101、wasmがgzipで届くこと
   - zipとmanifestのfile名は、入力で受ける（Stackの例は`bevy-app-web.zip`と`bevy-app-web.manifest.json`）
 - 5（Originの制限）：`2026-12-01-05`。12月5日の後に安定してから、単独のapplyで入れる。この依頼には入れない
+
+## Bevyの返却と照合（2026-12-03）
+
+Bevyが、pre-release `preview-20261203`を出して返した（Bevyのrepoの`handoff-materials/2026-12-03-bevy-app-advance-deploy-return/`。
+この依頼をknowledge `7fe1184`で読み、返却の時点で`b6750b6`を見た）。coordinatorが見たこと：
+
+- tag `preview-20261203`は注釈つき（tag object `d62713c836ed1aac2c7afe231fd45a64ea675e7d`）で、`674a5003327bbc72aea4ebbfe22a755517db213b`を指す。
+  これはPR #6（head `9d5d9b4`）のmerge commitで、mainの先頭（GitHubのAPI）
+- Releaseはpre-releaseで、draftではない。repoにLatestのReleaseは無い。zipとmanifestは、tagのpushで動いたworkflow（run
+  `47037334075`、`674a500`）が作った
+- Releaseから2つを取って確かめた：
+
+  | file | URL | bytes | SHA-256 |
+  | --- | --- | --- | --- |
+  | `bevy-app-web.zip` | `https://github.com/Naohiro2g/mc-remote-bevy-app/releases/download/preview-20261203/bevy-app-web.zip` | 8,124,853 | `c695799f764df09272e702f6058a3305d2f0622ecac09945e2f460b7610429f4` |
+  | `bevy-app-web.manifest.json` | `https://github.com/Naohiro2g/mc-remote-bevy-app/releases/download/preview-20261203/bevy-app-web.manifest.json` | 2,407 | `cfe0103ac427c75efe7215b32cceb125c91dd4412d805f6e6fe14a1c62f1cbfa` |
+
+- zipの中は5つのfile（`LICENSE`、`index.html`、`style.css`、`dist/bevy-app.js`、`dist/bevy-app_bg.wasm`（25,759,416 bytes））だけで、
+  manifestのbytesとSHA-256に全て一致した。`app-config.json`、圧縮したfile、`..`を含むpathは無い。manifestは、元のcommit、作り方、
+  `/ws/sync`の契約のcommit（`6ce475e`）を持つ
+- LTSも出す：human ownerが手元で、上の「Bevy Webアプリ」の節の3の2つのimageにBevyをつなぎ、描画、chat、歩くこと、ブロックを置くと
+  現れることを見た（返却）。Bevyの確かめのscriptも、それぞれの`/healthz`とhelloで`2400.0.0`と`2321.2.0`を返した
+- つなぐ先の既定は、`d9643fd`から開いたhostの`/ws/sync`（`22-bevy/README_ja.md`）。zipに`app-config.json`は無い
+- 知らないブロックのID：薄紫の格子の見た目で描き続ける（返却）。根拠は、12月5日の`2400.1.0`の候補のimageでBevyが本物を見ること
+  にする（`2026-12-01-07`。返却が挙げた、足したtestは根拠にしない）
+- `AGENTS.md`：公開の配信をGitHubのReleaseのpre-releaseのzipとmanifestにし、container imageは足さないとした
+- Stackへ渡すもの：上の表の2つのURL、bytes、SHA-256と、LTSも出すこと（`routes`に`bevy-app`と`bevy-app-lts`の両方）
