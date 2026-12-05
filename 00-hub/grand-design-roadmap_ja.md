@@ -55,13 +55,14 @@ Scratch固有の現状は[Scratch roadmap](../13-scratch-client/scratch-roadmap_
 
 ## 4. 現在の横断優先
 
-1. 初回stable（protocol `23.2.1`／artifact `2321.0.0`）を2026-11-01に4 repoのLatestとPyPI.orgへ出し、`2321.1.0`（PythonとScratchの改善）を2026-11-09に出した。b9からrc1までの経緯も`00-hub/release-gate-notes_ja.md`にある
-2. `2400.0.0`（protocol `24.0.0`。中身は`23.3.0`と同じで、版を付け直す）を12月1日0時（JST）に出す。`2321`の系列は最初のLTSにする。11/25に、これまでの`sb`をworldごと有料GAMEsへ移してMcRemote `2321.2.0`の`sb-lts`にし、12月1日にUnity箱庭の`2321.2.0`と合わせてLTSの名前で出す（`2026-11-19-01`、`2026-11-19-02`、`2026-11-21-01`）。LTSは3月と9月に出し、2つまで（`2026-11-21-03`）。今は`2400`横断release gateでrc1の候補を照合している。11/25に凍結して`-beta`で予行演習し、延期するかは11/27に決める（延期なら12月5日）
-3. .NET箱庭とUnity Webアプリを、12月1日から入門の入口にする。ホームページのはじめる（1）は`scratch-lts`から`dotnet-sb-lts`へつなぎ、`unity-app-lts`で見る（`2026-11-20-03`、名前は`2026-11-28-02`）。公開VPSでは2026-11-20からTCPを外へ開け、数日のうちに上限の対策を入れた版へ替える（`2026-11-20-04`）
-4. 12月12日に`2401`を出す（Unity箱庭のブロックの追加、Pythonの`v2321.1.0`の後の変更）。helloの`world_constants`のkeyは`2401`以降、画面に文字を出すAPIはprotocol `24.1`で、サウンドの拡張は完成度を上げてから
-5. `lookAt`、空間query、player別previewを含むサウンド以外の新APIは、初回stable後へ送った（`2026-09-30-03`）。
-6. rc1から外部testerが会話履歴なしで開始・更新・復旧・feedbackできる入口を用意し（feedbackはknowledgeのGitHub Issues）、homepage／release情報／技術記事を並走させる。
-7. long-lived credentialの公開gateは閉じたまま、ケータリングで実需要を観察してから再開する。
+1. 初回stable（protocol `23.2.1`／artifact `2321.0.0`）を2026-11-01に4 repoのLatestとPyPI.orgへ出し、`2321.1.0`（PythonとScratchの改善）を2026-11-09に出した。b9からrc1までの経緯は`00-hub/release-gate-notes_ja.md`にある
+2. 2026-12-01に`2400.0.0`（protocol `24.0.0`）を出した。`2321`の系列（McRemote `2321.2.0`は11月26日、Unity箱庭`2321.2.0`は12月1日）を最初のLTSにして、公開の箱庭では`-lts`の名前で出している（`2026-11-19-02`、`2026-11-21-01`、`2026-11-21-03`）。出した版は`00-hub/release-train-notes_ja.md`の台帳にある
+3. 12月から当面、公開のreleaseを毎週土曜の12時（JST）までに出し、出すものがある週だけ台帳で番号を取る（`2026-12-03-01`）。12月5日に、最新版の.NET箱庭とUnity Webアプリを`2400.1.0`にした（ブロック39種類、区画5×5、プレイヤーの位置と向きの直し。`2026-12-01-02`、`2026-12-04-01`）
+4. protocol `24.1.0`（helloの世界定数）を12月19日に最新版として出し、12月26日に仮のLTSを打って、`-lts`の名前をこのLTSへ切り替える。次のLTSは2027年3月で、第1週にrc1を出し、上旬のうちにLTSを打つ。2027年4月から使う人には3月のLTSを勧める（`2026-12-03-03`、`2026-12-03-04`）。サウンドの拡張と、titleとactionbarのAPIは`24.1`の後
+5. .NET箱庭とUnity Webアプリを入門の入口にする。ホームページのはじめる（1）は`scratch-lts`から`dotnet-sb-lts`へつなぎ、`unity-app-lts`で見る（`2026-11-20-03`、名前は`2026-11-28-02`）。Bevy Webアプリは、デビューまで公開VPSへ先に出し続け、デビューのときにUnity Webアプリと仕様を揃える（`2026-12-04-02`）
+6. `lookAt`、空間query、player別previewを含むサウンド以外の新APIは、初回stable後へ送った（`2026-09-30-03`）。
+7. rc1から外部testerが会話履歴なしで開始・更新・復旧・feedbackできる入口を用意し（feedbackはknowledgeのGitHub Issues）、homepage／release情報／技術記事を並走させる。
+8. long-lived credentialの公開gateは閉じたまま、ケータリングで実需要を観察してから再開する。
 
 個別 repo の「次の一手」は保存せず、その repo の NOTES と contract から都度生成します。
 
