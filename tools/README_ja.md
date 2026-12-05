@@ -94,7 +94,7 @@ script 名と test 名は `2026-07-23-05` で固めた生成経路の参照を�
 python3 tools/build-notebooklm-bundle.py
 
 # 小さいスコープを一時出力へ生成
-python3 tools/build-notebooklm-bundle.py 00-hub 10-protocol --out /tmp/notebooklm-check
+python3 tools/build-notebooklm-bundle.py 00-hub 10-protocol --out .scratch/notebooklm-check
 
 # tag / commitを投影元として固定
 python3 tools/build-notebooklm-bundle.py --source-ref notebooklm/2026-07-23
@@ -112,10 +112,43 @@ python3 -m unittest tools/test_build_notebooklm_bundle.py
 指定見出しの欠落・重複・空、存在しないsource ref、未知のMarkdownが出力先に
 残る場合は生成を停止します。同じcommitと引数からは同じbytesを生成します。
 
-Notebookへアップロードするときは、cleanなsource commitから一時生成して検証し、
-そのcommitへannotated tag `notebooklm/YYYY-MM-DD[-NN]` を作成します。tagから本生成し、
-事前生成と同一であることを確認してからtagをpushします。通常の文書更新では
-ソースバンドルを生成・追跡しません。
+通常の文書更新では、ソースバンドルを生成・追跡しません。`dist/` は使い捨て生成物でありGit管理しません。
+根拠は`2026-07-01-07`、現在のpublic投影経路は`2026-07-23-05`、Notebookへ入れる手順は`2026-12-05-02`です。
 
-`dist/` は使い捨て生成物でありGit管理しません。根拠は
-`2026-07-01-07`、現在のpublic投影経路は`2026-07-23-05`です。
+### Gemini Notebookへ入れる
+
+Gemini Notebookのソースは、Googleドライブのフォルダーの中のGoogleドキュメントです。更新では、同じfileIdのまま
+上書きするので、Notebookのソースも、Notebookの答えの中のソースへのリンクも切れません（`2026-12-05-02`）。
+`sync-notebooklm-gdrive.py`が、生成からGoogleドキュメントへの流し込みまでを1回で行います。
+
+```bash
+# HEADから生成して流し込む（--source-refでcommitやtagを指定できる）
+uv run tools/sync-notebooklm-gdrive.py
+
+# 生成済みのdist/notebooklm/を流し込むだけ
+uv run tools/sync-notebooklm-gdrive.py --no-build
+
+# フォルダーの中を見るだけ
+uv run tools/sync-notebooklm-gdrive.py --list
+```
+
+1. 生成は、`build-notebooklm-bundle.py --max-bytes 900000`で分けて行います。Googleドキュメント1つの上限
+   （約102万文字）に収めるためです。
+2. 流し込みは、フォルダーの中の同じ名前のGoogleドキュメントを上書きし、無ければ作ります。Googleドキュメント
+   以外のfileには触れません。同じ名前のGoogleドキュメントが2つあると止まります。
+3. Gemini Notebookのソースの見出しの下に「クリックして Google ドライブと同期」が出たら、押します。
+   分ける数が増えて新しく作ったGoogleドキュメントは、scriptが名前を出すので、Notebookのソースに足します。
+   生成に無くなったGoogleドキュメントは、scriptが名前を出して触れずに残すので、手で外します。
+4. tagは任意です。作り直すことがあるので、毎回は打ちません。打つときは、Notebookで中身を確かめた後に、
+   scriptが最後に出すcommitへannotated tag `notebooklm/YYYY-MM-DD[-NN]`を打ち、tagをpushします。
+   生成物にはtagの名前が入らず、同じcommitからは同じbytesができるので、後からtagを打っても中身は変わりません。
+   tagが無いときは、カプセルの頭に出るcommitで、どのcommitから作ったかが分かります。
+
+最初の準備（human ownerの手元）：認証のfileとフォルダーのIDは、Gitの外の`~/.config/mc-remote-notebooklm/`
+（directoryは`0700`、fileは`0600`）に置き、このrepoには書きません。
+
+- `client_secret.json`：Google CloudのOAuthクライアント（デスクトップアプリ）の秘密
+- `config.json`：`{"folder_id": "<FOLDER_ID>"}`。フォルダーのIDは、`--folder-id`、環境変数
+  `NOTEBOOKLM_GDRIVE_FOLDER_ID`、`config.json`の順に探します
+- `token.json`：最初の実行で、ブラウザで認可すると作られます
+- `manifest.json`：流し込んだGoogleドキュメントの控えです。scriptが書きます
