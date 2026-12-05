@@ -148,6 +148,10 @@
   vertical-align: top;
 }
 
+.lan-table .lan-nowrap {
+  white-space: nowrap;
+}
+
 .lan-table th {
   background: #f1f5f9;
   white-space: nowrap;
