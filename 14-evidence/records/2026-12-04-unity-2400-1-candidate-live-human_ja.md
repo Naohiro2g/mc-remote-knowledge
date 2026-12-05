@@ -41,10 +41,21 @@ human ownerのゴー：2026-12-05「１２時でゴー」。
 
 Bevy Webアプリでの同じ候補の確かめは、Bevyの返却（`00-hub/unity-2400-1-release-instructions_ja.md`の「Bevyの返却と照合（2026-12-05）」）。
 
+## 公開の後（2026-12-05）
+
+Stackが11:54に公開VPSの最新版を候補へ替えた後（`00-hub/unity-2400-1-release-instructions_ja.md`の「12月5日の公開（2026-12-05）」）、
+human ownerが`unity-app.mc-remote.com`と`bevy-app.mc-remote.com`を開き、Scratchから最新版の.NET箱庭へつないだ。
+
+| 段 | 時刻（JST） | 見えたこと |
+| --- | --- | --- |
+| 1. `unity-app`を開く | 12:06より前 | chatの最初の文は「ようこそ、.NET箱庭へ！ (v2400.1.0)」。区画0〜24の25個のボタン |
+| 2. Scratchをつなぐ | 12:06〜12:07 | 最初のhelloは`token_not_found`（applyで箱庭が起動し直し、前のtokenが無くなった）、次は`auth_required`。ペアリングの後のhelloは`origin` `[200, 0, 200]`、`server` `mc-remote-unity-sandbox` `2400.1.0`、`catalog_hash` `f5d3af41…ebac`、`build_range` 1000。WireScopeの「初期原点」も`200, 0, 200`。その後、作品のブロックで原点を`(100, 0, 100)`に替えた |
+| 3. ブロック | 12:07の後 | 原点からの`(2, 63, 0)`に置いた`bricks`は、`unity-app`ではレンガの模様、`bevy-app`（`preview-20261203`）では薄紫の格子。どちらのHUDも2個 |
+
 ## 確かめていないこと
 
 - GPUのある機械での5×5の重さ（FPSとメモリ）
 - 英語の表示（`EN`）
 - `glass`、`ice`、`tinted_glass`などの透け方（遠目に見ただけ）
 - 歩く人が外周で止まること、下へ落ちたときに初期位置へ戻ること（Unityの返却だけ）
-- 公開VPSでの動き（12月5日12時のapplyの後に見る）
+- 公開での`player.getPos`と`getDirection`（手元の候補で見た。公開は同じdigest）

@@ -164,5 +164,30 @@ human ownerがStackへ渡した。上の「Stack」の節の外からの確か�
 しか返さず`origin`が出ない（human ownerの確認の2）。Stackはhelloが`auth_required`を返すところまでを見て、`origin`の
 `[200, 0, 200]`は、applyの後にhuman ownerがペアリングして見る。
 
-残り：Stackが検証機で通し、12月5日12時に最新版の.NET箱庭だけを替える。PR #6のmerge（human owner）。Unityがtag、Release、GHCRの
-tagを出す。coordinatorが外から照合し、human ownerが公開の`origin`を見る。台帳、ホームページ、evidenceを直す。
+### 12月5日の公開（2026-12-05）
+
+- applyの前（coordinator、外から、11:10）：`unity-app`と`bevy-app`は`2400.0.0`、`seq` 2910。LTSの組は`2321.2.0`、`seq` 2
+- PR #6のmerge（human owner、10:58）：merge commit `44a074ed1e75600b360dd771639cfd8bd003247b`（親は`8464a1a`と`91a9f8a`）
+- Stack（knowledge `3f0a38e`を読んだ）：presetとPRの変更は無く、最新版の.NET箱庭のimageだけを候補のdigestへ替えた
+  - 検証機：Caddyfileの差分は0行、composeの差分はimageとlockのlabelだけ。最新版とLTSの`/healthz`、`/ws/sync`、TCPのhelloを
+    確かめてから片付けた
+  - 公開VPS：lockは`sha256:6f671f2b3f9230cff757e33f2372a922a7e45db5a4db6bbd5cd10b08e6c7b432`から
+    `sha256:4c6470e48b55ab2fc3e13dc9a74c6150693eab4a5e7623b245979717acf44c22`へ。applyは11:53:50〜11:54:46（JST）で、止まったのは
+    42.670秒（起動し直しの完了まで49.551秒）。全部のcontainerが起動し直したので、LTSの.NET箱庭の世界も空に戻った
+  - doctorは11行ともOK。運用の記録はbackstage
+- coordinatorが外から（12:00）：
+  - `unity-app`と`bevy-app`：`/healthz`は`2400.1.0`、`24.0.0`、`seq` 0。`/ws/sync`は101。`/`は200で、`unity-app`は6,895 bytes
+    （`e678263c…`）、`bevy-app`は21,017 bytes（`8ad2c0de…`）。どちらもStackの返却と同じ
+  - `dotnet-sb`：`/`は`unity-app`への302。TCPの`25586`で、`build`を省いたhelloに`auth_required`
+  - LTSの組：`unity-app-lts`と`bevy-app-lts`の`/healthz`は`2321.2.0`、`23.3.0`。`/ws/sync`は101。`dotnet-sb-lts`は302で、TCPの
+    `25585`のhelloに`auth_required`
+- human ownerが公開で（12:06〜）：ペアリングの後のhelloの`origin`は`[200, 0, 200]`。ブロックは、Unity Webアプリと`bevy-app`の
+  両方に現れた（`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`の「公開の後」）
+- Unity：annotated tag `v2400.1.0`（tag object `1e35c8cc1de97b3f4352fd7a0b280b0744262dbe`）は`91a9f8a`を指す。Release
+  「mc-remote-unity-sandbox 2400.1.0」は12:29に出た（Latest、assetは無い）。GHCRの`v2400.1.0`は、作り直さずに
+  `sha256:6d7b501fc023f497f50c97b1ecb2928f45e332455fd21012c44f9e41783d0dd4`
+- coordinatorが照合（12:30ごろ）：GitHubのAPIで、tagのobjectとcommit、Release（Latest、draftとprereleaseではない、assetは0）を
+  見た。GHCRで、`v2400.1.0`と`candidate-91a9f8a`が同じdigestで、ほかのtag（`v2400.0.0`、`candidate-b28bb5a`、`v2321.2.0`、
+  `candidate-1594805-2`、`v2400.0.0rc1`）は変わっていない
+
+台帳（`00-hub/release-train-notes_ja.md`の`2400.1`）とホームページ（トップ、リリース、ロードマップ）を直した。この依頼の残りは無い。

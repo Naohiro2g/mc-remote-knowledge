@@ -46,7 +46,8 @@
 - 2026-12-01：12月5日12時に、最新版だけ`2400.1.0`を出す（アップグレードの第1弾、`2026-12-01-02`）。範囲は、`playerPose`の直し、
   ブロックを39種類に（`2026-12-04-01`）、区画を5×5に（外周は800）、target HUD、buildを省いたときの原点を`(200, 0, 200)`に（`2026-12-01-03`）。依頼は`00-hub/unity-2400-1-release-instructions_ja.md`。`/ws/sync`のOriginは、
   .NET箱庭ではなくCaddyで絞る（`2026-12-01-01`⑤）。候補は`91a9f8a`（`sha256:6d7b501f…0dd4`）。human ownerが手元で確かめ
-  （`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`）、2026-12-05にゴーを出した
+  （`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`）、2026-12-05にゴーを出した。2026-12-05の11:54に公開VPSの
+  最新版へ入れ、12:29に`v2400.1.0`のtagとReleaseを出した（依頼の「12月5日の公開（2026-12-05）」）
 
 ## 公開Unity箱庭
 
