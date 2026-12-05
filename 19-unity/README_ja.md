@@ -48,6 +48,9 @@
   .NET箱庭ではなくCaddyで絞る（`2026-12-01-01`⑤）。候補は`91a9f8a`（`sha256:6d7b501f…0dd4`）。human ownerが手元で確かめ
   （`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`）、2026-12-05にゴーを出した。2026-12-05の11:54に公開VPSの
   最新版へ入れ、12:29に`v2400.1.0`のtagとReleaseを出した（依頼の「12月5日の公開（2026-12-05）」）
+- 2026-12-05：2つの参加アプリは、どちらが先に作ってもよく、もう一方が後から合わせる（`2026-12-05-01`）。マイクラ箱庭と.NET箱庭の
+  違い（軸A）は、このrepoの中の文書に置く（hub NOTESの「軸Aの文書」の行）。Unity WebアプリとBevy Webアプリの違い（軸B）は、
+  `00-hub/participant-apps-alignment-notes_ja.md`の表。L10Nは、Bevy Webアプリが先に作り、Unity Webアプリが後から合わせる
 
 ## 公開Unity箱庭
 

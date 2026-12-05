@@ -78,7 +78,9 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   （2026-12-03）」）。2026-12-04に、human ownerがブラウザで4つのhostを並べて確かめた
   （`14-evidence/records/2026-12-04-bevy-advance-deploy-live-human_ja.md`）
 - 出し方（2026-12-04）：デビューまで、用意ができ次第、公開のreleaseとぶつからない時（金曜と土曜を避ける）に出し続ける。
-  デビューのときに、Unity Webアプリと仕様を揃え、その後は.NET箱庭が変わるときに同じ週のreleaseで合わせる（`2026-12-04-02`）
+  デビューのときに、Unity Webアプリとの違いを揃え、その後は.NET箱庭が変わるときに同じ週のreleaseで合わせる（`2026-12-04-02`）。
+  2つのアプリは、どちらが先に作ってもよく、もう一方が後から合わせる。違いは`00-hub/participant-apps-alignment-notes_ja.md`の表に
+  置く（`2026-12-05-01`）
 - .NET箱庭`2400.1.0`の候補での確かめ（2026-12-05）：`preview-20261203`のまま、落ちずに43個を描いた。新しい29種類のブロックは
   薄紫の格子で描く。地面は`-200〜199`の内側だけ、区画のボタンは9個のまま。照合は`00-hub/unity-2400-1-release-instructions_ja.md`の
   「Bevyの返却と照合（2026-12-05）」
@@ -92,12 +94,14 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 - `mc-remote-unity-sandbox`は、世界のモデル（UnityEngineに依存しないC#）、server（.NET）、Unity Webアプリの3つに分かれていて、
   Unityなのは表示だけ（`d3539c3`の`docs/unity-sandbox-display-sync_ja.md` §1）。server、世界のモデル、守りの部分（pairing、token、
   上限`2026-11-24-01`）、配る仕組みは、.NET箱庭のものを使う
-- Bevy WebアプリはUnity Webアプリを追いかける。.NET箱庭とUnity Webアプリの作業と公開を止めず、新しい義務を足さない
+- Bevy Webアプリは、.NET箱庭とUnity Webアプリの作業と公開を止めない。2つのアプリは、どちらが先に作ってもよく、もう一方が
+  後から合わせる（`2026-12-05-01`）
 - 最初は公開せず、手元で実験する。12月末のトライアル公開の形は、最初のsliceを見て決める。Slice 0〜5が通り、12月5日に先行デプロイをする（「現在地」）
 - .NET箱庭とUnity Webアプリは、12月から1月にかけて、blockの種類、太陽と月の運行、世界の拡張、世界の保存を順に出す（human owner
   2026-11-27、hub NOTESの「お楽しみ要素を計画して出す」）。Bevy Webアプリは、その間に変わる`/ws/sync`とUnity Webアプリを追う
 - Unity Webアプリとの関係：外から見える体験は揃え、中の作りは、寄せるか分けるかを協議する（human owner 2026-11-28「これは
   私が言ったことだが、Unityとの関係性の一般論だね。ルールにしなくてオッケー。」）。分けたところは、理由を記録する
+  （`00-hub/participant-apps-alignment-notes_ja.md`の意図的差分）
 - Bevy Webアプリは、`/ws/sync`でserverにつなぎ、JSON-RPCのclientではない。Bevyで作ったゲームからblockを送る使い方
   （`21-rust-client/`の「位置づけ」）はクライアントの側で、Rustのclient libraryを使う
 
