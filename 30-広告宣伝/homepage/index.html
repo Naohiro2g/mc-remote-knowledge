@@ -65,23 +65,29 @@
 				<p class="news-status"><span>●</span> 現在地：<strong>最新版 <code>2400.1</code> 公開中</strong>　／　<strong>LTS <code>2321</code></strong></p>
 				<ul class="news-list">
 					<li><span class="news-date">2026年12月5日</span>最新版の.NET箱庭とUnity Webアプリを <code>2400.1.0</code> にしました。置けるブロックが10種類から39種類になりました（羊毛16色、レンガ7種類、氷など）。区画を3×3から5×5に広げ、世界の外周を800にしました。Unity Webアプリで歩いたり区画へ飛んだりすると、Scratchのレポーターブロックで調べた時のプレイヤーの位置と向きも変わるように直しました。Qを2回押すと、ねらったブロックの座標がHUDに出ます。Scratchから新しくつないだときの原点は、(200, 0, 200) になりました。LTSの.NET箱庭は <code>2321.2.0</code> のままです。</li>
-					<li><span class="news-date">2026年12月1日</span><code>2400.0.0</code> を <strong>最新版</strong> として公開しました。プロトコルが <code>24.0.0</code> に変わりました。中身は <code>23.3.0</code> と同じですが、<code>2321</code> の版のScratchやPythonとはつながりません。<br />
-						あわせて、2つ目の箱庭の <strong>.NET箱庭</strong> と、ブラウザでそこへ入る <strong>Unity Webアプリ</strong> を公開しました。マイクラのアカウントがなくても、ブラウザだけで、Scratchから3Dの世界にブロックを置けます（下の「<a href="#quickstart">はじめる（1）</a>」）。「箱庭」ということばの意味も広がりました（<a href="sandbox/">箱庭とは</a>）。<br />
-						今日から、マイクラ箱庭、.NET箱庭、Scratch、WireScopeは、「最新版」と「LTS」の2つの組になります（<a href="lts/">最新版とLTS</a>）。<strong><code>sb.mc-remote.com</code> は、今日から最新版を指します。</strong>11月までの <code>sb</code> のワールドは、<code>sb-lts.mc-remote.com</code> にあります。<br />
-						旧プロトコルのマイクラ箱庭サーバー <code>sb-retro.mc-remote.com</code> は、11月末で引退しました。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
-					<li><span class="news-date">2026年11月26日</span>McRemote <code>2321.2.0</code> を公開しました。マイクラリモコンで最初の <strong>LTS</strong>（長く使う版）です。ゲームの中の文が、プレイヤーのマイクラの言語（日本語か英語）で出るようになりました。世界の外や建築範囲の外へ置こうとして断られたときに、理由と範囲が分かるようになりました。プロトコルは <code>23.3.0</code> で、今のScratchとPython（<code>2321.1.0</code>）のままつながります。</li>
 				</ul>
-				<details class="news-more">
-					<summary>続きを見る</summary>
-					<ul class="news-list">
-						<li><span class="news-date">2026年11月25日</span>マイクラ箱庭サーバー <code>sb.mc-remote.com</code> は、ワールドごと新しいサーバーへ移りました。<code>sb-lts.mc-remote.com</code> の名前でも、同じサーバーにつながります。12月初旬リリース予定の <code>2400.0.0</code> の最新版候補（<code>2400.0.0rc1</code>）も公開しました。11月中は <code>sb-beta.mc-remote.com</code>、<code>scratch-beta</code>、<code>wirescope-beta</code> で試せます。プロトコルが <code>24.0.0</code> に変わるので、<code>2321</code> の版のScratchやPythonとはつながりません。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
-						<li><span class="news-date">2026年11月9日</span><code>2321.1.0</code>を公開しました。McRemoteに、座標と時刻を画面の上に出すHUDが入りました。Scratchは、パレットの頭出しとブロック選びの検索を直し、本家の更新も取り込みました。Pythonの手引きのテンプレートの接続先は<code>sb.mc-remote.com</code>になりました。APIと通信は<code>2321.0.0</code>と同じです。</li>
-						<li><span class="news-date">2026年11月1日</span>初回Stable（<code>2321.0.0</code>）を公開しました。箱庭サーバー<code>sb.mc-remote.com</code>は新しいプロトコルの安定版になり、マイクラ26.3で動いています。旧プロトコルのサーバーは<code>sb-retro.mc-remote.com</code>として11月末まで動かします。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
-						<li><span class="news-date">2026年10月22日</span><a href="migration/">移行</a>のページを公開しました。</li>
-						<li><span class="news-date">2026年10月19日</span>リリース候補版（rc1）を公開しました。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
-					</ul>
-				</details>
-				<p class="news-links"><a href="releases/">リリースノートと互換性</a>　／　<a href="roadmap/">ロードマップ</a>　／　<a href="migration/">移行</a></p>
+				<ul class="news-digest">
+					<li>12月1日：<code>2400.0.0</code> を最新版として公開。.NET箱庭とUnity Webアプリが加わり、最新版とLTSの2つの組になりました。</li>
+					<li>11月26日：最初のLTS、McRemote <code>2321.2.0</code> を公開しました。</li>
+				</ul>
+				<div class="news-foot">
+					<details class="news-more">
+						<summary>続きを見る</summary>
+						<ul class="news-list">
+							<li><span class="news-date">2026年12月1日</span><code>2400.0.0</code> を <strong>最新版</strong> として公開しました。プロトコルが <code>24.0.0</code> に変わりました。中身は <code>23.3.0</code> と同じですが、<code>2321</code> の版のScratchやPythonとはつながりません。<br />
+								あわせて、2つ目の箱庭の <strong>.NET箱庭</strong> と、ブラウザでそこへ入る <strong>Unity Webアプリ</strong> を公開しました。マイクラのアカウントがなくても、ブラウザだけで、Scratchから3Dの世界にブロックを置けます（下の「<a href="#quickstart">はじめる（1）</a>」）。「箱庭」ということばの意味も広がりました（<a href="sandbox/">箱庭とは</a>）。<br />
+								今日から、マイクラ箱庭、.NET箱庭、Scratch、WireScopeは、「最新版」と「LTS」の2つの組になります（<a href="lts/">最新版とLTS</a>）。<strong><code>sb.mc-remote.com</code> は、今日から最新版を指します。</strong>11月までの <code>sb</code> のワールドは、<code>sb-lts.mc-remote.com</code> にあります。<br />
+								旧プロトコルのマイクラ箱庭サーバー <code>sb-retro.mc-remote.com</code> は、11月末で引退しました。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
+							<li><span class="news-date">2026年11月26日</span>McRemote <code>2321.2.0</code> を公開しました。マイクラリモコンで最初の <strong>LTS</strong>（長く使う版）です。ゲームの中の文が、プレイヤーのマイクラの言語（日本語か英語）で出るようになりました。世界の外や建築範囲の外へ置こうとして断られたときに、理由と範囲が分かるようになりました。プロトコルは <code>23.3.0</code> で、今のScratchとPython（<code>2321.1.0</code>）のままつながります。</li>
+							<li><span class="news-date">2026年11月25日</span>マイクラ箱庭サーバー <code>sb.mc-remote.com</code> は、ワールドごと新しいサーバーへ移りました。<code>sb-lts.mc-remote.com</code> の名前でも、同じサーバーにつながります。12月初旬リリース予定の <code>2400.0.0</code> の最新版候補（<code>2400.0.0rc1</code>）も公開しました。11月中は <code>sb-beta.mc-remote.com</code>、<code>scratch-beta</code>、<code>wirescope-beta</code> で試せます。プロトコルが <code>24.0.0</code> に変わるので、<code>2321</code> の版のScratchやPythonとはつながりません。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
+							<li><span class="news-date">2026年11月9日</span><code>2321.1.0</code>を公開しました。McRemoteに、座標と時刻を画面の上に出すHUDが入りました。Scratchは、パレットの頭出しとブロック選びの検索を直し、本家の更新も取り込みました。Pythonの手引きのテンプレートの接続先は<code>sb.mc-remote.com</code>になりました。APIと通信は<code>2321.0.0</code>と同じです。</li>
+							<li><span class="news-date">2026年11月1日</span>初回Stable（<code>2321.0.0</code>）を公開しました。箱庭サーバー<code>sb.mc-remote.com</code>は新しいプロトコルの安定版になり、マイクラ26.3で動いています。旧プロトコルのサーバーは<code>sb-retro.mc-remote.com</code>として11月末まで動かします。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
+							<li><span class="news-date">2026年10月22日</span><a href="migration/">移行</a>のページを公開しました。</li>
+							<li><span class="news-date">2026年10月19日</span>リリース候補版（rc1）を公開しました。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
+						</ul>
+					</details>
+					<p class="news-links"><a href="releases/">リリースノートと互換性</a>　／　<a href="roadmap/">ロードマップ</a>　／　<a href="migration/">移行</a></p>
+				</div>
 			</div>
 
 			<div class="news-panel" id="versions" style="margin-top: 16px;">
@@ -176,9 +182,9 @@
 		</div>
 
 
-		<details class="connect-guide" id="quickstart" style="margin-top: 10px; text-align: left;" open>
+		<details class="connect-guide" id="quickstart" style="margin-top: 10px; text-align: left;">
 			<summary>
-				<h2>🧱 はじめる（1）：ブラウザだけで、ブロックを置いてみよう</h2>
+				<h2>🧱 はじめる（1）：ブラウザだけで、ブロックを置いてみよう（マインクラフトは不要！）</h2>
 			</summary>
 			<div class="connect-guide-body">
 				<div>ブロックを置ける世界（<a href="sandbox/">箱庭</a>）には、2つの種類があります。</div>
@@ -236,66 +242,63 @@
 					⚠️ <strong>統合版利用時の注意</strong>:
 					マインクラフト統合版の公式大型アップデート直後は、接続用プラグインのGeyser/Floodgateの追従待ちのため、数日間接続できなくなる場合があります。
 				</div>
-			</div>
-		</details>
-
-		<div class="action-cards">
-			<!-- Scratch Card -->
-			<div class="card">
-				<div class="card-tag scratch">8歳からのビジュアルコーディング</div>
-				<h2>🎮 Scratchで今すぐ始める</h2>
-				<p>面倒なインストールは一切不要。PC／タブレット／スマホで開いたマイクラと、PC／タブレットのブラウザを使います。ブラウザのScratchで直感的にマイクラの世界を遠隔操作できます。</p>
-				<a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"
-					class="btn btn-scratch">👉 Web版Scratchエディタを開く</a>
-				<p></p>
-				<div class="server-guide-box">
-					<h4>🔑 マイクラサーバーとの接続とペアリング</h4>
-					<p>WireScope miniに表示される
-						ペアリングコマンド <code>/mcremote pair NNN-NNN</code>
-						をゲーム内チャットに貼り付け、Enterを押すと認証が完了。コマンド先頭にスペースがあると無効なので注意。</p>
-					<button class="image-zoom-trigger" type="button" aria-label="Scratchとマイクラの接続画面を拡大"
+			<div class="action-cards">
+				<!-- Scratch Card -->
+				<div class="card">
+					<div class="card-tag scratch">8歳からのビジュアルコーディング</div>
+					<h2>🎮 Scratchで今すぐ始める</h2>
+					<p>面倒なインストールは一切不要。PC／タブレット／スマホで開いたマイクラと、PC／タブレットのブラウザを使います。ブラウザのScratchで直感的にマイクラの世界を遠隔操作できます。</p>
+					<a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"
+						class="btn btn-scratch">👉 Web版Scratchエディタを開く</a>
+					<p></p>
+					<div class="server-guide-box">
+						<h4>🔑 マイクラサーバーとの接続とペアリング</h4>
+						<p>WireScope miniに表示される
+							ペアリングコマンド <code>/mcremote pair NNN-NNN</code>
+							をゲーム内チャットに貼り付け、Enterを押すと認証が完了。コマンド先頭にスペースがあると無効なので注意。</p>
+						<button class="image-zoom-trigger" type="button" aria-label="Scratchとマイクラの接続画面を拡大"
+							aria-haspopup="dialog">
+							<img src="images/scratch-MC-connect.png" alt="Scratchとマイクラの接続画面"
+								class="scratch-connect-image" />
+						</button>
+						<p class="image-zoom-hint">画像をクリックすると拡大します</p>
+					</div>
+					<p>Scratchの接続先のメニューで「.NET箱庭サーバー」を選ぶと、.NET箱庭にもつなげます。.NET箱庭は <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Webアプリ</a>（<code>https://unity-app.mc-remote.com/</code>）で見て、ペアリングのコマンドはUnity Webアプリのチャットに貼ります。</p>
+					<p>マイクラリモコンのブロックの使い方は、<a href="api/scratch/">Scratchブロック一覧</a>で調べられます。</p>
+					<h4>Scratchのはじめの一歩：</h4>
+					<button class="image-zoom-trigger" type="button" aria-label="Scratchのはじめの一歩を拡大"
 						aria-haspopup="dialog">
-						<img src="images/scratch-MC-connect.png" alt="Scratchとマイクラの接続画面"
-							class="scratch-connect-image" />
+						<img src="images/scratch-stack.png" alt="Scratchのはじめの一歩"
+							class="scratch-stack-image" />
 					</button>
 					<p class="image-zoom-hint">画像をクリックすると拡大します</p>
+					<div class="server-guide-box">
+						<h4>📍 建築原点とは？</h4>
+						マイクラリモコン内の座標は、全て建築原点からの相対計算になります。そのため、建築コードを共有したとき、原点さえずらせば、ピラミッドの横に大寺院を共存させられたり、同じワールドにたくさんの参加者が入った場合にも、独立した自由な建築、あるいは同じ領域でのコラボレーションが可能になります。例えば、上の例のように建築原点（200,
+						0, 200）で（5, 67, 5）を指定すると、実際には（205, 67, 205）にブロックが置かれます。
+					</div>
 				</div>
-				<p>Scratchの接続先のメニューで「.NET箱庭サーバー」を選ぶと、.NET箱庭にもつなげます。.NET箱庭は <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Webアプリ</a>（<code>https://unity-app.mc-remote.com/</code>）で見て、ペアリングのコマンドはUnity Webアプリのチャットに貼ります。</p>
-				<p>マイクラリモコンのブロックの使い方は、<a href="api/scratch/">Scratchブロック一覧</a>で調べられます。</p>
-				<h4>Scratchのはじめの一歩：</h4>
-				<button class="image-zoom-trigger" type="button" aria-label="Scratchのはじめの一歩を拡大"
-					aria-haspopup="dialog">
-					<img src="images/scratch-stack.png" alt="Scratchのはじめの一歩"
-						class="scratch-stack-image" />
-				</button>
-				<p class="image-zoom-hint">画像をクリックすると拡大します</p>
-				<div class="server-guide-box">
-					<h4>📍 建築原点とは？</h4>
-					マイクラリモコン内の座標は、全て建築原点からの相対計算になります。そのため、建築コードを共有したとき、原点さえずらせば、ピラミッドの横に大寺院を共存させられたり、同じワールドにたくさんの参加者が入った場合にも、独立した自由な建築、あるいは同じ領域でのコラボレーションが可能になります。例えば、上の例のように建築原点（200,
-					0, 200）で（5, 67, 5）を指定すると、実際には（205, 67, 205）にブロックが置かれます。
-				</div>
-			</div>
 
-			<!-- Python Card -->
-			<div class="card">
-				<div class="card-tag python">オープンソース開発への第一歩</div>
-				<h2>🐍 PythonでのHello, world!</h2>
-				<p>VS Codeなどのエディタでは自動補完でブロックIDなどが入力できる公式Pythonライブラリ。最新マインクラフトの世界へ向けて、自分のアイデアを自由にコード化できます。</p>
-				<p>まずは、ターミナルを使って簡単にPythonモジュールをインストールしてみましょう。</p>
+				<!-- Python Card -->
+				<div class="card">
+					<div class="card-tag python">オープンソース開発への第一歩</div>
+					<h2>🐍 PythonでのHello, world!</h2>
+					<p>VS Codeなどのエディタでは自動補完でブロックIDなどが入力できる公式Pythonライブラリ。最新マインクラフトの世界へ向けて、自分のアイデアを自由にコード化できます。</p>
+					<p>まずは、ターミナルを使って簡単にPythonモジュールをインストールしてみましょう。</p>
 
-				<div style="margin-top: 8px;">
-					<h4>Pythonモジュール（クライアント/API）のインストール：</h4>
-					<p><a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>をインストールしたら、プロジェクトを作ってモジュールを追加します。PyPIから、版を指定せずに追加すると、最新版（<code>2400.0.0</code>）が入ります。LTSのサーバー（<code>sb-lts.mc-remote.com</code>、<code>dotnet-sb-lts.mc-remote.com</code>）につなぐときは、<code>uv add "minecraft-remote-api==2321.1.0"</code> と版を指定します。</p>
-					<pre><code>uv init --python 3.13 mc-hello
+					<div style="margin-top: 8px;">
+						<h4>Pythonモジュール（クライアント/API）のインストール：</h4>
+						<p><a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>をインストールしたら、プロジェクトを作ってモジュールを追加します。PyPIから、版を指定せずに追加すると、最新版（<code>2400.0.0</code>）が入ります。LTSのサーバー（<code>sb-lts.mc-remote.com</code>、<code>dotnet-sb-lts.mc-remote.com</code>）につなぐときは、<code>uv add "minecraft-remote-api==2321.1.0"</code> と版を指定します。</p>
+						<pre><code>uv init --python 3.13 mc-hello
 cd mc-hello
 uv add minecraft-remote-api</code></pre>
-				</div>
-				<p></p>
-				<p>VS CodeのJupyter Notebookで一行ずつ実行するのもオススメ。手順は<a href="https://github.com/Naohiro2g/minecraft-remote-api#jupyter" target="_blank" rel="noopener">minecraft-remote-apiのREADME</a>へ。</p>
+					</div>
+					<p></p>
+					<p>VS CodeのJupyter Notebookで一行ずつ実行するのもオススメ。手順は<a href="https://github.com/Naohiro2g/minecraft-remote-api#jupyter" target="_blank" rel="noopener">minecraft-remote-apiのREADME</a>へ。</p>
 
-				<div style="margin-top: 8px;">
-					<h4>最小コード（<code>hello.py</code>）：</h4>
-					<pre><code>from mc_remote.minecraft import Minecraft
+					<div style="margin-top: 8px;">
+						<h4>最小コード（<code>hello.py</code>）：</h4>
+						<pre><code>from mc_remote.minecraft import Minecraft
 # 公式のマイクラ箱庭サーバー（最新版）に接続
 mc = Minecraft.create(address="sb.mc-remote.com", port=25575)
 
@@ -312,22 +315,24 @@ mc.setDirection(-1, -2, -1)
 # ブロック設置
 # 建築原点からの相対計算で実際は (205, 67, 205) に置かれます。
 mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
-				</div>
+					</div>
 
-				<div class="server-guide-box" style="margin-top: 10px;">
-					<h4>🔑 実行とペアリング</h4>
-					<p>
-						<code>uv run hello.py</code> を実行後、ターミナルに表示される <code>/mcremote pair NNN-NNN</code>
-						をゲーム内チャットに貼り付け、Enterを押すと認証が完了します。認証は2時間有効。
-					</p>
+					<div class="server-guide-box" style="margin-top: 10px;">
+						<h4>🔑 実行とペアリング</h4>
+						<p>
+							<code>uv run hello.py</code> を実行後、ターミナルに表示される <code>/mcremote pair NNN-NNN</code>
+							をゲーム内チャットに貼り付け、Enterを押すと認証が完了します。認証は2時間有効。
+						</p>
+					</div>
+					<p>.NET箱庭につなぐときは、<code>Minecraft.create(address="dotnet-sb.mc-remote.com", port=25586)</code> にします。ペアリングのコマンドは、<a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Webアプリ</a>（<code>https://unity-app.mc-remote.com/</code>）のチャットに貼ります。</p>
 				</div>
-				<p>.NET箱庭につなぐときは、<code>Minecraft.create(address="dotnet-sb.mc-remote.com", port=25586)</code> にします。ペアリングのコマンドは、<a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Webアプリ</a>（<code>https://unity-app.mc-remote.com/</code>）のチャットに貼ります。</p>
 			</div>
-		</div>
+			</div>
+		</details>
 
 		<details class="connect-guide" id="lan" style="margin-top: 16px; text-align: left;">
 			<summary>
-				<h2>🏠 公式の箱庭で試したら、次は、自分の箱庭で使いたい！</h2>
+				<h2>🏠 はじめる（3）：次は、自分の箱庭で試したい！</h2>
 			</summary>
 			<div class="connect-guide-body">
 				<div>
@@ -583,6 +588,14 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 		imageZoomDialog.addEventListener("click", (event) => {
 			if (event.target === imageZoomDialog) imageZoomDialog.close();
 		});
+
+		// 閉じている「はじめる」へリンクで飛んだときは開く
+		const openLinkedDetails = () => {
+			const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (target instanceof HTMLDetailsElement) target.open = true;
+		};
+		window.addEventListener("hashchange", openLinkedDetails);
+		openLinkedDetails();
 	</script>
 
 </body>
