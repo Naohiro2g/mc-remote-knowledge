@@ -132,5 +132,37 @@ Unityが返した（参照したknowledge commitは`a3c20e3`）。human ownerと
     `v2400.0.0rc1`は`e39109f0…`
   - ブロックの一覧のfileは39行で、内訳は返却の内訳と合う
 
-残り：Bevyが同じ候補で確かめる。human ownerが候補を見る。PR #6のmerge（human owner、見た後）。Stackが検証機で通し、12月5日12時に
-最新版の.NET箱庭だけを替える。Unityがtag、Release、GHCRのtagを出す。
+### human ownerの確認（2026-12-04〜05）
+
+human ownerが、候補を手元のDockerで動かし、Unity WebとScratchで確かめた。版、HUDと25の区画、原点、`playerPose`、39種類、外周、
+照準のHUDのすべてで、返却のとおりに見えた（`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`）。
+human owner 2026-12-05「１２時でゴー」。
+
+### Bevyの返却と照合（2026-12-05）
+
+Bevyが返した（参照したknowledge commitは`3f0a38e`。返却はBevyのrepoの
+`handoff-materials/2026-12-05-bevy-2400-1-candidate-verify/materials/return-handoff_ja.md`）。codeは変えていない。
+
+- 使ったもの：上の候補（`sha256:6d7b501f…0dd4`、`linux/amd64`は`sha256:55ab9737…`）と、先行デプロイと同じBevy Webアプリ
+  `preview-20261203`（`674a5003327bbc72aea4ebbfe22a755517db213b`、zip 8,124,853 bytes
+  `c695799f764df09272e702f6058a3305d2f0622ecac09945e2f460b7610429f4`）
+- 自動の確かめ：`/healthz`、`build`を省いたhelloの`origin`と`catalogHash`、`catalog.get`の39種類が、上と同じ。airを除く38種類と、
+  外周の内側の5か所（`(200, 64, 200)`、`(201, 64, 200)`、`(-350, 64, -350)`、`(350, 64, 350)`、`(-399, 64, 399)`）の計43個を置き、
+  `/ws/sync`の`blockDelta`をすべて受け、別につないだ`snapshot`に43個があった
+- human ownerがブラウザで（2026-12-05）：
+  - 落ちなかった。HUDとperfの表示は43個
+  - Bevyが知っている9種類は今までの見た目で、新しい29種類は、すべて薄紫の格子で描かれた
+  - 横に並べたUnity Webでは、29種類がそれぞれの見た目で出た
+- 今の`preview-20261203`のまま新しい箱庭につなぐと：地面は`-200〜199`の内側だけで、歩いて`±205`を越えると初期位置へ戻る。
+  区画のボタンは9個（3×3）のまま。デビューのときにUnity Webアプリへ揃える（`2026-12-04-02`③）
+- 別件：`/ws/sync`の無い静的なserverへつないだとき、Pointer Lockの後にマウスが効かなくなった。Bevyが調べる（今回のreleaseには関わらない）
+- coordinatorが見たこと：返却のfile（12,647 bytes）を読んだ。候補のdigest、Bevyのzipとcommitは、上の値と全桁で一致した
+
+### Stackへの依頼（2026-12-05）
+
+human ownerがStackへ渡した。上の「Stack」の節の外からの確かめのうち、`dotnet-sb`のTCPのhelloは、ペアリングの前は`auth_required`
+しか返さず`origin`が出ない（human ownerの確認の2）。Stackはhelloが`auth_required`を返すところまでを見て、`origin`の
+`[200, 0, 200]`は、applyの後にhuman ownerがペアリングして見る。
+
+残り：Stackが検証機で通し、12月5日12時に最新版の.NET箱庭だけを替える。PR #6のmerge（human owner）。Unityがtag、Release、GHCRの
+tagを出す。coordinatorが外から照合し、human ownerが公開の`origin`を見る。台帳、ホームページ、evidenceを直す。

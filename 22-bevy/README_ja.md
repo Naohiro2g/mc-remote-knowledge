@@ -79,6 +79,9 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
   （`14-evidence/records/2026-12-04-bevy-advance-deploy-live-human_ja.md`）
 - 出し方（2026-12-04）：デビューまで、用意ができ次第、公開のreleaseとぶつからない時（金曜と土曜を避ける）に出し続ける。
   デビューのときに、Unity Webアプリと仕様を揃え、その後は.NET箱庭が変わるときに同じ週のreleaseで合わせる（`2026-12-04-02`）
+- .NET箱庭`2400.1.0`の候補での確かめ（2026-12-05）：`preview-20261203`のまま、落ちずに43個を描いた。新しい29種類のブロックは
+  薄紫の格子で描く。地面は`-200〜199`の内側だけ、区画のボタンは9個のまま。照合は`00-hub/unity-2400-1-release-instructions_ja.md`の
+  「Bevyの返却と照合（2026-12-05）」
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 
