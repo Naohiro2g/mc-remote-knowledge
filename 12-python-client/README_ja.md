@@ -11,3 +11,7 @@
 protocol 22の`block_id`／`state`共通値モデルは
 [ブロック値・状態・多言語投影設計](../10-protocol/block-value-design_ja.md)、Pythonでの利用面は
 [Python client guide](python-client-guide_ja.md)を参照する。
+
+PyPIへの公開は、Trusted PublishingとPEP 740のattestations（`attestations: true`を明記）で行い、`pyproject.toml`の
+`[project.urls]`に`Security`を置く（Python担当の局所決定、2026-12-09、`minecraft-remote-api` PR #19）。手順の正本は、
+Pythonのrepoの`docs/pypi-publication_ja.md`。PyPI.orgでの表示（ProvenanceとSecurity）は、`2400.2.0`を出したときに見る。
