@@ -10,6 +10,8 @@
 > `2026-08-06-04` が PC グローバル cache の root path と優先順を確定した。
 > `2026-08-19-02` はprotocol 22のblock値を`block_id`と`state`へ分離し、projectionを
 > 文字列ref生成器でなくID／state入力支援として位置づけ直した。
+> `2026-12-09-02` は、39種類の共通の基本セットを`mc_remote/`に同梱し、定数のimportを2つの形にし、`.pyi`を使い、
+> 投影先を実行したscriptの隣にした（§2.2、§2.3、§2.7）。
 > 本文は現行設計に更新済み。**旧設計に属する記述は残していない**が、
 > 判断理由は §2 に「なぜ反転したか」として保存する。
 > 公開利用面は`python-client-guide_ja.md`、block値の共通形は
@@ -21,14 +23,16 @@
 
 定数は**稼働中サーバーの registry から取得して生成する**（projection）。
 `param_mc_remote.py` は「設定専用」に純化し、機能（定数）は
-接続後に生成される `mc_constants.py` に分離する。ライブラリは projection を同梱しない。
+接続後に生成される `mc_constants.py` に分離する。ライブラリは projection を同梱せず、
+39種類の共通の基本セットだけを `mc_remote/mc_constants.py` と `.pyi` に同梱する（`2026-12-09-02`）。
 
 ```text
-(ユーザーの作業ディレクトリ = projection の生成先 = CWD)
+(実行したscriptのディレクトリ = projection の生成先。Jupyter・REPL等では CWD)
 ├── param_mc_remote.py             # 生徒が設定（Git管理外）
 ├── param_mc_remote.template.py    # テンプレート（Git管理）
 ├── hello.py                       # 初回はここだけで成立する（mc_constants を import しない）
 ├── mc_constants.py                # projection（Git管理しない・接続後に生成）
+├── mc_constants.pyi               # projection の stub（同上）
 └── mc_constants.manifest.json     # projection manifest（Git管理しない）
 
 (PC グローバルキャッシュ)
@@ -38,6 +42,8 @@
 └── mc_remote/
     ├── __init__.py
     ├── catalog.py                 # catalog.get・検証・BlockSpec入力支援
+    ├── mc_constants.py / .pyi     # 39種類の共通の基本セット（同梱、2026-12-09-02）
+    ├── projection.py              # 投影先の解決・manifest照合・atomic公開
     ├── _constants_codegen.py      # projection generator
     └── minecraft.py / vec3.py
 ```
@@ -51,9 +57,10 @@ PC グローバル cache の root は `2026-08-06-04` により、次の優先�
 旧 `~/.cache/mc-remote` を読書きする互換分岐や自動移行は設けない。catalog cache は公開 game／mod data であり、
 credential store（`~/.config/mcremote`）とは directory と削除境界を分ける。
 
-**同梱物は無い**（`2026-08-02-05`）。clone 直後は補完が効かず、
-初回の認証済み hello を通してその環境がサーバーから補完能力を獲得する。
-`.pyi` は b3 の生成物に含めない（「不要」ではなく Pylance 実測前のため未採用）。
+**同梱するのは39種類の共通の基本セットだけ**（`2026-12-09-02`）。`from mc_remote.mc_constants import block, world_info` は、
+clone 直後から補完が効き、どの箱庭でも同じコードが動く。`MC_VERSION` と `CATALOG_HASH` は `None`。
+接続先サーバーの全部のブロックの補完は、初回の認証済み hello の後に投影される `from mc_constants import ...` で得る。
+つないで補完を獲得する体験は、この形と starter に残る。投影は `mc_constants.py`、`mc_constants.pyi`、manifest を作る。
 
 ---
 
@@ -100,18 +107,19 @@ token の保存先は credential policy の一部であり、constants artifact 
 | # | 項目 | 決定 | 理由 |
 | --- | --- | --- | --- |
 | 1 | 定数の渡し方 | **値を直接埋めた自己完結形**（`2026-08-02-05`。旧「re-export 方式」は前提消滅） | データが wire から来るため re-export する元ファイルが存在しない。平坦なモジュールレベル代入なら補完は効く（§2.1） |
-| 2 | 生成先パス | **CWD 一本化** + `sys.path.insert(0, target_dir)`。project 探索規則は新設しない | 全実行形態で「いま居る場所」に生成し、読み込みも保証（§2.2 は現行のまま有効） |
-| 3 | VS Code 再生ボタン | `.vscode/settings.json` に `executeInFileDir: true` | CWDをファイル位置に固定。階層が深いと実行できない既存問題も解消 |
-| 4 | VS Code デバッガ | `.vscode/launch.json` に `cwd: ${fileDirname}` | 再生ボタンとデバッガで生成先を一致させる |
-| 5 | デフォルト版 | **持たない**（`2026-08-02-05`。旧「1.21.11 を既定として同梱」を廃止） | catalog が稼働中サーバー由来になり、同梱版は実サーバーを代表しない |
-| 6 | `mc_constants.py` のGit | **`.gitignore` する**。同梱もしない（`2026-08-02-05` で旧決定を反転） | 補完が効かない状態そのものを接続への入口にする教材設計。失っているのではなく得ている（§2.3） |
+| 2 | 生成先パス | **実行したscriptのディレクトリ**（仮想環境、Pythonの導入先、`mc_remote` のどれの中にも無いときだけ）。ほかは CWD。明示の `target_dir` が最優先。`mc_remote` の中へは書かない。+ `sys.path.insert(0, target_dir)`（`2026-12-09-02`） | Python 実行時の `sys.path[0]` と同じ場所になり、subfolderごとの投影が上書きされない（§2.2） |
+| 3 | VS Code 再生ボタン | `.vscode/settings.json` に `executeInFileDir: true` | CWDをファイル位置に固定。階層が深いと実行できない既存問題も解消。`2400.2.0` からは、無くても投影先はscriptの隣になる |
+| 4 | VS Code デバッガ | `.vscode/launch.json` に `cwd: ${fileDirname}` | 再生ボタンとデバッガで生成先を一致させる。`2400.2.0` からは、無くても投影先はscriptの隣になる |
+| 5 | デフォルト版 | **39種類の共通の基本セットだけを同梱する**（`2026-12-09-02`。`2026-08-02-05` の「持たない」を改めた）。サーバー全体の既定の版は持たない | 39種類は .NET箱庭、ミニ箱庭、Minecraft に共通の語彙。サーバー全体の同梱版は実サーバーを代表しない（§2.3） |
+| 6 | 投影の `mc_constants.*` のGit | **`.gitignore` する**（`2026-08-02-05`） | 接続先ごとに変わる生成物。つないで補完を獲得する体験は、投影の `from mc_constants` の形に残る（§2.3） |
 | 7 | フォールバック | **持たない**（旧「カテゴリ別に要求以下で最新」は前提消滅） | catalog は `catalog.get` が block / entity / particle を一括で返す。版を跨いで探す対象が無い（§2.4） |
 | 8 | 生成物の素性 | **projection manifest** に記録（`catalogHash` / projection key / generator version / projection schema version / `artifacts` の `sha256`） | 旧「ヘッダーに fallback 内訳を明記」の後継。再生成判定と改竄・欠損検出を兼ねる |
-| 9 | 生成物が無い場合 | **生成しない**。代替版へフォールバックしない | 接続前に補完が無いことは正常な状態。偽の定数を置くと誤情報になる |
+| 9 | 生成物が無い場合 | **生成しない**。代替版へフォールバックしない | 接続前の補完は `mc_remote.mc_constants` の39種類が担う。投影の代わりに別の版を置くと誤情報になる |
 | 10 | Jupyter キャッシュ | **カーネル再起動**をガイド（コード側は reload で緩和） | キャッシュクリアより簡単・確実 |
 | 11 | mcpi / 1.13未満 | **先送り**。コアは共通化、拡張手順を文書化 | 数値ID・座標系・APIが相当異なる。枠だけ残さない |
-| 12 | `.pyi` | **b3 では生成しない**（`2026-08-02-05`） | 「不要」ではなく「実現可能だが Pylance 実測前なので未採用」。state 補完 prototype として後続スライス |
+| 12 | `.pyi` | **使う**。同梱の基本セットと投影の両方（`2026-12-09-02`。`2026-08-02-05` の「未採用」を改めた） | 同じフォルダでは `.pyi` が `.py` より優先されるので、`.py` と同じ generation で作り manifest で照合する（§2.1、§3） |
 | 13 | ignore の供給 | starter template または明示的な project init が設置する。generator は `.gitignore` を暗黙編集しない | 非同梱は ignore が実際に効いて初めて成立する（§2.5） |
+| 14 | importの形 | 最初は `from mc_remote.mc_constants import block, world_info`。サーバーにだけあるブロックと、つなぐ前と後の観察は `from mc_constants import block, block_state, world_info`（`2026-12-09-02`） | つなぐ前から補完が効き、どの箱庭でも動く。獲得の体験は2つ目の形に残る（§2.3、§2.7） |
 
 ---
 
@@ -123,22 +131,26 @@ token の保存先は credential policy の一部であり、constants artifact 
   **モジュールレベルのベタ書き代入なら Pylance が `block.GOLD_BLOCK` を補完できる**という実績により撤回。
 - **この実測結果は現行設計でも生きている**。projection が平坦な代入である限り、
   **ブロック名の補完は `.py` 単独で効く**。
-- したがって `.pyi` が買うのは **state 補完だけ**（どの property を持つか・どんな値を取るか）で、
-  ブロック名補完には寄与しない。b3 で `.pyi` を出さない判断（決定 #12）はここに立脚する。
-  加えて **stale な `.pyi` は静的解析で `.py` より優先される**ため、
-  残存すると実行時 API と静的表示が黙って食い違う。
+- `.pyi` が足すのは state 補完と型で、ブロック名補完には寄与しない。`.pyi` は `2026-12-09-02` で使うことにした（決定 #12）。
+  **stale な `.pyi` は静的解析で `.py` より優先される**ため、残存すると実行時 API と静的表示が黙って食い違う。
+  `.py` と `.pyi` は同じ generation で作り、manifest で照合する（§3 の stale shadow）。
 - re-export（`import vX_Y_Z as block`）そのものは前提が消えた。
   catalog が wire から来る以上、re-export する元のバージョン別ファイルが存在しない。
 
-### 2.2 生成先パス ― 「正解の1パス」を当てにいかない
+### 2.2 生成先パス ― 実行したscriptの隣、ほかは CWD
 
 - `sys.path[0]` / `sys.argv[0]` / `os.getcwd()` はいずれも
   REPL・Jupyter・pytest・デバッガのどこかで期待とズレる。
-- 「賢く当てる」方向は例外が増え続けるため放棄。
-- 方針: **生成先は CWD に固定**し、「生成した場所が読めること」を
-  `sys.path.insert(0, cwd)` で**能動的に保証**する。(A)書き出し先と(B)読み込み解決を分離。
-- 各環境での CWD は `.vscode` 設定（再生ボタン/デバッガ）で固定し、
-  Jupyter はノートブック位置=CWD（通常）+ reload/再起動ガイドで吸収。
+- 以前は「賢く当てる」方向を、例外が増え続けるとして放棄し、生成先を CWD に固定した。
+  CWD だけだと、repo のトップから `uv run python sub/app.py` を実行したとき、投影がトップに出て、
+  配下の全フォルダの Pylance の補完を横取りした（§2.7）。
+- 方針（`2026-12-09-02`）: 明示の `target_dir` が最優先。無ければ、`__main__.__file__` が実在する `.py` で、
+  仮想環境と Python の導入先（`sys.prefix`、`sys.base_prefix`、`sys.exec_prefix`、`site-packages`、`dist-packages`）と
+  `mc_remote` のどれの中にも無いときだけ、その親ディレクトリを使う。それ以外（Jupyter、REPL、`-c`、test の道具）は CWD。
+  これは project の探索ではなく、Python が実行時に見る `sys.path[0]` と同じ場所に合わせるもの。
+- `mc_remote` の中へは書かない（editable install で開発中に、同梱の基本セットを上書きしないため）。
+- 「生成した場所が読めること」は `sys.path.insert(0, target_dir)` で**能動的に保証**する。(A)書き出し先と(B)読み込み解決を分離。
+- Jupyter はノートブック位置=CWD（VS Code Jupyter の既定は `${fileDirname}`）+ reload/再起動ガイドで吸収。
 
 ### 2.3 同梱の反転 ― 失っているのではなく得ている
 
@@ -158,6 +170,13 @@ token の保存先は credential policy の一部であり、constants artifact 
 
 代償として、初回の教材導線は補完なしで書けなければならない。
 **初回 Hello World は `mc_constants` を import せずに成立する**構成にする（決定 #6・`2026-08-02-05` ⑤）。
+
+**2026-12-09 の再改訂**：39種類の共通の基本セットだけを同梱した（`2026-12-09-02`）。`2026-08-02-05` が見直しの条件に書いた
+「catalog を静的配布できるようになる」に当たる。39種類は .NET箱庭 `2400.1.0`（`2026-12-04-01`）、ミニ箱庭、Minecraft に共通の語彙で、
+「どこかのサーバーの過去の姿」ではない。サーバー全体の同梱版を持たない理由（上）は変わらない。
+つないで補完を獲得する体験は、starter と、投影の `from mc_constants import ...` の形に残る。
+基本セットを `site-packages/` の直下ではなく `mc_remote/` の中に置くのは、Pylance が `site-packages/` の直下を、
+作業フォルダの投影より先に読むため（§2.7）。
 
 ### 2.4 版跨ぎフォールバックの消滅
 
@@ -197,9 +216,15 @@ token の保存先は credential policy の一部であり、constants artifact 
   `mcremote init` は commit `99adef5d` 時点で実在し、ignore 規則の冪等追加を行う。
   **`init` が template まで生成するかは任意の拡張**で、b3 の条件ではない（`2026-08-03-01` ⑤）。
 
+`mcremote init` の規則は先頭に `/` を付けず、subfolder の投影にも効かせる：`param_mc_remote.py`、`mc_constants.py`、
+`mc_constants.pyi`、`mc_constants.manifest.json`、`.mc_constants.*`。ライブラリの repo（`minecraft-remote-api`）の `.gitignore` には、
+同梱の基本セットが外れないよう `!mc_remote/mc_constants.py` と `!mc_remote/mc_constants.pyi` を置く（PR #20）。
+
 **generator が実行時に `.gitignore` を無断編集してはならない。**
 Git 管理下なのに ignore 設定が無い場合は、接続自体は成功させたうえで
 projection を作らず、init を促す actionable warning を出す。
+warning の文は `Catalog (mc_constants) update skipped: Run \`uv run mcremote init\` to add the mc_constants.* files to .gitignore. ...` の形で、
+内部の段の名前（`stage=...`）は文に出さない。プログラムでの判定には `CatalogProjectionError.stage` を使う。
 この失敗で接続・Hello World・建築を止めない。
 
 ### 2.6 mcpi / 1.13未満の先送り
@@ -211,6 +236,30 @@ projection を作らず、init を促す actionable warning を出す。
   （動かないコードパスを抱えない）。
 - ただし**コアロジック（生成・`sys.path` 保証・world_info 計算）は共通化**したまま維持する。
   バージョン探索は現行では不要（§2.4）。
+
+### 2.7 Pylance と実行時の探す順（実測）
+
+Python担当が `pyxel-mini-sandbox` で測った（Ubuntu 24.04、Python 3.13、VS Code Pylance `pyright 1.1.414`、2026-12-05〜08）。
+`2026-12-09-02` の根拠。
+
+- Pylance（補完と静的検査。`.py` と `.ipynb` で同じ）: ワークスペースのルート（`typings/`、`src/` を含む）＞
+  `site-packages/` の直下 ＞ 編集中のファイルと同じフォルダ ＞ 親フォルダへ順に遡る。同じフォルダでは `.py` より `.pyi` が優先。
+- Python の実行時: `sys.path[0]` ＞ `site-packages/`。親フォルダや repo のトップは見ない。
+- だから、repo のトップ、`src/`、`typings/`、`site-packages/` の直下に `mc_constants.*` を置くと、配下の全フォルダの補完を
+  横取りする。子フォルダに投影が無く親にあると、Pylance は親のものを補完に出すが、実行すると `ModuleNotFoundError` になる。
+- 実行の形ごとの投影先：
+
+| 実行の形 | CWD | 投影先（`2400.2.0` から） |
+| --- | --- | --- |
+| `cd sub && uv run python app.py` | `sub/` | `sub/` |
+| repo のトップから `uv run python sub/app.py` | トップ | `sub/`（`2400.0.0` まではトップ） |
+| VS Code の ▷ ボタン | トップ（既定） | `sub/` |
+| `sub/note.ipynb`（JupyterLab、VS Code Jupyter） | `sub/` | `sub/`（CWD） |
+| repo のトップから `uv run python -m sub.app` | トップ | `sub/`（`__main__.__file__` が `sub/app.py`） |
+
+- `TYPE_CHECKING` と `try`／`except ImportError` で、投影があれば投影、無ければ基本セットへ自動に切り替える書き方もある。
+  つなぐ前の波線が消えず、`reload()` の後の古い束縛や、モジュールの二重の cache が起きて初学者には追えないので、
+  教材と作例では使わない（`2026-12-09-02` の却下②）。
 
 ---
 
@@ -227,21 +276,27 @@ projection を作らず、init を促す actionable warning を出す。
 - **stale shadow の防止**: checksum は検出材料であって防止手段ではない。
   生成物を同一 generation として stage する／manifest を最後に置換する／
   manifest 外または checksum 不一致の生成物を放置しない／更新失敗時に新旧を混在させない、
-  の4点を契約として守る（`2026-08-02-05` ⑧）。将来 `.pyi` を足したときに効く。
+  の4点を契約として守る（`2026-08-02-05` ⑧）。`.py` と `.pyi` の両方に効く。
 - **並行生成**: 同一 project に対する projection 生成は project-local lock で直列化する。
   中断・不整合を検出したら次回 hello で再生成する。生成失敗時に前回の正常な projection を
   上書き・削除しない。
-- **一プロジェクト一バージョン**: 有効な projection は project に1組だけ。
+- **一投影先一バージョン**: 有効な projection は投影先（決定 #2）ごとに1組だけ。
   ただし**この制約は補完にのみ掛かり、実行時の接続先は制約しない**。
   別 `catalogHash` のサーバーへ接続すれば projection を切り替える。
   前回 hash と現在 hash が異なる場合は stale であることを明示警告する。
-- **state 補完の実現可能性**: `.pyi` 採用可否を決めるには
+- **state 補完の重さ**: `.pyi` は `2026-12-09-02` で使うことにしたが、次の実測の記録は無い。重さを見るには
   **state signature の異なり数**（`2026-08-02-04` の導出規則による）、stub サイズ、
   解析時間、補完遅延の実測が要る。異なり数が小さければ静的型は安く手に入り、
-  大きければ維持不能と結論できる。どちらに転んでも判断がつく測定として先に行う。
+  大きければ維持不能と結論できる。
   protocol 22の実行時escape hatchは文字列`block_state_ref`でなく、
   `state: Mapping[str, str | int | bool]`である。Python identifierにできないmod propertyも
   mappingのkeyとして保持し、`block_id`とstateを再結合しない。
+- **codegen（`GENERATOR_VERSION = "3"`、PR #20）**: `class world_info:` を常に出す（属性が無いときは `ImportError` でなく
+  `AttributeError` になる）。`minecraft:` 名前空間の短い名前を優先する。`world_constants` の key を Python の識別子として検証する。
+  `MC_VERSION` と `CATALOG_HASH` の stub の型は `str | None`。書き出す前に `compile()` で構文を確かめる。
+- **旧名の整理（PR #20）**: 1.21.5 の静的な `block_id.py`、`entity_id.py`、`particle_id.py` を消し、`b5_values.py` を
+  `event_value.py` へ改めた（`EntityHandle` は `entity_value.py`）。
+- **同梱の `world_info`**: 今は `Y_SEA = 62` だけ。`24.1.0` の世界定数で key が増えたら合わせる（hub NOTES の `24.1.0` の案の行）。
 - **将来のmcpi統合**: 数値ID対応・座標系の差異吸収・setBlock等のAPI差異を
   別途設計する必要がある。本改修のスコープ外。
 
@@ -255,10 +310,12 @@ projection を作らず、init を促す actionable warning を出す。
 
 手を入れる必要があるのは次の場合だけ。
 
-1. **generator の出力形を変える**とき（`.pyi` の追加、型注釈の付与等）。
+1. **generator の出力形を変える**とき（型注釈の付与等）。
    projection schema version を上げる。同じ catalog でも全プロジェクトで再生成される（決定 #8）。
 2. **world_info の値が変わる境界**を足すとき。現状は 1.18 境界のみ。
-3. **mcpi など別体系**を足すとき。`_calculate_world_info` にバイパスを再導入し、
+3. **共通の基本セットを変える**とき（39種類の入れ替え、`world_info` の key を足す）。`mc_remote/mc_constants.py` と `.pyi` を、
+   .NET箱庭とミニ箱庭の catalog に合わせて直す（`2026-12-09-02` の有効局面）。
+4. **mcpi など別体系**を足すとき。`_calculate_world_info` にバイパスを再導入し、
    `param_mc_remote.template.py` の選択肢コメントを開放する。
    コア（生成・`sys.path` 保証・manifest）はそのまま流用できる。
    ただし mcpi には `catalog.get` に相当する registry 取得が無いため、

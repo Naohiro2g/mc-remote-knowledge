@@ -58,7 +58,10 @@
 ### 改善方針（全体作業時に反映）
 
 プロジェクト全体の `mc_constants.py` 自動生成アーキテクチャの
-「生成先CWD一本化 + sys.path.insert」方針と地続き。同じ考え方を教材にも適用する。
+「生成先（実行したscriptの隣、JupyterではCWD）+ sys.path.insert」方針と地続き（`2026-12-09-02`）。同じ考え方を教材にも適用する。
+
+2026-12-07の実測（Python担当、`pyxel-mini-sandbox`）：VS Code Jupyterの既定の`jupyter.notebookFileRoot`は`${fileDirname}`で、
+ローカルのkernelではCWDがノートブックのフォルダになり、投影もノートブックの隣にできた。リモートのkernelでは確かめていない。
 
 選択肢（コスト低い順）:
 
@@ -88,6 +91,6 @@
 ## まとめ: 全体作業時の着手ポイント
 
 - [ ] autoreload のセルを外し、モジュールのキャッシュの説明と最低限のガイドを書く
-- [ ] パス問題を吸収: `.vscode` 同梱で CWD 固定（第一候補）
+- [ ] パス問題を吸収: `.vscode` 同梱で CWD 固定（第一候補。VS Codeのローカルのkernelは既定の`${fileDirname}`で済む。ほかの環境で要るかを見る）
 - [ ] sleep / ■停止 の一言注意を追加
 - [ ] `%` マジックを使う場合は Jupyter 限定であり、.py 化するときは削除する、を明示

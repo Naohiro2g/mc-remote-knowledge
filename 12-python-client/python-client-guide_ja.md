@@ -93,7 +93,8 @@ mc = Minecraft.create(
 1. PC global cacheに同じhashのcatalogがあれば再利用する。
 2. cache missなら、建築用とは別の短命な認証済みstreamで `catalog.get` を呼ぶ。
 3. block／entity／particle schemaとSHA-256 `catalogHash`を検証する。
-4. 現在の作業ディレクトリへ `mc_constants.py` と `mc_constants.manifest.json` をatomicに公開する。
+4. 実行したscriptのディレクトリ（Jupyter、REPLなどでは現在の作業ディレクトリ）へ、`mc_constants.py`、`mc_constants.pyi`、
+   `mc_constants.manifest.json` をatomicに公開する（`2400.2.0`から。`2400.0.0`までは現在の作業ディレクトリ）。
 
 raw catalog cacheのrootは次の優先順です。
 
@@ -101,21 +102,29 @@ raw catalog cacheのrootは次の優先順です。
 2. `$XDG_CACHE_HOME/mcremote`
 3. `~/.cache/mcremote`
 
-project-localな生成物は接続先から得る一時projectionであり、packageには同梱されず、Gitにもcommitしません。manifestは少なくとも `catalogHash`、projection key、generator version、projection schema version、`mc_constants.py` のSHA-256を持ちます。
+project-localな生成物は接続先から得る一時projectionであり、packageには同梱されず、Gitにもcommitしません（packageに同梱するのは、§4の39種類の基本セットだけです）。manifestは少なくとも `catalogHash`、projection key、generator version、projection schema version、生成物のSHA-256を持ちます。
 
 starter以外のGit projectでは、最初の接続前にignore規則を用意します。
 
 ```bash
-mcremote init
+uv run mcremote init
 ```
 
-このcommandは `.gitignore` へ `param_mc_remote.py`、`mc_constants.py`、manifest、一時lock／staging fileの規則を冪等追加するだけです。templateの作成、接続、pairing、projection生成は行いません。
+このcommandは `.gitignore` へ `param_mc_remote.py`、`mc_constants.py`、`mc_constants.pyi`、manifest、一時lock／staging file（`.mc_constants.*`）の規則を冪等追加するだけです。規則は先頭に`/`を付けないので、subfolderの投影にも効きます。templateの作成、接続、pairing、projection生成は行いません。
 
 Git管理下でprojectionが安全にignoreされていない場合、生成は拒否されます。ただし接続済み `Minecraft` objectは返り、建築は継続できます。
 
-## 4. 生成された定数を使う
+## 4. 定数を使う
 
-最初の接続後は、通常のPython moduleとしてimportできます。旧設計のように「先に `mc_remote` をimportするとimport時に生成される」という順序規則はありません。
+つなぐ前から使えるのは、packageに同梱した39種類の基本セットです（`2026-12-09-02`、`2400.2.0`から）。教材と作例の最初の1行はこれにします。
+
+```python
+from mc_remote.mc_constants import block, world_info
+```
+
+39種類は、.NET箱庭`2400.1.0`、ミニ箱庭、Minecraftのどれにもあるので、同じコードがどの箱庭でも動きます。`world_info`は`Y_SEA`（62）だけで、`MC_VERSION`と`CATALOG_HASH`は`None`です。
+
+サーバーにだけあるブロックを使うときや、starterでつなぐ前と後の違いを見るときは、投影された定数を使います。最初の接続後は、通常のPython moduleとしてimportできます。旧設計のように「先に `mc_remote` をimportするとimport時に生成される」という順序規則はありません。
 
 ```python
 import param_mc_remote as param
@@ -133,7 +142,9 @@ mc.setBlock(6, world_info.Y_SEA + 5, 5, block.GOLD_BLOCK)
 - `MC_VERSION` と `CATALOG_HASH` もmoduleに含まれます。
 - `PLATFORM` による版選択や、カテゴリごとに旧版へfallbackする仕組みはありません。
 
-fresh cloneでは、同じcatalogがPC cacheにあっても、そのproject自身の認証済みhelloが成功するまでprojectionを作りません。補完が無い状態は、まだその環境で接続を成立させていないことを観察する入口です。
+fresh cloneでは、同じcatalogがPC cacheにあっても、そのproject自身の認証済みhelloが成功するまでprojectionを作りません。`from mc_constants`の補完が無い状態は、まだその環境で接続を成立させていないことを観察する入口です。
+
+作例や作品の形（3段に分けること、複数の作例を並べるrepoの置き方）は、`20-教材/client-sample-learning-ux_ja.md`の§10を見てください。
 
 ## 5. build stateとplayer identity
 
@@ -242,7 +253,7 @@ mode切替を成立させずにconnectionを回収する。timeout実値はcandi
 
 `Minecraft.create()` による自動projectionはbest-effortです。fetch、validate、cache、generate、publish等で失敗すると `CatalogProjectionWarning` を出しますが、認証済みbuild streamは維持し、接続済みclientを返します。
 
-warningには失敗stage、接続と建築は成功していること、補完だけが更新されなかったこと、再試行方法が含まれます。token、`pairing_id`、credential内容は含めません。pairing進行の通常logはpair codeと表示用commandを記録できます。
+warningの文は`Catalog (mc_constants) update skipped: ...`の形で、接続と建築は続けられること、補完だけが更新されなかったこと、再試行方法を示します。内部の段の名前は文に出さず、プログラムでは`CatalogProjectionError.stage`で判定できます。token、`pairing_id`、credential内容は含めません。pairing進行の通常logはpair codeと表示用commandを記録できます。
 
 修正後は明示的に再試行できます。
 
@@ -264,14 +275,16 @@ mc = Minecraft.create(
 
 | 症状 | 確認と対処 |
 | --- | --- |
-| `mc_constants` が見つからない | 最初のprogramではimportせず、認証済みhelloを一度成功させる |
-| `stage=ignore` のwarning | project rootで `mcremote init` を実行し、再接続または `mc.sync_constants(force=True)` |
+| `from mc_constants` が見つからない | つなぐ前は `from mc_remote.mc_constants import ...` を使う。投影は、そのフォルダで認証済みhelloを一度成功させると作られる |
+| 補完は出るのに、実行すると `ModuleNotFoundError` | VS Codeが親フォルダの `mc_constants.*` を見ている（実行時は親を見ない）。そのフォルダで一度つなぐか、`mc_remote.mc_constants` を使う |
+| 補完が別のサーバーのものになる | repoのトップ、`src/`、`typings/`、`site-packages/` の直下に `mc_constants.*` が無いかを確かめて消し、VS Codeの「Developer: Reload Window」 |
+| `Catalog (mc_constants) update skipped` のwarning | repoのrootで `uv run mcremote init` を実行し、再接続または `mc.sync_constants(force=True)`。誤ってcommitしたら `git rm --cached` で追跡を外す |
 | projection warningが出た | 建築は継続可能。stageを直して明示syncを再試行する |
 | pair codeが期限切れ | `Minecraft.create()` をもう一度実行して新しいcodeを取得する |
 | `PairingRequiredError` | 対話環境で `pair=True` として一度接続するか、対象token namespaceへcredentialを用意する |
 | `permission_denied` | tokenを消さず、server operatorへLuckPerms設定を確認する |
 | 別接続先のtokenを使ってしまう | `token_key`を明示する。互換引数`sandbox`もlocal token keyとしてだけ働き、wireへ送られない |
-| VS Codeで違う場所へ生成される | starterの`.vscode`設定を使うか、実行時CWDをscriptのディレクトリへ合わせる |
+| VS Codeで違う場所へ生成される | `2400.2.0`からは、実行したscriptの隣に生成される。`2400.0.0`までは、starterの`.vscode`設定を使うか、実行時CWDをscriptのディレクトリへ合わせる |
 | Jupyterで古い定数が残る | kernelを再起動し、projection生成後に最初からcellを実行する |
 
 ## 8. credentialの保存と公開gate

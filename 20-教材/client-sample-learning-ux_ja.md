@@ -142,7 +142,20 @@ pairing／credential操作面へ昇格させない。「つつく」操作が必
 現在の`mc_remote_samples`はPython中心の既存資産を持ち、concept-firstな多言語比較面への移行は未完である。既存sampleを
 一括移動せず、inventory、owner確認、concept対応付け、metadata補完の順で改訂する。
 
-## 10. 却下した配置
+## 10. Pythonの作例の形（`2026-12-09-02`）
+
+- 定数の最初のimportは`from mc_remote.mc_constants import block, world_info`（39種類の共通の基本セット）。サーバーにだけある
+  ブロックと、starterでつなぐ前と後の違いを見るときは、投影の`from mc_constants import block, block_state, world_info`を使う。
+  共通のstateの例は、39種類にある`grass_block`（`snowy`）と`tnt`（`unstable`）を使う
+- 作例と作品は3段に分ける：①通常のimport ②環境と定数の配線（`param_mc_remote`、`mc_constants`、`BASE_DIR`）③接続済みの`mc`を
+  引数に取る本体。接続は`if __name__ == "__main__":`の側で行う。本体は、どの箱庭、実行の形、Jupyterからも書き換えずに使える
+- 複数の作例を並べるrepoは、トップ、`src/`、`typings/`に`mc_constants.*`や実行するscriptを置かず、subfolderごとに閉じる。
+  単体でコピーして持ち出すフォルダには、`.gitignore`と`param_mc_remote.template.py`も入れる
+- 作例のrepoはGitのsubmoduleで分けない
+- importの並べ替えと整形はRuffにそろえる（`BASE_DIR`はimportの後に置く）
+- 詳しい理由は`12-python-client/mc-constants-design_ja.md`の§2.7
+
+## 11. 却下した配置
 
 - 実行可能sampleを`mc_remote_samples`だけへ集約し、Client repoからREADME隣接例をなくす。
 - 全Client repoのsampleを共通repoへ機械複製する。
@@ -150,3 +163,4 @@ pairing／credential操作面へ昇格させない。「つつく」操作が必
 - Client repoとsample repoへ同じcodeをowner不明のまま二重配置する。
 - Client Libraryのfeature levelとsample追加を全言語で同期releaseする。
 - 学習者に操作させるため、WireScope observerへcommand権限を追加する。
+- 作例をGitのsubmoduleで分ける（clone直後に空のフォルダになり、GitHubの「Download ZIP」で欠ける。`2026-12-09-02`）。
