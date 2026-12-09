@@ -291,7 +291,7 @@ Scratch-visibleなStateText／BlockInfoText、Picker、ErrorTextとfixtureは
   「接続する」ブロック（VMの`mcremote_connect`）は動き続ける
   - 信号機：Color Modeによらず1つの高コントラストの配色と、4つの小さなアイコン（未接続は灰の`−`、接続中とペア待ちは黄の`⋯`、
     接続は緑の`✓`、切断とエラーは赤の`!`）。緑は、tokenを付けたhelloが成功し、protocolが合うと確かめた後にだけ出す
-  - 状態の札（`ja`／`ja-Hira`／`en`）：`未接続`／`まだ、せつぞくまえ`／`Disconnected`、`接続中`／`せつぞくちゅう`／`Connecting`、
+  - 状態の札（`ja`／`ja-Hira`／`en`）：`未接続`／`まだ、せつぞくまえ`／`Not connected`、`接続中`／`せつぞくちゅう`／`Connecting`、
     `ペア待ち`／`ペアリングまち`／`Pairing`、`接続`／`せつぞく`／`Connected`、`切断`／`せつだん`／`Disconnected`、`エラー`／`エラー`／`Error`
   - ボタン：つながっていないとき（未接続、切断、エラー）は`[接続する]`／`[せつぞくする]`／`[Connect]`。つながっていて別の接続先を
     選んだときは`[切り替える]`／`[きりかえる]`／`[Switch]`。接続中とペア待ちのときは`[キャンセル]`／`[キャンセル]`／`[Cancel]`で、

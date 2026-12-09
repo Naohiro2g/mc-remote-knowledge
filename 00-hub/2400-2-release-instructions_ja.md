@@ -89,3 +89,15 @@
   - お知らせ、リリース
   - はじめると`/lan/scratch/`の「接続する」：最新版はminiのボタン、LTSはブロック
   - `/api/scratch/2400.2.0/`
+
+## 返却と照合
+
+### Scratchの着地確認と、PR #42への追加のcommit（2026-12-09）
+
+- 着地確認はOK（knowledge `f056e853cb2663a866942dddfb91e9e83b17f7a6`）。差分は1語：「未接続」の英語は`Not connected`で、`Disconnected`は
+  「切断」だけに使う。`13-scratch-client/scratch-roadmap_ja.md`を直した
+- PR #42のheadは`9e337050cd3aaf702f3b5a5810afd0529efcd0a7`に進んだ（human ownerの指示による2つの直し）：
+  - `method_not_found`のエラーの文で、server名`mc-remote-unity-sandbox`と`mc-remote-dotnet-sandbox`を「.NET箱庭」と出す。今の.NET箱庭の
+    `server.name`は`mc-remote-unity-sandbox`（`2026-11-14-03`）。名前を替えるかは、hub NOTESの「参加アプリと箱庭の内部の名前」の行
+  - ブロック一覧を作るscriptに`catalog`の分類を足し、分類の無いものがあれば止める
+- coordinatorが見たこと：PR #42のheadが`9e33705`であること（GitHubのAPI）
