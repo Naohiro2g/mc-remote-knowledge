@@ -110,6 +110,36 @@
 - helloに知らないtop-levelのfieldがあっても、エディター、Bridge、WireScopeが止まらないかを、`2400.0.0`と今回の候補で確かめて返す。
   止まるなら、今回の候補で直す
 
+## 追加（2026-12-09、`2026-12-09-05`、`2026-12-09-06`）
+
+上の「改め」の1へのPythonの答え（2026-12-09）：`dimension_constants`は兄弟のfieldなので、`2400.0.0`でも今の候補でも、接続、
+observer、投影は止まらない（observerの`_exact_fields`は、生成側のallowlistで絞った後のdictだけを見る）。
+
+### Python（PR #21に新しいcommitを足し、候補を作り直す）
+
+1. 「改め」の2を今回入れる（Python担当の案のとおり）：
+   - 同梱の基本セットに、`dimension.OVERWORLD = "minecraft:overworld"`と、`world_info.OVERWORLD`の8つを入れる。`Y_SEA`（62）と
+     `Y_GROUND`（63）は値を入れ、ほかの6つは`None`（McRemote、.NET箱庭、ミニ箱庭で値が違うか、無い）。互換の`world_info.Y_SEA`（62）は残す
+   - 投影：24.0のserverでは、helloの`dimension`の階層を作り、`Y_SEA`にだけ値を入れる。24.1のserverでは、`dimension_constants`の全部の
+     dimensionから作る。どちらも、互換の`world_info.Y_SEA`を`world_constants.y_sea`から作る
+   - 再生成の判定に`dimension_constants`（と`world_constants.y_sea`）を入れ、generatorとprojection schemaの版を上げる
+   - starterと作例を、`ow = world_info.OVERWORLD`の後に`ow.Y_SEA + 5`の形にする
+2. forget（`2026-12-09-05`）：選んだ接続先のtokenを捨てる公開の手段を持つ。`permission_denied`の文と案内に、捨て方とペアリングの
+   し直し方を出す。形（`Minecraft.create`の引数、関数、`mcremote`のsubcommandなど）は、案として返す
+3. `wirescope=True`（`2026-12-09-06`）：
+   - attach前の、認証の後のframeを保持して、attachしたbrowserへ渡す
+   - 対話の端末では、終わるときにすぐに閉じず待つ
+   - `with Minecraft.create(...) as mc:`の短いscriptでも白いページにならないかを確かめる
+   - 待つ上限の時間と、`mc.close()`の後の扱いを返す
+4. 返却：新しいhead、CIのrun、artifactのbytesとSHA-256、1〜3で見たこと。間に合わなかった項目は、それを返す（human ownerが今回から
+   外すかを決める）
+
+### Scratch（PR #42）
+
+- forget（`2026-12-09-05`）：miniから、今の接続先のtokenを捨ててペアリングからやり直せる操作を足す。`permission_denied`の案内にも出す
+- 返却：文言（`ja`、`ja-Hira`、`en`）と、どの状態で出すか。間に合わなければ、それを返す
+
+
 ## 返却と照合
 
 ### Scratchの着地確認と、PR #42への追加のcommit（2026-12-09）

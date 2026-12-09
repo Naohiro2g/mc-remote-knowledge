@@ -295,7 +295,7 @@ mc = Minecraft.create(
 | projection warningが出た | 建築は継続可能。stageを直して明示syncを再試行する |
 | pair codeが期限切れ | `Minecraft.create()` をもう一度実行して新しいcodeを取得する |
 | `PairingRequiredError` | 対話環境で `pair=True` として一度接続するか、対象token namespaceへcredentialを用意する |
-| `permission_denied` | tokenを消さず、server operatorへLuckPerms設定を確認する |
+| `permission_denied` | 共用のPCで前のプレイヤーのtokenが残っているなら、その接続先のtokenを捨ててペアリングし直す（`2026-12-09-05`、`2400.2.0`から）。そうでなければ、tokenを消さず、server operatorへLuckPerms設定を確認する |
 | 別接続先のtokenを使ってしまう | `token_key`を明示する。互換引数`sandbox`もlocal token keyとしてだけ働き、wireへ送られない |
 | VS Codeで違う場所へ生成される | `2400.2.0`からは、実行したscriptの隣に生成される。`2400.0.0`までは、starterの`.vscode`設定を使うか、実行時CWDをscriptのディレクトリへ合わせる |
 | Jupyterで古い定数が残る | kernelを再起動し、projection生成後に最初からcellを実行する |

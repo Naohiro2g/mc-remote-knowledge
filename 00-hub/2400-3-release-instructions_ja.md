@@ -146,3 +146,23 @@
 - Rust：`mc_constants.rs`に同じ形（dimensionの一覧と、dimensionごとの階層）で生成するかの案。starterの`y_ground`は
   `dimension_constants`から読むか
 - 公開の後（coordinator）：API一覧`api/24.1.0/`。`2400.Y.0`の中で`24.0.0`と`24.1.0`が並ぶので、`api/24.0.0/`の版の表示を直す
+
+## 追加（2026-12-09、human ownerの進行メモ）
+
+`2400.3`に、次のものを足す。今日から始め、12月19日に`24.1.0`と一緒に出す。
+
+- Unity：
+  - 送り元ごとの上限（同時の接続32本、`auth.pairBegin`は60秒で20回）が、Bridgeを通るScratchの利用者全員と、学校のNATの内側の全員の
+    合計にかかる。教室で21人目から、理由の出ないまま切れる（hub NOTESの「Unity箱庭の送り元ごとの上限と、Bridgeを通る利用者」の行）。
+    直し方の案と実装を返す
+  - ペアリングしていない画面のchatが、全員の画面に流れる（hub NOTESの「Unity箱庭の公開の場の荒らし対策」の行の②）。全員の画面へ
+    流さないようにする。どこに出すか（自分の画面だけ、など）の案を返す
+  - どちらも、LANのセットの`2400.3.0`にも入る
+- McRemote：`00-hub/mcremote-liveness-instructions_ja.md`の「追加の依頼」（BANで拒む経路の直しと、認証の後のsocketのTCP keepalive、
+  `2026-11-13-02`①）を、`24.1.0`と一緒に`2400.3.0`に入れる。古い方のLTS（`2321.2`）へのBANの直しは、hub NOTESの行のまま
+- Scratch（エディター）：`2400.3`に入れる（上の「共通」の「決まっていない」を改める）
+  - `2026-10-13-04`（File System Access APIで、規定の置き場所へ作品とスプライトを書き出す。設計は
+    `13-scratch-client/scratch-project-storage-transfer-design_ja.md`）を、PR #42とは別のbranchで実装する
+  - 返却：PR、候補のcommit、LANのZIPと公開の`scratch`の候補（bytesとSHA-256、OCIのdigest）、3つのOSで見たこと
+- Stack：`scratch`も候補へ替える
+- human ownerが見るもの：Scratchの保存を、3つのOSで（その場でcoordinatorが案内する）

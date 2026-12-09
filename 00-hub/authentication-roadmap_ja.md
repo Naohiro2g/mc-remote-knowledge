@@ -46,6 +46,8 @@ native starterは保護されたstoreが利用不能なら、平文fileへ自動
 事前policyで選べる。ephemeral／no-save操作は既存の永続tokenもreadせず、save／clearもしない。forget操作は選択targetの
 local tokenを削除して接続せず終了する。forgetはserver上のrevoke／logoutではなく、別端末やcopy済みtokenまで無効化した
 とは主張しない。
+PythonとScratchは`2400.2.0`でforgetを持ち、共用のPCで前のプレイヤーのtokenが残って`permission_denied`になったときの
+案内に、捨て方とペアリングのし直し方を出す（`2026-12-09-05`）。
 
 credential keyの論理scopeには少なくとも、client／application identity、credential type、transport、target identityを
 含める。言語間やapplication間でcredentialを暗黙共有しない。OS backend上のservice／account文字列、canonical target

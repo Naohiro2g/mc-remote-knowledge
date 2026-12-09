@@ -293,8 +293,12 @@ attach codeはMinecraft pair codeやcredentialとは別物で、初期profileで
 alphabet、大小文字正規化、表示区切り、malformed／well-formed判定、clock境界、再発行回数とcooldownは
 Python fixtureで機械化する。
 
-attach前に保持するのはsanitized authenticated hello summaryとallowlist済みhello request／responseだけで
-ある。pairing frame、未認証hello、`auth.*`、catalog body、一般frame履歴は保持しない。
+attach前に保持するのは、sanitized authenticated hello summaryと、allowlist済みhello request／responseと、認証の後の一般frame
+（rolling windowの上限の中。`2026-12-09-06`）である。pairing frame、未認証hello、`auth.*`、catalog bodyは保持しない。
+attachしたbrowserへは、helloと保持した履歴をまとめて渡す。
+
+対話の端末で`wirescope=True`のとき、processが終わってもstationをすぐに閉じず、端末のEnterかCtrl+C、attachしたbrowserの切断、
+上限の時間のどれかまで待ってから閉じる（`2026-12-09-06`。上限の時間はPythonの実装で決める）。
 
 Python lifecycleからsession endへの写像は次である。
 

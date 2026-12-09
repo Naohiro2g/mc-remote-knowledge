@@ -305,6 +305,8 @@ Scratch-visibleなStateText／BlockInfoText、Picker、ErrorTextとfixtureは
     `server`（実装名と版、protocolとMinecraftの版）、接続先の`target`を付け、空行の後に詳細のJSONを続ける。token、ペアコード、
     private addressが入らないことは、`2400.2`の票で確かめる
   - UIの言語は`ja`、`ja-Hira`、`en`だけ（ほかの10言語は、hub NOTESの「Scratchの言語を足す」の行）
+  - 保存したtokenを捨てる操作（`2026-12-09-05`）：miniから、今の接続先のtokenを捨ててペアリングからやり直せる。共用のPCで
+    前のプレイヤーのtokenが残って`permission_denied`になったときの案内にも出す
   - 残り：自動の復帰と、hub NOTESの「Minecraftサーバーの再起動の後」の行の⑫⑬⑭
 
 #### WireScope 実装ロードマップ
