@@ -114,3 +114,35 @@
 - human ownerが公開の`sb`と`unity-sb`で、ペアリングの後のhelloの`world_constants`を見る
 - 台帳を「公開」にし、`14-evidence/`に記録する
 - ホームページ：お知らせ、リリース、ロードマップ、はじめる（3）と`/lan/`の.NET箱庭のページ、API一覧`api/24.1.0/`
+
+## 改め（2026-12-09、`2026-12-09-04`）
+
+8つのkeyは、`world_constants`ではなく、helloの新しいfield `dimension_constants`で、dimensionごとに返す（`2026-12-09-03`を改めた）。
+上の各節の「`world_constants`の8つ」は、この節で読み替える。
+
+- 共通：
+  - `world_constants`は`24.0`と同じ`{ "y_sea": … }`のまま。keyを足さない。値は表の値（平地のworldでも62）
+  - `dimension_constants`は、serverにあるdimensionの完全修飾のDimensionKeyをkeyにしたmap。各dimensionに8つのkey（いつも全部、
+    `number | null`）。表に無いdimension（Minecraft 27の新しいdimension、datapackやpluginのもの）の地形の4つは`null`
+  - clientは、helloの知らないfieldと知らないkeyで止まらない
+  - wireは§6.2（応答の例と`dimension_constants`の箇条）
+- McRemote：serverにある全部のdimensionを`dimension_constants`に返す。`world_constants.y_sea`も表の値にする。返却は、通常のworldと平地の
+  worldのhelloの全文
+- Unity：`dimension_constants`は`minecraft:overworld`の1つだけ。`world_constants.y_sea`は62
+- ミニ箱庭：`dimension_constants`は`minecraft:overworld`の1つだけ。Antigravityの搬送票の値（`y_min` 56、`y_max` 155、`y_steve_min` 56、
+  `y_steve_max` 156、`y_ground` 63、`y_sea` 62、`y_lava`と`y_cloud`は`null`）を確かめて返す
+- tooling：
+  - `@mc-remote/protocol`のfixtureのhelloに`dimension_constants`を足す
+  - Scratch、Bridge、WireScopeが新しいfieldで止まらないこと（`2400.2`の票の「改め」で確かめたもの）
+  - WireScopeに出すかの案
+- Python：
+  - `dimension_constants`から、dimensionの一覧（`dimension.OVERWORLD`など）と、dimensionごとの`world_info`（`world_info.OVERWORLD.Y_SEA`など）を
+    生成する。名前の作り方はblockと同じ
+  - 直下の`world_info.Y_SEA`は、`world_constants.y_sea`から作り、protocolのmajorまで残す
+  - 同じ`catalogHash`でも、`dimension_constants`が違えば投影を作り直す
+  - 同梱の基本セットの`OVERWORLD`（`2400.2.0`で入れていなければ、ここで）
+  - 作例と教材の文は、`ow = world_info.OVERWORLD`の後に`ow.Y_SEA`、`ow.Y_GROUND`で参照する形にする
+  - 上の「Python」の節の2（`Y_GROUND = 63`を足すか）は、この形で読み替える
+- Rust：`mc_constants.rs`に同じ形（dimensionの一覧と、dimensionごとの階層）で生成するかの案。starterの`y_ground`は
+  `dimension_constants`から読むか
+- 公開の後（coordinator）：API一覧`api/24.1.0/`。`2400.Y.0`の中で`24.0.0`と`24.1.0`が並ぶので、`api/24.0.0/`の版の表示を直す

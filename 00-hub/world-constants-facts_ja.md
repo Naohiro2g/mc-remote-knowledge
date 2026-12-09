@@ -8,7 +8,7 @@
 - ブロックを置ける高さは、y_minからy_maxまで（両端を含む）。McRemoteから置ける範囲も、プレイヤーが手で置ける範囲も同じ。
   Paperの`World#getMinHeight()`は-64、`World#getMaxHeight()`は320で、上端を含まない。McRemoteでは`Y_MIN=-64`、`Y_MAX=319`
   （human owner 2026-11-14）
-- helloの`world_constants`（protocol `24.1.0`から）は、下の表の`y_fluid`を除くkeyを、いつも全部返す。高さ（`y_min`、`y_max`、`y_steve_min`、`y_steve_max`）は稼働中のworldから、地形（`y_ground`、`y_sea`、`y_lava`、`y_cloud`）は表の`modern`の行から出す（`2026-12-09-03`）。
+- helloの`dimension_constants`（protocol `24.1.0`から）は、serverにあるdimensionごとに、下の表の`y_fluid`を除くkeyを、いつも全部返す。高さ（`y_min`、`y_max`、`y_steve_min`、`y_steve_max`）は稼働中のworldから、地形（`y_ground`、`y_sea`、`y_lava`、`y_cloud`）は表の`modern`の行から出し、表に無いdimensionの地形は`null`（`2026-12-09-04`）。helloの`world_constants`は`y_sea`だけのまま。
 - **スーパーフラットは非対応**：Paper サーバ API では稼働中ワールドが superflat かどうかを高信頼に自己判定できず、hello の `world_constants` は world_type を問わず通常世代表（`overworld.modern` 等）の該当行のみを返す。`overworld_superflat` 系列の行は非対応系列の参考値であり、superflat を使う利用者は Y オフセット等の食い違いを自分で扱う（`2026-07-30-02`）。
 
 コーディングの際は基本的にこれらの実値そのものを意識する必要はないが、クライアント側に通知されて、実ファイル化などによりIDEで補完可能状態になっていれば、知りたいときに確認できるようになる。

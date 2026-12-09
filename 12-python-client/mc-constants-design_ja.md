@@ -120,6 +120,7 @@ token の保存先は credential policy の一部であり、constants artifact 
 | 12 | `.pyi` | **使う**。同梱の基本セットと投影の両方（`2026-12-09-02`。`2026-08-02-05` の「未採用」を改めた） | 同じフォルダでは `.pyi` が `.py` より優先されるので、`.py` と同じ generation で作り manifest で照合する（§2.1、§3） |
 | 13 | ignore の供給 | starter template または明示的な project init が設置する。generator は `.gitignore` を暗黙編集しない | 非同梱は ignore が実際に効いて初めて成立する（§2.5） |
 | 14 | importの形 | 最初は `from mc_remote.mc_constants import block, world_info`。サーバーにだけあるブロックと、つなぐ前と後の観察は `from mc_constants import block, block_state, world_info`（`2026-12-09-02`） | つなぐ前から補完が効き、どの箱庭でも動く。獲得の体験は2つ目の形に残る（§2.3、§2.7） |
+| 15 | `world_info` の形 | dimensionごとの階層（`world_info.OVERWORLD.Y_SEA`）と、dimensionの一覧（`dimension.OVERWORLD`）。直下の `world_info.Y_SEA` は互換で、protocolのmajorまで残す。教材は `ow = world_info.OVERWORLD` の後に `ow.Y_SEA`（`2026-12-09-04`） | 定数のfileは静的で、`build.setDimension` で対象のdimensionが変わる。直下に重ねると、変えた後も直下の値を使い続ける |
 
 ---
 
@@ -296,7 +297,10 @@ Python担当が `pyxel-mini-sandbox` で測った（Ubuntu 24.04、Python 3.13�
   `MC_VERSION` と `CATALOG_HASH` の stub の型は `str | None`。書き出す前に `compile()` で構文を確かめる。
 - **旧名の整理（PR #20）**: 1.21.5 の静的な `block_id.py`、`entity_id.py`、`particle_id.py` を消し、`b5_values.py` を
   `event_value.py` へ改めた（`EntityHandle` は `entity_value.py`）。
-- **同梱の `world_info`**: 今は `Y_SEA = 62` だけ。`24.1.0` の世界定数で key が増えたら合わせる（hub NOTES の `24.1.0` の案の行）。
+- **同梱の `world_info`**: `OVERWORLD` の階層と、互換の `Y_SEA = 62`（`2026-12-09-04`）。`OVERWORLD` に入れる値は、Python担当の案で決める
+  （`2400.3` の票）。
+- **再生成の判定**: 同じ `catalogHash` でも、hello の `dimension_constants` が違えば投影を作り直す（.NET箱庭とミニ箱庭は、同じ39種類で
+  高さが違う。`2026-12-09-04`）。
 - **将来のmcpi統合**: 数値ID対応・座標系の差異吸収・setBlock等のAPI差異を
   別途設計する必要がある。本改修のスコープ外。
 

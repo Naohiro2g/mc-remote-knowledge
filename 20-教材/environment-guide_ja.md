@@ -41,7 +41,7 @@ Python の定数（`mc_constants.py`）は**同梱されず、初回の接続成
 
 1. **接続前**：一度コメントを外す。unresolved import の警告が出て、`block.` を打っても候補が出ず、実行すると `ModuleNotFoundError` で止まることを観察する。確認したらコメントへ戻す。
 2. **実行**：Hello World を走らせる。pairing、chat、ブロック1個、projection 生成（`mc_constants.py` と manifest）が起きる。
-3. **接続後**：エディタを必要に応じて reload し、再びコメントを外す。import が解決し、`block.` の候補が出て、`world_info.Y_SEA` が使えることを観察する。
+3. **接続後**：エディタを必要に応じて reload し、再びコメントを外す。import が解決し、`block.` の候補が出て、`world_info.OVERWORLD.Y_SEA` が使えることを観察する（普段は `ow = world_info.OVERWORLD` の後に `ow.Y_SEA`。`2026-12-09-04`）。
 
 接続後に置くブロックは**初回とは別の X 座標**にして、2つを並べる。before / after がエディタの中だけでなく、**マイクラの世界に2つのブロックとして並んで見える**。
 

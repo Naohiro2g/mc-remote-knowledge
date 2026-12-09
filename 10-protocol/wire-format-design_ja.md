@@ -197,7 +197,7 @@ build コマンドの座標解釈は符号化の未定（§7④）に**先行し
 
 - **全軸 origin 相対**：`world.setBlock`/`world.setBlocks`/`world.getBlock`/`world.getBlocks` の `x,y,z` は build origin からのデルタ。
 - **絶対座標＝origin＋デルタ（各軸）**：とくに **絶対 y ＝ origin.y ＋ dy**。**暗黙の Y オフセットは持たない**。
-- **`world_constants.y_sea` は情報定数**：hello result の `world_constants` object 内で `y_sea` として広告するのみで（`24.1.0` からほかの世界定数も同じ。§6.2）、**座標式に焼かない**（`2026-06-15-04` / `2026-07-02-02`）。`y_sea` は `number | null` で、`null` は不明またはその world/profile では意味を持たないことを示す。
+- **`world_constants.y_sea` は情報定数**：hello result の `world_constants` object 内で `y_sea` として広告するのみで（`24.1.0` の `dimension_constants` も同じ。§6.2）、**座標式に焼かない**（`2026-06-15-04` / `2026-07-02-02`）。`y_sea` は `number | null` で、`null` は不明またはその world/profile では意味を持たないことを示す。
 - **既定**：build未設定時はdimension=`minecraft:overworld`・origin=(200,0,200)。どの箱庭のserverでも同じで、指定しないまま建てても既定で通す（`2026-12-01-03`）。
 - **Scratch は y 封印**：標準 UI では `origin.y` を編集可能にしない。ただし Y を完全に隠すのではなく固定値 `0` として見せ、`setBuildOrigin` / wire `build.setOrigin` には y=0 を送る（`2026-07-02-03`）。
 - **scope は stream 個別**（`2026-06-24-01`）：build state は接続（stream）ごとに保持。
@@ -843,9 +843,20 @@ protocol 23の現行helloはprotocol 22で確定したJSON-RPC／auth／catalog�
   "mc_version": "1.21.11",
   "supported_mc_versions": ["1.21.11"],
   "catalogHash": null,
-  "world_constants": {
-    "y_min": -64, "y_max": 319, "y_steve_min": -64, "y_steve_max": 320,
-    "y_ground": 63, "y_sea": 62, "y_lava": null, "y_cloud": 192
+  "world_constants": { "y_sea": 62 },
+  "dimension_constants": {
+    "minecraft:overworld": {
+      "y_min": -64, "y_max": 319, "y_steve_min": -64, "y_steve_max": 320,
+      "y_ground": 63, "y_sea": 62, "y_lava": null, "y_cloud": 192
+    },
+    "minecraft:the_nether": {
+      "y_min": 0, "y_max": 255, "y_steve_min": 0, "y_steve_max": 256,
+      "y_ground": 32, "y_sea": null, "y_lava": 31, "y_cloud": null
+    },
+    "minecraft:the_end": {
+      "y_min": 0, "y_max": 255, "y_steve_min": 0, "y_steve_max": 256,
+      "y_ground": null, "y_sea": null, "y_lava": null, "y_cloud": null
+    }
   },
   "session": "...",
   "player": "...",
@@ -856,7 +867,7 @@ protocol 23の現行helloはprotocol 22で確定したJSON-RPC／auth／catalog�
 }
 ```
 
-- **protocol 24.1.0**（`2026-12-09-03`）：`world_constants`のkeyを8つにする（下の`world_constants`の箇条）。ほかの形は、次の23安定形と同じ。
+- **protocol 24.1.0**（`2026-12-09-04`）：`dimension_constants`を足す（下の箇条）。`world_constants`を含め、ほかの形は次の23安定形と同じ。
 - **protocol 23安定形**：protocol 22のhello shapeを変更せずcarryし、版値だけ`23.0.0`へ上げる。応答は`{protocol,mc_version,supported_mc_versions,catalogHash}`にsession／player／`dimension`／origin／permissionsを加える。`dimension`はserverが解決した完全修飾DimensionKeyで、clientは要求値で上書きしない。world/profile情報定数は`world_constants` bucketへ束ねる。`catalogHash`と`world_constants`の既存規律は維持する。
 - **§8 整合**：versioning-design §8.1 が要求する `mc_version` / `supported_mc_versions`（踊り場リスト）を応答に含める（§8.1 必須ゆえ省けない）。互換判定は §8 のメジャー一致則に従う。
 - **clientの側の不一致**（`2026-11-12-01`）：helloが成功しても、clientが応答の`protocol`を互換でないと判定したら
@@ -871,7 +882,8 @@ protocol 23の現行helloはprotocol 22で確定したJSON-RPC／auth／catalog�
   helloの`permissions` objectはこのsnapshotを返す。auth enforcement OFFの明示bypassは`2026-08-30-02`のままである。
 - **`permissions.buildRange` の意味論**（確定 `2026-08-06-01`、解決時点を`2026-09-01-02`で改訂）：hello が返す整数値と server の実際の build guard は、paired UUID に対する同じ `PermissionProvider` の値解決経路でhello時に一度解決した同じsnapshotを使う。LuckPerms 使用時は、既存 `QueryOptions` における User の effective meta を正本とし、McRemote が primary group だけを直接読んだり、user node・継承・context・weight・meta stacking の優先順位を再実装したりしない。meta key、context、meta 欠落または整数 parse 失敗時の `0`、LuckPerms 不在時の fallback は既存どおり。これは既存 field の値解決修正であり、wire field 名・shape・protocol `21.0.0` を変更しない。負値の意味論は別判断とする。
 - **`catalogHash`**（確定 `2026-06-26-03`・§7.2）：ブロック等カタログのキャッシュ識別子＝`mc_version`/`supported_mc_versions` 広告に**紐づくレジストリ指紋**（重複フィールドにしない）。クライアントは `catalogHash` が実値で、その hash に一致する cache を持たない場合にだけ本体を取得する。`catalogHash` が null なら本体を取得しない（b1 は無認証ゆえ常に null）。**クライアント別の非同梱・利用規則は §7.2 に従う**（`2026-08-02-05` / `2026-08-02-07` で「同梱既定版 fallback」は Python・Scratch とも廃止済み）。
-- **`world_constants`**（器は `2026-07-02-02`、key は `2026-12-09-03`）：world/profile 依存の情報定数を束ねる object。`24.1.0` から、`y_min`、`y_max`、`y_steve_min`、`y_steve_max`、`y_ground`、`y_sea`、`y_lava`、`y_cloud` の8つをいつも返す（`24.0` は `y_sea` だけ）。値は `number | null` で、`null` はそのdimensionに無いか、serverが知らないこと。値の意味は `00-hub/world-constants-facts_ja.md`。値はhelloの `dimension` のもので、`build.setDimension` の後も変わらない。McRemote は、高さの4つを稼働中のworldから出し（`y_min`＝`getMinHeight()`、`y_max`＝`getMaxHeight() - 1`、`y_steve_min`＝`y_min`、`y_steve_max`＝`y_max + 1`。`out_of_bounds` と同じ範囲）、地形の4つを表のそのdimensionの `modern` の行から出す（world_type によらない。superflat は非対応、`2026-07-30-02`）。`y_sea` は最上段の水ブロックの標高で、Paper の `getSeaLevel()`（63）は `y_ground` に当たる（`2026-07-30-01`）。Minecraftでないserverは自分の世界の値を返し、海面の高さの平地のモデルなら、水を描かなくても `y_sea`=62、`y_ground`=63。clientは知らないkeyを無視し、無いkeyを `null` として扱う。座標式には使わない。Python の生成定数名は大文字（`Y_SEA` など）。
+- **`world_constants`**（器は `2026-07-02-02`）：world/profile 依存の情報定数を束ねる object。key は `y_sea` だけで、`24.1.0` でも足さない（`2026-12-09-04`）。値は `number | null`。値は表の値で、world_type によらない（superflat は非対応、`2026-07-30-02`。平地のworldでも62）。`y_sea` は最上段の水ブロックの標高で、Paper の `getSeaLevel()`（63）は `y_ground` に当たる（`2026-07-30-01`）。座標式には使わない。protocol の major を上げるときに整理する。Python の生成定数名は `Y_SEA`。
+- **`dimension_constants`**（`2026-12-09-04`、`24.1.0` から）：server にある dimension の完全修飾の DimensionKey を key にした map。各 dimension に、`y_min`、`y_max`、`y_steve_min`、`y_steve_max`、`y_ground`、`y_sea`、`y_lava`、`y_cloud` の8つをいつも返す。値は `number | null` で、`null` はその dimension に無いか、server が知らないこと。値の意味は `00-hub/world-constants-facts_ja.md`。McRemote は、高さの4つを稼働中の world から出し（`y_min`＝`getMinHeight()`、`y_max`＝`getMaxHeight() - 1`、`y_steve_min`＝`y_min`、`y_steve_max`＝`y_max + 1`。`out_of_bounds` と同じ範囲）、地形の4つを、表にある dimension は表の `modern` の行から、表に無い dimension（Minecraft 27 の新しい dimension、datapack や plugin のもの）は `null` にする。.NET箱庭とミニ箱庭は `minecraft:overworld` の1つだけを返し、海面の高さの平地のモデルなら、水を描かなくても `y_sea`=62、`y_ground`=63（`2026-12-09-03`③）。最初の dimension は hello の `dimension`。client は、hello の知らない field と知らない key で止まらない。定数を生成する client は、dimension の一覧と dimension ごとの階層を作る（Python は `dimension.OVERWORLD`、`world_info.OVERWORLD.Y_SEA`。直下の `world_info.Y_SEA` は互換で、major まで残す）。
 - **Minecraftでないserver**（`2026-11-14-01`）：.NET箱庭のserverは、`mc_version`と`supported_mc_versions`に、世界のモデルが従う
   Minecraftの版（`1.21.11`）を入れ、.NET箱庭であることを`server`で名乗る（次の箇条）。
   .NET箱庭のserverが応える範囲は`19-unity/README_ja.md`の「Unity箱庭のserverが応えるもの」（前の記録の「Unity箱庭」は、
@@ -1043,8 +1055,8 @@ protocol 21の文字列`block_state_ref`、`getBlock`文字列result、文字列
   - entity/particle の内部 schema は block ほど複雑な state を持たないため、最小限の識別子集合として扱い、詳細は実装時に catalog validator（`20-教材/ai-learning-design_ja.md` §7 が前提とする states schema・許容値照合）と合わせて詰める。
 - **hash algorithm**：`catalogHash` は catalog 本体（`block`/`entity`/`particle` の3キー、`catalogHash` フィールド自体は除く）を**再帰的キーソート・区切り文字最小化（コンパクト）で直列化した UTF-8 バイト列の SHA-256 hex digest**とする。内容（mod レジストリ構成含む）が変われば必ず hash も変わることを保証し、§6.2/§7.2 の「版＋mod レジストリ指紋」を満たす。
 - **配送形**：v1 は**単一 response**。分割・ページングは導入しない（未実測のサイズ問題を先回りしない・YAGNI）。実装時の実測サイズが問題化したら bN で別途拡張する。
-- **world_constants は catalog.get に含めない**：`y_ground`/`y_lava`/`y_cloud`/`y_steve_min`/`y_steve_max` 等の次元×世代表（`00-hub/world-constants-facts_ja.md` に carry 済み）は mod レジストリに非依存の静的 domain fact であり、catalog.get の「稼働中 registry から生成」という単一ソース原則の対象外。稼働中 world/dimension にどの行が該当するかだけを、既存 hello の `world_constants` bucket を拡張して伝える（`24.1.0`、`2026-12-09-03`、§6.2）。これは既存フィールドの拡張であり封筒の破壊的変更ではない。
-- **superflat**：`world_constants_provision.md`（旧世代・`00-hub/world-constants-provision-notes_ja.md` に carry 済み）は「スーパーフラットはサーバー自身で認識できないため、クライアント側からの通知が必要」と記す。Paper API にも高信頼な判別手段が無いので、superflat は非対応とし、client からの通知も作らない（`2026-07-30-02`）。hello `world_constants` は world_type によらず表の行を返す（`2026-12-09-03`）。
+- **world_constants は catalog.get に含めない**：`y_ground`/`y_lava`/`y_cloud`/`y_steve_min`/`y_steve_max` 等の次元×世代表（`00-hub/world-constants-facts_ja.md` に carry 済み）は mod レジストリに非依存の静的 domain fact であり、catalog.get の「稼働中 registry から生成」という単一ソース原則の対象外。稼働中の各 dimension にどの行が該当するかだけを、hello の `dimension_constants` で伝える（`24.1.0`、`2026-12-09-04`、§6.2）。これは既存フィールドの拡張であり封筒の破壊的変更ではない。
+- **superflat**：`world_constants_provision.md`（旧世代・`00-hub/world-constants-provision-notes_ja.md` に carry 済み）は「スーパーフラットはサーバー自身で認識できないため、クライアント側からの通知が必要」と記す。Paper API にも高信頼な判別手段が無いので、superflat は非対応とし、client からの通知も作らない（`2026-07-30-02`）。hello の `world_constants` と `dimension_constants` の地形の値は、world_type によらず表の行を返す（`2026-12-09-04`）。
 - **python client 側の projection（確定 `2026-08-02-05`・cache root は `2026-08-06-04`・上の要検証欄への回答）**：§7.2 の PC グローバルキャッシュへ生 JSON を `catalogHash` キーで保存し、そこから project-local に `mc_constants.py` と projection manifest を生成する。**projection は package へ同梱せず Git 管理もしない**（§7.2 の改訂）。package に同梱するのは、39種類の共通の基本セット（`mc_remote/mc_constants.py` と `.pyi`）だけ（`2026-12-09-02`）。再生成の判定は `catalogHash` 単独ではなく **`catalogHash` / generator version / projection schema version の3値一致**で行う＝catalog が同じでも generator を改善すれば再生成される。生成トリガは hello 成功後で、`catalog.get` の失敗は接続や建築を止めず actionable warning に留める。projection は `.pyi` も作る（`2026-12-09-02`）。詳細は `12-python-client/mc-constants-design_ja.md`。
 
 > 却下＝カテゴリ別に `catalog.getBlocks`/`getEntities`/`getParticles` を分ける案：往復が増えるだけで、3カテゴリを束ねるコストは低い。却下＝チャンク配送を先に設計する案：未実測のサイズ問題を先回りして複雑化する。却下＝`catalogHash` を素の version 文字列にする案：同一 MC バージョンで mod 構成が異なる場合を区別できない。却下＝world_constants の全表を catalog.get へ折り込む案：mod 非依存の静的 domain fact を毎接続で運ぶ理由がなく、既存 hello 拡張の枠組みと二重管理になる。

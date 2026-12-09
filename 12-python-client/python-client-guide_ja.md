@@ -122,7 +122,17 @@ Git管理下でprojectionが安全にignoreされていない場合、生成は�
 from mc_remote.mc_constants import block, world_info
 ```
 
-39種類は、.NET箱庭`2400.1.0`、ミニ箱庭、Minecraftのどれにもあるので、同じコードがどの箱庭でも動きます。`world_info`は`Y_SEA`（62）だけで、`MC_VERSION`と`CATALOG_HASH`は`None`です。
+39種類は、.NET箱庭`2400.1.0`、ミニ箱庭、Minecraftのどれにもあるので、同じコードがどの箱庭でも動きます。同梱の`world_info`は、`OVERWORLD`の階層と、互換の`Y_SEA`（62）を持ちます（`2026-12-09-04`）。`MC_VERSION`と`CATALOG_HASH`は`None`です。
+
+世界定数は、dimensionの階層を変数に取ってから使います。これを普段使いの形として勧めます。
+
+```python
+from mc_constants import block, world_info
+ow = world_info.OVERWORLD
+# 以後: ow.Y_SEA, ow.Y_GROUND で参照。
+```
+
+最初の1行が`from mc_remote.mc_constants import block, world_info`のときも同じです。
 
 サーバーにだけあるブロックを使うときや、starterでつなぐ前と後の違いを見るときは、投影された定数を使います。最初の接続後は、通常のPython moduleとしてimportできます。旧設計のように「先に `mc_remote` をimportするとimport時に生成される」という順序規則はありません。
 
@@ -132,13 +142,16 @@ from param_mc_remote import BUILD_ORIGIN as ORIGIN
 from mc_constants import block, entity, particle, world_info
 from mc_remote.minecraft import Minecraft
 
+ow = world_info.OVERWORLD
+
 mc = Minecraft.create(address=param.ADRS_MCR, port=param.PORT_MCR)
 mc.setBuildOrigin(ORIGIN.x, ORIGIN.y, ORIGIN.z)
-mc.setBlock(6, world_info.Y_SEA + 5, 5, block.GOLD_BLOCK)
+mc.setBlock(6, ow.Y_SEA + 5, 5, block.GOLD_BLOCK)
 ```
 
 - `block`、`entity`、`particle` は接続先serverの現在のregistryから一括生成されます。
-- `world_info` はhelloの `world_constants` から生成され、b3では `Y_SEA` を利用できます。
+- `world_info` は、`24.1.0`のserverではhelloの`dimension_constants`から、dimensionごとの階層（`world_info.OVERWORLD`、`world_info.THE_NETHER`など）を持ちます。各階層は`Y_MIN`、`Y_MAX`、`Y_STEVE_MIN`、`Y_STEVE_MAX`、`Y_GROUND`、`Y_SEA`、`Y_LAVA`、`Y_CLOUD`で、無い値は`None`です。serverにあるdimensionの一覧は`dimension`（`dimension.OVERWORLD = "minecraft:overworld"`など）です（`2026-12-09-04`）。
+- 直下の`world_info.Y_SEA`は、helloの`world_constants`から作る互換の名前で、protocolのmajorを上げるまで残ります。`24.0`のserverでは、`world_info.OVERWORLD`は`Y_SEA`にだけ値が入ります。
 - `MC_VERSION` と `CATALOG_HASH` もmoduleに含まれます。
 - `PLATFORM` による版選択や、カテゴリごとに旧版へfallbackする仕組みはありません。
 

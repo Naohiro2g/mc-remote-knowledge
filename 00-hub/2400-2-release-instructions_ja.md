@@ -90,6 +90,26 @@
   - はじめると`/lan/scratch/`の「接続する」：最新版はminiのボタン、LTSはブロック
   - `/api/scratch/2400.2.0/`
 
+## 改め（2026-12-09、`2026-12-09-04`）
+
+12月19日の`24.1.0`のserverは、helloに新しいtop-levelのfield `dimension_constants`を足す（`world_constants`は`{y_sea}`のまま）。
+`2400.2.0`は、そのserverにもつながる必要がある。
+
+### Python
+
+1. 必ず：helloに知らないtop-levelのfieldと、知らないkeyがあっても、接続、observer（`wirescope=True`）、投影が止まらない。`2400.0.0`で
+   止まるかも返す（Antigravityの調べでは、observerの`_exact_fields`がhelloを厳しく検査している）
+2. できれば今回（間に合わなければ`2400.3.0`）：
+   - 同梱の基本セットの`world_info`に、`OVERWORLD`の階層を足す。互換の`world_info.Y_SEA`は残す（protocolのmajorまで）
+   - 24.0のserverへつないだときも、投影の`world_info`にhelloの`dimension`の階層（`world_info.OVERWORLD`）を作り、`Y_SEA`にだけ値を入れる
+   - `OVERWORLD`に入れる値の案を返す（McRemote、.NET箱庭、ミニ箱庭で値が違うkeyがある）
+3. 返却に、1の結果と、2を今回入れたかを足す
+
+### Scratch
+
+- helloに知らないtop-levelのfieldがあっても、エディター、Bridge、WireScopeが止まらないかを、`2400.0.0`と今回の候補で確かめて返す。
+  止まるなら、今回の候補で直す
+
 ## 返却と照合
 
 ### Scratchの着地確認と、PR #42への追加のcommit（2026-12-09）

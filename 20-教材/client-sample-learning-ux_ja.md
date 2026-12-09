@@ -147,6 +147,15 @@ pairing／credential操作面へ昇格させない。「つつく」操作が必
 - 定数の最初のimportは`from mc_remote.mc_constants import block, world_info`（39種類の共通の基本セット）。サーバーにだけある
   ブロックと、starterでつなぐ前と後の違いを見るときは、投影の`from mc_constants import block, block_state, world_info`を使う。
   共通のstateの例は、39種類にある`grass_block`（`snowy`）と`tnt`（`unstable`）を使う
+- 世界定数は、dimensionの階層を変数に取ってから使う。これを普段使いとして勧める（human owner 2026-12-09、`2026-12-09-04`）。
+  直下の`world_info.Y_SEA`は互換で、protocolのmajorまで残る
+
+  ```python
+  from mc_constants import block, world_info
+  ow = world_info.OVERWORLD
+  # 以後: ow.Y_SEA, ow.Y_GROUND で参照。
+  ```
+
 - 作例と作品は3段に分ける：①通常のimport ②環境と定数の配線（`param_mc_remote`、`mc_constants`、`BASE_DIR`）③接続済みの`mc`を
   引数に取る本体。接続は`if __name__ == "__main__":`の側で行う。本体は、どの箱庭、実行の形、Jupyterからも書き換えずに使える
 - 複数の作例を並べるrepoは、トップ、`src/`、`typings/`に`mc_constants.*`や実行するscriptを置かず、subfolderごとに閉じる。
