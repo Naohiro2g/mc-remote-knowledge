@@ -293,7 +293,7 @@ Python担当が `pyxel-mini-sandbox` で測った（Ubuntu 24.04、Python 3.13�
   `state: Mapping[str, str | int | bool]`である。Python identifierにできないmod propertyも
   mappingのkeyとして保持し、`block_id`とstateを再結合しない。
 - **codegen（`GENERATOR_VERSION = "3"`、PR #20）**: `class world_info:` を常に出す（属性が無いときは `ImportError` でなく
-  `AttributeError` になる）。`minecraft:` 名前空間の短い名前を優先する。`world_constants` の key を Python の識別子として検証する。
+  `AttributeError` になる）。`minecraft:` 名前空間の短い名前を優先する。`world_constants` の key を Python の識別子へ正規化し、値を有限のスカラー（`bool`、`int`、`float`、`str`）として検証する。
   `MC_VERSION` と `CATALOG_HASH` の stub の型は `str | None`。書き出す前に `compile()` で構文を確かめる。
 - **旧名の整理（PR #20）**: 1.21.5 の静的な `block_id.py`、`entity_id.py`、`particle_id.py` を消し、`b5_values.py` を
   `event_value.py` へ改めた（`EntityHandle` は `entity_value.py`）。

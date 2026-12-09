@@ -121,3 +121,39 @@
     `server.name`は`mc-remote-unity-sandbox`（`2026-11-14-03`）。名前を替えるかは、hub NOTESの「参加アプリと箱庭の内部の名前」の行
   - ブロック一覧を作るscriptに`catalog`の分類を足し、分類の無いものがあれば止める
 - coordinatorが見たこと：PR #42のheadが`9e33705`であること（GitHubのAPI）
+
+### Pythonの着地確認と候補（2026-12-09）
+
+- 着地確認はOK（`2026-12-09-02`と`12-python-client/README_ja.md`。読んだknowledgeは`1b2496a`まで）。表現の指摘が1つあり、
+  `12-python-client/mc-constants-design_ja.md`の§3を直した（`world_constants`のkeyは識別子へ正規化し、値は有限のスカラーとして検証する）。
+  手元の`handoff-materials/2026-12-07-mc-constants-catalog-completion-design/`は消した
+- 候補：PR #21（`agent/python-2400-2-candidate`からmainへ、まだmergeしない）、head `1f322ab0e8a99d81e267f95b87d173cdf0c9986e`。
+  CIのrun `48220660699`（全5 jobが成功、Runner Imageは`ubuntu-24.04` `20261129.29.1`）。artifact `minecraft-remote-api-dist`：
+
+  | file | bytes | SHA-256 |
+  | --- | --- | --- |
+  | `minecraft_remote_api-2400.2.0-py3-none-any.whl` | 196,569 | `3156327901dd8ae1f211a653830f5862e7a1574341efc4ec971fd89d1a6ffa9c` |
+  | `minecraft_remote_api-2400.2.0.tar.gz` | 188,504 | `91e1b868f4ca8f816bfa81e7c9999a396b379ffe525696a23c30433112f37d43` |
+  | `manifest.json` | 668 | `e941f39b02c7211770a34888170d4745f9f7029b739b8d1509fe048fd8644d42` |
+
+  `manifest.json`の`source_commit`は`1f322ab`、`bundled_wirescope_source_commit`は`1a6bc1a12baff31dd4ac944dad93c8018da763a8`
+- 確かめたこと（返却）：
+  - 投影の`.py`と`.pyi`は、どちらもmanifestの`artifacts`に入り、SHA-256で照合される（`2026-08-02-05`③）
+  - 版が合わないときの文は`[protocol_mismatch] Protocol version mismatch (server: ..., client requires: ...). ...`。scriptを直に
+    実行したときは、ライブラリの中のTracebackを畳む
+  - pairingの文はMinecraftに決め打ちしない形（`Pairing required (server: host:port, ...)`、`Run in chat: /mcremote pair NNN-NNN`）。
+    文書とtemplateも3層の呼び方へ直した
+  - つないだときに`Connected to host:port (dimension=..., origin=(x, y, z) [default])`の1行を出す
+  - 同梱のWireScopeを、tooling `v2321.0.0`から`v2400.0.0`へ替えた
+  - pytestは884 passed。ミニ箱庭で、接続の1行、`.pyi`を壊したときの作り直し、既定でない原点のつなぎ直しと原点の復元、版が合わない
+    ときの短い表示を見た
+- coordinatorが見たこと：
+  - PR #21は開いたままで、headは上のとおり。runは同じcommitで成功（GitHubのAPI）
+  - artifactを落とし、3つのfileのbytesとSHA-256が上の表と一致した
+  - `1a6bc1a`は、tooling `v2400.0.0`のtagが指すcommit。同梱の`wirescope-app.zip`（85,269 bytes、
+    `09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c`）と`wirescope-app.manifest.json`（2,339 bytes、
+    `105f61b4d2c8bcac382228541c7067bcd901969574e133212ad65cd4ef537091`）は、tooling `v2400.0.0`のRelease assetと同じ
+- 残り：
+  - この候補は、上の「改め」（`a3a6471`）より前に作られた。「改め」の「Python」の1（helloの知らないtop-levelのfieldで止まらない
+    こと）を返してもらう。直すなら、新しいcommitで候補を作り直す
+  - human ownerのつなぎ直しの試験（公開の`sb`）。手順の案は返却にあり、試験のときにcoordinatorが案内する
