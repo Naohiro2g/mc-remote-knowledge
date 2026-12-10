@@ -249,3 +249,21 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
 2. 片付け（hub NOTESの「`2321.1`の片付けと、公開VPSの旧image」の行。human owner 2026-11-09「案のとおり」、2026-12-10「２はオッケー。」）：残りの②③と、稼働中の
    lockと保持の対象が参照しない、止まったcontainer、旧image、旧directoryを、参照を確かめてから消す。最新版とLTSの組の戻し先は残す
    （`2400.2.0`を入れた後は、Scratch `2400.0.0`も戻し先）。止めずに行う。返却：消したものの一覧、ディスクの空きの前と後
+
+### Pythonの3回目の候補（2026-12-10、`sandbox`を外した）
+
+- `Minecraft.forget(address=None, port=None, *, token_key=None) -> bool`。`resolve_token_key`と`forget_token`からも`sandbox`を外した。
+  `Minecraft.create()`の互換の`sandbox`は残す（hub NOTESの「Pythonの古い名前」の行のまま）。API一覧のdocsは作り直した
+- 候補：PR #21（OPEN、MERGEABLE）、head `5d3017c92121def9548ec3f2c5f12efb8e0e0688`。CIのrun `48477448635`（全5 jobが成功、
+  Runner Imageは`ubuntu-24.04` `20261129.29.1`）。artifact `minecraft-remote-api-dist`：
+
+  | file | bytes | SHA-256 |
+  | --- | --- | --- |
+  | `minecraft_remote_api-2400.2.0-py3-none-any.whl` | 200,200 | `2c159d4f7ddbad2612da192591262cec0e1fbe8132e8abf37123f8413dfb47b0` |
+  | `minecraft_remote_api-2400.2.0.tar.gz` | 192,407 | `5bc2a9bbe97bd30d1e0696241a4cd22cded20935c6a6a633b11c7948da5c6f5e` |
+  | `manifest.json` | 668 | `f23ae7b4434743f408792a7100ce8cc4a6a339a27d44191ff00520479e5bfde5` |
+
+  `manifest.json`の`source_commit`は`5d3017c`、`bundled_wirescope_source_commit`は`1a6bc1a`
+- coordinatorが見たこと：PR #21のheadとrunは上のとおり（GitHubのAPI）。artifactを落とし、3つのfileのbytesとSHA-256、`manifest.json`の
+  2つのcommitを確かめた。返却の`manifest.json`のSHA-256は63桁で最後の`5`が欠けていたので、上の表はartifactから計算した全桁
+- これを`2400.2`のPythonの候補にする。残りは、human ownerのつなぎ直しの試験（公開の`sb`）と、土曜のゴー
