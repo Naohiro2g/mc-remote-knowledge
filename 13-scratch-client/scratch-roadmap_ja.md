@@ -302,11 +302,15 @@ Scratch-visibleなStateText／BlockInfoText、Picker、ErrorTextとfixtureは
   - アイコン：拡張機能のカードとminiのTNTのアイコンを、彩度と黒い線を抑えた絵に替えた。パレットの見出し（`menuIconURI`）と
     各ブロックの先頭（`blockIconURI`）にも出し、ほかのブロックと見分けられるようにする
   - エラーの`[コピー]`：画面の詳細はJSONのまま。コピーする文の先頭に、原因の文、座標などの補う事実、`method`、`origin`／`delivery`、
-    `server`（実装名と版、protocolとMinecraftの版）、接続先の`target`を付け、空行の後に詳細のJSONを続ける。token、ペアコード、
-    private addressが入らないことは、`2400.2`の票で確かめる
+    `server`（実装名と版、protocolとMinecraftの版）、接続先の`target`を付け、空行の後に詳細のJSONを続ける。tokenとペアコードは
+    入れない。`target`のprivate address（`localhost`、loopback、privateとlink-localのIPv4とIPv6、`*.local`）は`[REDACTED]`にする
+    （`2400.2.0`）
   - UIの言語は`ja`、`ja-Hira`、`en`だけ（ほかの10言語は、hub NOTESの「Scratchの言語を足す」の行）
-  - 保存したtokenを捨てる操作（`2026-12-09-05`）：miniから、今の接続先のtokenを捨ててペアリングからやり直せる。共用のPCで
-    前のプレイヤーのtokenが残って`permission_denied`になったときの案内にも出す
+  - 保存したtokenを捨てる操作（`2026-12-09-05`）：miniの展開した詳細に`[保存したペアリングを消す]`／`[ほぞんしたペアリングをけす]`／
+    `[Forget saved pairing]`を置く。接続を有効にした版で、選んだ接続先にtokenが保存されていて、接続中とペア待ちでないときだけ出す。
+    押すと、選んだ接続先の`localStorage`のtokenだけを消し、その接続先につながっていれば、つなぎ直さずに切って「未接続」へ戻す。
+    serverのrevokeとは言わない。`permission_denied`では自動で消さず、miniを開いて、`[保存したペアリングを消す]`の後に`[接続する]`で
+    ペアリングし直す案内を出す（`2400.2.0`、PR #42）
   - 残り：自動の復帰と、hub NOTESの「Minecraftサーバーの再起動の後」の行の⑫⑬⑭
 
 #### WireScope 実装ロードマップ

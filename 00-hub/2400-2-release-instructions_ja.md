@@ -285,3 +285,50 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
   `sha256:4c6470e48b55ab2fc3e13dc9a74c6150693eab4a5e7623b245979717acf44c22`のまま
 - 残したもの（範囲の外）：7月の`mcrctl`より前の旧archive（約4.5 GB）、`backup-drain`の設定が参照している空のdirectory、検証機の
   `home-*`。11月9日の案の③のうち、止めて保持している旧セット`public-stable-2321-20261101`とそのCASも残った
+
+### Scratchの候補（2026-12-10）
+
+- 読んだknowledgeは`3fecf2c`。返却票はScratchの手元の`handoff-materials/2026-12-09-2400-2-candidate/materials/CANDIDATE_RETURN_2400.2.0_ja.md`
+  （16,978 bytes、SHA-256 `2586ef199bb2e0049e1040d6fb8e2c85b7485b78ee462086bcaa3ea7b1208d1e`）
+- 候補：PR #42（ready、`develop`へ、まだmergeしない）、head `559bd4d984071ef7af1e53909074e3f0bfab2df8`。`a12ba7c`の後に、
+  `9e33705`（server名と`#catalog`）、`52b02cb`（版を`2400.2.0`に、miniのforget、エラーのコピーでprivate addressを伏せる、ガイドの画像）、
+  `9b1140b`（ブロック一覧を作り直した。52ブロック）、`559bd4d`（幅1024pxでminiがタブに重なるのを直した）。PRのCIは23/23が通った
+- 候補を作ったrun `48484464752`（成功、Runner Imageは`ubuntu-24.04` `20261129.29.1`）。artifact `scratch-candidate-559bd4d…`
+  （ID `16372551661`、1,385,971,477 bytes、`sha256:df99c5c27626bf4c937c1401d43ff4c1f9faa77b684ba576e08884440f2c92d2`）
+- Scratch OCIのindex digest：`sha256:f52ef2a0fbf00c6fe9fa8334426018efa8c401bbc18e15d8630d93da19608286`（`linux/amd64`と`linux/arm64`）。
+  Stackが`public-web-paper@21`に使う
+- 13のfile（返却）：
+
+  | file | bytes | SHA-256 |
+  | --- | --- | --- |
+  | `candidate-manifest.json` | 2,664 | `937df58622be1f6cd82c2a8fd68b20f388adbcdc22ca593b7ad79232ce85cd0d` |
+  | `scratch-gui.tar.gz` | 141,248,653 | `360313f0121f603845251d7a422915884763955e0671ca8b23967e248bd5d5bb` |
+  | `scratch.oci.tar` | 330,609,152 | `14a13ac2db74a564ea8c734d06e2eeeaedf5a0742b9536df3762ac16cf1eebad` |
+  | `contracts.tar.gz` | 2,641 | `ea16b791383b510de93cce8f43c072b5a9c856df7d23217f825af5cda392eb25` |
+  | `bridge.oci.tar` | 114,626,048 | `1264bee4ca4c000ba27498e0d6bb804898e495169246d1756790d283967faafa` |
+  | `wirescope-app.zip` | 85,269 | `09a62fc044ccd933614dc6a2cdf5c53b368202d450abd3d66680468b06268a1c` |
+  | `wirescope-app.manifest.json` | 2,339 | `105f61b4d2c8bcac382228541c7067bcd901969574e133212ad65cd4ef537091` |
+  | `mc-remote-scratch-LAN-2400.2.0-windows-x64.zip` | 264,686,276 | `10023ea985b31ebfe2a5b432a4b511a8b16fd74c9aa9daa6c7bf7086c04a6b39` |
+  | `mc-remote-scratch-LAN-2400.2.0-windows-x64.artifact.json` | 340 | `b1c089f5a3992d70f98822f2812dc70c0bcbe0e7c8cba230f10f964b0ccf3304` |
+  | `mc-remote-scratch-LAN-2400.2.0-macos-arm64.zip` | 269,037,939 | `42b7b1cb6e3d956297388f808ca658b655b83e560d23f26fe69e0ba948c0d969` |
+  | `mc-remote-scratch-LAN-2400.2.0-macos-arm64.artifact.json` | 340 | `6f489d4a036806d5cf7342028cd9ff9f0733f231a5afcf36890df9820d56ae4d` |
+  | `mc-remote-scratch-LAN-2400.2.0-linux-x64.zip` | 274,293,992 | `28d25790b0d41d4dcb3cf0448840663f740ff09ee46abd241af8da46f8bdbe42` |
+  | `mc-remote-scratch-LAN-2400.2.0-linux-x64.artifact.json` | 336 | `833ecf8e3320ff518503c57ec5ef6d6a2e15aa15bb1b99b2d0cae1df4e41a6c2` |
+
+  同梱のBridge（OCIのindex digest `sha256:b3aa637036fdb7b95a313d653b77fddd32248e17a5422bc9dba316c8fccdb9c0`）とWireScopeは、tooling
+  `v2400.0.0`（`1a6bc1a`）のlockと同じ。`contracts.tar.gz`は`2400.0.0`のrc1と同じbytes
+- 確かめたこと（返却）：
+  - 「改め」：`v2400.0.0`と今回の候補の両方で、helloの知らないtop-levelのfield（`dimension_constants`）で、エディター、Bridge、独立の
+    WireScopeは止まらない。Bridgeは行を素通しし、エディターは知っているfieldだけを読み、WireScopeへ渡す前にallowlistで組み直す。
+    24.1.0の模擬のserverとのE2Eで、緑、`chat.post`、WireScopeの表示まで、errorは0件
+  - 「追加」：miniのforget（文言と出す条件は`13-scratch-client/scratch-roadmap_ja.md`）。古いtokenが残った`permission_denied`から、
+    消して、`[接続する]`で新しくペアリングするまでをE2Eで見た
+  - 展示版（接続を無効にした形）では、接続のボタンもforgetのボタンも出ない
+  - エラーのコピーに、token、ペアコード、private addressが入らない（E2Eでclipboardを読んだ）
+- ブロック一覧：52ブロック（`connect`を除いた）、SVG 54枚、`blocks.json`は88,089 bytes（SHA-256
+  `b8d56550460b1f9934238c0b5720e485d1d828d15d38144b97645dd02fdf391e`、`release`は`2400.2.0`、`protocol`は`24.0.0`）
+- coordinatorが見たこと：
+  - PR #42はreadyで、headは`559bd4d`。候補のrunは同じcommitで成功（GitHubのAPI）。artifactのdigestは返却と同じ
+  - artifactを落とし、13のfileのbytesとSHA-256が、上の表とすべて一致した。`candidate-manifest.json`の`version`は`2400.2.0`、
+    `source.commit`は`559bd4d`、`tooling.commit`は`1a6bc1a`、Scratch OCIとBridge OCIのdigestは上のとおり
+- 残り：human ownerがLANのZIPを3つのOSで見る（金曜）。Stackは、上のScratch OCIのdigestで`public-web-paper@21`のPRを作り、検証機で通す
