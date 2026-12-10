@@ -231,8 +231,8 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
 - 12月5日の後の3つ：
   - Caddyで`/ws/sync`のOriginを絞る（`2026-12-01-05`）：まだ。`vps-server@24`（`compose@26`）で実装し、公開VPSへは12月14日（月）〜17日
     （木）にapplyする案
-  - `2321.1`の片付けと旧image：`candidates/2321.1.0/set-2/`は11月24日に消した。残り（`~/mc-remote-previews/` 約6.7G、
-    `~/mc-remote-backups/`の旧退避 約1.56G、止まった旧container 7つ、旧image、検証機の残り）はまだ。止めずに消せる
+  - `2321.1`の片付けと旧image：`candidates/2321.1.0/set-2/`は11月24日に消した。残り（旧検証のdirectory 約6.7G、旧退避
+    約1.56G、止まった旧container 7つ、旧image、検証機の残り）はまだ。止めずに消せる
   - BevyのL10N：まだ。Bevyの新しいpre-release（PR #7、#8）を待つ。来られたら、Originのapplyと同じ1回にまとめる案
 
 ### Pythonへの続きの依頼（2026-12-10）
@@ -267,3 +267,21 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
 - coordinatorが見たこと：PR #21のheadとrunは上のとおり（GitHubのAPI）。artifactを落とし、3つのfileのbytesとSHA-256、`manifest.json`の
   2つのcommitを確かめた。返却の`manifest.json`のSHA-256は63桁で最後の`5`が欠けていたので、上の表はartifactから計算した全桁
 - これを`2400.2`のPythonの候補にする。残りは、human ownerのつなぎ直しの試験（公開の`sb`）と、土曜のゴー
+
+### Stackの片付けの返却（2026-12-10）
+
+- 読んだknowledgeは`edf12db`（「Stackへの続きの依頼」の2）。ホスト名、pathと一覧の全部は、backstageのStackの記録にある
+- 残したもの：
+  - 動いているimageの8個：Caddy、Paperの実行部分、Scratch `v2400.0.0`（`2400.2.0`の後の戻し先も兼ねる）と`2321.1.0`、Bridge `v2400.0.0`と
+    `2321.0.0`、.NET箱庭`2400.1.0`と`2321.2.0`
+  - 動いていない戻し先の1個：.NET箱庭`2400.0.0`
+  - 動いているセット（`public-beta-2400-20261125`）と、止めて保持している旧セット（`public-stable-2321-20261101`）、その2つが参照する
+    CAS 26件
+- 消したもの（公開VPS）：止まった旧container 7、使っていないnetwork 6とvolume 7、旧image 41（.NET箱庭の旧候補6、Scratchの旧版13、
+  Bridgeの旧版8、Paperの実行部分の旧版3、`itzg/minecraft-server`の旧版9、ほか2）、旧作業と退避と検証のdirectory 13（約8.78 GB）、
+  参照されていないCAS 56件（約0.63 GB）。検証機でも、旧検証のdirectoryと孤立したvolume、旧imageを消した
+- ディスクの空き：公開VPSは使用率57%から38%へ（空きが約26.45 GiB増えた）。検証機は18%から17%へ（約3.90 GiB）
+- 止めずに行えた：公開VPSの8つのcontainerは再起動していない。消した後のdoctorは11行ともPASS。lockは
+  `sha256:4c6470e48b55ab2fc3e13dc9a74c6150693eab4a5e7623b245979717acf44c22`のまま
+- 残したもの（範囲の外）：7月の`mcrctl`より前の旧archive（約4.5 GB）、`backup-drain`の設定が参照している空のdirectory、検証機の
+  `home-*`。11月9日の案の③のうち、止めて保持している旧セット`public-stable-2321-20261101`とそのCASも残った
