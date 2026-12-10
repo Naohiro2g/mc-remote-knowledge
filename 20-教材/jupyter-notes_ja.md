@@ -86,6 +86,15 @@
 - 知らない学習者が「固まった」と勘違い→セル再実行→**mc接続が多重化**する事故。
 - 最初の sleep 登場あたりで「長く待つセルは ■ で止められる」を一言添える。
 
+### 共有やcommitの前に、出力を消す（全言語）
+
+- notebookの出力は、`.ipynb`のfileの中に残る。つないだ先のhostとport（LANの箱庭ならprivateなaddress）、pairingの表示などが入る。
+  Pythonの`2400.2.0`も、つないだときに`Connected to host:port ...`を出す
+- C#の`dotnet-interactive`を標準のJupyterのkernelで動かすと、最初のセルのHTMLの出力に、端末のLANのIP、TailscaleのIP、IPv6が
+  入った（C#担当の実機の確認、2026-12-02）。.NET Interactiveは2026年4月24日にdeprecatedになり、C#の入口には使わない
+  （`18-csharp-client/README_ja.md`）
+- 配るnotebookは、出力を消して（`outputs: []`）収める。学習者には、共有やcommitの前に「すべての出力をクリア」を案内する
+
 ---
 
 ## まとめ: 全体作業時の着手ポイント
@@ -94,3 +103,4 @@
 - [ ] パス問題を吸収: `.vscode` 同梱で CWD 固定（第一候補。VS Codeのローカルのkernelは既定の`${fileDirname}`で済む。ほかの環境で要るかを見る）
 - [ ] sleep / ■停止 の一言注意を追加
 - [ ] `%` マジックを使う場合は Jupyter 限定であり、.py 化するときは削除する、を明示
+- [ ] 共有やcommitの前に出力を消す、を案内する（全言語）

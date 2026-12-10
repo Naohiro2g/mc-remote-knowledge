@@ -26,6 +26,14 @@ Unityは、このlibraryを使う主な場の一つである（`10-protocol/poly
   10 caseをCIで通した（OP-06、OP-11は無い機能のためtodo）。`ConnectionRestored`などをUnityのmain threadへ戻す例をdocsに書き、
   repo外のUnity 6000.6.8f1で更新したDLLが動くことを確かめた。照合は`00-hub/polyglot-e2-reconnect-instructions_ja.md`の
   「返却と照合（2026-11-13）」。応答待ちの長さが違うときに最長へ合わせる直し（`2026-11-13-01`）は、次のC#の票で頼む
+- 2026-12-10：C#担当の確定搬送票2枚（2026-12-02、knowledge `58eca71`を読んだ。作業は手元の`main`でcommitしていない）を照合した
+  - Jupyterの入口（`dotnet-interactive` `1.0.712001`、`starter/notebooks/playground.ipynb`）は、公開のstarterにしない。
+    .NET Interactiveは2026年4月24日にdeprecatedになり、`dotnet/interactive`のrepoはarchiveされた（Polyglot Notebooksは3月27日）。
+    archive済みの道具の上に学習者の入口を作らない。作った物は、試して採らなかった道としてbranchに残す
+  - C#の入口は、.NET 10のfile-based apps（`dotnet run first.cs`、`#:project`でClient Libraryを指す）で、1個 → 柱 → 消す、を
+    試作してもらう
+  - 標準のJupyterのkernelで`dotnet-interactive`を動かすと、最初のセルのHTMLの出力に、端末のLANのIP、TailscaleのIP、IPv6が入る
+    （`20-教材/jupyter-notes_ja.md`の§3）
 
 ## Unityとの関係
 
