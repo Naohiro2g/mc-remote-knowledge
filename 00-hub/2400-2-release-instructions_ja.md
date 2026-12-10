@@ -187,3 +187,65 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
   - この候補は、上の「改め」（`a3a6471`）より前に作られた。「改め」の「Python」の1（helloの知らないtop-levelのfieldで止まらない
     こと）を返してもらう。直すなら、新しいcommitで候補を作り直す
   - human ownerのつなぎ直しの試験（公開の`sb`）。手順の案は返却にあり、試験のときにcoordinatorが案内する
+
+### Pythonの作り直した候補（2026-12-10）
+
+- 読んだknowledgeは`3fecf2c`。「改め」の1（知らないtop-levelのfieldで止まらない）は、2026-12-09の答えのとおり
+- 候補：PR #21（OPEN、MERGEABLE）、head `54b5f3f71253e970d51326aa38c94a4594cc2e12`。CIのrun `48246825619`（全5 jobが成功、
+  Runner Imageは`ubuntu-24.04` `20261129.29.1`）。artifact `minecraft-remote-api-dist`：
+
+  | file | bytes | SHA-256 |
+  | --- | --- | --- |
+  | `minecraft_remote_api-2400.2.0-py3-none-any.whl` | 200,230 | `64b1f4dda517951a6eedcb06335295f590adfe51b9d0a02f9141b2045803c9e9` |
+  | `minecraft_remote_api-2400.2.0.tar.gz` | 192,445 | `bb69f465a444c869a4321e3422c3bbedf64f2a8c0fdc492ac3597aa732ed24ac` |
+  | `manifest.json` | 668 | `158e29af1056da0d36d0ef1ca3afd382bfd74dd18c7118b5863058565ec87841` |
+
+  `manifest.json`の`source_commit`は`54b5f3f`、`bundled_wirescope_source_commit`は`1a6bc1a`（tooling `v2400.0.0`）
+- 入ったもの（返却）：
+  - `2026-12-09-04`：同梱の基本セットに`dimension.OVERWORLD`と`world_info.OVERWORLD`（`Y_GROUND` 63、`Y_SEA` 62、ほかの6つは`None`）。
+    互換の`world_info.Y_SEA`（62）は残した。generatorは`"4"`、projection schemaは`3`で、`world_constants.y_sea`と`dimension_constants`を
+    projection keyに入れた。24.0のserverでは、helloの`dimension`の階層に`Y_SEA`だけ。24.1のserverでは全部のdimension。模擬の
+    24.0と24.1のserverで確かめた。starter、作例、READMEは`ow = world_info.OVERWORLD`の形
+  - `2026-12-09-05`：CLIの`uv run mcremote forget [target] [--port PORT] [--token-key KEY]`と、
+    `Minecraft.forget(address=None, port=None, *, sandbox=None, token_key=None) -> bool`。serverへつながず、手元のtokenだけを消す。
+    `permission_denied`の文に、権限の確認と、`uv run mcremote forget <host:port>`でtokenを消してペアリングし直す案内を出す。
+    自動で捨てるreasonは変えていない
+  - `2026-12-09-06`：attachの前でも、target成立の後のframeを保持する（`auth.*`、`catalog.get`、未認証のhelloは除く）。対話の端末では、
+    `mc.close()`（`with`を抜けたときを含む）でMinecraftの接続だけを閉じ、stationを生かしたまま、終わるときに待つ。上限は120秒
+    （attach codeの有効時間と同じ）。Enter、Ctrl+C、attachしたbrowserの切断、120秒のどれかで閉じる。PTYの下で、`with`の短いscriptでも
+    ページが白くならず、attachするとhello、`chat.post`、`world.setBlock`のsnapshotと`target-ended`が届くことを確かめた
+  - pytestは884 passed
+- coordinatorが見たこと：PR #21のheadとrunは上のとおり（GitHubのAPI）。artifactを落とし、3つのfileのbytesとSHA-256、`manifest.json`の
+  2つのcommitが一致した
+- 気になる点：`Minecraft.forget`の`sandbox`引数。`sandbox`は`token_key`の古い別名で、3層の呼び方の「箱庭」と紛らわしい（hub NOTESの
+  「Pythonの古い名前と、互換のために残している名前」の行）。新しいAPIには互換の必要が無い
+
+### Stackの返却（2026-12-10）
+
+- 読んだknowledgeは`9b5d681`。`mc-remote-stack`は`main` `fb4dbe4`（`vps-server@23`、`compose@25`、`public-web-paper@20`）。公開VPSは
+  `public-beta-2400-20261125`（lock `sha256:4c6470e48b55ab2fc3e13dc9a74c6150693eab4a5e7623b245979717acf44c22`、8つのcontainerが動いている）
+- `2400.2`の入れ替え：`public-web-paper@20`は変えず、`public-web-paper@21`を作って`scratch-image`だけをScratch `v2400.2.0`のOCIのindex
+  digestへ替える。McRemote、Bridge、WireScope、Paper、LTSの組、.NET箱庭、`bevy-web`は変えない。`scratch-beta`は`scratch`のcontainerを
+  共用しているので、`scratch`と一緒に`v2400.2.0`になる（`2026-11-19-02`、`2026-12-03-03`の「`-beta`は最新版を指す保険」のとおり）。
+  `scratch-lts`は`2321.1.0`のまま。Scratchの候補のdigestが決まったらPRを作って検証機で通し、土曜のゴーの後にapplyする（約50秒止まる）
+- 12月5日の後の3つ：
+  - Caddyで`/ws/sync`のOriginを絞る（`2026-12-01-05`）：まだ。`vps-server@24`（`compose@26`）で実装し、公開VPSへは12月14日（月）〜17日
+    （木）にapplyする案
+  - `2321.1`の片付けと旧image：`candidates/2321.1.0/set-2/`は11月24日に消した。残り（`~/mc-remote-previews/` 約6.7G、
+    `~/mc-remote-backups/`の旧退避 約1.56G、止まった旧container 7つ、旧image、検証機の残り）はまだ。止めずに消せる
+  - BevyのL10N：まだ。Bevyの新しいpre-release（PR #7、#8）を待つ。来られたら、Originのapplyと同じ1回にまとめる案
+
+### Pythonへの続きの依頼（2026-12-10）
+
+- `Minecraft.forget`から`sandbox`引数を外す（human owner 2026-12-10「sandbox引数は外す。」）。新しいAPIなので、互換の名前を持ち込まない。
+  `token_key`はそのまま。docs（`client-api-metadata_ja.json`、`python-api-reference_ja.md`）も合わせる
+- PR #21に新しいcommitを足して候補を作り直し、head、CIのrun、artifactのbytesとSHA-256を返す。金曜（12/11）の照合に間に合わせる
+
+### Stackへの続きの依頼（2026-12-10）
+
+1. Origin（`2026-12-01-05`）：返却の案のとおり、`vps-server@24`（`compose@26`）で入れ、検証機で通す。公開VPSへのapplyは12月14日（月）
+   〜17日（木）。Bevyの新しいpre-releaseがcoordinatorの照合とhuman ownerの確認を済ませていれば、同じ1回にまとめる。12月19日の`2400.3`の
+   applyとは分ける。返却：PR、applyの時刻と止まった時間、doctor、外からの確かめ（許すoriginと拒むorigin、Originの無いrequestの`403`）
+2. 片付け（hub NOTESの「`2321.1`の片付けと、公開VPSの旧image」の行。human owner 2026-11-09「案のとおり」、2026-12-10「２はオッケー。」）：残りの②③と、稼働中の
+   lockと保持の対象が参照しない、止まったcontainer、旧image、旧directoryを、参照を確かめてから消す。最新版とLTSの組の戻し先は残す
+   （`2400.2.0`を入れた後は、Scratch `2400.0.0`も戻し先）。止めずに行う。返却：消したものの一覧、ディスクの空きの前と後
