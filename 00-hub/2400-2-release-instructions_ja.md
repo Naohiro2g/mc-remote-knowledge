@@ -24,6 +24,7 @@
 - human ownerが見るもの（手順は、その場でcoordinatorが案内する）：
   - Scratch：LANのZIPを、Ubuntu、Windows 11、macOSで開く
   - Python：公開の`sb`で、つなぎ直しを見る
+  - 実施票は`00-hub/2400-2-live-test-instructions_ja.md`（2026-12-10に書いた）
 
 ## Scratch（`Naohiro2g/scratch-editor`）
 
