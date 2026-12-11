@@ -333,3 +333,19 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
   - artifactを落とし、13のfileのbytesとSHA-256が、上の表とすべて一致した。`candidate-manifest.json`の`version`は`2400.2.0`、
     `source.commit`は`559bd4d`、`tooling.commit`は`1a6bc1a`、Scratch OCIとBridge OCIのdigestは上のとおり
 - 残り：human ownerがLANのZIPを3つのOSで見る（金曜）。Stackは、上のScratch OCIのdigestで`public-web-paper@21`のPRを作り、検証機で通す
+
+### Stackの`public-web-paper@21`の返却（2026-12-10、12-11照合）
+
+- 読んだknowledgeは`8fbdb4e`（`23a3352`の「Scratchの候補（2026-12-10）」を含む）
+- PR #99（OPEN、MERGEABLE、`main`へ、まだmergeしない）、head `ee2a66837fea6a59a957e8ed38283923ca185a14`（`agent/public-web-paper-21-scratch-2400-2`）
+- `public-web-paper@21`（`content_sha256` `ff3b7f3b15ebfbfc3c3aa7215f4b61dd048065ebcdc1cf8aa1e745e931195f78`、`21/preset.toml`は4,804 bytes、`fe9225727c61b2edef71c1df50be007ee2412bb887296f678d3752bc093033d4`）：
+  - `@20`からの差分は、`revision = "21"`、`description`、`scratch-image`（`version = "v2400.2.0"`、OCIのindex digest `sha256:f52ef2a0fbf00c6fe9fa8334426018efa8c401bbc18e15d8630d93da19608286`）、`scratch_runtime_contract.image_digest`だけ。McRemote、Bridge、WireScope、Paper、`scratch_runtime_contract`の`source_commit`（`0ae8af41…`）と`directory_tree_sha`（`11b998a7…`）は変わらない
+  - `2026-12-01-07`③のとおり、presetの一覧の固定配列を検査していた`test_bundled_registry_offers_only_current_profiles_and_presets`を消し、新しいtestは足していない。`rebuild-preset-catalog.py --check`、`pytest`、`ruff check`が通った
+- 確かめたこと（返却）：
+  - Scratchのrun `48484464752`のartifact `16372551661`を照合し、`artifact.zip`、`candidate-manifest.json`、`contracts.tar.gz`（同梱の`0ae8af41…`と全file一致）、`scratch.oci.tar`（内部`index.json`のindex digest `sha256:f52ef2a0…`、`linux/amd64`と`linux/arm64`）がすべて一致した
+  - 検証機：`render`の差分が`compose.yaml`（`services.scratch.image`の差し替えと`io.mc-remote.lock`）と`render-manifest.json`だけで、`Caddyfile`、`runtime/*.json`、`wirescope*`、`bevy-app`が1バイトも変わらないことを確かめた。候補の`scratch.oci.tar`から全8つのcontainerを起動し（`restarts=0`）、ローカルのTLSのCaddy越しに`scratch`と`scratch-beta`（`v2400.2.0`）、`scratch-lts`（`2321.1.0`のまま）、`wirescope*`、`unity-app*`と`bevy-app*`の`/healthz`、`bevy-app_bg.wasm`（gzip、8,065,917 bytes）がすべてHTTP 200で、TCP `25575`、`25586`、`25585`が`expected_hello`を返すことを見た。検証のcontainer、volume、image、作業のdirectoryはすべて消した
+  - 公開VPS：`public-web-paper@20`（lock `sha256:4c6470e48b55ab2fc3e13dc9a74c6150693eab4a5e7623b245979717acf44c22`）のまま変えていない。土曜の朝のhuman ownerのゴー、Scratch `v2400.2.0`のGHCR公開、PR #99のmergeを待ってapplyする
+- coordinatorが見たこと：
+  - PR #99はOPEN、MERGEABLEで、headは`ee2a668`、変更は4つのfile（GitHubのAPI）。diffにホスト名や手元のpathは無い
+  - `20/preset.toml`と`21/preset.toml`のdiffが上の4か所だけであること、`21/preset.toml`のbytesとSHA-256、`preset_catalog.toml`の`content_sha256`（`ff3b7f3b…`）、`test_preset_registry.py`から固定配列のtest 1つ（32行）だけが消えていることを確かめた
+- 残り：human ownerの実施票`00-hub/2400-2-live-test-instructions_ja.md`（Scratch LANの3つのOSと、Pythonの公開の`sb`）と、土曜の朝のゴー
