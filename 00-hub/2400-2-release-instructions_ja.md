@@ -366,3 +366,17 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
 - **Stack（`Naohiro2g/mc-remote-stack`）**：
   - 公開VPS（`public-beta-2400-20261125`）へ`public-web-paper@21`（`content_sha256` `ff3b7f3b15ebfbfc3c3aa7215f4b61dd048065ebcdc1cf8aa1e745e931195f78`）をapply（12:24:23 JST開始、停止12:27:38〜12:28:23 JSTの44.733秒、新しいlock `sha256:8ca19a5ae6bc9ee9b1940fa6041639810ee30213852ed7fffabe7f68021d8208`、doctor 11行すべてPASS。なお同日先行して統合版`26.70`／Java `26.4`向けに`sb`・`sb-lts`のGeyser `2.12.2-b1333`、ViaVersion / ViaBackwards `5.13.0`、LuckPerms `5.5.96`を更新済みで、適用前lockは`sha256:188ea7ca03096aa122490498b23ff5e724b8eccb5443022363708c026ee4b316`）。
   - coordinatorが外から`scratch.mc-remote.com`（HTTP 200、`gui.js` `19,134,607` bytes、`2400.2.0`）、`scratch-lts.mc-remote.com`（HTTP 200、`gui.js` `18,448,139` bytes、`2321.1.0`不変）、`wirescope*`、`unity-app*`（`2400.1.0` / `2321.2.0`）、`bevy-app*`、TCP 4ポート（`25575`, `25586`, `25585`）の応答を確かめ、human ownerがブラウザで`scratch`と`scratch-lts`を確かめた。
+
+### Stackへのホームページ同期とScratchお知らせ更新の依頼（2026-12-12）
+
+- **ホームページの静的同期**：`30-広告宣伝/homepage/`（`2400.2.0`のお知らせ、LAN Scratch、リリース、LTS、ロードマップ、`/api/scratch/2400.2.0/`と最新52ブロック一覧）を公開VPSへ同期する（Caddyのみの反映で他containerは無停止）。
+- **Scratchの`mc-remote-runtime-config.json`の`notices`更新**（`2026-07-31-01`および`00-hub/deployment-interface-design_ja.md` §3.2により`link`は任意）：
+  - **最新版（`scratch.mc-remote.com`、および同じ組の`scratch-beta.mc-remote.com`）**：
+    - `heading`：`Scratchクライアントのアップデート`
+    - `body`：`コードエリアの有効活用、エラー対応、サーバー接続関連などで工夫しました。また、拡張機能パネル／ブロックにも変化があります。詳しくはリリース情報へ。あるいは、LTS版と比較してみてください。`
+    - `link`：なし（下段の`product-config`側にリリースページとホームページのリンクがあるため省略）
+  - **LTS（`scratch-lts.mc-remote.com`）**：
+    - `heading`：`ここは LTS（2321系列）です`
+    - `body`：`授業や教材で同じ版を長く使うための版です。新しい機能は最新版（scratch.mc-remote.com）でお試しいただけます。`
+    - `link`：`{ "href": "https://mc-remote.com/lts/", "label": "最新版とLTSを見る" }`（または省略可）
+- **Stack側の入力schema確認**：`connection-targets@4`（`vps-server@23`）では`[[notices]]`が組をまたいで共通だった経緯があるため（`00-hub/release-gate-notes_ja.md` PR #81の記録）、現在のStackで組（`[[selections]]`）ごとに別の`notices`を出し分けられるかを確かめる。すぐ出し分けられる場合はそのままホームページ同期とあわせて反映し、profile／inputの改訂（PR）が要る場合は先にホームページだけ無停止同期した上で、`vps-server@24`（12月14日〜17日のOrigin制限）とまとめるか今日単独PRで入れるかの段取りを返す。
