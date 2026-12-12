@@ -132,6 +132,11 @@ imageには特定deploymentへ接続しないdisabled runtime configを同梱で
 接続先ごとにhostとportを持つ形は`schema_version: 2`で、`default_target_id`と`{id, label, host, port}`の
 `connection_targets`を持つ（§6、`2026-11-16-01`）。
 
+運用者告知はStackが配信先に応じて選ぶ（`2026-12-12-01`）。現行の公開運用では最新版とbetaで同じ告知を
+使い、LTSには専用の告知を渡す。Stackの `lts-web@1` は任意の `[[notices]]` を受け、指定がなければ
+共通告知を使う。リンク先には `/lts/#versions` のようなページ内アンカーを含められる。
+先行配信は既存形式のまま日本語を渡す。[Stack PR #100](https://github.com/Naohiro2g/mc-remote-stack/pull/100)
+
 ### 3.3 Browserでの扱い
 
 browserは二fileを別々に読み、第三のeffective config fileを生成しない。Notice UIは次の固定順で並べる。
@@ -146,6 +151,10 @@ fail-closeし、設定異常を表示する。product configが読めない場�
 product情報の異常を表示する。
 
 二つのconfigと`index.html`は`no-store`相当、hash付きbundle assetは長期cache可とする。
+
+お知らせのL10N導入後は、Scratchが自身の表示言語に応じて文面を選ぶ（`2026-12-12-01`）。
+初期の文面は日本語が原文で、表示言語に対応する文面がないときは英語を使う。既存の単一言語の告知も引き続き
+表示できるようにする。翻訳の入力・配信形式と、製品告知と運用者告知に同じ選択を適用できるかは後続の設計で扱う。
 
 ## 4. Scratchが公開するcontract directory
 

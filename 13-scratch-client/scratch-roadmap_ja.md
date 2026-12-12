@@ -138,7 +138,7 @@ Minecraft connection turned off."}`）を追加する。container 配布はこ�
 `mcremote-runtime-config.js`、`mcremote-l10n.js`、`scripts/pages-artifact.mjs`）。
 unit 31件 PASS・lint error ゼロ・live-auto でお知らせ2件のスタック表示を確認したが、
 実機（container）検証は未実施。container 側の notices 注入機構（operator input 経由の設計）は
-`connection_targets`（`2026-07-30-03`）と異なりまだ無く、範囲外として明確に分離している。
+`connection_targets`（`2026-07-30-03`）と異なり、b3時点では範囲外だった。後続の公開運用は §3「お知らせのL10N」を参照。
 
 状態の VM→GUI 経路は `2026-07-06-01` / `2026-07-06-02` の runtime EventEmitter を使い、
 consumer と同時に配線する。`PERIPHERAL_*` 流用や独自 `postMessage` / `CustomEvent` 経路は増やさない。
@@ -656,6 +656,18 @@ post-b5へ送った状態でb5全体GREENとしない。
 b5のWireScope schema v1／compatibility revision v1.1対応はplugin fixture、Python observer projection、Scratch source adapter、
 common app artifactと同じcompatibility setで行う。plugin wire conformanceと共通UI／real-browser E2Eは
 別gateとし、Scratch側だけでallowlistやlegacy methodを拡張しない。
+
+### お知らせのL10N
+
+`2026-12-12-01` により、Scratchの対象全12ロケールで告知を扱える仕組みを次段階に置く。
+初期の文面は日本語を原文とする日英で、表示言語に対応する文面がない場合は英語を表示する。
+ホームページ・READMEの言語方針の見直しと歩調を合わせる。既存の単一言語の告知を読み続けられるようにする。
+先行段階として、Stackが配信先ごとに選んだ日本語の運用者告知を従来の形式で配信している。
+配信先と表示言語の責務は [配置インターフェース](../00-hub/deployment-interface-design_ja.md#3-設定は所有者ごとに二つへ分ける) §3 に沿う。
+
+後続の設計で、Scratchの実際のロケール識別子と対応範囲を照合し、翻訳の入力形式と配信形式を決める。
+見出し・本文・リンク文言を一組で選ぶ形を候補とし、運用者告知と製品告知の両方に同じ言語選択を適用できるかを
+Scratch側で確かめる。配信契約が決まったら、Stackの入力と配信結果をScratchの表示と照合する。
 
 ## 4. 搬送と確認
 

@@ -380,3 +380,9 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
     - `body`：`授業や教材で同じ版を長く使うための版です。新しい機能は最新版（scratch.mc-remote.com）でお試しいただけます。`
     - `link`：`{ "href": "https://mc-remote.com/lts/", "label": "最新版とLTSを見る" }`（または省略可）
 - **Stack側の入力schema確認**：`connection-targets@4`（`vps-server@23`）では`[[notices]]`が組をまたいで共通だった経緯があるため（`00-hub/release-gate-notes_ja.md` PR #81の記録）、現在のStackで組（`[[selections]]`）ごとに別の`notices`を出し分けられるかを確かめる。すぐ出し分けられる場合はそのままホームページ同期とあわせて反映し、profile／inputの改訂（PR）が要る場合は先にホームページだけ無停止同期した上で、`vps-server@24`（12月14日〜17日のOrigin制限）とまとめるか今日単独PRで入れるかの段取りを返す。
+
+### Stackからの告知更新の返却（2026-12-12）
+
+- [Stack PR #100](https://github.com/Naohiro2g/mc-remote-stack/pull/100) の搬送元headは `6dd231faa08970ac423ee581d8b66482d071e175`。公開VPSに適用したStackは `1df2b1af19b163c5d0a624513750e16da6b6ed29`。 `lts-web@1` の任意の `[[notices]]` でLTS専用告知を渡し、省略時は共通告知を使う。
+- Stack担当は3配信先のHTTPS応答で、最新版・betaに「Scratchクライアントのアップデート」、LTSに「ここは LTS（2321系列）です」と `/lts/#versions` へのリンクが出ることを確認した。適用後の `mcrctl doctor` は11項目すべて正常だったと返却した。
+- 今回の返却で照合できる範囲は、単一言語の告知の反映まで。後続のL10N方針は `2026-12-12-01`。
