@@ -349,3 +349,20 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
   - PR #99はOPEN、MERGEABLEで、headは`ee2a668`、変更は4つのfile（GitHubのAPI）。diffにホスト名や手元のpathは無い
   - `20/preset.toml`と`21/preset.toml`のdiffが上の4か所だけであること、`21/preset.toml`のbytesとSHA-256、`preset_catalog.toml`の`content_sha256`（`ff3b7f3b…`）、`test_preset_registry.py`から固定配列のtest 1つ（32行）だけが消えていることを確かめた
 - 残り：human ownerの実施票`00-hub/2400-2-live-test-instructions_ja.md`（Scratch LANの3つのOSと、Pythonの公開の`sb`）と、土曜の朝のゴー
+
+## 12月12日の公開（2026-12-12）
+
+- **ゴーまでの確認とPRのmerge**：
+  - human ownerが`00-hub/2400-2-live-test-instructions_ja.md`（Scratch LANのUbuntu・Windows 11・macOS、およびPythonの公開`sb`。記録は`14-evidence/records/2026-12-12-2400-2-candidate-and-release-live-human_ja.md`）を確かめ、2026-12-12 11:27（JST）にゴーを出した。
+  - 3つのPRがmerge commitでdefault branchへ入り、tag対象のcommitがdefault branchの祖先であることをGitHub APIで確かめた：
+    - `Naohiro2g/scratch-editor#42` → `develop` `dece41fab8bd7cd6f28e5b392ebacf17b1ac8712`（head `559bd4d984071ef7af1e53909074e3f0bfab2df8`）
+    - `Naohiro2g/minecraft-remote-api#21` → `main` `10335fa814c5cf4a0d59e91c783b02bbc190337d`（head `5d3017c92121def9548ec3f2c5f12efb8e0e0688`）
+    - `Naohiro2g/mc-remote-stack#99` → `main` `33a26cbf96bb7ad0a83d6e4963a9951d570ad5a8`（head `ee2a66837fea6a59a957e8ed38283923ca185a14`）
+- **Python（`Naohiro2g/minecraft-remote-api`）**：
+  - `5d3017c92121def9548ec3f2c5f12efb8e0e0688`にannotated tag `v2400.2.0`（tag object `11812007aea3a9bb7243f542adc6449d61c09767`）、Actions run `48919853750`でGitHub Release（Latest）とTestPyPIへ公開。coordinatorが実fileを落として候補（wheel `200,200` bytes `2c159d4f7ddbad2612da192591262cec0e1fbe8132e8abf37123f8413dfb47b0`、sdist `192,407` bytes `5bc2a9bbe97bd30d1e0696241a4cd22cded20935c6a6a633b11c7948da5c6f5e`、Release添付`manifest.json` `675` bytes `6b9e631c8e59053e85ecfd595de671547fc7857fc6a04bbaf6d18385821d9edc`）と全桁一致を照合。
+  - human ownerがActions runの`pypi` environmentを承認してPyPI.orgへ公開。coordinatorがPyPI.orgの配信実体（上記と同bytes・SHA-256、`yanked: false`）およびPEP 740 Integrity API（`/integrity/minecraft-remote-api/2400.2.0/<file>/provenance`、wheel・sdistともAttestation 1件・検証済み）を照合し、human ownerがSecurity画面の`Full provenance`表示とPyPIからの導入・接続を確かめた。
+- **Scratch（`Naohiro2g/scratch-editor`）**：
+  - `559bd4d984071ef7af1e53909074e3f0bfab2df8`にannotated tag `v2400.2.0`（tag object `7dd192bad66a3f2c30e9c8abfd05f04fac3084cc`）、GitHub Release（Latest、ID `479116485`、8つのassetがすべて候補と同じbytes・SHA-256、`manifest.json`は`2,093` bytes `fe6f56c300e43b875f68e4b477a6da45edb2e19dec6d3eafac6d2c75e557e2db`、本文4項目あり）、GHCR `ghcr.io/naohiro2g/mc-remote-scratch:v2400.2.0`（OCI index digest `sha256:f52ef2a0fbf00c6fe9fa8334426018efa8c401bbc18e15d8630d93da19608286`、`linux/amd64`と`linux/arm64`）を作り直さずに公開。coordinatorがGitHub APIとGHCR匿名Registry APIで照合した。
+- **Stack（`Naohiro2g/mc-remote-stack`）**：
+  - 公開VPS（`public-beta-2400-20261125`）へ`public-web-paper@21`（`content_sha256` `ff3b7f3b15ebfbfc3c3aa7215f4b61dd048065ebcdc1cf8aa1e745e931195f78`）をapply（12:24:23 JST開始、停止12:27:38〜12:28:23 JSTの44.733秒、新しいlock `sha256:8ca19a5ae6bc9ee9b1940fa6041639810ee30213852ed7fffabe7f68021d8208`、doctor 11行すべてPASS。なお同日先行して統合版`26.70`／Java `26.4`向けに`sb`・`sb-lts`のGeyser `2.12.2-b1333`、ViaVersion / ViaBackwards `5.13.0`、LuckPerms `5.5.96`を更新済みで、適用前lockは`sha256:188ea7ca03096aa122490498b23ff5e724b8eccb5443022363708c026ee4b316`）。
+  - coordinatorが外から`scratch.mc-remote.com`（HTTP 200、`gui.js` `19,134,607` bytes、`2400.2.0`）、`scratch-lts.mc-remote.com`（HTTP 200、`gui.js` `18,448,139` bytes、`2321.1.0`不変）、`wirescope*`、`unity-app*`（`2400.1.0` / `2321.2.0`）、`bevy-app*`、TCP 4ポート（`25575`, `25586`, `25585`）の応答を確かめ、human ownerがブラウザで`scratch`と`scratch-lts`を確かめた。
