@@ -78,16 +78,18 @@
 					<p class="lan-small">ZIPは約270MBです。ファイルの一覧と、自分で照合したい人向けのSHA-256は<a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2400.2.0" target="_blank" rel="noopener">リリースページ</a>にあります。</p>
 
 					<h3>2. 展開して、使い続ける場所へ置く</h3>
-					<p>展開してできたフォルダーの内側にある<code>mc-remote-scratch-LAN</code>フォルダーを、自分のホームフォルダーの<code>mc-remote</code>フォルダーへコピーします（無ければ作ります）。ダウンロードフォルダーに置いたままでも動きますが、マイクラリモコンの標準の置き場所に収めておきましょう。解説に沿って作業するときに迷いや間違いが少なくなり、各言語の作品の置き場所の基準にもなります。</p>
+					<p>展開してできたフォルダーの内側にある<code>mc-remote-scratch-LAN</code>フォルダーを、自分のホームフォルダーの<code>mc-remote/tools</code>フォルダーへコピーします（<code>mc-remote</code>と<code>tools</code>が無ければ作ります）。ダウンロードフォルダーに置いたままでも動きますが、マイクラリモコンの標準の置き場所に収めておきましょう。解説に沿って作業するときに迷いや間違いが少なくなり、各言語の作品（<code>mc-remote/projects</code>）や配布ツール（<code>mc-remote/tools</code>）を分けて管理できます。</p>
 					<pre><code>ホームフォルダー/mc-remote/
-└─ mc-remote-scratch-LAN/
-   └─ 2400.2.0/
-      ├─ start-mc-remote.cmd（Macは .command、Linuxは .sh）
-      ├─ はじめに.html
-      ├─ README_ja.md
-      └─ data/</code></pre>
+└─ tools/
+   └─ mc-remote-scratch-LAN/
+      └─ 2400.2.0/
+         ├─ start-mc-remote.cmd（Macは .command、Linuxは .sh）
+         ├─ はじめに.html
+         ├─ README_ja.md
+         └─ data/</code></pre>
 					<ul>
 						<li>ホームフォルダーは、Windowsなら<code>C:\Users\（名前）</code>、Macなら<code>/Users/（名前）</code>、Linuxなら<code>/home/（名前）</code>です。</li>
+						<li>ZIPの中の<code>はじめに.html</code>では<code>mc-remote</code>直下と案内している版がありますが、どちらに置いても同じように動きます。今後増える箱庭ツールと整理しやすいよう<code>tools</code>フォルダーにまとめ、自分の作品は<code>mc-remote/projects</code>に置く形をおすすめします。</li>
 						<li>展開のしかたによっては、外側に同じ名前のフォルダーが一段増えます。目印は「起動ファイルと<code>data</code>フォルダーが並んでいる場所」です。</li>
 						<li>次に使うときのために、このフォルダーをお気に入りに入れるか、起動ファイルのショートカット（エイリアス）を作っておくと便利です。</li>
 						<li><code>はじめに.html</code>はブラウザで読める案内で、このページが開けないときも使えます。</li>

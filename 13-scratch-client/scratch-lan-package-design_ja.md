@@ -53,23 +53,25 @@ LANで配るものは、使う側（このパッケージ）とサーバー役�
 
 ## 4. 置き場所と中身
 
-置き場所は`HOME/mc-remote/mc-remote-scratch-LAN/<version>/`（`2026-10-13-03`）。ダウンロードフォルダーで偶然起動できた
+置き場所は`HOME/mc-remote/tools/mc-remote-scratch-LAN/<version>/`（`2026-12-14-01`、`2026-10-13-03`を改訂）。ダウンロードフォルダーで偶然起動できた
 状態を導入の完了としない。初回の案内に、置き場所への配置と、フォルダーのお気に入りまたは起動ファイルのショートカットを含める。
 
 ```text
 HOME/mc-remote/
-├─ mc-remote-scratch-LAN/
-│  └─ <version>/
-│     ├─ start-mc-remote.cmd（macOSは.command、Linuxは.sh）
-│     ├─ settings.json（設定を保存した後にできる）
-│     ├─ data/（identity.json、wirescope-app.manifest.json、実行環境など）
-│     ├─ README_ja.md
-│     ├─ はじめに.html
-│     └─ NOTICE_ja.md
-└─ clients/
-   └─ scratch/
-      ├─ projects/
-      └─ sprites/
+├─ tools/       （再取得できる配布ツール・箱庭本体）
+│  └─ mc-remote-scratch-LAN/
+│     └─ <version>/
+│        ├─ start-mc-remote.cmd（macOSは.command、Linuxは.sh）
+│        ├─ settings.json（設定を保存した後にできる）
+│        ├─ data/（identity.json、wirescope-app.manifest.json、実行環境など）
+│        ├─ README_ja.md
+│        ├─ はじめに.html
+│        └─ NOTICE_ja.md
+├─ samples/     （公式サンプル・お手本）
+├─ projects/    （守る対象：自分の作品・コード）
+│  └─ scratch/  （.sb3 と .sprite3 同居、中の整理は自己管理）
+├─ assets/      （守る対象：言語をまたぐ共通素材）
+└─ (worlds/)    （将来予約：ローカル箱庭の保存ワールド）
 ```
 
 - 最上位は起動ファイルが見つかる数に絞る。`SOURCE_ja.md`は置かず、ソースへの案内はREADMEと「はじめに」に入れる
@@ -125,9 +127,8 @@ HOME/mc-remote/
 から始める順にしない。ただし「別のブラウザや別のPCでは自動で現れない」「大切な作品はファイルにも保存できる」という
 境界は伝える。
 
-ファイルの保存先は`HOME/mc-remote/clients/scratch/projects/`（`.sb3`）と`sprites/`（`.sprite3`）で、パッケージの版の
-フォルダーから独立させる。書き出しの方式は`13-scratch-client/scratch-project-storage-transfer-design_ja.md` §14で、
-入れるのは初回stableの後（b10とrc1はブラウザ保存とファイルのダウンロード。それまで案内でこの置き場所への保存を約束しない）。
+ファイルの保存先は`HOME/mc-remote/projects/scratch/`（`.sb3`と`.sprite3`を同居させ、中の整理は利用者の自己管理、`2026-12-14-01`）で、パッケージの版の
+フォルダーから独立させる。書き出しの方式と保留事項は`13-scratch-client/scratch-project-storage-transfer-design_ja.md` §14を参照する（それまで案内でこの置き場所への保存を約束しない）。
 
 `.sb3`をOS上でダブルクリックしても開かないので、教材のファイルは取得ボタンのすぐ近くで「Scratchの『ファイル』→
 『コンピューターから読み込む』で開く」と案内する。開いているScratchの画面へ`.sb3`をドラッグ＆ドロップしても開ける（b10。

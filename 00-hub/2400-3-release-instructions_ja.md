@@ -218,3 +218,10 @@
   - `pyproject.toml`の一時ローカル参照を外し、PyPI公開済みの`minecraft-remote-api>=2400.2.0`を参照する。リポ直下に投影物の`mc_constants.*`をcommitしない
   - Windows 11の初期状態からも迷わず動かせるよう、`uv`のワンライン導入案内、起動方法、Python作例／Scratch LAN（`127.0.0.1:25585`）からのつなぎ方を`README.md`に分かりやすく書く
 - **Python（`minecraft-remote-api`）**：`2400.2.0`で`Pythonミニ箱庭`（`24.1.0`）および`24.1.0`候補のMcRemote / .NET箱庭へつなぎ、投影の`dimension.OVERWORLD`・`world_info.OVERWORLD`（8キー）・`world_info.Y_SEA`を確認して返す。コード変更が不要なら`minecraft-remote-api`は`2400.2.0`のまま据え置く
+
+### 5. 追補（2026-12-14、利用者のPCの標準階層 `2026-12-14-01`）
+
+- `HOME/mc-remote/` 直下の標準構成を **`assets/`・`projects/`・`samples/`・`tools/`・`worlds/`** の5枠へ改めた（`2026-12-14-01`）。
+- **Unity（`.NET箱庭 LAN` `2400.3.0`）**：上の節の3で書いた置き場所案内 `HOME/mc-remote/mc-remote-dotnet-sandbox-LAN/<version>/` を、**`HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/<version>/`** へ改める（ZIP同梱の案内およびRelease本文とも）。
+- **`Pythonミニ箱庭`（`pyxel-mini-sandbox` `2400.3.0`）**：`README.md` の置き場所の案内では、無改造で箱庭ツールとして動かす場合は `HOME/mc-remote/tools/pyxel-mini-sandbox/`、エディタやLLMエージェント・`.venv` で自分用に改造する場合は最初から `HOME/mc-remote/projects/python/` 側（後からフォルダー移動・改名しない）を案内する。
+- **Scratch**：File System Access 保存のUX仕様（`projects/scratch/` 一本化、入口3経路、同名自動連番＋実名通知、フォルダー変更メニュー、非対応ブラウザフォールバック）を `13-scratch-client/scratch-project-storage-transfer-design_ja.md` §14へ着地させた（初回のフォルダー選択規則は保留のため `2400.3` には入れない）。Scratch LAN パッケージの説明文（`mc-remote/local/USER_GUIDE_ja.md`、`README_mc-remote.md` 等）の `HOME/mc-remote/tools/mc-remote-scratch-LAN/<version>/` への更新は、保存機能とは別のPRとして切り出して進めてよい（既公開の `v2400.2.0` は再ビルドしない）。
