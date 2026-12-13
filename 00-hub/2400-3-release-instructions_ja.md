@@ -166,3 +166,55 @@
   - 返却：PR、候補のcommit、LANのZIPと公開の`scratch`の候補（bytesとSHA-256、OCIのdigest）、3つのOSで見たこと
 - Stack：`scratch`も候補へ替える
 - human ownerが見るもの：Scratchの保存を、3つのOSで（その場でcoordinatorが案内する）
+
+## 整理と追加（2026-12-13、human ownerの判断と進行状況）
+
+> 2026-12-13のhuman ownerとの棚卸しと進行確認に基づく確定です。上の節と「追加（2026-12-09）」のうち、下の内容で改めるものだけを上書きし、それ以外はそのまま維持します。
+
+### 1. 12月19日（`2400.3.0`）の対象の確定と後続送り
+
+- **今回出すもの**：
+  - **McRemote（`Naohiro2g/McRemote`）** `2400.3.0`（`protocol: "24.1.0"`＋BAN拒否時の接続枠返却＋socketごとのTCP keepalive）
+  - **Unity（`Naohiro2g/mc-remote-unity-sandbox`、.NET箱庭とUnity Webアプリ、およびLANのセット初版）** `2400.3.0`（`protocol: "24.1.0"`）
+  - **Pythonミニ箱庭（`Naohiro2g/pyxel-mini-sandbox`、箱庭＝`Pythonミニ箱庭`、参加アプリ＝`Pyxelアプリ`）** `2400.3.0`（`protocol: "24.1.0"`、100×100×100）
+  - **Stack（`Naohiro2g/mc-remote-stack`）**：公開VPSの最新版`sb`と`dotnet-sb`／`unity-app`の差し替え（LTSと`scratch`は据え置き）。週中（12/14〜17）に単独のapplyで入れる`/ws/sync`のOrigin制限（`vps-server@24`）とは分ける
+  - **Python（`Naohiro2g/minecraft-remote-api`）**：`2400.2.0`の時点で`2026-12-09-04`の`dimension_constants`投影（schema `3`）まで実装済みのため、本物の`24.1.0`サーバーとの接続・投影確認を返却し、codeの変更やREADME更新で新しい版を出す必要が無ければ`2400.2.0`のままセットに入る
+- **後続へ送るもの（上の各節と「追加（2026-12-09）」を改める）**：
+  - **Scratch（エディター）**：`2026-10-13-04`（File System Access APIで規定の場所へ作品・スプライトを保存する機能）は、12月の教材整理を優先し使い勝手の試作も必要なため、「余裕があれば（原則後続）」とする。世界定数を読むレポーターブロックも後続とする。Scratchを出さない場合、Stackは`scratch`を`v2400.2.0`のまま変えず、human ownerの3 OS確認も.NET箱庭LANのセットと`Pythonミニ箱庭`を中心に行う
+  - **tooling（`Naohiro2g/minecraft-remote-tooling`）**：WireScopeのハンドシェイク表示への`dimension_constants`追加（および各clientのobserverのallowlist拡張）と`@mc-remote/protocol`のfixture更新は後続へ送り、`v2400.0.0`のまま変えない（`2400.2`で非破壊を確認済み）
+  - **Rust（`Naohiro2g/minecraft-remote-rust`）**：12月の教材整理とスターターの手触り確認を優先し、`2400.3`では出さない（12月26日以降）
+  - **Bevy Webアプリ**：12月26日デビュー目標。**TypeScript、Java、C#**：12月の教材整理を受けた2027年1月送り
+- **触るrepoで併せて行う小整理**：
+  - `AGENTS.md`のruntime取得commandが一時fileを作る旧形なら、`00-hub/dev-repo-protocol_ja.md`のひな形（shell変数で受ける形、`2026-12-01-06`①）へ差し替える
+  - `README.md`を現行の3層の呼び方と導入手順に合わせて分かりやすく整える
+
+### 2. McRemote（候補PR #24の一次照合と残りの返却）
+
+- PR `Naohiro2g/McRemote#24`（head `89032e1a53cdd6719add92419c7af2e1a73ec9ea`、CI run `48758566892`）に、`protocol = "24.1.0"`、`world_constants`（平地でも`y_sea: 62`）、`dimension_constants`（`2026-12-09-04`）、BAN拒否時の接続枠返却、`SocketKeepAlive`（`60s` / `30s` / `8回`＝目安5分、`2026-11-13-02`①）、およびログ集約が入っていることをGitHub APIで確かめた。
+- 木曜（12/17）までに返却票で揃えるもの：①候補JARのbytesとSHA-256（Runner Image含む）、②通常のworldと平地のworldでの`hello`（`world_constants`と全dimensionの`dimension_constants`）の全文、③`00-hub/mcremote-liveness-instructions_ja.md`「追加の依頼」3〜7の回答。
+
+### 3. Unity（LAN試作の了承と`2400.3.0`への統合・追加確認）
+
+- 試作（手元の`handoff-materials/2026-12-13-dotnet-sandbox-lan-prototype`）の構成を採る：
+  - ZIP名：`mc-remote-dotnet-sandbox-LAN-2400.3.0-<windows-x64|macos-arm64|linux-x64>.zip`、置き場所案内：`HOME/mc-remote/mc-remote-dotnet-sandbox-LAN/<version>/`
+  - ポート：TCP `25585` / HTTP `8701`
+  - 既定は`127.0.0.1`、`/launcher`からの操作で`0.0.0.0`の教室共有へホットスイッチ（オフラインSVG QRコード、ワールドリセットあり）、WireScopeは非同梱、5者ライセンス表記を同梱
+- **`2400.3.0`候補（木曜12/17返却）へ統合・確認するもの**：
+  1. **`2026-12-09-04`の`hello`形式（重要）**：試作搬送票にあった旧`2026-12-09-03`（`world_constants`への8キー追加）ではなく、`world_constants`は`{ "y_sea": 62 }`のまま変えず、トップレベルの`dimension_constants`に`minecraft:overworld`の8キー（`y_min: -64`、`y_max: 319`、`y_steve_min: -64`、`y_steve_max: 320`、`y_ground: 63`、`y_sea: 62`、`y_lava: null`、`y_cloud: null`。高さ4つは実際の設置範囲と一致）を返す
+  2. **公開サーバー側の送り元ごと上限対策**：LAN側は試作の`CreateLanDefault()`で緩和済みだが、公開VPS（`dotnet-sb`）ではBridgeを通るScratch利用者全員や学校NAT内側全員が1つの送り元IPに合算されるため、同時32本・`pairBegin` 60秒20回で教室21人目から切れる問題の対策案と実装を入れる
+  3. **未ペアリング画面の匿名chat抑止**：全員の画面へ流さない（自分の画面だけに出す等）
+  4. **軸Aの文書**（`2026-12-05-01`①、`docs/dotnet-sandbox-vs-minecraft_ja.md`等）の配置と、repo `README.md`の旧名（「Unity箱庭」「Unity Webクライアント」）更新
+  5. **LAN向けの建築範囲・一括ブロック設置数の制限緩和オプション**：wire層には`world.setBlocks`の個数上限は無く（`world.getBlocks`の1000個のみ）、.NET箱庭の上限（外周800×800、区画の`build_range`、1回32,768個の`block_count_limit_exceeded`）はserver-localである（McRemoteも`default_build_blocks` / `mcr.build.blocks`と`work.per_request`の2つのserver-local 32,768既定を持つ）。LAN実行時に`build_range`や1回の`setBlocks`上限を緩められる設定（起動引数・環境変数・`/launcher`等）の案と、無理なく入れられるなら実装を返す
+  6. **約2万ブロック設置時の視界内FPS低下（再同期で解消）の調査**：human ownerが計2万個ほど置いた際、その領域が視界に入るとFPSが落ち、**再同期すると同じ2万個のまま解消する**現象を確認した。初期snapshot構築と`/ws/sync`の逐次差分適用（`setBlock` / `setBlocks`）の間でメッシュ結合・隠れ面カリング・旧オブジェクト破棄の差がないか調べ、軽微で安全なら`2400.3.0`で直し、重ければ原因と切り分けを返す
+
+### 4. `Pythonミニ箱庭`（`Naohiro2g/pyxel-mini-sandbox`）とPython（`Naohiro2g/minecraft-remote-api`）
+
+- **名前・版・配り方（human owner決定、2026-12-13）**：
+  - 3層の呼び方では箱庭を**`Pythonミニ箱庭`**、参加アプリを**`Pyxelアプリ`**と呼ぶ（総称の枠組み「ミニ箱庭」は将来の`Rustミニ箱庭`等と並ぶ）
+  - 台帳の対象に加え、12月19日に**`2400.3.0`**（annotated tag `v2400.3.0`、GitHub Release Latest）として公開GitHubリポ＋`uv`形態で初公開する
+- **中身（木曜12/17候補返却、human ownerとPython担当で教材整理と連動して整備）**：
+  - 100×100×100、待ち受け既定`127.0.0.1:25585`、39種類の共通カタログ（`f5d3af41641642e84ec8fce0f81d78c670a78b00821dbbb6d96e6b027b35ebac`）
+  - `protocol: "24.1.0"`、`world_constants: { "y_sea": 62 }`、`dimension_constants: { "minecraft:overworld": { "y_min": 56, "y_max": 155, "y_steve_min": 56, "y_steve_max": 156, "y_ground": 63, "y_sea": 62, "y_lava": null, "y_cloud": null } }`
+  - `pyproject.toml`の一時ローカル参照を外し、PyPI公開済みの`minecraft-remote-api>=2400.2.0`を参照する。リポ直下に投影物の`mc_constants.*`をcommitしない
+  - Windows 11の初期状態からも迷わず動かせるよう、`uv`のワンライン導入案内、起動方法、Python作例／Scratch LAN（`127.0.0.1:25585`）からのつなぎ方を`README.md`に分かりやすく書く
+- **Python（`minecraft-remote-api`）**：`2400.2.0`で`Pythonミニ箱庭`（`24.1.0`）および`24.1.0`候補のMcRemote / .NET箱庭へつなぎ、投影の`dimension.OVERWORLD`・`world_info.OVERWORLD`（8キー）・`world_info.Y_SEA`を確認して返す。コード変更が不要なら`minecraft-remote-api`は`2400.2.0`のまま据え置く
