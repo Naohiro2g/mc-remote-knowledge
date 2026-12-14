@@ -275,6 +275,8 @@ live・授業相当loadは未実施）。
   入力の途中でも延長しない
 - 上限に当たった理由を固定の10種で数え、件数と使用量の最高値を、変化があったときだけ約30秒ごとにlogへ出す。
   token、pairing_id、IP、UUID、入力本文は持たない。授業相当の較正は、この理由別の集計を観察して行う
+- **BAN拒否時の枠保護と集計の役割分担（`2026-12-14-02`）**：IP BANは`ServerListenerThread`の`accept()`直後に枠（lease）確保・スレッド生成なしで即切断し（`handleConnection`経路でも`RemoteSession.close()`で枠を返す）、`ConnectionLimitStats`の固定10種は増やさず`DiagnosticLog`の30秒・終了時サマリ（`Pre-hello/input rejections`の`IP_BANNED`）へ計上する
+- **ソケットごとのTCP keepalive（`2026-11-13-02`①）**：全ソケット生成時に`SO_KEEPALIVE=true`および対応JDK／OSでは`jdk.net.ExtendedSocketOptions`で`TCP_KEEPIDLE=60s`、`TCP_KEEPINTERVAL=30s`、`TCP_KEEPCOUNT=8`（計300秒＝目安5分）を設定し、無応答ピアが保持する全体枠・`max_sessions_per_uuid`枠を回収する。非対応環境では`SO_KEEPALIVE=true`とOS既定を維持して起動時INFOログへ出す
 
 ### 8.4 未生成chunkへの操作の制限（候補・未確定）
 
@@ -749,3 +751,16 @@ McRemoteがplayerに見せる文（chat、commandの返事、BossBarなど）は
 - 静的なmetadata（`plugin.yml`のpluginとcommandの説明、usage）は、viewerごとに言語を選べないので、製品名と構文だけにする
 - 統合版（Geyser）：sourceの上では、clientの言語をJava版のlocaleとして渡している（GeyserMC/Geyser `c8758b8`の`GeyserSession`）。
   実機ではまだ確かめていない
+
+## 13. 運用ログ・抗洪水対策・動的診断スイッチ（`2026-12-14-02`）
+
+wire仕様を変えず、通常運用の静音化とボット／ループ暴走によるログ洪水防止、荒らし追跡の帰属記録、調査時の動的診断を両立させるため、McRemote `2400.3.0`（PR #24、`89032e1`）から以下を採る。
+
+- **通常運用ログの静音化と集約**：スレッド起動（`Starting input thread!`等）、`PermissionManager instance`、毎接続の`Fallback: always allowing`、未認証切断、dead code由来の退出ログ、およびclient起因のAPIパラメーター誤り・`method_not_found`・不正JSON-RPC行・通常時の`hello`前個別WARNを廃止し、30秒ごとおよび終了時のサマリ（`Pre-hello/input rejections`）へ集約する。既存の`ConnectionLimitStats`の固定10種enumは増やさない（§8.3）
+- **サニタイズと`chat.post`帰属ログ**：client由来の文字列はすべて`mcrs_`／`mcrl_`トークン除去（`[REDACTED_TOKEN]`）、改行・制御文字・ANSIエスケープ、および長さ制限を通してからログへ出す。`chat.post`はゲーム内broadcast動作を変えず、10秒あたり最大5件のレート制限つきで`[chat.post]`送信元（`session=<epoch8>`、`remote=<ip>:<port>`、`player=<name>(<uuid>)`）をサーバーログへ残す
+- **インメモリ動的診断スイッチ（`/mcremote log`／`/mcr log`）**：
+  - 権限は`mcremote.admin`（コンソール、DiscordSRVコンソール連携、OP player）に限定する
+  - `config.yml`へは保存せず、サーバー起動時は常に`OFF`とする
+  - `/mcr log on [1-1440]`（分省略時は`120`分で自動`OFF`）、`/mcr log off`、`/mcr log status`を提供する
+  - `ON`の間だけ、一時圧力（`backpressure`）を除く認証済みRPCエラーと`hello`前拒否・不正行の詳細を10秒あたり5件までのレート制限つきで`[diag]`（`session`／`remote`／`player(uuid)`相関つき）へ出力し、抑止件数は切断時等（`(suppressed_logs diag=... chat=... tick_warn=...)`）に出す
+- **到達点**：`2400.3.0`候補 PR #24（`89032e1a53cdd6719add92419c7af2e1a73ec9ea`、JAR `mc-remote-2400.3.0.jar` `366,926` bytes SHA-256 `ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`）で隔離Paper `1.21.11` #132上のOFF時0行・ON時5件レート制限・自動OFF復帰・サニタイズを確認済み

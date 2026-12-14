@@ -154,3 +154,18 @@ human owner 2026-11-15「BANの直しは2321.2.1で、keepaliveは2321.3に。�
   PRは`2321.3`に入れる
 - mergeの順は、BANのPR → `2321.2.1`を出す → keepaliveのPR。`2321.2.1`をmainから出せるようにするため
 - もう1つのPRで進めていたら、分け方を返す
+
+## 追加の依頼の返却と照合（2026-12-14、`2400.3.0`候補へ統合）
+
+`00-hub/2400-3-release-instructions_ja.md`の「追加（2026-12-09）」により、BANで拒む経路の直しとsocketごとのTCP keepaliveは`2400.3.0`のPR `Naohiro2g/McRemote#24`（`release/2400.3.0@89032e1a53cdd6719add92419c7af2e1a73ec9ea`、base `main@13be3d2cf943efaf57884e54d345137df4250b75`、CI run `48758566892` 全7 job成功、`mc-remote-2400.3.0.jar` 366,926 bytes SHA-256 `ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`）へ1つにまとめて統合された（`2321.2.1`のLTS側BAN修正は別途`00-hub/NOTES_ja.md`で管理）。
+
+- **確認手法（`2026-12-01-07`）**：見張り用JUnitテストは残さず、一時プローブ（`LoggingAndLivenessProbe`）で修正前後を比較後にプローブを削除し、旧挙動固定テスト（`ProtocolInfoTest`、`PreAuthTransportTest`の3メソッド、`PlayerMessageLanguageTest`の1メソッド）を削除した。
+- **直す前（`13be3d2`）→ 直した後（`89032e1`）**：
+  - BAN拒否時：以前は`acceptedClosed=false`・`PRE_HELLO_CONNECTIONS=1`残留・次接続の`admission.acquire()=null`（枠リーク）。修正後は`ServerListenerThread.run()`の`accept()`直後にIP BANを判定して即切断し、`McRemote.handleConnection`直接呼出時も`newSession.close()`を実行して枠が戻ることを確かめた。
+  - keepalive：以前は`TCP_KEEPIDLE=7200` / `TCP_KEEPINTERVAL=75` / `TCP_KEEPCOUNT=9`（OS既定）。修正後は全ソケット生成時に`SO_KEEPALIVE=true` / `TCP_KEEPIDLE=60` / `TCP_KEEPINTERVAL=30` / `TCP_KEEPCOUNT=8`を設定し、Paper `1.21.11`・`26.3`起動ログにも出力を確認。
+- **問3〜7の回答**：
+  - **問3（BAN clientに届くもの）**：修正前・修正後とも無応答のまま0 bytes（修正前は開いたまま残存、修正後は即座にTCP切断・EOF）。既存のBAN判定条件は不変。
+  - **問4（`ConnectionLimitStats`）**：固定10種には新しい理由を増やさず（`rejected={}`）、`DiagnosticLog`の30秒・終了時サマリ（`Pre-hello/input rejections: pre_hello={IP_BANNED=...}`）に計上する（`2026-12-14-02`）。
+  - **問5（同型の未収束箇所・未変更報告）**：①`ServerListenerThread.run()`が`Exception`のみ捕捉するため`Error`等の非`Exception` `Throwable`発生時は`lease.close()`が呼ばれない ②`McRemote.onDisable()`がsessions終了後に`serverSocket.close()`するため終了処理中の極小ウィンドウの`accept()`接続が残り得る（異常系端ケースとして未変更）。
+  - **問6（keepalive値と理由）**：`TCP_KEEPIDLE=60s`、`TCP_KEEPINTERVAL=30s`、`TCP_KEEPCOUNT=8`（計300秒＝目安5分）。静かな正常接続を切らずに、無応答ピアが抱える全体枠・`max_sessions_per_uuid`枠を約5分で回収する。
+  - **問7（非対応JDK / OS）**：`jdk.net.ExtendedSocketOptions`をリフレクション参照＋`supportedOptions()`で判定し、非対応環境では`SO_KEEPALIVE=true`とOS既定を維持して起動時INFOログで可視化する。

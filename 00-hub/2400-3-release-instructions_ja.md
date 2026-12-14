@@ -225,3 +225,22 @@
 - **Unity（`.NET箱庭 LAN` `2400.3.0`）**：上の節の3で書いた置き場所案内 `HOME/mc-remote/mc-remote-dotnet-sandbox-LAN/<version>/` を、**`HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/<version>/`** へ改める（ZIP同梱の案内およびRelease本文とも）。
 - **`Pythonミニ箱庭`（`pyxel-mini-sandbox` `2400.3.0`）**：`README.md` の置き場所の案内では、無改造で箱庭ツールとして動かす場合は `HOME/mc-remote/tools/pyxel-mini-sandbox/`、エディタやLLMエージェント・`.venv` で自分用に改造する場合は最初から `HOME/mc-remote/projects/python/` 側（後からフォルダー移動・改名しない）を案内する。
 - **Scratch**：File System Access 保存のUX仕様（`projects/scratch/` 一本化、入口3経路、同名自動連番＋実名通知、フォルダー変更メニュー、非対応ブラウザフォールバック）を `13-scratch-client/scratch-project-storage-transfer-design_ja.md` §14へ着地させた（初回のフォルダー選択規則は保留のため `2400.3` には入れない）。Scratch LAN パッケージの説明文（`mc-remote/local/USER_GUIDE_ja.md`、`README_mc-remote.md` 等）の `HOME/mc-remote/tools/mc-remote-scratch-LAN/<version>/` への更新は、保存機能とは別のPRとして切り出して進めてよい（既公開の `v2400.2.0` は再ビルドしない）。
+
+## 返却と照合
+
+### McRemoteの候補と確定搬送票の照合（2026-12-14）
+
+- 読んだknowledge commit：`9b5d6810183e0c89bfab7a9591adfb6ef8864e27`（返却時点最新`8fbdb4e761d86a9b02218f1d9e93423542f594ec`でも対象契約に非互換差分が無いことを確認済み）
+- 候補：PR `Naohiro2g/McRemote#24`（OPEN、`release/2400.3.0` → `main`、未merge）、head `89032e1a53cdd6719add92419c7af2e1a73ec9ea`（base `main@13be3d2cf943efaf57884e54d345137df4250b75`）
+- CI run：`48758566892`（全7 job `success`。Runner Image：`ubuntu-24.04` `20261111.635`、`macos-26-arm64` `20261111.635`、`windows-2025-vs2026` `20261207.648`）、artifact `mc-remote-candidate`（ID `16509519483`、342,966 bytes、`sha256:e191b8339c003690140dae30a0422ccfc2a44c75886fb24c826a284ddd847c2d`）
+
+| 提出物 | bytes | SHA-256 | 備考 |
+| --- | ---: | --- | --- |
+| `mc-remote-2400.3.0.jar` | 366,926 | `ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6` | CI artifact・ローカルGradle build一致、`source-commit.txt` `89032e1a…` |
+| `mc-remote-verification-1.21.11.json` | 65,477 | `6e123451018088c83457a1cc02ebdcf97d5d27ec581b930f73b575ff7129e5bc` | Paper `1.21.11` #132 / Temurin `21.0.13+9`、通常9＋再起動4 groups PASS |
+| `mc-remote-verification-26.3.json` | 65,460 | `4f7e062e603cae6f64aa0d28d3773a2d23261ba05ae2ef24fef81b0e52f7e68f` | Paper `26.3` #244 / Temurin `25.0.5+8`、通常9＋再起動4 groups PASS |
+
+- **`hello`全文の確認（`protocol: "24.1.0"`、`server.version: "2400.3.0"`、`2026-12-09-04`）**：
+  - 通常のworld（`level-type=minecraft:normal`）と平地のworld（`level-type=minecraft:flat`、`world.getHeight(0, 0) == -61`）の双方で、`world_constants`は`{"y_sea": 62}`を返し、`dimension_constants`に`minecraft:overworld`（`y_min: -64`、`y_max: 319`、`y_steve_min: -64`、`y_steve_max: 320`、`y_ground: 63`、`y_sea: 62`、`y_lava: null`、`y_cloud: 192`）、`minecraft:the_nether`（`0` / `255` / `0` / `256` / `32` / `null` / `31` / `null`）、`minecraft:the_end`（`0` / `255` / `0` / `256` / `null` / `null` / `null` / `null`）を返すことを確かめた。`protocol: "24.0.0"`クライアントとの後方互換接続も確認済み
+- **liveness・ログ整理と確定搬送票の着地**：BAN拒否時の枠返却と全ソケットのTCP keepalive（`60s` / `30s` / `8回`）は`00-hub/mcremote-liveness-instructions_ja.md`へ着地し、同梱されたログ静音化・抗洪水対策・`/mcr log`の確定搬送票は`2026-12-14-02`（`11-plugin/platform-design_ja.md` §8.3・§13）として着地した
+- **coordinatorが見たこと**：GitHub APIでPR #24（OPEN・head `89032e1`）とCI run `48758566892`（`completed` / `success`）を確認し、artifact `16509519483`のZIPから`mc-remote-2400.3.0.jar`の366,926 bytes・SHA-256 `ee4d0d2d…`および`source-commit.txt`の一致を照合した。**これを`2400.3`のMcRemoteの候補とする**（Stackは公開`sb`差し替えの準備にこのJARのbytes・SHA-256を使える）
