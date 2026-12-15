@@ -110,7 +110,7 @@ token の保存先は credential policy の一部であり、constants artifact 
 | 2 | 生成先パス | **実行したscriptのディレクトリ**（仮想環境、Pythonの導入先、`mc_remote` のどれの中にも無いときだけ）。ほかは CWD。明示の `target_dir` が最優先。`mc_remote` の中へは書かない。+ `sys.path.insert(0, target_dir)`（`2026-12-09-02`） | Python 実行時の `sys.path[0]` と同じ場所になり、subfolderごとの投影が上書きされない（§2.2） |
 | 3 | VS Code 再生ボタン | `.vscode/settings.json` に `executeInFileDir: true` | CWDをファイル位置に固定。階層が深いと実行できない既存問題も解消。`2400.2.0` からは、無くても投影先はscriptの隣になる |
 | 4 | VS Code デバッガ | `.vscode/launch.json` に `cwd: ${fileDirname}` | 再生ボタンとデバッガで生成先を一致させる。`2400.2.0` からは、無くても投影先はscriptの隣になる |
-| 5 | デフォルト版 | **39種類の共通の基本セットだけを同梱する**（`2026-12-09-02`。`2026-08-02-05` の「持たない」を改めた）。サーバー全体の既定の版は持たない | 39種類は .NET箱庭、ミニ箱庭、Minecraft に共通の語彙。サーバー全体の同梱版は実サーバーを代表しない（§2.3） |
+| 5 | デフォルト版 | **39種類の共通の基本セットだけを同梱する**（`2026-12-09-02`。`2026-08-02-05` の「持たない」を改めた）。サーバー全体の既定の版は持たない | 39種類は .NET箱庭、Python箱庭、Minecraft に共通の語彙。サーバー全体の同梱版は実サーバーを代表しない（§2.3） |
 | 6 | 投影の `mc_constants.*` のGit | **`.gitignore` する**（`2026-08-02-05`） | 接続先ごとに変わる生成物。つないで補完を獲得する体験は、投影の `from mc_constants` の形に残る（§2.3） |
 | 7 | フォールバック | **持たない**（旧「カテゴリ別に要求以下で最新」は前提消滅） | catalog は `catalog.get` が block / entity / particle を一括で返す。版を跨いで探す対象が無い（§2.4） |
 | 8 | 生成物の素性 | **projection manifest** に記録（`catalogHash` / projection key / generator version / projection schema version / `artifacts` の `sha256`） | 旧「ヘッダーに fallback 内訳を明記」の後継。再生成判定と改竄・欠損検出を兼ねる |
@@ -173,7 +173,7 @@ token の保存先は credential policy の一部であり、constants artifact 
 **初回 Hello World は `mc_constants` を import せずに成立する**構成にする（決定 #6・`2026-08-02-05` ⑤）。
 
 **2026-12-09 の再改訂**：39種類の共通の基本セットだけを同梱した（`2026-12-09-02`）。`2026-08-02-05` が見直しの条件に書いた
-「catalog を静的配布できるようになる」に当たる。39種類は .NET箱庭 `2400.1.0`（`2026-12-04-01`）、ミニ箱庭、Minecraft に共通の語彙で、
+「catalog を静的配布できるようになる」に当たる。39種類は .NET箱庭 `2400.1.0`（`2026-12-04-01`）、Python箱庭、Minecraft に共通の語彙で、
 「どこかのサーバーの過去の姿」ではない。サーバー全体の同梱版を持たない理由（上）は変わらない。
 つないで補完を獲得する体験は、starter と、投影の `from mc_constants import ...` の形に残る。
 基本セットを `site-packages/` の直下ではなく `mc_remote/` の中に置くのは、Pylance が `site-packages/` の直下を、
@@ -240,7 +240,7 @@ warning の文は `Catalog (mc_constants) update skipped: Run \`uv run mcremote 
 
 ### 2.7 Pylance と実行時の探す順（実測）
 
-Python担当が `pyxel-mini-sandbox` で測った（Ubuntu 24.04、Python 3.13、VS Code Pylance `pyright 1.1.414`、2026-12-05〜08）。
+Python担当が旧 `pyxel-mini-sandbox`（現 `mc-remote-python-sandbox`）で測った（Ubuntu 24.04、Python 3.13、VS Code Pylance `pyright 1.1.414`、2026-12-05〜08）。
 `2026-12-09-02` の根拠。
 
 - Pylance（補完と静的検査。`.py` と `.ipynb` で同じ）: ワークスペースのルート（`typings/`、`src/` を含む）＞
@@ -299,7 +299,7 @@ Python担当が `pyxel-mini-sandbox` で測った（Ubuntu 24.04、Python 3.13�
   `event_value.py` へ改めた（`EntityHandle` は `entity_value.py`）。
 - **同梱の `world_info`**: `OVERWORLD` の階層と、互換の `Y_SEA = 62`（`2026-12-09-04`）。`OVERWORLD` に入れる値は、Python担当の案で決める
   （`2400.3` の票）。
-- **再生成の判定**: 同じ `catalogHash` でも、hello の `dimension_constants` が違えば投影を作り直す（.NET箱庭とミニ箱庭は、同じ39種類で
+- **再生成の判定**: 同じ `catalogHash` でも、hello の `dimension_constants` が違えば投影を作り直す（.NET箱庭とPython箱庭は、同じ39種類で
   高さが違う。`2026-12-09-04`）。
 - **将来のmcpi統合**: 数値ID対応・座標系の差異吸収・setBlock等のAPI差異を
   別途設計する必要がある。本改修のスコープ外。
@@ -318,7 +318,7 @@ Python担当が `pyxel-mini-sandbox` で測った（Ubuntu 24.04、Python 3.13�
    projection schema version を上げる。同じ catalog でも全プロジェクトで再生成される（決定 #8）。
 2. **world_info の値が変わる境界**を足すとき。現状は 1.18 境界のみ。
 3. **共通の基本セットを変える**とき（39種類の入れ替え、`world_info` の key を足す）。`mc_remote/mc_constants.py` と `.pyi` を、
-   .NET箱庭とミニ箱庭の catalog に合わせて直す（`2026-12-09-02` の有効局面）。
+   .NET箱庭とPython箱庭の catalog に合わせて直す（`2026-12-09-02` の有効局面）。
 4. **mcpi など別体系**を足すとき。`_calculate_world_info` にバイパスを再導入し、
    `param_mc_remote.template.py` の選択肢コメントを開放する。
    コア（生成・`sys.path` 保証・manifest）はそのまま流用できる。

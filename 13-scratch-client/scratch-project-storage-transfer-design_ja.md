@@ -315,7 +315,7 @@ HOME/mc-remote/
 ├─ tools/       ← 【再取得可】配布ツール・ローカル箱庭本体
 │   ├─ mc-remote-scratch-LAN/<ver>/
 │   ├─ mc-remote-dotnet-sandbox-LAN/<ver>/
-│   └─ pyxel-mini-sandbox/
+│   └─ mc-remote-python-sandbox/
 ├─ samples/     ← 【再取得可】公式サンプル・教材のお手本（mc_remote_samples 等）
 ├─ projects/    ← ★【守る】自分の作品・コード
 │   ├─ scratch/     （.sb3 と .sprite3 同居、中の整理は自己管理）

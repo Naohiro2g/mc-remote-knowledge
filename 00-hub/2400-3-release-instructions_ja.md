@@ -226,6 +226,15 @@
 - **`Pythonミニ箱庭`（`pyxel-mini-sandbox` `2400.3.0`）**：`README.md` の置き場所の案内では、無改造で箱庭ツールとして動かす場合は `HOME/mc-remote/tools/pyxel-mini-sandbox/`、エディタやLLMエージェント・`.venv` で自分用に改造する場合は最初から `HOME/mc-remote/projects/python/` 側（後からフォルダー移動・改名しない）を案内する。
 - **Scratch**：File System Access 保存のUX仕様（`projects/scratch/` 一本化、入口3経路、同名自動連番＋実名通知、フォルダー変更メニュー、非対応ブラウザフォールバック）を `13-scratch-client/scratch-project-storage-transfer-design_ja.md` §14へ着地させた（初回のフォルダー選択規則は保留のため `2400.3` には入れない）。Scratch LAN パッケージの説明文（`mc-remote/local/USER_GUIDE_ja.md`、`README_mc-remote.md` 等）の `HOME/mc-remote/tools/mc-remote-scratch-LAN/<version>/` への更新は、保存機能とは別のPRとして切り出して進めてよい（既公開の `v2400.2.0` は再ビルドしない）。
 
+### 6. 追補（2026-12-15、正式名称`Python箱庭`とリポ名`mc-remote-python-sandbox`の確定 `2026-12-15-01`）
+
+> 12/19 初公開を前に、human owner の判断により規模を表す「ミニ / mini」を外す決定（`2026-12-15-01`）が確定したため、上の節・4・5 の「ミニ箱庭」「`Pythonミニ箱庭`」「`pyxel-mini-sandbox`」を以下へ改める。
+
+- **3層の正式名称**：箱庭＝**`Python箱庭`**（英語 `Python Sandbox`）、参加アプリ＝**`Pyxelアプリ`**（英語 `Pyxel App`）。正式名称やリポ名には規模を入れない（一般向けの案内や副題で既定 100×100×100 の特徴を表すのに「盆栽サイズ / Bonsai-sized」等と呼ぶのは可）。
+- **GitHub リポ名**：旧 `pyxel-mini-sandbox` → **`Naohiro2g/mc-remote-python-sandbox`**（初公開前に改名）。
+- **リポ内の機械識別子**：`pyproject.toml` の `[project] name` は `"mc-remote-python-sandbox"`、`hello` 応答の `server`（`2026-11-14-03`）は `{ "name": "mc-remote-python-sandbox", "version": "2400.3.0" }` に揃える。
+- **配置先案内（`2026-12-14-01` の更新）**：無改造で箱庭ツールとして動かす場合は `HOME/mc-remote/tools/mc-remote-python-sandbox/`、エディタや LLM エージェント・`.venv` で自分用に改造する場合は最初から `HOME/mc-remote/projects/python/` 側（後からフォルダー移動・改名しない）を `README.md` で案内する。
+
 ## 返却と照合
 
 ### McRemoteの候補と確定搬送票の照合（2026-12-14）

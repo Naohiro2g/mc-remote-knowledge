@@ -122,7 +122,7 @@ Git管理下でprojectionが安全にignoreされていない場合、生成は�
 from mc_remote.mc_constants import block, world_info
 ```
 
-39種類は、.NET箱庭`2400.1.0`、ミニ箱庭、Minecraftのどれにもあるので、同じコードがどの箱庭でも動きます。同梱の`world_info`は、`OVERWORLD`の階層と、互換の`Y_SEA`（62）を持ちます（`2026-12-09-04`）。`MC_VERSION`と`CATALOG_HASH`は`None`です。
+39種類は、.NET箱庭`2400.1.0`、Python箱庭、Minecraftのどれにもあるので、同じコードがどの箱庭でも動きます。同梱の`world_info`は、`OVERWORLD`の階層と、互換の`Y_SEA`（62）を持ちます（`2026-12-09-04`）。`MC_VERSION`と`CATALOG_HASH`は`None`です。
 
 世界定数は、dimensionの階層を変数に取ってから使います。これを普段使いの形として勧めます。
 
