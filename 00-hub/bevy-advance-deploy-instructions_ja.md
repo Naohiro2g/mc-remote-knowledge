@@ -180,3 +180,19 @@ human ownerの確認（2026-12-04）：4つのhostを並べて開き、Scratch�
 - human owner 判断（2026-12-15、案A：本日単独デプロイ）により、`bevy-web@1` の入力を上記 `preview-20261215` の `zip`・`manifest` へ差し替える。`/ws/sync` 契約不変のため `bevy-app` と `bevy-app-lts` の両方が対象。
 - 今版から `zip` 内に `i18n/*.json` サブディレクトリ（14 ファイル）が含まれるため、検証機でサブディレクトリの展開・配信、wasm/JS の gzip 生成、`doctor` を通した上で、公開 VPS（現行 `vps-server@24` / `public-web-paper@21`）へ単独 apply する。
 - **返却**：apply 時刻・停止時間・新しい `lock_identity`・`mcrctl doctor` 全行・外からの確認（`bevy-app` と `bevy-app-lts` の `/`、`dist/bevy-app_bg.wasm` gzip、`i18n/index.json` と `i18n/ja.json` の HTTP 200、`/ws/sync` 許可 Origin `101`・Origin 欠落 `403`）。
+
+### Stackの`preview-20261215` apply返却と照合（2026-12-15〜16）
+
+- 読んだ knowledge commit：`6aa2891bc1ad4fa7ca5da9d24b3646af80d57ef2`
+- 適用元 `mc-remote-stack`：`main` `e6e506de66fa39ae2a5078c03cbc0a3b424f6a1a`（既存 `bevy-web@1`・`compose@26` が `i18n/*.json` サブディレクトリ展開・権限設定・gzip 生成にそのまま対応していたため PR 追加なし、`bevy-web@1` 入力差し替えのみ）。
+- 対象 deployment：`public-beta-2400-20261125`（`vps-server@24` / `public-web-paper@21` 維持、入力 `bevy-web@1` のみ `preview-20261215` へ差し替え）。
+  - 検証機で事前確認済み：`bevy-app/` 配下全19アセット（`i18n/` 14件含む、ディレクトリ `0755` / ファイル `0644`）、`app-config.json`・事前圧縮なし、`dist/bevy-app.js.gz`（`16,254` bytes、`52c51b9f29138dc00eba2e32667b695dd940eefcb176fa560dba430c2c619636`）・`dist/bevy-app_bg.wasm.gz`（`8,066,216` bytes、`223325261aadcf5cecd190d7d828dd062ef14037b06aef4e15f91c20eefe84d7`）生成、`doctor` PASS、検証機片付け済み。
+- **公開 VPS apply**：
+  - `plan_id`：`sha256:957d3e55b50fca5e4042e31d8a161f9962e5546e0708d0cb45812af8d81a7126`
+  - 2026-12-15 18:35:32.561 JST 開始、停止 18:35:38.074〜18:36:25.011 JST（停止 **46.937 秒**、全体 52.499 秒）。
+  - `lock_identity`：`sha256:81b500dd567401f252f5b9e90f7eca4eea72b2582670ebec71175cb2ed55cf6d` → `sha256:2b0a75b3994ade1b41d692aaf2537738276f8704bf781bc417888dc9a8a9492a`。
+  - `mcrctl doctor` 全11行 PASS（`bevy-web=healthy count=2`）。backstage 記録：`Naohiro2g/mc-remote-backstage` `main` `446d71b4364883d8b48cbc954565494f86fd4c92`。
+- **coordinator が見たこと（2026-12-16、外から）**：
+  - `bevy-app.mc-remote.com` と `bevy-app-lts.mc-remote.com` の双方で、圧縮なし（`Accept-Encoding: identity`）の全19アセットが HTTP 200 かつ `bevy-app-web.manifest.json` の `bytes`・`sha256` と全桁一致した（`index.html` 36,465 bytes、`i18n/index.json` 715 bytes、`i18n/ja.json` 3,830 bytes ほか全12ロケールと `LICENSE`・`style.css`）。
+  - `/dist/bevy-app_bg.wasm`（`Accept-Encoding: gzip`）は両ホストで HTTP 200、`Content-Encoding: gzip`、`Content-Type: application/wasm`、転送 `8,066,216` bytes（`22332526…`、展開後 SHA-256 `9eecb279…` で manifest 一致）、`If-None-Match` 再要求で HTTP 304。`/dist/bevy-app.js` gzip は転送 `16,254` bytes（`52c51b9f…`）。
+  - `/bevy-app-web.manifest.json` 200（`4,481` bytes、`c411ca4c…`）、`/app-config.json` 404、`/healthz` 200（`bevy-app` `2400.1.0` / `24.0.0`、`bevy-app-lts` `2321.2.0` / `23.3.0`）、`/ws/sync` は正規 Origin で 101、Origin 欠落・不正 Origin（`https://evil.example`）で 403 となることを照合した。

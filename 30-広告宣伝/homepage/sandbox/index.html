@@ -8,10 +8,10 @@
 	<meta http-equiv="Cache-Control" content="no-cache" />
 	<meta http-equiv="Expires" content="0" />
 	<meta name="robots" content="index, follow" />
-	<meta name="description" content="マイクラリモコンの「箱庭」「アプリ」「クライアント」の3つの役割と、2026年12月1日から「箱庭」が、公式のサーバーだけでなく、リモコンの機能を持つ世界のサーバー全体を指すようになったことの案内。" />
-	<title>箱庭とは — マイクラリモコン (mc-remote)</title>
+	<meta name="description" content="マイクラリモコンの「箱庭」「アプリ」「クライアント」の3つの役割と、マイクラ箱庭・.NET箱庭・Python箱庭の世界を、スクリーンショットと図で案内します。" />
+	<title>箱庭で、なに作ろう？ — マイクラリモコン (mc-remote)</title>
 	<link rel="stylesheet" href="../styles.css" />
-	<link rel="stylesheet" href="../lan/lan.css" />
+	<link rel="stylesheet" href="sandbox.css" />
 </head>
 
 <body>
@@ -35,94 +35,199 @@
 		</div>
 	</header>
 
-	<main class="lan-page">
-		<div class="container">
-			<article class="lan-card">
-				<p class="lan-trail"><a href="../">マイクラリモコン</a>　／　箱庭とは</p>
-				<h1>🏝️ 箱庭とは</h1>
-				<p class="lan-lead">マイクラリモコンでは、プログラムからブロックを置ける世界を「箱庭」と呼んでいます。2026年12月1日に、2つ目の箱庭の<strong>.NET箱庭</strong>を公開しました。それにあわせて、「箱庭」ということばの意味が広がりました。</p>
-
-				<nav class="lan-entrances" aria-label="このページの入口">
-					<a href="#meaning">🏝️ 意味が広がりました</a>
-					<a href="#your-own">🏠 自分の箱庭</a>
-					<a href="#layers">🧩 3つの役割</a>
-					<a href="#former-name">🏷️ 前の呼び名</a>
-					<a href="#start">🧱 はじめる</a>
-				</nav>
-
-				<section id="meaning">
-					<h2>🏝️ 「箱庭」の意味が広がりました</h2>
-					<p>11月までは、「箱庭」は、マイクラリモコンが公開している<code>sb.mc-remote.com</code>のことでした（「公式箱庭サーバー」）。だれでも好きに使ってよい、公園の砂場のような場所です。</p>
-					<p>12月1日からは、世界のサーバーに、プログラムからの命令を受け付ける機能（リモコンの機能）を足したものを、「箱庭」と呼びます。マイクラリモコンが公開しているものだけでなく、あなたが自分で立てたサーバーも箱庭です。</p>
-					<p>箱庭には、今は2つの種類があります。</p>
-					<div class="table-wrap">
-						<table class="lan-table">
-							<thead>
-								<tr>
-									<th></th>
-									<th>マイクラ箱庭</th>
-									<th>.NET箱庭</th>
-								</tr>
-							</thead>
-							<tbody>
-								<tr>
-									<td>どんな世界か</td>
-									<td>マイクラのサーバーに、マイクラリモコンのプラグイン（McRemote）を入れた世界</td>
-									<td>マイクラリモコンのために作った3Dの世界</td>
-								</tr>
-								<tr>
-									<td>中に入るアプリ</td>
-									<td>マイクラのアプリ（Java版、統合版）</td>
-									<td>Unity Webアプリ（ブラウザで開きます）</td>
-								</tr>
-								<tr>
-									<td>マイクラのアカウント</td>
-									<td>要ります</td>
-									<td>要りません</td>
-								</tr>
-								<tr>
-									<td>公式の箱庭のサーバー</td>
-									<td><code>sb.mc-remote.com</code>（最新版）<br /><code>sb-lts.mc-remote.com</code>（LTS）</td>
-									<td><code>dotnet-sb.mc-remote.com</code>（最新版）<br /><code>dotnet-sb-lts.mc-remote.com</code>（LTS）</td>
-								</tr>
-							</tbody>
-						</table>
-					</div>
-					<p>マイクラリモコンが公開している箱庭を、これからは「公式の箱庭」と呼びます。これまでの「公式箱庭サーバー」は、「公式のマイクラ箱庭サーバー」です。最新版とLTSの違いは、<a href="../lts/">最新版とLTS</a>を見てください。</p>
-				</section>
-
-				<section id="your-own">
-					<h2>🏠 自分の箱庭</h2>
-					<p>自分のPCや、家庭・教室のネットワーク（LAN）で動かすマイクラサーバーに、プラグインの<a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a>を入れれば、そこがあなたのマイクラ箱庭になります。公式の箱庭と同じように、ScratchやPythonからブロックを置けます（<a href="../lan/scratch/">Scratch LANパッケージ</a>）。</p>
-					<p>.NET箱庭を自分で動かすためのセットは、これから用意します。</p>
-				</section>
-
-				<section id="layers">
-					<h2>🧩 3つの役割：箱庭、アプリ、クライアント</h2>
-					<p>マイクラリモコンは、3つの役割でできています。</p>
-					<ol>
-						<li><strong>箱庭</strong>：ブロックを置ける世界と、それを動かすサーバーです（マイクラ箱庭、.NET箱庭）。</li>
-						<li><strong>アプリ</strong>：箱庭の中に入って、世界を見たり、歩きまわったりするためのものです（マイクラのアプリ、Unity Webアプリ）。</li>
-						<li><strong>クライアント</strong>：あなたが書いたプログラムを動かして、箱庭へ命令を送るものです（Scratch、Pythonなど）。</li>
-					</ol>
-					<p>たとえば、Scratchのプログラムからマイクラ箱庭サーバーへ命令を送ると、マイクラのアプリの画面にブロックが現れます。.NET箱庭サーバーへ送ると、Unity Webアプリの画面に現れます。どちらの箱庭でも同じプログラムが動くことを、目指しています。</p>
-					<p>一般には、マイクラのアプリも「クライアント」と呼ばれます。マイクラリモコンでは、まぎれないように、「クライアント」はScratchやPythonなどの命令を送る側だけに使い、箱庭の中に入るものは「アプリ」と呼びます。</p>
-				</section>
-
-				<section id="former-name">
-					<h2>🏷️ 前の呼び名「Unity箱庭」</h2>
-					<p>公開する前は、.NET箱庭とUnity Webアプリを合わせて「Unity箱庭」と呼んでいました。LTSのUnity Webアプリ（<code>unity-app-lts.mc-remote.com</code>）の画面には、この呼び名（英語では「Unity Sandbox」）が出ます。次のLTSで直します。</p>
-				</section>
-
-				<section id="start">
-					<h2>🧱 はじめる</h2>
-					<ul>
-						<li>ブラウザだけで試す：.NET箱庭とUnity Webアプリ（<a href="../#quickstart">はじめる（1）</a>）</li>
-						<li>マイクラのアカウントで試す：マイクラ箱庭（<a href="../#quickstart-minecraft">はじめる（2）</a>）</li>
-					</ul>
-				</section>
-			</article>
+	<main class="container sandbox-page">
+		<div class="sandbox-hero" id="meaning">
+			<p class="sandbox-trail"><a href="../">マイクラリモコン</a>　／　箱庭で、なに作ろう？</p>
+			<h1>箱庭で、なに作ろう？</h1>
+			<figure class="sandbox-hero-photo">
+				<img src="../images/playground-sandbox-illustration.webp" width="900" height="720" fetchpriority="high" alt="クレヨンと色鉛筆風の公園の絵。すべり台の手前の砂場で、子どもたちが砂のお城を作っている" />
+			</figure>
+			<div class="sandbox-hero-copy">
+				<p>マイクラの空に動く時計を浮かべたり、家やピラミッドを建築したり。五目並べなどのゲームや、画像認識を使ってPCとじゃんけんも。マイクラリモコンでは、コードを動かして自由に遊べる世界を<strong>「箱庭」</strong>（サンドボックス＝砂場）と呼びます。「アプリ」で世界に参加する窓を開き、ScratchやPython、Rustなどの「クライアント」でコーディングして命令を送りこみます。</p>
+				<div class="sandbox-actions">
+					<a class="btn btn-primary" href="#layers">🧩 図でしくみを見る</a>
+					<a class="btn sandbox-start-button" href="../#quickstart">早速、ブラウザで始めてみる！</a>
+				</div>
+				<p class="sandbox-hero-note">実は、マイクラ以外にも箱庭が用意されているのです！</p>
+			</div>
 		</div>
+
+		<section id="layers" class="sandbox-section" aria-labelledby="layers-title">
+			<h2 id="layers-title">「箱庭」・「アプリ」・「クライアント」</h2>
+
+			<figure class="block-example">
+				<figcaption>たとえば、<strong>クライアント</strong>の一つ、Scratchで「（金ブロック）を置く」を実行すると、<strong>箱庭</strong>の世界に金ブロックが現れます。この変化を見るのは、世界に参加する<strong>アプリ</strong>です。</figcaption>
+				<img src="../images/scratch-place-gold-block.png" width="667" height="86" alt="Scratchの命令ブロック。座標 x=5、y=67、z=5 に gold_block を置く" />
+				<span class="block-example-arrow" aria-hidden="true">→</span>
+				<div class="block-example-result">
+					<a href="../images/minecraft-gold-block.png" class="sandbox-zoom-link"><img src="../images/minecraft-gold-block.png" width="550" height="555" alt="左の光る柱の上に金ブロックが1個置かれたマイクラ箱庭（画像を拡大）" /></a>
+					<span>マイクラ箱庭での作例</span>
+				</div>
+			</figure>
+
+			<figure class="sandbox-map" aria-labelledby="map-caption">
+				<figcaption id="map-caption">🗺️ どの画面からのぞく？　どこで作る？</figcaption>
+				<p>箱庭には、世界に入るためと、リモコンで命令を送り込むための接続口（ポート）があります。</p>
+				<p class="map-approach">箱庭のリモコン接続口には、さまざまなクライアントから自由自在に接続できます。マイクラリモコン全体に流れる、同じことを違う方法でやる精神です。<a href="#reinvent">車輪の再発明 →</a></p>
+				<p class="socket-legend">
+					<span class="socket-tag socket-app">世界 ↔ アプリ</span>
+					<span class="socket-tag socket-code">リモコン ↔ クライアント</span>
+				</p>
+
+				<div class="map-layout">
+					<div class="map-worlds">
+						<h3 id="world-heading" class="map-row-title map-layer-title">箱庭 <span>リモコンを受けてブロックを置く世界と、それを動かすサーバー</span></h3>
+						<div class="map-row world-row">
+							<article class="world-card world-minecraft">
+								<a href="../images/minecraft-sandbox-world.png" class="sandbox-zoom-link"><img src="../images/minecraft-sandbox-world.png" width="974" height="637" alt="マイクラの水辺に塔が建ち、空に文字と時計が浮かぶ様子（画像を拡大）" /></a>
+								<div>
+									<h4>マイクラ箱庭</h4>
+									<p>いつものマイクラの世界。PaperサーバーにMcRemoteプラグインを入れると、リモコンできるようになります。</p>
+									<ul class="socket-list" aria-label="公開マイクラ箱庭の接続口">
+										<li class="socket-tag socket-app">世界</li>
+										<li class="socket-tag socket-code">リモコン</li>
+									</ul>
+								</div>
+							</article>
+							<article class="world-card world-dotnet">
+								<a href="../images/dotnet-sandbox-world.png" class="sandbox-zoom-link"><img src="../images/dotnet-sandbox-world.png" width="539" height="534" alt=".NET箱庭に白い立体像、時計、色とりどりのブロックが並ぶ様子（画像を拡大）" /></a>
+								<div>
+									<h4>.NET箱庭</h4>
+									<p>ブラウザで入れる3Dの共有世界。マイクラのアカウントなしで試せます。</p>
+									<ul class="socket-list" aria-label="公開.NET箱庭の接続口">
+										<li class="socket-tag socket-app">世界</li>
+										<li class="socket-tag socket-code">リモコン</li>
+									</ul>
+								</div>
+							</article>
+							<article class="world-card world-python">
+								<a href="../images/pyxel-mini-sandbox-world.png" class="sandbox-zoom-link"><img src="../images/pyxel-mini-sandbox-world.png" width="800" height="800" alt="Python箱庭のPyxelアプリ画面に塔、ピラミッド、時計が並ぶ様子（画像を拡大）" /></a>
+								<div>
+									<h4>Python箱庭 <small>12月19日公開予定</small></h4>
+									<p>手元のPCで動かす、盆栽サイズの小さなPythonの世界（既定 100×100×100）。コードを書きながら、ひとりで何度でも試せます。</p>
+									<ul class="socket-list" aria-label="Python箱庭の接続口">
+										<li class="socket-tag socket-app socket-local">Pyxelは同じPCで描画</li>
+										<li class="socket-tag socket-code">リモコン</li>
+									</ul>
+								</div>
+							</article>
+						</div>
+						<p class="sandbox-credit">箱庭のスクショをクリックすると大きく表示できます。</p>
+					</div>
+					<aside class="map-visit" aria-labelledby="visit-heading">
+						<p class="socket-tag socket-app">.NET箱庭 ↔ Unity Webアプリ</p>
+						<h3 id="visit-heading">実際にのぞいてみる？</h3>
+						<a class="btn sandbox-start-button" href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">公式.NET箱庭をUnity Webアプリでのぞく</a>
+						<p class="world-controls">クリックで視線を動かす。<kbd>Esc</kbd> でマウス解放、<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> で前後左右、<kbd>Space</kbd>／<kbd>Shift</kbd> で上下移動。</p>
+						<details class="map-pairing">
+							<summary>Scratchから、この箱庭にブロックを置くには？</summary>
+							<div class="map-pairing-copy">
+								<p>Unity WebアプリとScratchを同じ組（最新版どうし、またはLTSどうし）で開きます。Scratchで「.NET箱庭サーバー」を接続先に選び、WireScope miniの「接続する」で出たペアリングコマンドをUnity Webアプリのチャットに貼ってEnterを押します。つながったら、Scratchで置いたブロックがUnity Webアプリの画面に現れます。</p>
+								<figure class="map-pairing-screenshot">
+									<a href="../images/dotnet-scratch-pairing.png" class="sandbox-zoom-link"><img src="../images/dotnet-scratch-pairing.png" width="1360" height="908" alt="左に.NET箱庭を表示するUnity Webアプリ、右に接続済みのScratchを並べた画面（画像を拡大）" loading="lazy" /></a>
+									<figcaption>左の画面で箱庭をのぞき、右のScratchから命令を送ります。</figcaption>
+								</figure>
+								<a href="../#quickstart">はじめる（1）でペアリングとブロックの置き方を見る →</a>
+							</div>
+						</details>
+					</aside>
+					<div class="map-apps">
+						<h3 id="app-heading" class="map-row-title map-layer-title">アプリ <span>世界に参加して、見たり歩いたりする画面</span></h3>
+						<div class="map-row app-row">
+							<div class="app-card world-minecraft">
+								<p class="app-target socket-app"><span aria-hidden="true">↑</span> マイクラ箱庭へ</p>
+								<h4>🎮 マイクラのアプリ</h4>
+								<p>Java版・統合版で、プレイヤーとして世界に入ります。統合版ならスマホやタブレットでも。PCやタブレットでコードを書きながら、別のタブレットで世界をのぞく遊び方もあります。</p>
+							</div>
+							<div class="app-card world-dotnet">
+								<p class="app-target socket-app"><span aria-hidden="true">↑</span> .NET箱庭へ</p>
+								<h4>🌐 Unity Webアプリ</h4>
+								<p>ブラウザで歩いて観察します。今は手動でブロックを積んだり（クラフト）、壊したり（マイン）する操作には未対応です。Bevy Webアプリでも参加する方法を試作中です。</p>
+							</div>
+							<div class="app-card world-python">
+								<p class="app-target socket-app"><span aria-hidden="true">↑</span> Python箱庭へ</p>
+								<h4>🕹️ Pyxelアプリ</h4>
+								<p>Rust製のゲームエンジンPyxel（コーディングはPython）で、PCに開く小さな窓から建てたものを眺めます。</p>
+							</div>
+						</div>
+					</div>
+					<section class="map-code" aria-labelledby="code-heading">
+						<h3 id="code-heading" class="map-row-title">コードの通り道 <span>オレンジの線を通って、箱庭に命令が届く</span></h3>
+						<div class="command-lanes">
+							<div class="command-lane command-web">
+								<p class="command-target socket-code"><span aria-hidden="true">↑</span> マイクラ箱庭・.NET箱庭へ</p>
+								<div class="bridge-tile"><strong>🌉 Bridge</strong><span>ScratchのWebSocketを箱庭のTCPへ中継</span></div>
+								<p class="lane-arrow" aria-hidden="true">↑</p>
+							</div>
+							<div class="command-lane command-direct">
+								<p class="command-target socket-code"><span aria-hidden="true">↑</span> 接続先に選んだ箱庭へ</p>
+								<div class="direct-tile"><strong>直接接続</strong><span>PC上のプログラムから箱庭へTCPで接続</span></div>
+								<p class="lane-arrow" aria-hidden="true">↑</p>
+							</div>
+						</div>
+
+						<h3 class="map-row-title map-layer-title client-title">クライアント（リモコン） <span>建て方を書いて、動かす道具</span></h3>
+						<div class="command-lanes client-row">
+							<div class="client-card command-web">
+								<h4>🐱 Scratch</h4>
+								<p>いつものScratchの改造版。普通のScratchのコードも書けます。Bridge（ブリッジ）を通して、いろいろな箱庭に命令を送ります。</p>
+								<p>Scratch公式サイトのシェアやリミックス機能は使えません。ブラウザへの作品保存やコードエリアの拡張など、マイクラリモコン版ならではの機能があります。</p>
+							</div>
+							<div class="client-card command-direct">
+								<h4>🐍 PythonやRustなど</h4>
+								<p>各プログラミング言語の入門、<strong>Hello, world!</strong>にも。最初のコードで箱庭にブロックが現れるので、すぐに変化が見られます。</p>
+								<p>Scratchの作例を<a href="../#quickstart-python">Pythonで書いてみる</a>、同じ建築を<a href="https://github.com/Naohiro2g/minecraft-remote-rust#readme" target="_blank" rel="noopener">Rustでも試す</a>。授業や家庭では、作りたいものや、今試したい言語から選べます。TypeScript、Java、C#の環境も整備中です。</p>
+							</div>
+						</div>
+					</section>
+					<span class="map-wire map-wire-app map-wire-tip" aria-hidden="true"></span>
+					<span class="map-wire map-wire-app map-wire-trunk" aria-hidden="true"></span>
+					<span class="map-wire map-wire-app map-wire-turn" aria-hidden="true"></span>
+					<span class="map-wire map-wire-code map-wire-tip" aria-hidden="true"></span>
+					<span class="map-wire map-wire-code map-wire-trunk" aria-hidden="true"></span>
+					<span class="map-wire map-wire-code map-wire-turn" aria-hidden="true"></span>
+				</div>
+				<p class="map-switch">たとえば、Scratchの接続先をマイクラ箱庭から.NET箱庭へ切り替えたら、見る画面もマイクラのアプリからUnity Webアプリへ。同じ建築を二つの世界で試せます。</p>
+			</figure>
+		</section>
+
+		<section class="sandbox-section sandbox-wheel" id="reinvent">
+			<h2>⚙️ 車輪の再発明？</h2>
+			<p class="wheel-question">なんで、そんなにいろいろな種類の箱庭やアプリが必要なの？ マイクラだけでいいのでは？</p>
+			<p>マイクラリモコンでは、建築コードを書くところから、APIやプロトコル、サーバーの仕組みを学び、オープンソースの箱庭開発に参加して、自分で作るところまでが地続きです。つまり、<strong>学習者＝開発者＝学習者</strong>なのです。</p>
+			<p>マイクラと.NETに続いて、Python箱庭、Bevyで作るアプリ、Rustで箱庭そのものを作る構想があります。車輪の再発明を通して、車輪が回る仕組みを学ぶ。私自身も学びの途中です。</p>
+		</section>
+
+		<section class="sandbox-section" id="start">
+			<h2>次は、どこから試そう？</h2>
+			<div class="sandbox-next-grid">
+				<a id="try-it" class="sandbox-next-card" href="../#quickstart">
+					<img src="../images/scratch-place-gold-block.png" width="667" height="86" alt="" loading="lazy" />
+					<strong>ブラウザだけで一つ置く</strong>
+					<span>はじめる（1）：Unity WebアプリとScratchで体験。</span>
+				</a>
+				<a class="sandbox-next-card" href="../#quickstart-minecraft">
+					<img src="../images/minecraft-sandbox-world.png" width="974" height="637" alt="" loading="lazy" />
+					<strong>マイクラとPythonで遊ぶ</strong>
+					<span>はじめる（2）：公式マイクラ箱庭へつなぐ。</span>
+				</a>
+				<a id="your-own" class="sandbox-next-card" href="../#lan">
+					<span class="sandbox-panel-icon" aria-hidden="true">🏠</span>
+					<strong>自分の箱庭にする</strong>
+					<span>はじめる（3）：家庭や教室のネットワークで使う。</span>
+				</a>
+				<a class="sandbox-next-card" href="../lts/#servers">
+					<span class="sandbox-panel-icon" aria-hidden="true">🗓️</span>
+					<strong>最新版とLTSの接続先</strong>
+					<span>公開の箱庭、アプリ、クライアントの組み合わせを確かめる。</span>
+				</a>
+			</div>
+			<p class="sandbox-wire-note">通信の中身をのぞきたいときは、<a href="https://wirescope.mc-remote.com/" target="_blank" rel="noopener">WireScope</a> も使えます。</p>
+			<details id="former-name">
+				<summary>「Unity箱庭」という名前が出たとき</summary>
+				<p>2026年11月28日より前は、.NET箱庭とUnity Webアプリを合わせて「Unity箱庭」と呼んでいました。LTS（<code>2321.2.0</code>）の画面には旧名が表示されることがあります。</p>
+			</details>
+		</section>
 	</main>
 
 	<!-- Footer -->
@@ -155,6 +260,31 @@
 			</p>
 		</div>
 	</footer>
+
+	<dialog class="image-zoom-dialog" id="image-zoom-dialog" aria-label="画像の拡大表示">
+		<button class="image-zoom-close" type="button" aria-label="閉じる">×</button>
+		<img class="image-zoom-preview" src="../images/minecraft-sandbox-world.png" alt="" />
+	</dialog>
+
+	<script>
+		const zoomDialog = document.querySelector("#image-zoom-dialog");
+		const zoomPreview = zoomDialog.querySelector(".image-zoom-preview");
+		const zoomClose = zoomDialog.querySelector(".image-zoom-close");
+
+		document.querySelectorAll(".sandbox-zoom-link").forEach((link) => {
+			link.addEventListener("click", (event) => {
+				event.preventDefault();
+				const img = link.querySelector("img");
+				zoomPreview.src = link.href;
+				zoomPreview.alt = img ? img.alt : "";
+				zoomDialog.showModal();
+			});
+		});
+		zoomClose.addEventListener("click", () => zoomDialog.close());
+		zoomDialog.addEventListener("click", (event) => {
+			if (event.target === zoomDialog) zoomDialog.close();
+		});
+	</script>
 
 </body>
 

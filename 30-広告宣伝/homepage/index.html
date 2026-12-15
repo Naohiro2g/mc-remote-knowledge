@@ -46,7 +46,7 @@
 			<h1>コーディングでマイクラ世界を動かす。学び方を学ぶ。</h1>
 			<div class="sub-line">
 				<img src="images/hacking_codeing_tinkering.png" alt="hacking, coding, tinkering"
-					class="sub-line-image" />
+					class="sub-line-image" fetchpriority="high" />
 				<div class="sub-line-text">
 					「マイクラリモコン」は、コーディングを通じて<strong>学び方を学ぶツール</strong>。
 					コーディングってなんなの？？という人から、各種言語の習熟者、オープンソース開発の入門者まで、8歳―80歳までの自律的な探究学習を強力に支援します。<br /><br />
@@ -57,44 +57,21 @@
 		</div>
 	</div>
 
-	<!-- What's New Section -->
-	<section id="news" class="news-section">
+	<!-- Sandbox Feature Section -->
+	<section id="sandbox-feature" class="sandbox-feature-section">
 		<div class="container">
-			<div class="news-panel">
-				<h2>📣 いまのマイクラリモコン</h2>
-				<p class="news-status"><span>●</span> 現在地：<strong>最新版 <code>2400.2</code> 公開中</strong>　／　<strong>LTS <code>2321</code></strong></p>
-				<ul class="news-list">
-					<li><span class="news-date">2026年12月12日</span>最新版を <code>2400.2.0</code> にしました（ScratchとPython）。<strong>Scratch <code>2400.2.0</code></strong> では、画面右上の <strong>WireScope mini</strong> からボタンで接続・再接続・保存したペアリングの消去と接続先の切り替えができ、パレットのブロックは52個（接続ブロックは過去作品の互換のため裏で継続動作）になり、ブロックのアイコンも落ち着いたTNTデザインに整えました（<a href="lan/scratch/">LANパッケージ</a>・<a href="api/scratch/">Scratchブロック一覧</a>）。<strong>Python <code>2400.2.0</code></strong> では、つなぐ前から補完できる39ブロック基本セット（<code>mc_remote.mc_constants</code>）を同梱し、一時的なネットワーク切断からの自動再接続と原点の復元、<code>mcremote forget</code>、短命スクリプトでの <code>wirescope=True</code> 終了待ち、PyPI来歴証明（Provenance）を加えました。LTSは <code>2321</code> のままです。</li>
-				</ul>
-				<ul class="news-digest">
-					<li>12月5日：最新版の.NET箱庭とUnity Webアプリを <code>2400.1.0</code> に更新（ブロック39種類、区画5×5）。</li>
-					<li>12月1日：<code>2400.0.0</code> を最新版として公開。.NET箱庭とUnity Webアプリが加わり、最新版とLTSの2つの組になりました。</li>
-				</ul>
-				<div class="news-foot">
-					<details class="news-more">
-						<summary>続きを見る</summary>
-						<ul class="news-list">
-							<li><span class="news-date">2026年12月5日</span>最新版の.NET箱庭とUnity Webアプリを <code>2400.1.0</code> にしました。置けるブロックが10種類から39種類になりました（羊毛16色、レンガ7種類、氷など）。区画を3×3から5×5に広げ、世界の外周を800にしました。Unity Webアプリで歩いたり区画へ飛んだりすると、Scratchのレポーターブロックで調べた時のプレイヤーの位置と向きも変わるように直しました。Qを2回押すと、ねらったブロックの座標がHUDに出ます。Scratchから新しくつないだときの原点は、(200, 0, 200) になりました。LTSの.NET箱庭は <code>2321.2.0</code> のままです。</li>
-							<li><span class="news-date">2026年12月1日</span><code>2400.0.0</code> を <strong>最新版</strong> として公開しました。プロトコルが <code>24.0.0</code> に変わりました。中身は <code>23.3.0</code> と同じですが、<code>2321</code> の版のScratchやPythonとはつながりません。<br />
-								あわせて、2つ目の箱庭の <strong>.NET箱庭</strong> と、ブラウザでそこへ入る <strong>Unity Webアプリ</strong> を公開しました。マイクラのアカウントがなくても、ブラウザだけで、Scratchから3Dの世界にブロックを置けます（下の「<a href="#quickstart">はじめる（1）</a>」）。「箱庭」ということばの意味も広がりました（<a href="sandbox/">箱庭とは</a>）。<br />
-								今日から、マイクラ箱庭、.NET箱庭、Scratch、WireScopeは、「最新版」と「LTS」の2つの組になります（<a href="lts/">最新版とLTS</a>）。<strong><code>sb.mc-remote.com</code> は、今日から最新版を指します。</strong>11月までの <code>sb</code> のワールドは、<code>sb-lts.mc-remote.com</code> にあります。<br />
-								旧プロトコルのマイクラ箱庭サーバー <code>sb-retro.mc-remote.com</code> は、11月末で引退しました。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
-							<li><span class="news-date">2026年11月26日</span>McRemote <code>2321.2.0</code> を公開しました。マイクラリモコンで最初の <strong>LTS</strong>（長く使う版）です。ゲームの中の文が、プレイヤーのマイクラの言語（日本語か英語）で出るようになりました。世界の外や建築範囲の外へ置こうとして断られたときに、理由と範囲が分かるようになりました。プロトコルは <code>23.3.0</code> で、今のScratchとPython（<code>2321.1.0</code>）のままつながります。</li>
-							<li><span class="news-date">2026年11月25日</span>マイクラ箱庭サーバー <code>sb.mc-remote.com</code> は、ワールドごと新しいサーバーへ移りました。<code>sb-lts.mc-remote.com</code> の名前でも、同じサーバーにつながります。12月初旬リリース予定の <code>2400.0.0</code> の最新版候補（<code>2400.0.0rc1</code>）も公開しました。11月中は <code>sb-beta.mc-remote.com</code>、<code>scratch-beta</code>、<code>wirescope-beta</code> で試せます。プロトコルが <code>24.0.0</code> に変わるので、<code>2321</code> の版のScratchやPythonとはつながりません。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
-							<li><span class="news-date">2026年11月9日</span><code>2321.1.0</code>を公開しました。McRemoteに、座標と時刻を画面の上に出すHUDが入りました。Scratchは、パレットの頭出しとブロック選びの検索を直し、本家の更新も取り込みました。Pythonの手引きのテンプレートの接続先は<code>sb.mc-remote.com</code>になりました。APIと通信は<code>2321.0.0</code>と同じです。</li>
-							<li><span class="news-date">2026年11月1日</span>初回Stable（<code>2321.0.0</code>）を公開しました。箱庭サーバー<code>sb.mc-remote.com</code>は新しいプロトコルの安定版になり、マイクラ26.3で動いています。旧プロトコルのサーバーは<code>sb-retro.mc-remote.com</code>として11月末まで動かします。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
-							<li><span class="news-date">2026年10月22日</span><a href="migration/">移行</a>のページを公開しました。</li>
-							<li><span class="news-date">2026年10月19日</span>リリース候補版（rc1）を公開しました。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
-						</ul>
-					</details>
-					<p class="news-links"><a href="releases/">リリースノートと互換性</a>　／　<a href="roadmap/">ロードマップ</a>　／　<a href="migration/">移行</a></p>
+			<div class="sandbox-feature-card">
+				<img src="images/playground-sandbox-illustration.webp" width="900" height="720" loading="lazy"
+					alt="クレヨンと色鉛筆風の公園の絵。すべり台の手前の砂場で、子どもたちが砂のお城を作っている"
+					class="sandbox-feature-image" />
+				<div class="sandbox-feature-body">
+					<h2>🏝️ 箱庭で、なに作ろう？</h2>
+					<p>マイクラの空に動く時計を浮かべたり、家やピラミッドを建築したり。マイクラリモコンでは、コードを動かして自由に遊べる世界を<strong>「箱庭」</strong>（サンドボックス＝砂場）と呼びます。本家マイクラに加えて、ブラウザで入れる<strong>.NET箱庭</strong>や、手元で動かせる<strong>Python箱庭</strong>（12月19日公開予定）も用意しています。</p>
+					<div class="sandbox-feature-actions">
+						<a class="btn btn-primary" href="sandbox/">🧩 3つの箱庭としくみを図で見る</a>
+						<a class="btn btn-sandbox-secondary" href="#quickstart">🧱 早速、ブラウザで始めてみる！</a>
+					</div>
 				</div>
-			</div>
-
-			<div class="news-panel" id="versions" style="margin-top: 16px;">
-				<h2>🗓️ 最新版とLTS</h2>
-				<p>マイクラリモコンには、最新版とLTS版（少し古いが安定版）の2種類のバージョンがあります。ただし、現在は試験運用中のため、LTSの切り替え時期は変則的です。2027年度の4月から使う場合は、3月にLTS指定するバージョンをおすすめします。</p>
-				<p><a href="https://mc-remote.com/lts/#versions">続きを見る →</a></p>
 			</div>
 		</div>
 	</section>
@@ -172,17 +149,24 @@
 					<li><strong>マイクラ箱庭</strong>：マイクラのアプリでマイクラ箱庭サーバーに入り、プレイヤーとしてその場にいるときに、Scratchから建築できます。マイクラのアカウントが要ります。</li>
 					<li><strong>.NET箱庭</strong>：マイクラリモコンのために作った3Dの世界です。ブラウザで開く <strong>Unity Webアプリ</strong> で中に入ります。マイクラのアカウントは要りません。</li>
 				</ul>
-				<div>まずは、公式の.NET箱庭で試しましょう。</div>
+				<div>まずは、公式の.NET箱庭（最新版）で試しましょう。</div>
 				<ol>
-					<li><a href="https://unity-app-lts.mc-remote.com/" target="_blank" rel="noopener"><strong>Unity Webアプリ</strong></a> を開きます（<code>https://unity-app-lts.mc-remote.com/</code>）。</li>
-					<li>別のタブで <a href="https://scratch-lts.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><strong>Scratch</strong></a> を開きます（<code>https://scratch-lts.mc-remote.com/?extension=mcremote</code>）。</li>
-					<li>Scratchの接続先のメニューで「.NET箱庭サーバー（LTS）」を選び、「接続する」を実行します。</li>
-					<li>WireScope miniに出るペアリングのコマンド（<code>/mcremote pair NNN-NNN</code>）を「コピー」して、Unity Webアプリのチャットに貼り、Enterを押します。</li>
+					<li><a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener"><strong>Unity Webアプリ</strong></a> を開きます（<code>https://unity-app.mc-remote.com/</code>）。</li>
+					<li>別のタブで <a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><strong>Scratch</strong></a> を開きます（<code>https://scratch.mc-remote.com/?extension=mcremote</code>）。</li>
+					<li>Scratchの「設定 → 接続先」メニューで「.NET箱庭サーバー」を選び、右上の <strong>WireScope mini</strong> の「接続する」ボタンを押します。</li>
+					<li>表示されるペアリングのコマンド（<code>/mcremote pair NNN-NNN</code>）を「コピー」して、Unity Webアプリのチャットに貼り、Enterを押します。</li>
 					<li>ブロックを置くスクリプトを動かすと、Unity Webアプリの画面にブロックが現れます。</li>
 				</ol>
+				<button class="image-zoom-trigger" type="button" aria-label="Unity WebアプリとScratchを並べて動かす画面を拡大"
+					aria-haspopup="dialog">
+					<img src="images/dotnet-scratch-pairing.png" width="1360" height="908" loading="lazy"
+						alt="左に.NET箱庭を表示するUnity Webアプリ、右に接続済みのScratchを並べた画面"
+						class="quickstart-pairing-image" />
+				</button>
+				<p class="image-zoom-hint">左のUnity Webアプリで世界をのぞき、右のScratchから命令を送ります（クリックで拡大）</p>
 				<div>世界の中を動きまわる、視線を変えるなどの操作に関して、タブレットのタッチ対応はしばらくお待ちください。</div>
 				<p></p>
-				<div>LTSのUnity Webアプリの画面には、前の呼び名「Unity箱庭」（英語は「Unity Sandbox」）が出ます。次のLTSで直します（<a href="sandbox/">箱庭とは</a>）。</div>
+				<div>半年〜1年の授業や講座で同じ版を使い続けたい方は、<a href="lts/">最新版とLTS</a>をご覧ください（<a href="sandbox/">箱庭で、なに作ろう？</a>）。</div>
 			</div>
 		</details>
 
@@ -260,7 +244,7 @@
 				</div>
 
 				<!-- Python Card -->
-				<div class="card">
+				<div class="card" id="quickstart-python">
 					<div class="card-tag python">オープンソース開発への第一歩</div>
 					<h2>🐍 PythonでのHello, world!</h2>
 					<p>VS Codeなどのエディタでは自動補完でブロックIDなどが入力できる公式Pythonライブラリ。最新マインクラフトの世界へ向けて、自分のアイデアを自由にコード化できます。</p>
@@ -334,8 +318,8 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 		<div class="container">
 			<div class="page-links">
 				<a class="page-link" href="sandbox/">
-					<strong>🏝️ 箱庭とは</strong>
-					<span>箱庭、アプリ、クライアントの3つの役割。</span>
+					<strong>🏝️ 箱庭で、なに作ろう？</strong>
+					<span>箱庭、アプリ、クライアントのしくみと3つの世界。</span>
 				</a>
 				<a class="page-link" href="lts/">
 					<strong>🗓️ 最新版とLTS</strong>
@@ -365,6 +349,48 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 				<p>Gemini Notebookを使うと、マイクラリモコンのナレッジベースから、知りたいことを簡単に引き出せます。インストールの手順やサンプルコードを訊くのにも使えます。アクセス時にGoogleアカウントでのログインを求められます。</p>
 				<a href="https://bit.ly/mcr-book" target="_blank" rel="noopener" class="btn btn-notebook">👉 Notebook先生（Gemini Notebook）を開く</a>
 				<p class="notebook-note">かなり正確に答えてくれますが、特にスケジュールについて、まだ予定のもの、構想中で具体的な予定がないものに関して、実装済み、あるいは予定しているように答える間違いが混じることがあります。詳しくは、答えに示されるソースに当たって確かめるか、<a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a>でお問い合わせください。</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- What's New Section -->
+	<section id="news" class="news-section">
+		<div class="container">
+			<div class="news-panel">
+				<h2>📣 いまのマイクラリモコン</h2>
+				<p class="news-status"><span>●</span> 現在地：<strong>最新版 <code>2400.2</code> 公開中</strong>　／　<strong>LTS <code>2321</code></strong></p>
+				<ul class="news-list">
+					<li><span class="news-date">2026年12月12日</span>最新版を <code>2400.2.0</code> にしました（ScratchとPython）。<strong>Scratch <code>2400.2.0</code></strong> では、画面右上の <strong>WireScope mini</strong> からボタンで接続・再接続・保存したペアリングの消去と接続先の切り替えができ、パレットのブロックは52個（接続ブロックは過去作品の互換のため裏で継続動作）になり、ブロックのアイコンも落ち着いたTNTデザインに整えました（<a href="lan/scratch/">LANパッケージ</a>・<a href="api/scratch/">Scratchブロック一覧</a>）。<strong>Python <code>2400.2.0</code></strong> では、つなぐ前から補完できる39ブロック基本セット（<code>mc_remote.mc_constants</code>）を同梱し、一時的なネットワーク切断からの自動再接続と原点の復元、<code>mcremote forget</code>、短命スクリプトでの <code>wirescope=True</code> 終了待ち、PyPI来歴証明（Provenance）を加えました。LTSは <code>2321</code> のままです。</li>
+				</ul>
+				<ul class="news-digest">
+					<li>12月5日：最新版の.NET箱庭とUnity Webアプリを <code>2400.1.0</code> に更新（ブロック39種類、区画5×5）。</li>
+					<li>12月1日：<code>2400.0.0</code> を最新版として公開。.NET箱庭とUnity Webアプリが加わり、最新版とLTSの2つの組になりました。</li>
+				</ul>
+				<div class="news-foot">
+					<details class="news-more">
+						<summary>続きを見る</summary>
+						<ul class="news-list">
+							<li><span class="news-date">2026年12月5日</span>最新版の.NET箱庭とUnity Webアプリを <code>2400.1.0</code> にしました。置けるブロックが10種類から39種類になりました（羊毛16色、レンガ7種類、氷など）。区画を3×3から5×5に広げ、世界の外周を800にしました。Unity Webアプリで歩いたり区画へ飛んだりすると、Scratchのレポーターブロックで調べた時のプレイヤーの位置と向きも変わるように直しました。Qを2回押すと、ねらったブロックの座標がHUDに出ます。Scratchから新しくつないだときの原点は、(200, 0, 200) になりました。LTSの.NET箱庭は <code>2321.2.0</code> のままです。</li>
+							<li><span class="news-date">2026年12月1日</span><code>2400.0.0</code> を <strong>最新版</strong> として公開しました。プロトコルが <code>24.0.0</code> に変わりました。中身は <code>23.3.0</code> と同じですが、<code>2321</code> の版のScratchやPythonとはつながりません。<br />
+								あわせて、2つ目の箱庭の <strong>.NET箱庭</strong> と、ブラウザでそこへ入る <strong>Unity Webアプリ</strong> を公開しました。マイクラのアカウントがなくても、ブラウザだけで、Scratchから3Dの世界にブロックを置けます（上の「<a href="#quickstart">はじめる（1）</a>」）。「箱庭」ということばの意味も広がりました（<a href="sandbox/">箱庭で、なに作ろう？</a>）。<br />
+								今日から、マイクラ箱庭、.NET箱庭、Scratch、WireScopeは、「最新版」と「LTS」の2つの組になります（<a href="lts/">最新版とLTS</a>）。<strong><code>sb.mc-remote.com</code> は、今日から最新版を指します。</strong>11月までの <code>sb</code> のワールドは、<code>sb-lts.mc-remote.com</code> にあります。<br />
+								旧プロトコルのマイクラ箱庭サーバー <code>sb-retro.mc-remote.com</code> は、11月末で引退しました。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
+							<li><span class="news-date">2026年11月26日</span>McRemote <code>2321.2.0</code> を公開しました。マイクラリモコンで最初の <strong>LTS</strong>（長く使う版）です。ゲームの中の文が、プレイヤーのマイクラの言語（日本語か英語）で出るようになりました。世界の外や建築範囲の外へ置こうとして断られたときに、理由と範囲が分かるようになりました。プロトコルは <code>23.3.0</code> で、今のScratchとPython（<code>2321.1.0</code>）のままつながります。</li>
+							<li><span class="news-date">2026年11月25日</span>マイクラ箱庭サーバー <code>sb.mc-remote.com</code> は、ワールドごと新しいサーバーへ移りました。<code>sb-lts.mc-remote.com</code> の名前でも、同じサーバーにつながります。12月初旬リリース予定の <code>2400.0.0</code> の最新版候補（<code>2400.0.0rc1</code>）も公開しました。11月中は <code>sb-beta.mc-remote.com</code>、<code>scratch-beta</code>、<code>wirescope-beta</code> で試せます。プロトコルが <code>24.0.0</code> に変わるので、<code>2321</code> の版のScratchやPythonとはつながりません。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
+							<li><span class="news-date">2026年11月9日</span><code>2321.1.0</code>を公開しました。McRemoteに、座標と時刻を画面の上に出すHUDが入りました。Scratchは、パレットの頭出しとブロック選びの検索を直し、本家の更新も取り込みました。Pythonの手引きのテンプレートの接続先は<code>sb.mc-remote.com</code>になりました。APIと通信は<code>2321.0.0</code>と同じです。</li>
+							<li><span class="news-date">2026年11月1日</span>初回Stable（<code>2321.0.0</code>）を公開しました。箱庭サーバー<code>sb.mc-remote.com</code>は新しいプロトコルの安定版になり、マイクラ26.3で動いています。旧プロトコルのサーバーは<code>sb-retro.mc-remote.com</code>として11月末まで動かします。旧版からの移り方は<a href="migration/">移行</a>へ。</li>
+							<li><span class="news-date">2026年10月22日</span><a href="migration/">移行</a>のページを公開しました。</li>
+							<li><span class="news-date">2026年10月19日</span>リリース候補版（rc1）を公開しました。不具合や気づいたことは<a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">フィードバックのフォーム</a>へ。</li>
+						</ul>
+					</details>
+					<p class="news-links"><a href="releases/">リリースノートと互換性</a>　／　<a href="roadmap/">ロードマップ</a>　／　<a href="migration/">移行</a></p>
+				</div>
+			</div>
+
+			<div class="news-panel" id="versions" style="margin-top: 16px;">
+				<h2>🗓️ 最新版とLTS</h2>
+				<p>マイクラリモコンには、最新版とLTS版（少し古いが安定版）の2種類のバージョンがあります。ただし、現在は試験運用中のため、LTSの切り替え時期は変則的です。2027年度の4月から使う場合は、3月にLTS指定するバージョンをおすすめします。</p>
+				<p><a href="lts/#versions">続きを見る →</a></p>
 			</div>
 		</div>
 	</section>
@@ -572,7 +598,9 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 		// 閉じている「はじめる」へリンクで飛んだときは開く
 		const openLinkedDetails = () => {
 			const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-			if (target instanceof HTMLDetailsElement) target.open = true;
+			if (!target) return;
+			const details = target instanceof HTMLDetailsElement ? target : target.closest("details");
+			if (details) details.open = true;
 		};
 		window.addEventListener("hashchange", openLinkedDetails);
 		openLinkedDetails();

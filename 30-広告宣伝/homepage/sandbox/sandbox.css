@@ -1,0 +1,731 @@
+.sandbox-page {
+  padding: 28px 0 56px;
+  color: #20332c;
+}
+
+.sandbox-page .sandbox-hero {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    "trail trail"
+    "title title"
+    "copy photo";
+  column-gap: clamp(14px, 2.8vw, 32px);
+  padding: clamp(20px, 3.3vw, 40px);
+  border: 0;
+  border-bottom: 7px solid #6d9b48;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, #eaf8f2 20%, #eaf8f2eb 56%, #eaf8f229),
+    url("../images/minecraft-sandbox-world.png") center 54% / cover;
+  box-shadow: none;
+}
+
+.sandbox-trail {
+  grid-area: trail;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.sandbox-hero h1 {
+  grid-area: title;
+  max-width: 18em;
+  margin-bottom: 12px;
+  font-size: clamp(1.65rem, 3.4vw, 2.8rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.sandbox-hero-photo {
+  grid-area: photo;
+  align-self: end;
+  justify-self: end;
+  width: 92%;
+}
+
+.sandbox-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center bottom;
+  border: 5px solid #fff8e9;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px #20332c2b;
+}
+
+.sandbox-hero-copy {
+  grid-area: copy;
+  max-width: 38em;
+}
+
+.sandbox-hero-copy p {
+  margin-bottom: 10px;
+}
+
+.sandbox-hero-note {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.sandbox-start-button {
+  border: 2px solid #285142;
+  background: #edf8ec;
+  color: #214837;
+}
+
+.sandbox-start-button:hover {
+  background: #d6ecd5;
+  color: #183a2b;
+  text-decoration: none;
+}
+
+.sandbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.sandbox-page .sandbox-section {
+  margin-top: 32px;
+  padding: 0 0 24px;
+  border-bottom: none;
+}
+
+.sandbox-section > h2 {
+  margin-bottom: 8px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.sandbox-section > p + p {
+  margin-top: 12px;
+}
+
+.block-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(136px, 0.34fr);
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 18px;
+  padding: 12px;
+  border: 1px solid #c5ddc1;
+  border-radius: 12px;
+  background: #fcfdf7;
+}
+
+.block-example figcaption {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+
+.block-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.block-example-arrow {
+  color: #6f481c;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.block-example-result {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+  font-size: 0.8rem;
+  max-width: 220px;
+  justify-self: center;
+}
+
+.block-example-result img {
+  border-radius: 8px;
+}
+
+.sandbox-map {
+  --app-wire: #397541;
+  --code-wire: #954a14;
+  margin: 18px 0 8px;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #c5ddc1;
+  border-radius: 16px;
+  background: linear-gradient(#f0f8eb, #fffaf0 83%);
+}
+
+.sandbox-map figcaption {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.map-row-title {
+  margin: 20px 0 8px;
+  font-size: 1.08rem;
+}
+
+.map-row-title span {
+  display: inline-block;
+  color: #486352;
+  margin-inline-start: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.map-layer-title {
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+}
+
+.socket-legend,
+.socket-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 8px 0 0;
+  list-style: none;
+}
+
+.socket-tag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35em;
+  color: var(--socket-color);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.socket-tag::before,
+.app-target::before,
+.command-target::before {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  padding: 2px;
+  border: 2px solid currentColor;
+  border-radius: var(--socket-shape);
+  background-color: currentColor;
+  background-clip: content-box;
+}
+
+.socket-app {
+  --socket-color: var(--app-wire);
+  --socket-shape: 0;
+}
+
+.socket-code {
+  --socket-color: var(--code-wire);
+  --socket-shape: 50%;
+}
+
+.socket-local::before {
+  content: none;
+}
+
+.map-row,
+.command-lanes {
+  display: grid;
+  gap: 12px;
+}
+
+.map-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.command-lanes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.world-minecraft {
+  --scene-color: #497e36;
+  --scene-pale: #eef7e8;
+}
+
+.world-dotnet {
+  --scene-color: #21657c;
+  --scene-pale: #eaf7fb;
+}
+
+.world-python {
+  --scene-color: #8f571b;
+  --scene-pale: #fff4dd;
+}
+
+.world-card,
+.app-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--scene-color);
+  border-radius: 10px;
+  background: var(--scene-pale);
+}
+
+.world-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.world-card > a,
+.block-example-result > a,
+.map-pairing-screenshot > a {
+  display: block;
+}
+
+.world-card > a:focus-visible,
+.block-example-result > a:focus-visible,
+.map-pairing-screenshot > a:focus-visible {
+  outline: 3px solid var(--scene-color, #21657c);
+  outline-offset: -4px;
+}
+
+.world-card > div,
+.app-card,
+.client-card {
+  padding: 10px 12px;
+}
+
+.sandbox-map h4 {
+  font-size: calc(1.05rem + 2pt);
+}
+
+.sandbox-map h4 small {
+  color: #754710;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.sandbox-map article p,
+.app-card p,
+.client-card p {
+  font-size: 0.9rem;
+}
+
+.world-controls,
+.client-card p + p,
+.map-switch {
+  margin-top: 8px;
+}
+
+.world-controls kbd {
+  display: inline-block;
+  padding: 0 0.22em;
+  border: 1px solid #8ba5ae;
+  border-radius: 3px;
+  background: #ffffff;
+  font-size: 0.84em;
+  line-height: 1.35;
+}
+
+.app-target,
+.command-target {
+  margin-bottom: 4px;
+  color: var(--socket-color);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.app-target::before,
+.command-target::before {
+  margin-inline-end: 0.3em;
+}
+
+.app-target span,
+.command-target span {
+  font-size: 1.15em;
+}
+
+.command-web {
+  --lane-color: var(--code-wire);
+  --lane-pale: #fff0d6;
+}
+
+.command-direct {
+  --lane-color: var(--code-wire);
+  --lane-pale: #fff8ed;
+}
+
+.command-lane {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  text-align: center;
+}
+
+.lane-arrow {
+  color: var(--lane-color);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.bridge-tile,
+.direct-tile,
+.client-card {
+  border: 1px solid var(--lane-color);
+  border-radius: 9px;
+  background: var(--lane-pale);
+}
+
+.bridge-tile,
+.direct-tile {
+  padding: 7px 10px;
+}
+
+.bridge-tile span,
+.direct-tile span {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.direct-tile {
+  border-style: dashed;
+}
+
+.client-title {
+  margin-top: 2px;
+}
+
+.map-layout {
+  --wire-gutter: clamp(18px, 3.15vw, 48px);
+  --wire-width: 6px;
+  --arrow-half: 9px;
+  --layer-space: clamp(16px, 2.5vw, 32px);
+  display: grid;
+  grid-template-columns: var(--wire-gutter) minmax(0, 1fr) var(--wire-gutter);
+  grid-template-rows:
+    [world-heading] auto [worlds] auto [world-note] auto [visit] auto [app-heading] auto
+    [apps] auto [gap] var(--layer-space) [code] auto [end];
+  margin-top: 14px;
+}
+
+.map-worlds,
+.map-apps {
+  display: contents;
+}
+
+.map-layout > :where(section),
+.map-visit,
+.map-worlds > *,
+.map-apps > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.map-worlds > h3 {
+  grid-row: world-heading;
+}
+
+.map-worlds .world-row {
+  grid-row: worlds;
+}
+
+.map-visit {
+  grid-row: visit;
+  margin-block: var(--layer-space);
+  padding: 14px clamp(12px, 2vw, 24px);
+  border-block: 1px solid #bfd5be;
+  background: #f8fdf5;
+  text-align: center;
+}
+
+.map-visit h3 {
+  margin: 4px 0 8px;
+}
+
+.map-pairing {
+  max-width: 42rem;
+  margin: 14px auto 0;
+  padding: 0;
+  border: 1px solid #e3c4a5;
+  border-radius: 8px;
+  background: #fff8ed;
+  box-shadow: none;
+}
+
+.map-pairing > summary {
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  color: var(--code-wire);
+  text-align: center;
+}
+
+.map-pairing[open] > summary {
+  border-bottom: 1px solid #e3c4a5;
+}
+
+.map-pairing-copy {
+  padding: 10px 14px;
+  text-align: start;
+}
+
+.map-pairing-screenshot {
+  max-width: 720px;
+  margin: 12px auto;
+}
+
+.map-pairing-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.sandbox-map .map-pairing-screenshot figcaption {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+
+.map-pairing-copy p {
+  margin-bottom: 4px;
+}
+
+.map-apps > h3 {
+  grid-row: app-heading;
+  margin-top: 0;
+}
+
+.map-apps .app-row {
+  grid-row: apps;
+}
+
+.app-row .app-card {
+  padding: 8px 10px;
+}
+
+.app-row .app-card p {
+  line-height: 1.5;
+}
+
+.sandbox-map .map-code {
+  grid-row: code;
+  padding: clamp(10px, 2vw, 18px);
+  border: 2px solid var(--code-wire);
+  border-radius: 12px;
+  background: #fffaf1;
+}
+
+.map-code > :first-child {
+  margin-top: 0;
+}
+
+.map-wire {
+  position: relative;
+  pointer-events: none;
+}
+
+.map-wire-app {
+  grid-column: 1;
+  border-inline-start: var(--wire-width) solid currentColor;
+  color: var(--app-wire);
+}
+
+.map-wire-code {
+  grid-column: 3;
+  border-inline-end: var(--wire-width) solid currentColor;
+  color: var(--code-wire);
+}
+
+/* Each tip sits one eighth of the world row above its lower edge. */
+.map-wire-tip {
+  grid-row: worlds;
+  align-self: end;
+  height: 12.5%;
+}
+
+.map-wire-tip::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--arrow-half) * -0.7);
+  border-inline: var(--arrow-half) solid transparent;
+  border-bottom: calc(var(--arrow-half) * 1.4) solid currentColor;
+}
+
+.map-wire-app.map-wire-tip::before {
+  left: calc(-1 * (var(--wire-width) / 2 + var(--arrow-half)));
+}
+
+.map-wire-code.map-wire-tip::before {
+  right: calc(-1 * (var(--wire-width) / 2 + var(--arrow-half)));
+}
+
+.map-wire-app.map-wire-trunk {
+  grid-row: visit / apps;
+}
+
+.map-wire-code.map-wire-trunk {
+  grid-row: visit / code;
+}
+
+/* Each bend reaches the source panel one eighth of the way down. */
+.map-wire-turn {
+  align-self: start;
+  height: 12.5%;
+  border-block-end: var(--wire-width) solid currentColor;
+}
+
+.map-wire-app.map-wire-turn {
+  grid-row: apps;
+  border-end-start-radius: 16px;
+}
+
+.map-wire-code.map-wire-turn {
+  grid-row: code;
+  border-end-end-radius: 16px;
+}
+
+.world-row .world-card {
+  border: 5px double #538351;
+  border-radius: 4px;
+}
+
+.map-approach {
+  margin: 8px 0;
+}
+
+.sandbox-credit {
+  grid-row: world-note;
+  margin-top: 6px;
+  color: #465c51;
+  font-size: 0.86rem;
+}
+
+.sandbox-page .sandbox-wheel {
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #dec898;
+  border-radius: 14px;
+  background: #fff6e3;
+}
+
+.wheel-question {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.sandbox-next-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.sandbox-next-card {
+  display: grid;
+  grid-template-rows: 72px auto 1fr;
+  gap: 6px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid #c5ddc1;
+  border-radius: 12px;
+  color: #20332c;
+  background: #fff;
+}
+
+.sandbox-next-card:hover {
+  border-color: #548153;
+  background: #f3faf0;
+  color: #20332c;
+  text-decoration: none;
+}
+
+.sandbox-next-card img,
+.sandbox-panel-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: #ecf5e7;
+}
+
+.sandbox-next-card img {
+  object-fit: cover;
+}
+
+.sandbox-next-card:first-child img {
+  object-fit: contain;
+  background: #f9fbf7;
+}
+
+.sandbox-panel-icon {
+  font-size: 1.8rem;
+}
+
+.sandbox-next-card strong + span {
+  font-size: 0.84rem;
+  color: #465c51;
+}
+
+.sandbox-wire-note {
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+
+.sandbox-section details {
+  margin-top: 16px;
+}
+
+@media (max-width: 620px) {
+  .sandbox-page .sandbox-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "trail" "title" "photo" "copy";
+    background: linear-gradient(#eaf8f2e8, #eaf8f2f5), url("../images/minecraft-sandbox-world.png") center / cover;
+  }
+
+  .sandbox-hero-photo {
+    justify-self: center;
+    margin-bottom: 15px;
+  }
+
+  .sandbox-hero-photo img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .map-layout {
+    --wire-gutter: 12px;
+    --wire-width: 4px;
+    --arrow-half: 6px;
+  }
+
+  .map-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block-example {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 5px;
+  }
+
+  .block-example-arrow {
+    transform: rotate(90deg);
+  }
+
+  .world-card img {
+    max-height: 210px;
+  }
+
+  .sandbox-map .map-row-title span {
+    display: block;
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 370px) {
+  .command-lanes {
+    gap: 6px;
+  }
+
+  .client-card {
+    padding-inline: 8px;
+  }
+}

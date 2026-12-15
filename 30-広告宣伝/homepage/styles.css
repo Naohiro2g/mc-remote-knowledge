@@ -468,6 +468,76 @@ nav a:hover {
   max-width: 300px;
 }
 
+.quickstart-pairing-image {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 12px auto 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.sandbox-feature-section {
+  padding: 20px 0 8px;
+  border-bottom: none;
+}
+
+.sandbox-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px 24px;
+  border: 1px solid #c5ddc1;
+  border-bottom: 5px solid #6d9b48;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #eefaf2 0%, #fffdf6 100%);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.sandbox-feature-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center bottom;
+  border: 4px solid #fff8e9;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(32, 51, 44, 0.14);
+}
+
+.sandbox-feature-body h2 {
+  font-size: 1.55rem;
+  color: #1c3a2f;
+  margin-bottom: 10px;
+}
+
+.sandbox-feature-body p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-bottom: 14px;
+}
+
+.sandbox-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.btn-sandbox-secondary {
+  border: 2px solid #285142;
+  background: #edf8ec;
+  color: #214837;
+}
+
+.btn-sandbox-secondary:hover {
+  background: #d6ecd5;
+  color: #183a2b;
+  text-decoration: none;
+}
+
 .image-zoom-trigger {
   display: block;
   width: 100%;
@@ -1226,6 +1296,16 @@ footer {
     width: 100%;
     font-size: 0.95rem;
     text-align: left;
+  }
+
+  .sandbox-feature-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .sandbox-feature-body h2 {
+    font-size: 1.3rem;
   }
 
   section {
