@@ -3,6 +3,10 @@
   color: #20332c;
 }
 
+.sandbox-page [id] {
+  scroll-margin-top: 68px;
+}
+
 .sandbox-page .sandbox-hero {
   position: static;
   display: grid;
@@ -672,6 +676,12 @@
 
 .sandbox-section details {
   margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .sandbox-page [id] {
+    scroll-margin-top: 92px;
+  }
 }
 
 @media (max-width: 620px) {
