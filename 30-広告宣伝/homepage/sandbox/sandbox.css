@@ -559,11 +559,11 @@
 }
 
 .map-wire-app.map-wire-trunk {
-  grid-row: visit / apps;
+  grid-row: world-note / apps;
 }
 
 .map-wire-code.map-wire-trunk {
-  grid-row: visit / code;
+  grid-row: world-note / code;
 }
 
 /* Each bend reaches the source panel one eighth of the way down. */

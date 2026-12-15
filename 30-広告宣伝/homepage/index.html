@@ -61,17 +61,19 @@
 	<section id="sandbox-feature" class="sandbox-feature-section">
 		<div class="container">
 			<div class="sandbox-feature-card">
-				<img src="images/playground-sandbox-illustration.webp" width="900" height="720" loading="lazy"
-					alt="クレヨンと色鉛筆風の公園の絵。すべり台の手前の砂場で、子どもたちが砂のお城を作っている"
-					class="sandbox-feature-image" />
 				<div class="sandbox-feature-body">
-					<h2>🏝️ 箱庭で、なに作ろう？</h2>
-					<p>マイクラの空に動く時計を浮かべたり、家やピラミッドを建築したり。マイクラリモコンでは、コードを動かして自由に遊べる世界を<strong>「箱庭」</strong>（サンドボックス＝砂場）と呼びます。本家マイクラに加えて、ブラウザで入れる<strong>.NET箱庭</strong>や、手元で動かせる<strong>Python箱庭</strong>（12月19日公開予定）も用意しています。</p>
+					<h2><a class="sandbox-feature-title-link" href="sandbox/">箱庭で、なに作ろう？ →</a></h2>
+					<p>マイクラの空に動く時計を浮かべたり、家やピラミッドを建築したり。マイクラリモコンでは、コードを動かして自由に遊べる世界を<strong>「箱庭」</strong>（サンドボックス＝砂場）と呼びます。本家マイクラに加えて、ブラウザで入れる<strong>.NET箱庭</strong>や、手元で動かせる<strong>Python箱庭</strong>（予定）も用意しています。</p>
 					<div class="sandbox-feature-actions">
-						<a class="btn btn-primary" href="sandbox/">🧩 3つの箱庭としくみを図で見る</a>
-						<a class="btn btn-sandbox-secondary" href="#quickstart">🧱 早速、ブラウザで始めてみる！</a>
+						<a class="btn btn-primary" href="sandbox/">🧩 3つの箱庭としくみを図で見る →</a>
+						<a class="btn btn-sandbox-secondary" href="#quickstart">🧱 早速、ブラウザで始めてみる！ ↓</a>
 					</div>
 				</div>
+				<a class="sandbox-feature-media" href="sandbox/" aria-label="「箱庭で、なに作ろう？」のページを開く">
+					<img src="images/playground-sandbox-illustration.webp" width="900" height="720" loading="lazy"
+						alt="クレヨンと色鉛筆風の公園の絵。すべり台の手前の砂場で、子どもたちが砂のお城を作っている"
+						class="sandbox-feature-image" />
+				</a>
 			</div>
 		</div>
 	</section>
@@ -150,20 +152,65 @@
 					<li><strong>.NET箱庭</strong>：マイクラリモコンのために作った3Dの世界です。ブラウザで開く <strong>Unity Webアプリ</strong> で中に入ります。マイクラのアカウントは要りません。</li>
 				</ul>
 				<div>まずは、公式の.NET箱庭（最新版）で試しましょう。</div>
-				<ol>
+				<ol class="quickstart-steps">
 					<li><a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener"><strong>Unity Webアプリ</strong></a> を開きます（<code>https://unity-app.mc-remote.com/</code>）。</li>
-					<li>別のタブで <a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><strong>Scratch</strong></a> を開きます（<code>https://scratch.mc-remote.com/?extension=mcremote</code>）。</li>
-					<li>Scratchの「設定 → 接続先」メニューで「.NET箱庭サーバー」を選び、右上の <strong>WireScope mini</strong> の「接続する」ボタンを押します。</li>
-					<li>表示されるペアリングのコマンド（<code>/mcremote pair NNN-NNN</code>）を「コピー」して、Unity Webアプリのチャットに貼り、Enterを押します。</li>
+					<li>別のタブで <a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><strong>Scratch</strong></a> を開きます（<code>https://scratch.mc-remote.com/?extension=mcremote</code>）。
+						<button class="image-zoom-trigger" type="button" aria-label="Unity WebアプリとScratchを並べて動かす画面を拡大"
+							aria-haspopup="dialog">
+							<img src="images/dotnet-scratch-pairing.png" width="1360" height="908" loading="lazy"
+								alt="左に.NET箱庭を表示するUnity Webアプリ、右に接続済みのScratchを並べた画面"
+								class="quickstart-pairing-image" />
+						</button>
+						<p class="image-zoom-hint">左のUnity Webアプリで世界をのぞき、右のScratchから命令を送ります（クリックで拡大）</p>
+						<p class="quickstart-split-tip">Chrome/Firefoxの「分割ビュー」やEdgeの「分割画面」で2つのタブを左右や上下で連結すると使いやすくなります。</p>
+					</li>
+					<li>Scratchの「設定 → 接続先」メニューで「<strong>.NET箱庭サーバー</strong>」を選びます。
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="Scratchの設定メニューから接続先「.NET箱庭サーバー」を選ぶ画面を拡大"
+							aria-haspopup="dialog">
+							<img src="images/scratch-select-dotnet-target.png" width="589" height="237" loading="lazy"
+								alt="Scratchの「設定 → 接続先」メニューで「.NET箱庭サーバー (dotnet-sb.mc-remote.com:25575)」にチェックがついた画面"
+								class="quickstart-step-image quickstart-target-image" />
+						</button>
+					</li>
+					<li>右上の <strong>WireScope mini</strong> の「接続する」ボタンを押すとペア待ちになり、ペアリングのコマンド（<code>/mcremote pair NNN-NNN</code>）が出るので「<strong>コピー</strong>」を押します。
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="WireScope miniに表示されたペアリングコマンドとコピーボタンを拡大"
+							aria-haspopup="dialog">
+							<img src="images/wirescope-mini-pair-command.png" width="467" height="274" loading="lazy"
+								alt="WireScope miniのペア待ち画面。ペアコードとペアリングコマンド「/mcremote pair 211-058」の横にコピーボタンが表示されている"
+								class="quickstart-step-image quickstart-pair-cmd-image" />
+						</button>
+					</li>
+					<li>Unity Webアプリ左下のチャット欄に貼り付けてEnter（または「送信」）を押すと、「ペアリング成功」と出てつながります。
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="Unity Webアプリのチャット欄でペアリング成功と表示された画面を拡大"
+							aria-haspopup="dialog">
+							<img src="images/unity-chat-pair-approved.png" width="567" height="73" loading="lazy"
+								alt="Unity Webアプリのチャット入力欄の上に「[ペアリング成功] コード 211-058 を承認しました！」と表示された画面"
+								class="quickstart-step-image quickstart-chat-image" />
+						</button>
+					</li>
 					<li>ブロックを置くスクリプトを動かすと、Unity Webアプリの画面にブロックが現れます。</li>
 				</ol>
-				<button class="image-zoom-trigger" type="button" aria-label="Unity WebアプリとScratchを並べて動かす画面を拡大"
-					aria-haspopup="dialog">
-					<img src="images/dotnet-scratch-pairing.png" width="1360" height="908" loading="lazy"
-						alt="左に.NET箱庭を表示するUnity Webアプリ、右に接続済みのScratchを並べた画面"
-						class="quickstart-pairing-image" />
-				</button>
-				<p class="image-zoom-hint">左のUnity Webアプリで世界をのぞき、右のScratchから命令を送ります（クリックで拡大）</p>
+				<div class="server-guide-box wirescope-guide-box">
+					<div class="wirescope-guide-copy">
+						<h4>🔍 つながったら、WireScopeで通信の中身ものぞいてみよう</h4>
+						<p>ペアリングして「接続」になったら、WireScope mini の「<strong>WireScope を開く</strong>」ボタンを押してみてください。Scratchと箱庭サーバーの間でやり取りされている本物の通信メッセージ（JSON-RPCのハンドシェイクや命令フレーム）を、リアルタイムに観察できます。</p>
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="WireScopeの接続元ヘッダー画面を拡大"
+							aria-haspopup="dialog">
+							<img src="images/wirescope-live-header.png" width="380" height="238" loading="lazy"
+								alt="WireScopeのヘッダー表示。1本のストリームを観測中と、SCRATCH接続元の識別名が表示されている"
+								class="wirescope-header-image" />
+						</button>
+					</div>
+					<div class="wirescope-guide-preview">
+						<button class="image-zoom-trigger" type="button" aria-label="WireScopeのライブ画面全体を拡大"
+							aria-haspopup="dialog">
+							<img src="images/wirescope-live-handshake.jpg" width="819" height="900" loading="lazy"
+								alt="WireScopeのライブ画面全体。ハンドシェイク情報とhello通信フレームの一覧が表示されている"
+								class="wirescope-full-image" />
+						</button>
+						<p class="image-zoom-hint">ハンドシェイクと通信フレーム（クリックで拡大）</p>
+					</div>
+				</div>
 				<div>世界の中を動きまわる、視線を変えるなどの操作に関して、タブレットのタッチ対応はしばらくお待ちください。</div>
 				<p></p>
 				<div>半年〜1年の授業や講座で同じ版を使い続けたい方は、<a href="lts/">最新版とLTS</a>をご覧ください（<a href="sandbox/">箱庭で、なに作ろう？</a>）。</div>
@@ -318,7 +365,7 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 		<div class="container">
 			<div class="page-links">
 				<a class="page-link" href="sandbox/">
-					<strong>🏝️ 箱庭で、なに作ろう？</strong>
+					<strong>箱庭で、なに作ろう？ →</strong>
 					<span>箱庭、アプリ、クライアントのしくみと3つの世界。</span>
 				</a>
 				<a class="page-link" href="lts/">
@@ -604,6 +651,15 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 		};
 		window.addEventListener("hashchange", openLinkedDetails);
 		openLinkedDetails();
+		document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+			anchor.addEventListener("click", () => {
+				const id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+				if (!id) return;
+				const target = document.getElementById(id);
+				const details = target instanceof HTMLDetailsElement ? target : target && target.closest("details");
+				if (details) details.open = true;
+			});
+		});
 	</script>
 
 </body>

@@ -478,6 +478,82 @@ nav a:hover {
   border-radius: 8px;
 }
 
+.quickstart-steps li {
+  margin-bottom: 14px;
+}
+
+.quickstart-split-tip {
+  margin: 6px auto 2px;
+  max-width: 760px;
+  padding: 8px 12px;
+  background: #eef9ec;
+  border: 1px solid #b7dfb4;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1e3a29;
+}
+
+.quickstart-step-shot {
+  width: auto;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.quickstart-step-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.quickstart-target-image {
+  max-width: 480px;
+}
+
+.quickstart-pair-cmd-image {
+  max-width: 400px;
+}
+
+.quickstart-chat-image {
+  max-width: 500px;
+}
+
+.wirescope-guide-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: 16px;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.wirescope-guide-copy p {
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.wirescope-header-image {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.wirescope-full-image {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
 .sandbox-feature-section {
   padding: 20px 0 8px;
   border-bottom: none;
@@ -485,7 +561,7 @@ nav a:hover {
 
 .sandbox-feature-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   padding: 22px 24px;
@@ -494,6 +570,11 @@ nav a:hover {
   border-radius: 14px;
   background: linear-gradient(120deg, #eefaf2 0%, #fffdf6 100%);
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.sandbox-feature-media {
+  display: block;
+  border-radius: 12px;
 }
 
 .sandbox-feature-image {
@@ -506,12 +587,32 @@ nav a:hover {
   border: 4px solid #fff8e9;
   border-radius: 12px;
   box-shadow: 0 6px 14px rgba(32, 51, 44, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.sandbox-feature-media:hover .sandbox-feature-image,
+.sandbox-feature-media:focus-visible .sandbox-feature-image {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(32, 51, 44, 0.2);
+  border-color: #ffffff;
 }
 
 .sandbox-feature-body h2 {
   font-size: 1.55rem;
   color: #1c3a2f;
   margin-bottom: 10px;
+}
+
+.sandbox-feature-title-link {
+  color: #1c3a2f;
+  text-decoration: none;
+}
+
+.sandbox-feature-title-link:hover,
+.sandbox-feature-title-link:focus-visible {
+  color: #145931;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .sandbox-feature-body p {
@@ -1302,6 +1403,10 @@ footer {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     padding: 16px;
+  }
+
+  .wirescope-guide-box {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sandbox-feature-body h2 {
