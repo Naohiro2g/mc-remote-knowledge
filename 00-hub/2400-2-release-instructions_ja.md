@@ -386,3 +386,20 @@ observer、投影は止まらない（observerの`_exact_fields`は、生成側�
 - [Stack PR #100](https://github.com/Naohiro2g/mc-remote-stack/pull/100) の搬送元headは `6dd231faa08970ac423ee581d8b66482d071e175`。公開VPSに適用したStackは `1df2b1af19b163c5d0a624513750e16da6b6ed29`。 `lts-web@1` の任意の `[[notices]]` でLTS専用告知を渡し、省略時は共通告知を使う。
 - Stack担当は3配信先のHTTPS応答で、最新版・betaに「Scratchクライアントのアップデート」、LTSに「ここは LTS（2321系列）です」と `/lts/#versions` へのリンクが出ることを確認した。適用後の `mcrctl doctor` は11項目すべて正常だったと返却した。
 - 今回の返却で照合できる範囲は、単一言語の告知の反映まで。後続のL10N方針は `2026-12-12-01`。
+
+### Stackの`/ws/sync` Origin制限（`vps-server@24` / `compose@26`）apply返却と照合（2026-12-15）
+
+- 読んだknowledge commit：`5c8fa8a5f392ffa1ab64caa94afece033fd7752d`（`00-hub/2400-3-release-instructions_ja.md`「整理と追加（2026-12-13）」1、本ファイル「Stackへの続きの依頼」1、`2026-12-01-05`）および追伸 `245850631dbfade09c600efd7d40054c60d16c7c`。
+- PR・適用元：[Stack PR #101](https://github.com/Naohiro2g/mc-remote-stack/pull/101)（merge済み、head `ebb8e3ab57127bac227aa34af244e2b331e4eef6` → `main` `e6e506de66fa39ae2a5078c03cbc0a3b424f6a1a`）。
+  - `vps-server@24`（`compose@26`）を追加し、`unity-sandboxes` Webホストおよび `bevy-web` ルートの `/ws/sync`（`(?i)^/+ws/+sync(/.*)?$`）で許可Originのみ通し、Origin欠落および許可外Originを HTTP `403` で拒否（`dotnet-sb*` の 302 は維持）。`mcrctl doctor` に `compose@26` 向けの拒否プローブを組み込み、`AGENTS.md` の取得commandを一時ファイルを作らないシェル変数形式へ更新（`2026-12-01-06`①）。
+  - 検証機で事前通過（`rebuild-preset-catalog.py --check`、`pytest -q`、`ruff check .`、`caddy validate`、実コンテナ上の許可・拒否・バイパス・302・`doctor`）のうえ公開VPSへ進み、検証残余物を撤去済み。
+- **公開VPS（`public-beta-2400-20261125`）apply**：
+  - `vps-server@23` → `vps-server@24`（`public-web-paper@21` 維持）、`plan_id` `sha256:cf9595c7a9b117d90639149c1604cbf3a228a4cb93bfcf1e1b9de086cbf3e1c6`。
+  - 2026-12-15 16:07:07.126 JST 開始、停止 16:07:15.288〜16:08:08.867 JST（停止 **53.579 秒**、全体 61.788 秒）。
+  - `lock_identity`：`sha256:3a1492b43e00a0acca0a028ebfbdb1aa0869d5e3c43916206dfb16aeddf6a12c` → `sha256:81b500dd567401f252f5b9e90f7eca4eea72b2582670ebec71175cb2ed55cf6d`。
+  - `mcrctl doctor` 全11行 PASS。backstage 記録：`Naohiro2g/mc-remote-backstage` `main` `e139a25fbec9a547d43163be5ffe896b2f37597d`。
+- **公開VPS 上の McRemote credential DB 配置確認（返却）**：
+  - 永続ボリューム `minecraft-data`（コンテナ内 `/data`）配下の `/data/plugins/McRemote/config.yml`（`0644`）の設定と整合し、`/data/plugins/McRemote/session-only/`（`0700`）配下に `authority-sqlite/authority.sqlite`（`0600`、40,960 bytes）および `store/snapshot.json.sqlite`（`0600`、36,864 bytes）が存在することを確認。
+- **coordinator が見たこと**：
+  - GitHub API で PR #101（`merged: true`、head `ebb8e3ab57127bac227aa34af244e2b331e4eef6`、merge commit `e6e506de66fa39ae2a5078c03cbc0a3b424f6a1a`、変更 4 ファイル：`AGENTS.md`・`vps-server/24/profile.toml`・`doctor.py`・`render.py`）を確認。
+  - 外から実 TLS WebSocket Upgrade プローブを実行し、許可 Origin（`unity-app`・`bevy-app`・`unity-app-lts`・`bevy-app-lts` 自身の HTTPS Origin、および `http://localhost`・`http://localhost:8080`・`http://127.0.0.1:5173`）で `HTTP/1.1 101 Switching Protocols`、拒否対象（Origin 欠落、`https://evil.example`、`http://localhost.evil.example`、`https://localhost:8080`、`https://dotnet-sb.mc-remote.com`、`/WS/SYNC`、`/ws/sync/`）で `HTTP/1.1 403 Forbidden`、`dotnet-sb.mc-remote.com/ws/sync`・`dotnet-sb-lts.mc-remote.com/ws/sync` で `HTTP/1.1 302 Found`、`unity-app*/healthz`・`bevy-app/`・`mc-remote.com/`・`scratch*` で `HTTP/1.1 200 OK` を照合した。
