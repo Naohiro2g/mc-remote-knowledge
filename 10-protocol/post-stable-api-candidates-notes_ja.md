@@ -21,15 +21,18 @@
 
 ## 3. 2026年12月15日追加候補の一次調査と設計論点
 
-### 3.1 `attribute-scale`（プレイヤー・エンティティのサイズ変更）— 【すぐ入れたい最有力】
+### 3.1 `attribute-scale` と移動速度・身体能力の連動（プレイヤー・エンティティ）— 【すぐ入れたい最有力】
 
-- **概要**：Minecraft `1.20.5`〜（現行 `1.21.11` / `26.3` の双方に存在）の属性システム `Attribute.SCALE`（旧称系 `GENERIC_SCALE`）でプレイヤーやエンティティの大きさを変える。自分が建てたミニチュア建築に小人になって入る等、教材・デモとの相性が非常に高い。
-- **Paper API**：`Attributable#getAttribute(Attribute.SCALE)` → `setBaseValue(double)`（既定 `1.0`）。
+- **概要**：Minecraft `1.20.5`〜（現行 `1.21.11` / `26.3` の双方に存在）の属性システム `Attribute.SCALE`（`minecraft:scale`、既定 `1.0`）でプレイヤーやエンティティの大きさを変える。自分が建てたミニチュア建築に小人になって入る等、教材・デモとの相性が非常に高い。
+- **対象範囲（最初から `player` と `entity` の両方）**：`Player` と生体エンティティ（`LivingEntity`）はどちらも `Attributable` として `Attribute.SCALE` を持つため、第1候補から **本人（`player`）と自分が `world.spawnEntity` で出した `entity` handle の両方** を対象にする（他プレイヤー・他人のエンティティには適用しない）。なおボート・トロッコ・矢・`Marker` 等の非 `LivingEntity` に呼んだ場合のエラー `reason`（例：`unsupported_entity_attribute` 等）を明確に定める。
+- **プレイヤーの移動速度・身体能力の同時導入と、実機確認で判明したバニラ既定値の罠**：
+  - `scale` だけを変えると、目線高さや歩幅に対して地上移動速度・段差乗り越え・ジャンプ力が合わず操作感が崩れるため、プレイヤーの移動速度変更 API をセットで入れる。
+  - **バニラ既定値が `1.0` ではない罠（`1.21.11` 実機観測）**：`minecraft:scale` の標準値は `1.0` だが、`minecraft:movement_speed` のプレイヤー標準値は **`0.1`** である。そのため `scale = 0.5` に合わせて速さを `1.0` にすると **標準の 10 倍速**（目線半減と合わせて体感約 20 倍の猛スピード）になる（`scale = 0.5` に見合う半分の速さは生値では `0.05`）。同様に `minecraft:step_height` は標準 `0.6`、`minecraft:jump_strength` は標準 `0.42`、`minecraft:flying_speed` は `0.4`、さらに Bukkit 側の `Player#getWalkSpeed()` は既定 `0.2`・`Player#getFlySpeed()` は既定 `0.1` と基準値がバラバラに散っている。
+  - **マイクラリモコン API の設計原則（「通常 ＝ `1.0` の倍率」への正規化）**：上記の不揃いな生値（`0.1`・`0.2`・`0.42`・`0.6`）をそのまま生徒へ見せず、リモコン API では大きさも速さもすべて **「通常の状態 ＝ `1.0`（倍率）」** に正規化する（`scale = 0.5` に対して速さも `0.5` と直感的に書けるようにする）。歩く速さ・飛ぶ速さに加え、段差 `step_height`・ジャンプ `jump_strength` の調整や、`scale` 変更時の連動オプションを用意するかを設計時に詰める。
 - **公開箱庭での安全設計の論点**：
-  - 倍率クランプ（例：`0.1`〜`4.0` 等、極端な巨大化・極小化による当たり判定／視界妨害の防止）をサーバー側設定・権限で持つ。
-  - **切断・退出・接続リセット時の自動復帰**：ペアリングが切れたときやワールド退出時に自動で `1.0` に戻すか（戻さないと次のセッションや再入場時に巨人のまま残る）。
-  - **対象範囲**：まずは本人（`player.getScale` / `player.setScale`）を最優先とし、余裕があれば自分がスポーンしたエンティティ handle（`entity.setScale`）にも対応する。他プレイヤーには適用しない。
-  - **要調査**：Geyser 経由の統合版プレイヤーに対して `Attribute.SCALE` の見た目と当たり判定がどう同期されるか。
+  - サイズ倍率だけでなく移動速度倍率にもサーバー側クランプ（例：大きさ `0.1`〜`4.0`、速度の上限など、極端な巨大化・極小化・超高速移動によるチャンク負荷や視界妨害の防止）をサーバー側設定・権限で持つ。
+  - **切断・退出・接続リセット時の自動復帰**：`Attribute` base value や `walkSpeed` / `flySpeed` はプレイヤー NBT に永続化されるため、ペアリングが切れたときやワールド退出時に **`scale` と移動速度・段差等の変更をすべて標準値（`1.0` 相当）へ自動復帰** させる（戻さないと次のセッションや再入場時に巨人・超高速のまま残る）。
+  - **要調査**：Geyser 経由の統合版プレイヤーに対して `Attribute.SCALE` の見た目・当たり判定と移動速度変更がどう同期されるか。
 
 ### 3.2 `fillbiome`（範囲バイオーム変更）— 【すぐ入れたい最有力】
 
@@ -91,7 +94,7 @@
 
 | 候補 | 典拠 / 種別 | 概要と狙い | 主な確認事項・安全境界 |
 | --- | --- | --- | --- |
-| **`attribute-scale`** | 2026-12 新規 / wire追加 | 本人・自エンティティの大きさ変更（`Attribute.SCALE`） | クランプ値、切断時 `1.0` 復帰、Geyser 表示 |
+| **`attribute-scale`＋移動速度（歩速・飛速等）** | 2026-12 新規 / wire追加 | 本人・自スポーン `entity` の大きさ変更（`1.21.11` / `26.3`）とプレイヤー移動速度等の **`1.0` 倍率正規化**（バニラ `0.1` 罠の解消） | サイズ/速度クランプ、非 `LivingEntity` 境界、切断・退出時自動復帰（NBT 永続化対策）、Geyser 同期 |
 | **`fillbiome`** | 2026-12 新規 / wire追加 | 範囲バイオーム変更（`buildRange`・体積上限内） | チャンク即時再送の負荷、`catalog.get` 拡張要否 |
 | **`player.setTime` / `setWeather`** | 2026-12 新規 / wire追加 | **本人画面だけ**の時刻・天候変更（公開箱庭で安全） | 切断時リセット、Geyser 反映、`CLEAR`/`DOWNFALL` 説明 |
 | **`title` / `subtitle` / `actionbar`** | 2026-11 既存 / wire追加 | `ui.postTitle`・`clearTitle`・`postActionBar`（`UI_TEXT_API_PROPOSAL_ja.md`） | 本人宛て既定・`all` 権限制御、HUD の actionbar 拡張、`.NET箱庭` |
@@ -126,7 +129,7 @@
 
 3月LTS 候補の絞り込み前に、McRemote 担当へ **コード変更なしの調査票** として以下5点（Paper `1.21.11` と `26.3` の単一 JAR 互換性、および Geyser 統合版での見え方）を先に確かめてもらうと、1月の設計・実装が止まりません。
 
-1. **`Attribute.SCALE`**：`1.21.11` / `26.3` 共通 API での挙動、リログ・切断・ワールド移動時のリセット確実性、Geyser 統合版での表示。
+1. **`Attribute.SCALE`（プレイヤー・`LivingEntity`）と移動速度・身体能力連動**：① `1.21.11` / `26.3` 単一 JAR での `Player` および `LivingEntity`（`world.spawnEntity` 対象）の `Attribute.SCALE` 挙動と非 `LivingEntity`（ボート・トロッコ・`Marker` 等）の扱い、② 地上移動速度とクリエイティブ飛行速度の制御手段（`Attribute.MOVEMENT_SPEED` 既定 `0.1` / `Attribute.FLYING_SPEED` 既定 `0.4` と Bukkit `Player#setWalkSpeed` 既定 `0.2` / `setFlySpeed` 既定 `0.1` のどちらが両バージョンで確実に効き、「通常＝`1.0` 倍率」へ綺麗に写像できるか）、③ `STEP_HEIGHT`（既定 `0.6`）・`JUMP_STRENGTH`（既定 `0.42`）連動の手触り、④ リログ・切断・ワールド移動時の NBT 永続化に対する標準値復帰の確実性、⑤ Geyser 統合版での見た目・当たり判定・移動速度同期。
 2. **`fillbiome`（`World#setBiome`）**：4×4×4 単位の仕様、既存プレイヤー画面への即時反映に必要なチャンク再送 API と負荷、`Registry.BIOME` 一覧のサイズと `catalog.get` 同梱可否。
 3. **プレイヤー個別 `setPlayerTime` / `setPlayerWeather`**：Java 版・Geyser 統合版の双方で他プレイヤーへ漏れず個人画面だけ変わるか、リログ・退出時の解除。
 4. **`Dialog` / Quick Actions（`io.papermc.paper.dialog.*`）**：`1.21.11` と `26.3` の両 Paper API で同一クラス・シグネチャのまま単一 JAR に載るか、Geyser 統合版での動作（または未表示）。
