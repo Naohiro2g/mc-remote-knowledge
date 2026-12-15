@@ -45,6 +45,7 @@ hub NOTESの「Scratch、Python、Rustの線」（2026-11-25）から。
   `Naohiro2g/pyxel-samples`
 - Bevyでは、.NET箱庭のserverへ`/ws/sync`でつなぐ参加アプリのBevy Webアプリから始める（`2026-11-27-01`、`2026-11-28-01`、
   `22-bevy/`）。Bevy Webアプリはこのclient libraryを使わない
+- 2026-12-16（park・hub NOTESの行）：12月の教材整理を一巡した後の箱庭側Rust展開は、いきなり全部書き換えではなく3段階で進める。①クライアント並走：`Python箱庭`（`mc-remote-python-sandbox`、`127.0.0.1:25585`）を`starter`/`evcxr_jupyter`の1台完結・ペアリング不要な出力先にも使う ②一部Rust化（`PyO3 + maturin`）：`8×8×8`メッシュ生成等のホットスポット切り出し（カリキュラム②発展）と、GIL非依存スレッドでのTCP+`World`高速化実験（入門用の純Python本線はRustビルド必須にせず保つ） ③ネットワーク化と`Rust箱庭`：`.NET箱庭`互換`/ws/sync`最小サブセット（`snapshot`・`blockDelta`・`chat`）で`Unity Webアプリ`/`Bevy Webアプリ`ともつなげ、その先に単一バイナリのピュアRust`Rust箱庭`（`2026-12-15-01`）と`Rustアプリ`へつなげる
 
 ## 決めたこと（`2026-11-26-02`）
 

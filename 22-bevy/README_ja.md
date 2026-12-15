@@ -120,8 +120,8 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 
 ## 決まっていないこと
 
-- Rust箱庭（serverと世界のモデルもRustにするか。`2026-11-28-01`③）。Bevy Webアプリが成り立ってから決める。Bevy担当の案
-  （相談の返却の2）は、作るなら別のrepoにし、`/ws/sync`でつなぐ。workspaceの形は、どちらに決まっても困らない
+- Rust箱庭（serverと世界のモデルもRustにするか。`2026-11-28-01`③、名前は`2026-12-15-01`で規模語無し）。Bevy Webアプリが成り立ってから決める。Bevy担当の案
+  （相談の返却の2）は、作るなら別のrepoにし、`/ws/sync`でつなぐ。workspaceの形は、どちらに決まっても困らない（2026-12-16に、`Python箱庭`の一部Rust化実験と`.NET箱庭`互換`/ws/sync`最小サブセット`snapshot`・`blockDelta`・`chat`を経て単一バイナリの`Rust箱庭`／`Rustアプリ`へ進む段階案を`21-rust-client/README_ja.md`と`00-hub/NOTES_ja.md`へ保留記録した）
 - 版の番号の決め方と、デビューの形（公開の名前、置き場所、gateは`2026-12-01-01`で決めた。hub NOTESの「Bevy Webアプリの後に
   決めること」）
 - Blenderの扱い（human owner 2026-11-24「Unity箱庭に続いてBevy（＋Blender)箱庭。」）

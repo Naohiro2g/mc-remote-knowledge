@@ -171,7 +171,7 @@ McRemote forkへ先行適用して恒久差分にもせず、公式merge後の�
 
 - 置き場所: **McRemote fork（`Naohiro2g/scratch-editor`）のみ**。貢献 clone・全体リリース計画側には置かない（watch は外部事実の観測記録であり、ナレッジの決定ではない）。
 - トリガー: McRemote 版 Release 公開後／月2回／`workflow_dispatch`。
-- 処理: 公式 `develop` fetch → ahead/behind・upstream HEAD・merge-base・新規 commit 一覧（bot/human 区別）・変更ファイル一覧・McRemote 変更箇所との重複・high-risk 領域検出（root package/lockfile・`.github/workflows`・scratch-gui/scratch-vm・serialization/.sb3・Blockly/spork・SVG/paint・localization・monorepo package 追加）。
+- 処理: 公式 `develop` fetch → ahead/behind・upstream HEAD・merge-base・新規 commit 一覧（bot/human 区別）・変更ファイル一覧・McRemote 変更箇所との重複・high-risk 領域検出（root package/lockfile・`.github/workflows`・scratch-gui/scratch-vm・serialization/.sb3・Blockly/spork・`.browserslistrc`/`browserslist`/`supported-browser.js`（`baseline widely available` 下限の自動前進、`00-hub/NOTES_ja.md` 2026-12-16のiPadOS見通し）・SVG/paint・localization・monorepo package 追加）。
 - 出力: **単一 tracking Issue を更新し続ける**（毎回新 Issue は spam 化、Actions Summary は流れて参照不能）。
 - 権限: `contents: read`＋`issues: write` のみ。`contents: write`／`pull-requests: write`／`deployments: write` は与えない。
 - しないこと: **upstream の自動マージは不採用**（CI では live/browser 検証と採用タイミングを判断できない。ゲートは人間）。candidate branch の自動 push・Draft PR の自動作成・deploy・release 作成もしない。Draft PR 自動作成のみ、watch 運用と CI が安定した後に別途検討。

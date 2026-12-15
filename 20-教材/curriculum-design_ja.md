@@ -43,10 +43,8 @@
 
 - Pyxel：Pythonの出力先として、①と②に加える
 - Rust：12月の中では、②と③に入れる。③は、Rust Client Libraryの最初の縦slice（`2026-11-26-02`④）で書く（human owner
-  2026-11-26「12月中にRustは、モンテカルロ法、に滑り込みで、第1弾スライスでのマイクラ課題。」）。①へのRustは、その後
-- 出力先：Scratchのステージ、pygame、Pyxel、マイクラ、Unity箱庭。Unity箱庭ができたので、マイクラ課題の外でも、出力先として
-  気軽に使う。出力先を学習の内容と別の軸にする考えは、[学習支援の設計](ai-learning-design_ja.md)の`REAL`／`PREVIEW`／
-  `PYGAME`と同じ
+  2026-11-26「12月中にRustは、モンテカルロ法、に滑り込みで、第1弾スライスでのマイクラ課題。」）。①へのRustは、その後。なお、教材整理一巡後の発展実験として、②の`PyO3 + maturin`比較の先に`Python箱庭`の一部Rust化実験を保留している（`21-rust-client/README_ja.md`、`00-hub/NOTES_ja.md`）
+- 出力先：Scratchのステージ、pygame、Pyxel、マイクラ、.NET箱庭（旧称Unity箱庭）、`Python箱庭`（`Pyxelアプリ`）。.NET箱庭や1台完結でペアリング不要な`Python箱庭`ができたので、マイクラ課題の外でも出力先として気軽に使い、Python・Scratch LAN・Rustクライアントからも同じ世界へつなげる。出力先を学習の内容と別の軸にする考えは、[学習支援の設計](ai-learning-design_ja.md)の`REAL`／`PREVIEW`／`PYGAME`と同じ
 
 ## 4. 気をつけること
 
