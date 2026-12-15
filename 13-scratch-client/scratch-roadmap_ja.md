@@ -504,6 +504,9 @@ per-sprite 第 4 tab は stream が実在するまで park する。main stream�
 ファイルの書き出しは`13-scratch-client/scratch-project-storage-transfer-design_ja.md` §14（`2026-10-13-04`）。Scratchの設定 →
 Minecraft Remoteには、保存した接続先が`connection_targets`として出る。
 
+- **本家 `scratch-editor` 同期完了（2026-12-14）**：[PR #43](https://github.com/Naohiro2g/scratch-editor/pull/43)（`develop` `b1a8cb81476ff8c7095994de7091c1b285266506`）で本家 `scratchfoundation/scratch-editor@develop` `87953eedf95acc4726fda9acc49b20f7b9e734a1`（`16.0.1`、`@scratch/scratch-blocks` の monorepo 統合・`.nvmrc` `24.24.0`・`update-legal` 検査）へ追従完了（`behind 0`）し、`scripts/build-mcremote-local.py` と `.github/workflows/mc-remote-images.yml` を追従させた。
+- **LAN案内パスの `HOME/mc-remote/tools/` 更新（2026-12-15）**：[PR #44](https://github.com/Naohiro2g/scratch-editor/pull/44)（`develop` `88229a79820f3fbbc132814782c3c397b53a15d0`）で `mc-remote/local/USER_GUIDE_ja.md`・`README.md` の配置先を `HOME/mc-remote/tools/mc-remote-scratch-LAN/`（`2026-12-14-01`）へ更新した（既公開 `v2400.2.0` は再ビルドしない）。
+
 ### protocol 22／b5とprotocol 23／b6 plugin APIのScratch投影
 
 b5／b6の横断scopeはDECISIONS `2026-08-16-04`〜`07`／`2026-08-26-06`と

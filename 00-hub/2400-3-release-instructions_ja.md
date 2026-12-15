@@ -257,4 +257,52 @@
 ### Stackの週中単独apply完了とMcRemote候補受領（2026-12-15）
 
 - 12/19 の `2400.3.0` と分離して進めた `/ws/sync` Origin 制限（`2026-12-01-05`、`vps-server@24` / `compose@26`、[Stack PR #101](https://github.com/Naohiro2g/mc-remote-stack/pull/101) `main` `e6e506de66fa39ae2a5078c03cbc0a3b424f6a1a`）の公開VPS単独applyが完了し（新しい `lock_identity` `sha256:81b500dd567401f252f5b9e90f7eca4eea72b2582670ebec71175cb2ed55cf6d`）、coordinator が外から `101` / `403` / `302` / `200` を照合した（詳細は `00-hub/2400-2-release-instructions_ja.md`）。あわせて `mc-remote-stack` の `AGENTS.md` 差し替え（`2026-12-01-06`①）と公開VPS上の McRemote credential DB 実体配置確認（`/data/plugins/McRemote/session-only/`）も完了している。
-- Stackは上記の McRemote `2400.3.0` 候補（`mc-remote-2400.3.0.jar` 366,926 bytes / SHA-256 `ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`）を受領済みで、Unity `.NET箱庭` `2400.3.0` 候補の返却を待って 12/19 公開準備へ進む。
+- Stackは上記の McRemote `2400.3.0` 候補（`mc-remote-2400.3.0.jar` 366,926 bytes / SHA-256 `ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`）を受領済み。
+
+### Unityの候補と確定事項の照合（2026-12-16）
+
+- 読んだknowledge commit：`c7d10270dc7e435efc33718dd6111e3dfbb06717`（本ファイル「整理と追加（2026-12-13）」§3、追補5 `2026-12-14-01`、`00-hub/dev-repo-protocol_ja.md`、`00-hub/world-constants-facts_ja.md`、`10-protocol/wire-format-design_ja.md` §6.2・§7.3、`13-scratch-client/scratch-lan-package-design_ja.md`）
+- 返却票：`handoff-materials/2026-12-15-unity-2400-3-candidate/materials/RETURN_ja.md`（13,613 bytes、SHA-256 `5d398e03a8832782bb7512ab7486215e11326addc21a38c73259283fcf513249`）、確認Unity Editor：`6000.6.8f1`
+- 候補PR：[Unity PR #7](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/7)（OPEN・未merge、`feat/2400-3-release` → `main@44a074ed1e75600b360dd771639cfd8bd003247b`、変更33ファイル）、head `5e3a91372158d0ec010c1d7a49e8dcde1ebac2c3`（`5e3a913`）
+- GHCR候補イメージ：`ghcr.io/naohiro2g/mc-remote-unity-sandbox:candidate-5e3a913`（非root `User: "1654"`、ラベル `org.opencontainers.image.version: "2400.3.0"`、`revision: "5e3a91372158d0ec010c1d7a49e8dcde1ebac2c3"`）
+  - OCI Index Digest：`sha256:495effd6c847b7dfa025d9a2568532d624c611e09348161d4d8fda9f38ad26f7`
+  - `linux/amd64` Manifest Digest：`sha256:6f1fa296ad8f3c25322003a2a27fe3094526c5de17a8d3c16fbdc39e702cb8c3`
+  - Attestation Manifest Digest：`sha256:b79ebc01fc2f3c051123b4608597c5068149ac0310975d234b9cb027072bed88`
+  - Config Digest：`sha256:69b022fd50690e9e366362c4086ad889d5e834ce50e865ad0ec212d6cf1bcbeb`
+- **`.NET箱庭 LAN` `2400.3.0` 3 OS ZIP（同一候補commit `5e3a913` 生成、HTTP `8701` / TCP `25585`、標準配置案内 `HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/2400.3.0/`）**：
+
+  | OS | ファイル名 | bytes | SHA-256 |
+  | --- | --- | ---: | --- |
+  | Windows x64 | `mc-remote-dotnet-sandbox-LAN-2400.3.0-windows-x64.zip` | 64,059,278 | `902ab80e6fa424232efddd3fae779cf351c19485ab46e1486d8c5615d3f6afb1` |
+  | macOS arm64 | `mc-remote-dotnet-sandbox-LAN-2400.3.0-macos-arm64.zip` | 60,727,893 | `5f7a6a11ebd169406f0c7f8144c92207887f44e4a2f533fc45e9049955a08204` |
+  | Linux x64 | `mc-remote-dotnet-sandbox-LAN-2400.3.0-linux-x64.zip` | 63,657,778 | `be91897c35978939e3c1afff1ab89f10aa3ed39c94604cd623bfc03e264c8be5` |
+
+  - 全3 ZIP 内の `data/identity.json` `sourceCommit` が `5e3a91372158d0ec010c1d7a49e8dcde1ebac2c3`、`WebGL.data` SHA-256 が `3a36c7ac6a48b6cbfa697e656698a8ed2375a0100b254e46f9ec41160ca8527d` であることを確認済み（ライセンス表記：コンテナ `/app/LICENSE`・`/app/THIRD-PARTY-NOTICES.txt`・HTTP `/THIRD-PARTY-NOTICES.txt`、LAN ZIP `NOTICE_ja.md`・`data/wwwroot/THIRD-PARTY-NOTICES.txt` の5者表記）。
+
+- **6項目の反映と検証結果（返却）**：
+  1. **protocol `24.1.0` `hello`（`2026-12-09-04`）**：`world_constants` は `{"y_sea": 62}` のまま維持し、`dimension_constants["minecraft:overworld"]` の8キー（`y_min: -64`, `y_max: 319`, `y_steve_min: -64`, `y_steve_max: 320`, `y_ground: 63`, `y_sea: 62`, `y_lava: null`, `y_cloud: null`）、`server` `{"name": "mc-remote-unity-sandbox", "version": "2400.3.0"}`、`catalogHash` `f5d3af41641642e84ec8fce0f81d78c670a78b00821dbbb6d96e6b027b35ebac` を返すことを実測。`24.0.0` クライアントとの互換受理、`23.3.0`/`24.2.0` 拒否を確認。
+  2. **公開側（`dotnet-sb`）の送り元ごと上限対策（教室21人目問題）**：`SandboxConnectionLimits` 既定上限を引き上げ（`MaxTotalTcpConnections = 128` / `MaxPreHelloTcpConnections = 64` / `MaxPerIpTcpConnections = 64`、`PairBeginRateLimiter` `IP別 60/分`・`全体 20/秒・180/分`）、あわせて信頼プロキシ免除 `--trusted-proxy-ips`（環境変数 `UNITY_SANDBOX_TRUSTED_PROXY_IPS`）を実装。
+  3. **未ペアリング画面の匿名chat抑止**：`DisplaySyncHub` にて、未ペアリング画面からの `/` 以外の通常チャットは `world.PostChat` や `events.poll` へ流さず送信元画面だけに `"streamId": "local"` でエコーする形へ分離（`/ws/sync` の既存スキーマを維持し、Bevy Webアプリへの影響なし）。
+  4. **LAN向け建築範囲・`setBlocks`上限緩和**：起動引数 `--max-setblocks`（`UNITY_SANDBOX_MAX_SETBLOCKS`）・`--build-range`（`UNITY_SANDBOX_BUILD_RANGE`）と `SandboxWorld` の動的切替・`build_range_exceeded` 検査を実装し、LAN ランチャー（`/launcher`・`POST /api/launcher/limits`）から世界とペアリングを保ったまま再起動なしで 1 回の `setBlocks` 上限（`32,768` / `262,144` / `1,048,576`）を切替・`settings.json` 保存できるようにした。
+  5. **約2万ブロック視界内FPS低下（再同期で解消）の原因と修正**：初回/再同期（`GetSnapshot()`）が `16×16×16` チャンクで3次元貪欲結合していた一方、クライアント側 `DemoBlocks.ApplyBox` が逐次デルタごとに個別 `Cube`＋`BoxCollider` 生成＋毎回 `Physics.SyncTransforms()` を呼んでいたのが原因。`DemoBlocks` 側でも `16×16×16` 疎チャンク保持＋フレーム単位 `FlushDirtyChunks()` による3次元貪欲結合・`Physics.SyncTransforms()` 1回実行へ改修し、`DemoEditor.Validate` で `40×5×100 = 20,000` 個が `<= 64` 個の結合済みメッシュ箱へ圧縮されることを検証済み。
+  6. **軸A文書・`AGENTS.md`・2段のWebGL検査・macOS署名**：`docs/dotnet-sandbox-vs-minecraft_ja.md` を新設、`README.md` と `docs/unity-sandbox-display-sync_ja.md` の用語を3層呼称＋`HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/<version>/` へ更新、`AGENTS.md` を `2026-12-01-06`① のシェル変数形へ更新。`dotnet test` `46/46 PASS`、`DemoEditor.Validate` PASS、(a) `scripts/lan/check_webgl_data.py` 静的UnityFS検査 PASS、(b) ヘッドレス Chrome SwiftShader WebGL CDP 検査 PASS。macOS `arm64` は `scripts/lan/adhoc_codesign_macho.py` でパッチ済み `apphost` へ ad-hoc 署名＋CoreCLR JIT entitlements を復元し `16/16` Mach-O 署名を確認済み（ただし Apple Silicon 実機でのダブルクリック起動〜疎通確認は金曜の人間実機確認項目として残る）。
+
+- **coordinatorが見たこと**：
+  - GitHub API で PR #7（OPEN、head `5e3a91372158d0ec010c1d7a49e8dcde1ebac2c3`、base `44a074ed1e75`、33ファイル変更）、無認証 GHCR Registry API で `candidate-5e3a913` の OCI Index (`sha256:495effd6…`)・`linux/amd64` (`sha256:6f1fa296…`)・Attestation (`sha256:b79ebc01…`)・Config (`sha256:69b022fd…`) の全桁一致を照合した。
+  - ローカル生成済み 3 OS ZIP の bytes・SHA-256、および ZIP 内部の `data/identity.json`（`sourceCommit = 5e3a9137…`）・`WebGL.data`（`3a36c7ac…`）・`README_ja.md` / `はじめに.html`（`HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/` 構成と5者ライセンス表記）を検証し、返却票と完全一致した。（なお PR #7 内の `scripts/build-lan-packages.sh` 既定 `UNITY_EDITOR` フォールバック行1か所にビルド元パス表記が残っているが、コンテナおよび配布 ZIP には含まれないため、**`5e3a913` を作り直さずこのまま Unity `2400.3.0` 候補とし**、`v2400.3.0` 公開後に `main` の小整理で `$HOME` 相対等へ直す。）
+
+### Python・Python箱庭（進行中）・Scratch・ホームページ先行同期の確認（2026-12-16）
+
+- **Python（`Naohiro2g/minecraft-remote-api`）**：PyPI 公開版 `2400.2.0` のまま `protocol: "24.1.0"` サーバー（下記 `mc-remote-python-sandbox` 候補）へ接続し、`dimension.OVERWORLD`・`world_info.OVERWORLD`（8キー）・`world_info.Y_SEA` の投影生成および設定範囲内設置／範囲外 `out_of_bounds` を確認したため、`2400.2.0` 据え置きで進める。あわせて [Python PR #22](https://github.com/Naohiro2g/minecraft-remote-api/pull/22)（head `5d569a301f9e0901a889c077862d814699c087f8` → `main` `ee7717a7a41af75ceb769cf41c23364c24bd2b36`）で `AGENTS.md` の `2026-12-01-06`① 差し替えが完了したことを GitHub API で確認した。
+- **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox`、進行中・未凍結）**：GitHub リポ改名および [Python箱庭 PR #1](https://github.com/Naohiro2g/mc-remote-python-sandbox/pull/1)（OPEN、SHA-256 リポのため head commit SHA は64桁 `9fa8b3d6d9e762ead47fcbe1c19a5c009e3f7f555aba5f8cb0b35cc0dc700b52`、`29` ファイル変更）で、`2026-12-15-01` 名称統一・`protocol: "24.1.0"` `dimension_constants`・既定 `127.0.0.1:25585`・PyPI `minecraft-remote-api>=2400.2.0` 参照・`AGENTS.md`（`2026-12-01-06`①）・日本語 `README.md` 刷新（Windows 11 `uv` 導入と `tools/` vs `projects/python/` 案内）の一次共有を受けた。**まだ最終同梱物等を詰めている途中のため最終候補としては凍結せず**、詰めの完了と Windows 11・Scratch LAN 実機確認の後に最終照合する。
+- **Scratch（`Naohiro2g/scratch-editor`）**：`2400.3` では `v2400.2.0` および `minecraft-remote-tooling` `v2400.0.0` を据え置きとする方針のまま、後続準備として [Scratch PR #43](https://github.com/Naohiro2g/scratch-editor/pull/43)（`develop` merge `b1a8cb81476ff8c7095994de7091c1b285266506`、`scratchfoundation/scratch-editor@develop` `87953eedf95acc4726fda9acc49b20f7b9e734a1` `16.0.1`／`@scratch/scratch-blocks` monorepo 同期）および [Scratch PR #44](https://github.com/Naohiro2g/scratch-editor/pull/44)（`develop` merge `88229a79820f3fbbc132814782c3c397b53a15d0`、LAN 案内文の `HOME/mc-remote/tools/` 化・`v2400.2.0` 非再ビルド）がマージされたことを GitHub API で確認した（`2400.2` ローカル資料削除可の回答済み）。
+- **ホームページ小改訂先行同期（Stack、`2026-12-16`）**：`mc-remote-knowledge` `52dc44a25fe3da1930f326b1defd6d4755223d2d` の `30-広告宣伝/homepage/`（トップページ「箱庭で、なに作ろう？」フィーチャー・手順／WireScope スクショ追加、`sandbox/` 図解、`lts/` 方針反映）を公開 VPS へ無停止 `mcrctl homepage sync`（533ファイル、`caddy-1` のみ再作成、`lock_identity` `sha256:2b0a75b3994ade1b41d692aaf2537738276f8704bf781bc417888dc9a8a9492a` 不変、`doctor` 11行 PASS）し、coordinator が外から `mc-remote.com/`・`/sandbox/`・`/sandbox/sandbox.css`・`/lts/`・新規画像群の HTTP 200 と一致を照合した。
+
+### Stackへの`2400.3.0`候補（McRemote＋Unity）プリセット準備と検証機確認の依頼（2026-12-16）
+
+- McRemote `2400.3.0`（PR #24、`mc-remote-2400.3.0.jar` 366,926 bytes、`sha256:ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`）と Unity `.NET箱庭` `2400.3.0`（PR #7、`ghcr.io/naohiro2g/mc-remote-unity-sandbox:candidate-5e3a913`、OCI index digest `sha256:495effd6c847b7dfa025d9a2568532d624c611e09348161d4d8fda9f38ad26f7`）が出揃ったため、**公開適用前のプリセット準備 PR と検証機事前確認** を先行する。
+- **入れ替えるもの（最新版のみ）**：
+  - 最新版 `mcremote` → `2400.3.0`（上記 candidate JAR digest 基準）
+  - 最新版 `unity-sandbox`（`.NET箱庭`＋`Unity Webアプリ`）→ `v2400.3.0`（`ghcr.io/naohiro2g/mc-remote-unity-sandbox`、OCI index digest `sha256:495effd6c847b7dfa025d9a2568532d624c611e09348161d4d8fda9f38ad26f7`。`UNITY_SANDBOX_TRUSTED_PROXY_IPS` に Bridge から到達する送信元IP を注入するかは現行 `compose` ネットワーク構成をStack側で確認し、必要なら preset/render で設定）
+- **変えないもの**：`vps-server@24`（`/ws/sync` Origin制限）、`scratch`（`v2400.2.0`）、`wirescope`（`v2400.0.0`）、`bevy-web@1`（`preview-20261215`）、および全 LTS コンポーネント（`sb-lts` / `scratch-lts` / `unity-sandbox-lts` / `bevy-app-lts` / `wirescope-lts`）。
+- **検証機で確認すること**：PR ブランチの決定チェック（`rebuild-preset-catalog.py --check` / `pytest -q` / `ruff check .`）を通したうえで、検証機で候補 JAR＋`candidate-5e3a913` を用いて起動し、全8コンテナ `restarts=0`、`/healthz`（`2400.3.0` / `24.1.0`）、`/ws/sync`（許可 `101`・非許可 `403`）、TCP `25575`/`25586`/`25585` の `expected_hello`、および `mcrctl doctor` 全11行 PASS を確認後、検証機を片付ける（**公開 VPS への apply は 12/19 土曜朝の human owner ゴー＋PR merge＋`v2400.3.0` Release / GHCR 公開を待って実施**）。

@@ -140,6 +140,31 @@ McRemote エージェントが検証できるのは **ヘッドレス隔離 Pape
 4. **`Dialog` / Quick Actions（`io.papermc.paper.dialog.*`）の単一 JAR バイナリ互換**：`1.21.11` と `26.3` の両 Paper API で同一クラス・シグネチャ（ボタン／入力結果のコールバックやイベント取得を含む）のまま単一 JAR でコンパイル・実行できるか、`@ApiStatus.Experimental` 等の注釈・破壊的変更リスク。
 5. **`clone`（領域複製）の Paper API 手段と負荷**：`BlockData` コピーと BlockEntity / TileState コピーの `1.21.11` / `26.3` 共通 API、重なり領域の一時退避と `work.per_request` マルチティック分割への載せ方。
 
+### 5.1 McRemote ヘッドレス隔離 Paper 実測・バイトコード照合結果（2026-12-16 受領）
+
+Paper `1.21.11` API（Adventure `4.26.1`）に対して `--release 21` でコンパイルした単一プローブ JAR を、Paper `1.21.11` #132（Temurin `21.0.13.1+2-LTS`、Adventure `4.26.1`）および Paper `26.3` #244（Temurin `25.0.5.1+2-LTS`、Adventure `5.2.0`）の双方で実行し、`javap` バイトコード解析とあわせて以下を確認した（McRemote 本体のコードは未変更、一時物は削除済み）。
+
+1. **`Attribute.SCALE` と移動速度・`addTransientModifier`・巨大化デスポーン要因**：
+   - **`LivingEntity` 境界（両版一致）**：`VILLAGER`・`CREEPER`・`ARMOR_STAND`・`BEE` は `Attributable` かつ `getAttribute(Attribute.SCALE)` が非 null（既定 `1.0`、変更後のバウンディングボックスはスポーン 2 tick 後までに `scale` 倍へ更新）。`OAK_BOAT`・`MINECART`・`ARROW`・`MARKER`・`ITEM_DISPLAY` は非 `Attributable` であり、`unsupported_entity_attribute` 等のエラー境界として明確に弾ける。
+   - **Player 移動系属性と `setWalkSpeed` / `setFlySpeed`（両版一致）**：Player に `minecraft:fly_speed`（`Attribute.FLYING_SPEED`）は存在しない（飛行 Mob 専用）。実在基準値は `scale = 1.0`（`0.0625..16.0`）、`movement_speed = 0.1f`（`0.0..1024.0`）、`step_height = 0.6`（`0.0..10.0`）、`jump_strength = 0.42f`（`0.0..32.0`）。なお `Player#setWalkSpeed(speed)`（既定 `0.2`）は `Abilities.walkingSpeed` と **`Attribute.MOVEMENT_SPEED` base value の双方を `speed / 2.0f` で上書き**（NBT 永続）するため `Attribute.MOVEMENT_SPEED` と直接競合し、一方 `Player#setFlySpeed(speed)`（既定 `0.1`）は `Abilities.flyingSpeed` のみ更新する別系統（NBT 永続）。
+   - **バニラ `RangedAttribute` のサイレント丸め（実測確認）**：`setBaseValue` に `0.0`・`-1.0`・`NaN`・`±Infinity`・`99999.0` を渡しても例外は飛ばず、`baseValue` には生値が残り、`getValue()` 時のみ `NaN → minValue`・他は `[min, max]` へ丸められる。McRemote 側での `Double.isFinite` 検査、`> 0` 検査、安全倍率クランプが必須。
+   - **`addTransientModifier` によるクラッシュ耐性のある自動復帰（重要知見）**：`setBaseValue` や永続 `addModifier` は `AttributeInstance#pack()` に含まれて NBT 永続化されリスポーン時 `restoreFrom` でも引き継がれるが、**`addTransientModifier(AttributeModifier)` は `pack()` に含まれず NBT へ一切保存されない**（再ログイン／サーバー再起動・強制終了後も変更が残らない）。したがって、実装時は専用 `NamespacedKey` で適用前 `removeModifier(key)`（同一 key 重ね付け時の `IllegalArgumentException` 回避）とセッション切断・退出・死亡時の明示 `removeModifier(key)` を併用する形が最も堅牢（将来 `setFlySpeed` を扱う場合は `Abilities` の元値退避＋明示復帰が別途必要）。
+   - **巨大 Creeper が消えた事象のサーバー側要因**：① `world.spawnEntity` 既定の `removeWhenFarAway = true` による通常デスポーン／`PEACEFUL` 消滅、② `Entity.refreshDimensions()` は `width <= 4.0f && height <= 4.0f` のときのみブロック押し出し（`move`）を行うため、`scale >= 5.0`（`3.0 × 8.5` 等）の大型個体は壁・天井近くで拡大すると押し出されず `isInWall()` 窒息死を起こし得る。クライアント側フラスタム／Geyser 描画カリングとの切り分けは §6 人間実機確認へ回す。
+2. **`fillbiome`（`World#setBiome`）とチャンク即時再送（両版一致）**：
+   - `CraftWorld#setBiome` は内部で `x >> 2, y >> 2, z >> 2` の **4×4×4（quart）単位** で書き換え、未読込チャンクには無動作、パケットも送らない。
+   - `World#refreshChunk(int chunkX, int chunkZ)` は `1.21.11` / `26.3` でシグネチャ完全一致かつ非 `@Deprecated` で、`ClientboundLevelChunkWithLightPacket`（チャンク＋ライト全体）を再送する（バニラ `/fillbiome` が使う `ClientboundChunksBiomesPacket` 相当の公開 Paper API は存在しない）。
+   - `32³`（9 チャンク）実測：4 刻みサンプリング（512 回 `setBiome`）は `1.21.11` `5.24 ms` / `26.3` `12.83 ms`、1 刻み（32,768 回）は `34.60 ms` / `63.63 ms`。実装は 4 刻み＋境界端補正とし、末尾に可視プレイヤーがいるユニークチャンクだけ 1 回ずつ `refreshChunk` する（帯域負荷のためチャンク数／頻度の制限を置く）。
+   - `RegistryKey.BIOME` 登録数は `1.21.11` で `65` 件、`26.3` で `67` 件（`+2`: `minecraft:dappled_forest` / `minecraft:sulfur_caves`、削除 `0` 件）。
+3. **プレイヤー個別 `setPlayerTime` / `setPlayerWeather`（両版一致）**：
+   - 8 メソッドすべて `1.21.11` / `26.3` でシグネチャ完全一致。`ServerPlayer` 上の `timeOffset` / `relativeTime` / `weatherType` のみを書き換えて本人の `connection` へ送信し、ワールドや他プレイヤーへは一切干渉しない。
+   - **NBT 非永続（インメモリのみ）**：退出・再起動で自動的にワールド標準へ戻るため安全だが、オンラインのまま McRemote セッションだけ切断／ペアリング解除された場合やリスポーン時は自動解除されないため、終了フックでの明示 `resetPlayerTime()` / `resetPlayerWeather()` を必須とする。
+4. **`Dialog` / Quick Actions の単一 JAR バイナリ互換と Adventure 5 地雷**：
+   - `io.papermc.paper.dialog.*` / `io.papermc.paper.registry.data.dialog.*` / `PlayerCustomClickEvent` / `DialogTagKeys` / `DialogKeys` の **全 49 クラスが `1.21.11` と `26.3` で 100% バイナリ互換**（`@ApiStatus.Experimental` は `1.21.11` の `8/49` から `26.3` で `0/49` へ安定化）。
+   - **単一 JAR 非互換の地雷（Adventure `4.26.1` → `5.2.0`）**：`26.3` 同梱の Adventure 5.2.0 では `BinaryTagHolder.of(String)` や文字列ベースの `ClickEvent.custom(Key, String)`・`changePage(String)`・`clickEvent(Action, String)`・`value()` が削除されており、`26.3` 実行時に `NoSuchMethodError` を起こすことを実測確認した。代替の `BinaryTagHolder.binaryTagHolder(String)` および `ClickEvent.custom(Key, BinaryTagHolder)` は両版で動作するため、共通 API のみを使い薄いアダプタへ隔離したうえで、`26.3` ランタイム上での CI 実行テストを必須化する。
+5. **`clone`（領域複製）の手段と負荷**：
+   - `BlockData` コピーと `BlockState#copy(Location) → update(true, false)`（看板・チェスト等 `TileState` 含む）は両版互換で、`+1` マスずらしの重なりコピーでもスナップショット退避により破綻なく複製できた。
+   - 負荷実測：`BlockData` `16³` ＝ `131.6 ms` (`1.21.11`) / `68.3 ms` (`26.3`)、`32³` ＝ `315.8 ms` / `214.3 ms`、一方 `TileState`（`OAK_SIGN` 1,000 個）＝ `762.2 ms` / `596.3 ms`（`BlockData` の約 60〜100 倍）。1 tick 超過を防ぐため、**ソース一括スナップショット方式＋既存 `BlockEditCursor` / `WorkAdmission` マルチティック分割** と未読込チャンク事前検査が必須。加えて `TileState` はコスト重み付け・上限・コンテナ増殖防止（初回は `BlockData` のみ案も含め比較）を設計時に定める。
+
 ---
 
 ## 6. 人間による実機確認項目（操作感・Java 画面描画・Geyser 統合版）
@@ -149,6 +174,7 @@ McRemote エージェントが検証できるのは **ヘッドレス隔離 Pape
 1. **`scale`＋歩く速さの手触りと Geyser 統合版での同期**：
    - `scale` 変更時に `movement_speed` だけでなく `step_height`・`jump_strength` も連動させた方が自然か、および公開箱庭で許可する倍率の上下限（見た目・操作感の快適範囲）。
    - Geyser（統合版）で `Attribute.SCALE` と `movement_speed` 変更（および切断時リセット）がプレイヤー・`LivingEntity` の双方で正しく同期するか。
+   - **巨大化 Creeper が消えた現象の視覚側切り分け**：開放空間かつ至近距離（`removeWhenFarAway=false` 相当）で依然として消えて見えるなら Java フラスタム／Geyser 描画カリング、見え続けるなら §5.1 のデスポーン・窒息要因と切り分ける。
 2. **`fillbiome` のクライアント画面反映**：Java 版・統合版の双方で、チャンク外へ出ずにコード実行直後の視界内で草・水・空の色がその場で変わるか。
 3. **`setPlayerTime` / `setPlayerWeather` の統合版反映**：Geyser 経由でも他プレイヤーへ漏れず本人の画面だけ昼夜・雨が変わるか。
 4. **`dialog` / Quick Actions の体験と統合版対応**：Java 版 `G` キー UI の使い勝手と、統合版クライアントで `showDialog` を受けたときの見え方（Bedrock Form に変換されるか、無反応で非対応時の代替表現が要るか）。

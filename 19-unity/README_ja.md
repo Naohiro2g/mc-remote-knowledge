@@ -51,6 +51,7 @@
 - 2026-12-05：2つの参加アプリは、どちらが先に作ってもよく、もう一方が後から合わせる（`2026-12-05-01`）。マイクラ箱庭と.NET箱庭の
   違い（軸A）は、このrepoの中の文書に置く（hub NOTESの「軸Aの文書」の行）。Unity WebアプリとBevy Webアプリの違い（軸B）は、
   `00-hub/participant-apps-alignment-notes_ja.md`の表。L10Nは、Bevy Webアプリが先に作り、Unity Webアプリが後から合わせる
+- 2026-12-15：`2400.3.0`候補（[PR #7](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/7)、head `5e3a91372158d0ec010c1d7a49e8dcde1ebac2c3`、GHCR `candidate-5e3a913` `sha256:495effd6…`）を提出（照合は`00-hub/2400-3-release-instructions_ja.md`）。`protocol: "24.1.0"`の`dimension_constants`（`minecraft:overworld`の8キー、`2026-12-09-04`）、`.NET箱庭 LAN`初版3 OS ZIP（配置案内 `HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/<version>/`、HTTP `8701`・TCP `25585`、`/launcher`ホット切替・`setBlocks`上限切替、macOS `arm64` ad-hoc署名＋CoreCLR JIT entitlements復元、5者ライセンス表記）、公開送り元上限引き上げ（`64本`・`pairBegin 60/分`）＋`--trusted-proxy-ips`、未ペアリング画面chatの送信元エコー隔離、`DemoBlocks`の`16×16×16`疎チャンク＋フレーム単位貪欲結合による2万ブロックFPS低下修正、軸A文書`docs/dotnet-sandbox-vs-minecraft_ja.md`新設、2段のWebGL検査（`scripts/lan/check_webgl_data.py`＋ヘッドレスChrome WebGL CDP）を統合した（macOS Apple Silicon実機での`.command`ダブルクリック起動は12/18のhuman owner実機確認で確認予定）
 
 ## 公開Unity箱庭
 
@@ -109,7 +110,7 @@ McRemoteの返却を見て`2026-11-14-03`、`2026-11-14-04`で決めた。
   （McRemoteと同じ、`2026-10-07-02`）。helloの後は、何も来なくても切らない。値の正本は`mc-remote-unity-sandbox`のsource。Bridgeを通る利用者は、
   serverから1つの送り元に見える
 - ホームページのトップの「はじめる」：はじめる（1）は、`scratch-lts`から`dotnet-sb-lts`へつなぎ、`unity-app-lts`で見る。
-  はじめる（2）は、ScratchやPythonから`sb`か`dotnet-sb`へつなぐ（`2026-11-28-02`④）
+  はじめる（2）は、ScratchやPythonから`sb`か`dotnet-sb`へつなぐ（`2026-11-28-02`④）（その後、2026-12-16の`2026-12-16-01`でホームページ正面の「はじめる（1）」は最新版の`scratch`・`dotnet-sb`・`unity-app`へ改めた）
 - UnityからMinecraftを動かすこと（`10-protocol/polyglot-client-roadmap_ja.md`のMilestone I）は、その後にする
 - 最初の区切り：1台のPCで、今のScratchからBridgeを通して、Unity箱庭のserverへ4つの操作（`chat.post`、`world.setBlock`、
   `world.getBlock`、`world.setBlocks`）を送り、Unity Webの画面に出る。次に、Stackで公開VPSへ出す。hubで決めることと、公開の
