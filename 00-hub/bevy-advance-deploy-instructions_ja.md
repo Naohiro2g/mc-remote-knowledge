@@ -156,3 +156,27 @@ human ownerの確認（2026-12-04）：4つのhostを並べて開き、Scratch�
 `14-evidence/records/2026-12-04-bevy-advance-deploy-live-human_ja.md`）。この依頼の残りは無い。
 
 この後も、デビューまでは同じ形で出し続ける（`2026-12-04-02`）。
+
+## Bevyの2回目の先行デプロイ返却と照合（`preview-20261215`、2026-12-15）
+
+- 参照 knowledge commit：`5f24363bc0249e9b8629fa79913d909dcc518041`
+- 搬送素材：`mc-remote-bevy-app` `handoff-materials/2026-12-15-bevy-app-preview-20261215-return/materials/return-handoff_ja.md`
+- タグ・commit：annotated tag `preview-20261215`（tag object `9742a1c7ba66de2db5eaa9f5b423b6452b15738a`）→ `main` `41213171e7cbbe822ea084e80966dad254c481b2`
+  - 内包 PR：#8（Wasm WebSocket `onerror` 時 `RefCell` 破損フリーズ修正、`8b32095`）、#7（13言語 L10N＋構造化 HUD ブリッジ、`4121317`）
+- Release Workflow（`release-web.yml`）：Run `49491088769` `completed` / `success`。Release は pre-release（`draft: false`、`releases/latest` なし）
+
+| file | URL | bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `bevy-app-web.zip` | `https://github.com/Naohiro2g/mc-remote-bevy-app/releases/download/preview-20261215/bevy-app-web.zip` | 8,150,788 | `6286ef796796bdf74eab20c21118ab32681bc2cd5c2265261ecfe4497816879f` |
+| `bevy-app-web.manifest.json` | `https://github.com/Naohiro2g/mc-remote-bevy-app/releases/download/preview-20261215/bevy-app-web.manifest.json` | 4,481 | `c411ca4c123844d1ac02427bb606d628de85a0d3542e4643d1505e2729726082` |
+
+- **coordinator が見たこと**：
+  - GitHub API で `preview-20261215`（pre-release、tag object `9742a1c…` → `main` `4121317…`）と workflow run `49491088769` 成功を確認。
+  - 上記 2 件を実ダウンロードして照合し、`manifest.json` の `source.commit`（`4121317…`）、`protocols.display_sync_contract.commit`（`6ce475ef64155268037c8e13f063b7151aac6134`、`/ws/sync` 契約変更なし）、`archive`（`8,150,788` bytes、`6286ef79…`）と一致した。
+  - `zip` 内の全 19 ファイル（`LICENSE`、`index.html`、`style.css`、`dist/bevy-app.js` 116,332 bytes、`dist/bevy-app_bg.wasm` 25,762,094 bytes、`i18n/*.json` 14 ファイル）がすべて `manifest.json` の `assets` の `bytes`・`sha256` と一致し、`app-config.json`・事前圧縮ファイル・`..` を含む path が存在しないことを確認した。
+
+### Stackへの`preview-20261215`差し替え依頼（2026-12-15、本日単独apply）
+
+- human owner 判断（2026-12-15、案A：本日単独デプロイ）により、`bevy-web@1` の入力を上記 `preview-20261215` の `zip`・`manifest` へ差し替える。`/ws/sync` 契約不変のため `bevy-app` と `bevy-app-lts` の両方が対象。
+- 今版から `zip` 内に `i18n/*.json` サブディレクトリ（14 ファイル）が含まれるため、検証機でサブディレクトリの展開・配信、wasm/JS の gzip 生成、`doctor` を通した上で、公開 VPS（現行 `vps-server@24` / `public-web-paper@21`）へ単独 apply する。
+- **返却**：apply 時刻・停止時間・新しい `lock_identity`・`mcrctl doctor` 全行・外からの確認（`bevy-app` と `bevy-app-lts` の `/`、`dist/bevy-app_bg.wasm` gzip、`i18n/index.json` と `i18n/ja.json` の HTTP 200、`/ws/sync` 許可 Origin `101`・Origin 欠落 `403`）。
