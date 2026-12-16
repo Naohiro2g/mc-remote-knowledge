@@ -25,7 +25,8 @@ Unityは、このlibraryを使う主な場の一つである（`10-protocol/poly
   tooling `335c604`へ固定し直した（PR #5、merge `0f9f12d41376d78b92e51700b395dde50ee56de9`）。v1の54 caseと、v2の12 caseのうち
   10 caseをCIで通した（OP-06、OP-11は無い機能のためtodo）。`ConnectionRestored`などをUnityのmain threadへ戻す例をdocsに書き、
   repo外のUnity 6000.6.8f1で更新したDLLが動くことを確かめた。照合は`00-hub/polyglot-e2-reconnect-instructions_ja.md`の
-  「返却と照合（2026-11-13）」。応答待ちの長さが違うときに最長へ合わせる直し（`2026-11-13-01`）は、次のC#の票で頼む
+  「返却と照合（2026-11-13）」。応答待ちの長さが違うときに最長へ合わせる直し（`2026-11-13-01`）は、後続のPR #6（`870c2ae`）で`main`へ反映済み
+- 2026-11-24（PR #6、`870c2ae2e872cb288dff7fee0020e444601f4208` / merge `7ce6bb25838fdce78abc1c31ea2b972558ac98b7`、および3層名称更新`0476136d25232cb986581799122bf536bf0558ab`）：版を`2400.0.0`、申告するprotocolを`24.0.0`へ揃え（`2026-11-19-01`①）、同じ接続で応答待ちの長さが違うときに最長へ合わせる直し（`2026-11-13-01`、`ProtocolCore.cs`の`idleLimits.Values.Max()`と`ResponseIdleTimeoutUsesLongestPendingLimit`）もここで`main`へ反映済み
 - 2026-12-10：C#担当の確定搬送票2枚（2026-12-02、knowledge `58eca71`を読んだ。作業は手元の`main`でcommitしていない）を照合した
   - Jupyterの入口（`dotnet-interactive` `1.0.712001`、`starter/notebooks/playground.ipynb`）は、公開のstarterにしない。
     .NET Interactiveは2026年4月24日にdeprecatedになり、`dotnet/interactive`のrepoはarchiveされた（Polyglot Notebooksは3月27日）。
@@ -34,6 +35,11 @@ Unityは、このlibraryを使う主な場の一つである（`10-protocol/poly
     試作してもらう
   - 標準のJupyterのkernelで`dotnet-interactive`を動かすと、最初のセルのHTMLの出力に、端末のLANのIP、TailscaleのIP、IPv6が入る
     （`20-教材/jupyter-notes_ja.md`の§3）
+- 2026-12-16（[PR #8](https://github.com/Naohiro2g/minecraft-remote-csharp/pull/8)、head `20812317d947261a932ce62a90702e61d7b4fffe`、CI `49684003443` PASS、sln 99/99 PASS、`main`マージ承認済み、`2026-12-16-03`）：
+  - `.NET 10` file-based appsによる学習者入口`starter/first.cs`（`#:project`＋`#:property PublishAot=false`、1ブロック設置・`GetBlockAsync`読み戻し → 5段の`gold_block`柱 → `air`片付け、`--auto-clean`／`--keep`）と`starter/README_ja.md`、`README.md`導線、`.vscode/extensions.json`を整備（模擬McRemote `24.0.0`サーバーで警告0の通し実行を確認）
+  - 採らなかった`.NET Interactive` Jupyter試作は`experiment/csharp-jupyter-starter@1de5b158f195304fc28f36ef6c1c744dfda48c0b`（[Draft PR #7](https://github.com/Naohiro2g/minecraft-remote-csharp/pull/7)）に未マージの比較記録として保持
+  - `AGENTS.md`を一時ファイル不使用のシェル変数形式（`2026-12-01-06`①）へ更新し、接続先案内を3層名称（`.NET箱庭`、`Unity Webアプリ`、ローカル`127.0.0.1:25585`の`.NET箱庭（LAN）`／`Python箱庭`）へ統一
+  - **実機未確認（1月の教材整理で確認）**：実McRemote／実`.NET箱庭`／実`Python箱庭`相手の`live-human`通し実行、およびWindows／macOS上での`starter/first.cs`実機確認
 
 ## Unityとの関係
 
@@ -51,16 +57,14 @@ Unityの世界と箱庭は、2026-11-11に新しいrepo `Naohiro2g/mc-remote-uni
 
 | 入口 | 編集と実行 | 向いていること | 作例の置き場所 |
 | --- | --- | --- | --- |
-| .NETコンソールで始める | VS Codeで編集し、`dotnet run`で実行 | コードを書いて世界の変化を観察する。通信や建築の処理を小さく試す | このrepoの`examples` |
+| .NETコンソールで始める | VS Codeで編集し、`dotnet run`で実行 | コードを書いて世界の変化を観察する。通信や建築の処理を小さく試す | このrepoの`starter/first.cs`（.NET 10 file-based apps）と`examples/FirstBlock` |
 | Unityで始める | VS CodeでC#を編集し、Unity Editorで実行 | 画面、ボタン、3D空間の操作と世界を結び付ける | `mc-remote-unity-sandbox` |
 
 - つなぐ先は、MinecraftでもUnity箱庭でもよい。Unity箱庭のserverも、McRemoteと同じprotocolを受ける（`2026-11-13-04`）
 - 導入の説明は2本に分ける。どちらも、最初の成功体験は「1ブロックを置いて読み戻す」にする
 - Unityで始める側は、UI、main threadへの通知、シーンを終えるときの接続の処理を扱う。Unity Web（browser）のbuildではTCPが
   使えないので、今のlibraryではつながらない
-- 時期：「.NETコンソールで始める」の作例と導入の説明は、次のC#の票で頼む（hub NOTESの「次のC#、TypeScript、toolingの票に
-  入れるもの」の行）。「Unityで始める」には、Unityが使える公開の形のlibraryが要る（`2026-11-11-02`②）。公開Unity箱庭の後に
-  する（`2026-11-13-04`①、ロードマップのMilestone I）
+- 時期：「.NETコンソールで始める」の作例と導入の説明は、PR #8（`2026-12-16-03`、`starter/first.cs`）で整備済み。実McRemote／実箱庭およびWindows／macOSでの実機確認は1月の教材整理で行う。「Unityで始める」には、Unityが使える公開の形のlibraryが要る（`2026-11-11-02`②）。公開Unity箱庭の後にする（`2026-11-13-04`①、ロードマップのMilestone I）
 
 ## 正本境界
 
@@ -71,6 +75,7 @@ Unityの世界と箱庭は、2026-11-11に新しいrepo `Naohiro2g/mc-remote-uni
 - 旧for Unityの扱い: `2026-10-22-08`。Unityのrepo: `2026-11-11-02`
 - Phase E／Fの進め方、C#の実装の時期、Unityの準備: `2026-10-23-01`
 - 実装、build、C#に閉じるClient APIの判断: `Naohiro2g/minecraft-remote-csharp`
+- 「.NETコンソールで始める」file-based apps入口: `2026-12-16-03`
 
 C#も、JavaやPythonのコードを翻訳して作らない。Protocol contractと共有fixtureを主な入力にする。
 
