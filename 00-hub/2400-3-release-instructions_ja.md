@@ -248,6 +248,25 @@
 - **ホームページ主要ページの英語先行投入（`2026-12-17-02`）**：
   - 現行 `main` の `30-広告宣伝/homepage/` の主要ページ（トップ、`sandbox/`、`lts/` 等）へ英語（`en`）を先行投入し、`00-hub/terms-glossary_ja.md` の固定対訳表に沿って人間品質チェックを通したうえで、12/19 の公開同期（`.NET箱庭` 新ポート `25585`／`25586` と `2400.3.0` 反映と同時）で公開する（12/26 の13ロケール展開の基準にする）。
 
+### 8. 追補（2026-12-17、箱庭別`255x5`既定ポート体系の確定と`Python箱庭`既定`25525`化 `2026-12-17-03`）
+
+> 同一PCで複数の箱庭を同時起動して比較できるよう、`255x5`（10刻み）の既定TCPポート体系を決定しました（`2026-12-17-03`）。これにより上の節4の仮置き `127.0.0.1:25585` を **`127.0.0.1:25525`** へ改めます。
+
+| 既定TCPポート | 対象 | 状態・備考 |
+| --- | --- | --- |
+| `25505` / `25515` | 予約 | 将来用リザーブ |
+| **`25525`** | **`Python箱庭`**（`mc-remote-python-sandbox`） | **12/19 `2400.3.0` から既定 `127.0.0.1:25525`** |
+| **`25535`** | **`Rust箱庭`** | 将来のRust実装箱庭用 |
+| `25545` / `25555` | 予約 | 将来用リザーブ |
+| （`25565`） | （Minecraft Java Edition ゲームポート） | 参考 |
+| `25575` | `マイクラ箱庭`（`McRemote`） | 既定／公開最新版 `sb.mc-remote.com:25575` |
+| `25585` | `.NET箱庭`（`mc-remote-unity-sandbox`） | 既定／公開最新版 `dotnet-sb.mc-remote.com:25585`（LTS `25586`、`2026-12-17-01`） |
+
+- **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox` PR #1）で最終候補凍結前に対応すること**：
+  1. **待ち受け既定ポート変更（`25585` → `25525`）**：サーバー起動既定・CLIオプション既定・作例／接続テンプレート・テスト・`README.md` の待ち受け／接続先例を **`127.0.0.1:25525`** へ変更する。
+  2. **`README.md` への Scratch LAN（`v2400.2.0`）接続手順の明記**：出荷済み Scratch LAN `v2400.2.0` の初期接続先一覧は `Minecraft (127.0.0.1:25575)` と `.NET箱庭 (127.0.0.1:25585)` の2件であり `25525` は未収録のため、`README.md` 内に「Scratch LAN の接続先設定画面で **`[＋ 接続先を追加]`** を押し、表示名 `Python箱庭`・ホスト `127.0.0.1`・ポート **`25525`** を1行追加して保存する」手順を書く（`.NET箱庭 LAN` `25585` や Paper `25575` と同時起動して並べられる利点も添える）。※Scratch LAN の初期プリセット追加は次回以降の更新で対応する。
+  3. **公開 `.NET箱庭` コメント例の更新（追補7 / `2026-12-17-01`）**：案内コメントの `dotnet-sb.mc-remote.com:25586`（2か所）を **`dotnet-sb.mc-remote.com:25585`** へ更新する。
+
 ## 返却と照合
 
 ### McRemoteの候補と確定搬送票の照合（2026-12-14）
@@ -307,7 +326,7 @@
 ### Python・Python箱庭（進行中）・Scratch・ホームページ先行同期の確認（2026-12-16）
 
 - **Python（`Naohiro2g/minecraft-remote-api`）**：PyPI 公開版 `2400.2.0` のまま `protocol: "24.1.0"` サーバー（下記 `mc-remote-python-sandbox` 候補）へ接続し、`dimension.OVERWORLD`・`world_info.OVERWORLD`（8キー）・`world_info.Y_SEA` の投影生成および設定範囲内設置／範囲外 `out_of_bounds` を確認したため、`2400.2.0` 据え置きで進める。あわせて [Python PR #22](https://github.com/Naohiro2g/minecraft-remote-api/pull/22)（head `5d569a301f9e0901a889c077862d814699c087f8` → `main` `ee7717a7a41af75ceb769cf41c23364c24bd2b36`）で `AGENTS.md` の `2026-12-01-06`① 差し替えが完了したことを GitHub API で確認した。
-- **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox`、進行中・未凍結）**：GitHub リポ改名および [Python箱庭 PR #1](https://github.com/Naohiro2g/mc-remote-python-sandbox/pull/1)（OPEN、SHA-256 リポのため head commit SHA は64桁 `9fa8b3d6d9e762ead47fcbe1c19a5c009e3f7f555aba5f8cb0b35cc0dc700b52`、`29` ファイル変更）で、`2026-12-15-01` 名称統一・`protocol: "24.1.0"` `dimension_constants`・既定 `127.0.0.1:25585`・PyPI `minecraft-remote-api>=2400.2.0` 参照・`AGENTS.md`（`2026-12-01-06`①）・日本語 `README.md` 刷新（Windows 11 `uv` 導入と `tools/` vs `projects/python/` 案内）の一次共有を受けた。**まだ最終同梱物等を詰めている途中のため最終候補としては凍結せず**、詰めの完了と Windows 11・Scratch LAN 実機確認の後に最終照合する。
+- **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox`、進行中・未凍結）**：GitHub リポ改名および [Python箱庭 PR #1](https://github.com/Naohiro2g/mc-remote-python-sandbox/pull/1)（OPEN、SHA-256 リポのため head commit SHA は64桁 `9fa8b3d6d9e762ead47fcbe1c19a5c009e3f7f555aba5f8cb0b35cc0dc700b52`、`29` ファイル変更）で、`2026-12-15-01` 名称統一・`protocol: "24.1.0"` `dimension_constants`・一次共有時点の仮置き既定 `127.0.0.1:25585`（`2026-12-17-03` で `127.0.0.1:25525` へ改定）・PyPI `minecraft-remote-api>=2400.2.0` 参照・`AGENTS.md`（`2026-12-01-06`①）・日本語 `README.md` 刷新（Windows 11 `uv` 導入と `tools/` vs `projects/python/` 案内）の一次共有を受けた。**まだ最終同梱物等を詰めている途中のため最終候補としては凍結せず**、詰めの完了と Windows 11・Scratch LAN 実機確認の後に最終照合する。
 - **Scratch（`Naohiro2g/scratch-editor`）**：`2400.3` では `v2400.2.0` および `minecraft-remote-tooling` `v2400.0.0` を据え置きとする方針のまま、後続準備として [Scratch PR #43](https://github.com/Naohiro2g/scratch-editor/pull/43)（`develop` merge `b1a8cb81476ff8c7095994de7091c1b285266506`、`scratchfoundation/scratch-editor@develop` `87953eedf95acc4726fda9acc49b20f7b9e734a1` `16.0.1`／`@scratch/scratch-blocks` monorepo 同期）および [Scratch PR #44](https://github.com/Naohiro2g/scratch-editor/pull/44)（`develop` merge `88229a79820f3fbbc132814782c3c397b53a15d0`、LAN 案内文の `HOME/mc-remote/tools/` 化・`v2400.2.0` 非再ビルド）がマージされたことを GitHub API で確認した（`2400.2` ローカル資料削除可の回答済み）。
 - **ホームページ小改訂先行同期（Stack、`2026-12-16`）**：`mc-remote-knowledge` `52dc44a25fe3da1930f326b1defd6d4755223d2d` の `30-広告宣伝/homepage/`（トップページ「箱庭で、なに作ろう？」フィーチャー・手順／WireScope スクショ追加、`sandbox/` 図解、`lts/` 方針反映）を公開 VPS へ無停止 `mcrctl homepage sync`（533ファイル、`caddy-1` のみ再作成、`lock_identity` `sha256:2b0a75b3994ade1b41d692aaf2537738276f8704bf781bc417888dc9a8a9492a` 不変、`doctor` 11行 PASS）し、coordinator が外から `mc-remote.com/`・`/sandbox/`・`/sandbox/sandbox.css`・`/lts/`・新規画像群の HTTP 200 と一致を照合した。
 
@@ -335,7 +354,7 @@
   - 方針：**12/19 `2400.3.0`は案A（`vps-server@24`据え置き・`UNITY_SANDBOX_TRUSTED_PROXY_IPS`未設定）** で進める（IP別既定上限が同時64本・`pairBegin` 60回/分へ引き上げ済みで30〜40人規模の教室利用では飽和せず、候補の再ビルドも不要なため）。将来、公開Web版Scratch経由の同時65接続超を見込む段階では、Compose側で固定サブネット管理を抱える案B2ではなく、`.NET箱庭`側の`--trusted-proxy-ips`にDNS名（`bridge`）解決またはCIDR対応を追加する**案B1**を第一候補とする（`00-hub/NOTES_ja.md` `2026-11-24`の行へ記録）。
   - 公開VPSへのapplyは、12/19（土）朝のhuman ownerゴー → McRemote PR #24・Unity PR #7・Stack PR #102マージおよび`v2400.3.0` Release / GHCR公開後に実施する。
 
-### 公開`.NET箱庭`ポート入れ替えと英語先行の12/19追加手配（2026-12-17）
+### 公開`.NET箱庭`ポート入れ替え・`Python箱庭`既定`25525`化・英語先行の12/19追加手配（2026-12-17）
 
 - **Stack**：`2026-12-17-01` により、12/19 の `2400.3.0` 公開 VPS apply に合わせて公開 `.NET箱庭サーバー` の外向き TCP ポートを入れ替えます（`dotnet-sb:25585`／`dotnet-sb-lts:25586`、PR #102 本体の変更は不要、`sandboxes.toml`・firewall・見張り・`mc-remote-stack` ガイド文書・外向き疎通確認で対応）。あわせて 12/19 公開同期の現行ホームページ主要ページへ英語先行（`2026-12-17-02`）と新ポート表記を含めます。
-- **`Python箱庭`（`mc-remote-python-sandbox` PR #1）**：公開 `.NET箱庭` の案内 2 か所を `dotnet-sb.mc-remote.com:25585` へ直したうえで最終候補へ進んでください。
+- **`Python箱庭`（`mc-remote-python-sandbox` PR #1）**：追補7・追補8のとおり、待ち受け既定と接続例を `127.0.0.1:25525` へ変更（`2026-12-17-03`）、`README.md` に Scratch LAN `v2400.2.0` 設定画面での `[＋ 接続先を追加]`（`127.0.0.1` / `25525`）手順を追記、および公開 `.NET箱庭` 案内コメント 2 か所を `dotnet-sb.mc-remote.com:25585` へ更新（`2026-12-17-01`）したうえで最終候補へ進んでください。

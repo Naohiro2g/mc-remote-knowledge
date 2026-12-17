@@ -38,8 +38,8 @@ Unityは、このlibraryを使う主な場の一つである（`10-protocol/poly
 - 2026-12-16（[PR #8](https://github.com/Naohiro2g/minecraft-remote-csharp/pull/8)、head `20812317d947261a932ce62a90702e61d7b4fffe`、CI `49684003443` PASS、sln 99/99 PASS、2026-12-17 `main` merge `cb4dfdcfdd56fe45c7db7129a41874aadc48a9e0`、`2026-12-16-03`）：
   - `.NET 10` file-based appsによる学習者入口`starter/first.cs`（`#:project`＋`#:property PublishAot=false`、1ブロック設置・`GetBlockAsync`読み戻し → 5段の`gold_block`柱 → `air`片付け、`--auto-clean`／`--keep`）と`starter/README_ja.md`、`README.md`導線、`.vscode/extensions.json`を整備（模擬McRemote `24.0.0`サーバーで警告0の通し実行を確認）
   - 採らなかった`.NET Interactive` Jupyter試作は`experiment/csharp-jupyter-starter@1de5b158f195304fc28f36ef6c1c744dfda48c0b`（[Draft PR #7](https://github.com/Naohiro2g/minecraft-remote-csharp/pull/7)）に未マージの比較記録として保持
-  - `AGENTS.md`を一時ファイル不使用のシェル変数形式（`2026-12-01-06`①）へ更新し、接続先案内を3層名称（`.NET箱庭`、`Unity Webアプリ`、ローカル`127.0.0.1:25585`の`.NET箱庭（LAN）`／`Python箱庭`）へ統一
-  - **実機未確認（1月の教材整理で確認）**：実McRemote／実`.NET箱庭`／実`Python箱庭`相手の`live-human`通し実行、およびWindows／macOS上での`starter/first.cs`実機確認（あわせて`starter/`内の`dotnet-sb.mc-remote.com`ポート表記`25586`→`25585`、`2026-12-17-01`も1月の教材・多言語整備で追従）
+  - `AGENTS.md`を一時ファイル不使用のシェル変数形式（`2026-12-01-06`①）へ更新し、接続先案内を3層名称へ統一（`.NET箱庭`、`Unity Webアプリ`、PR #8時点ではローカル`127.0.0.1:25585`に`.NET箱庭（LAN）`／`Python箱庭`を併記）
+  - **実機未確認（1月の教材整理で確認）**：実McRemote／実`.NET箱庭`／実`Python箱庭`相手の`live-human`通し実行、およびWindows／macOS上での`starter/first.cs`実機確認（あわせて`starter/`内の`dotnet-sb.mc-remote.com`ポート表記`25586`→`25585`、`2026-12-17-01`および`Python箱庭`の`127.0.0.1:25525`分離、`2026-12-17-03`も1月の教材・多言語整備で追従）
 
 ## Unityとの関係
 

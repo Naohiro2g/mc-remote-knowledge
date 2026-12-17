@@ -22,7 +22,7 @@
   得た語彙（`src/mc_constants.rs`）、建築コード（`&Client`だけを受け取る関数）を分ける。evcxr_jupyterのnotebookと、CLI（`hello`、
   `hello2`、`with_constants`。Pythonからの最短の移植と、Rustらしい書き方を並べる）。`param.template.rs`には、接続先を4つ入れ、
   コメントで切り替える（手元のPaper `25575`、手元の.NET箱庭 `25585`、公式のマイクラ箱庭`sb.mc-remote.com:25575`、公式の.NET箱庭
-  `dotnet-sb.mc-remote.com:25586`。なお公開.NET箱庭最新版の外向きportは`2026-12-17-01`で12/19から`25585`へ入れ替わるため、repo側は1月追従）
+  `dotnet-sb.mc-remote.com:25586`。なお公開.NET箱庭最新版の外向きportは`2026-12-17-01`で12/19から`25585`へ入れ替わり、`Python箱庭`の既定portは`2026-12-17-03`で`127.0.0.1:25525`となったため、repo側の追従・追記は1月実施）
 - READMEは、日本語の`README.md`と英語の`README_en.md`を行き来できる（starterも同じ）。言語方針の見直しの先行の例（hub NOTESの
   「言語方針の見直し」）
 
@@ -45,7 +45,7 @@ hub NOTESの「Scratch、Python、Rustの線」（2026-11-25）から。
   `Naohiro2g/pyxel-samples`
 - Bevyでは、.NET箱庭のserverへ`/ws/sync`でつなぐ参加アプリのBevy Webアプリから始める（`2026-11-27-01`、`2026-11-28-01`、
   `22-bevy/`）。Bevy Webアプリはこのclient libraryを使わない
-- 2026-12-16（park・hub NOTESの行）：12月の教材整理を一巡した後の箱庭側Rust展開は、いきなり全部書き換えではなく3段階で進める。①クライアント並走：`Python箱庭`（`mc-remote-python-sandbox`、`127.0.0.1:25585`）を`starter`/`evcxr_jupyter`の1台完結・ペアリング不要な出力先にも使う ②一部Rust化（`PyO3 + maturin`）：`8×8×8`メッシュ生成等のホットスポット切り出し（カリキュラム②発展）と、GIL非依存スレッドでのTCP+`World`高速化実験（入門用の純Python本線はRustビルド必須にせず保つ） ③ネットワーク化と`Rust箱庭`：`.NET箱庭`互換`/ws/sync`最小サブセット（`snapshot`・`blockDelta`・`chat`）で`Unity Webアプリ`/`Bevy Webアプリ`ともつなげ、その先に単一バイナリのピュアRust`Rust箱庭`（`2026-12-15-01`）と`Rustアプリ`へつなげる
+- 2026-12-16（park・hub NOTESの行）：12月の教材整理を一巡した後の箱庭側Rust展開は、いきなり全部書き換えではなく3段階で進める。①クライアント並走：`Python箱庭`（`mc-remote-python-sandbox`、`127.0.0.1:25525`、`2026-12-17-03`）を`starter`/`evcxr_jupyter`の1台完結・ペアリング不要な出力先にも使う ②一部Rust化（`PyO3 + maturin`）：`8×8×8`メッシュ生成等のホットスポット切り出し（カリキュラム②発展）と、GIL非依存スレッドでのTCP+`World`高速化実験（入門用の純Python本線はRustビルド必須にせず保つ） ③ネットワーク化と`Rust箱庭`：`.NET箱庭`互換`/ws/sync`最小サブセット（`snapshot`・`blockDelta`・`chat`）で`Unity Webアプリ`/`Bevy Webアプリ`ともつなげ、その先に単一バイナリのピュアRust`Rust箱庭`（`2026-12-15-01`、既定TCP `25535`、`2026-12-17-03`）と`Rustアプリ`へつなげる
 
 ## 決めたこと（`2026-11-26-02`）
 
