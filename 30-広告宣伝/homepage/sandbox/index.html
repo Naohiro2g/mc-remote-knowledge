@@ -10,8 +10,11 @@
 	<meta name="robots" content="index, follow" />
 	<meta name="description" content="マイクラリモコンの「箱庭」「アプリ」「クライアント」の3つの役割と、マイクラ箱庭・.NET箱庭・Python箱庭の世界を、スクリーンショットと図で案内します。" />
 	<title>箱庭で、なに作ろう？ — マイクラリモコン (mc-remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/sandbox/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/sandbox/" />
 	<link rel="stylesheet" href="../styles.css" />
 	<link rel="stylesheet" href="sandbox.css" />
+	<script src="../lang-switcher.js" defer></script>
 </head>
 
 <body>
@@ -22,16 +25,36 @@
 			<a href="../" class="brand-group">
 				<img src="../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
 			</a>
-			<nav>
-				<ul>
-					<li><a href="../#quickstart">はじめる</a></li>
-					<li><a href="../#ecosystem">エコシステム</a></li>
-					<li><a href="../roadmap/">ロードマップ</a></li>
-					<li><a href="../releases/">リリース</a></li>
-					<li><a href="../migration/">移行</a></li>
-					<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
-				</ul>
-			</nav>
+			<div class="header-actions">
+				<nav aria-label="メインメニュー">
+					<ul>
+						<li><a href="../#quickstart">はじめる</a></li>
+						<li><a href="../#ecosystem">エコシステム</a></li>
+						<li><a href="../roadmap/">ロードマップ</a></li>
+						<li><a href="../releases/">リリース</a></li>
+						<li><a href="../migration/">移行</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">表示言語</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="ja">
+						<option value="ja" lang="ja" data-href="./" data-keep-hash="true" selected>日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="../en/sandbox/" data-keep-hash="true">English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
 		</div>
 	</header>
 
@@ -103,8 +126,8 @@
 							<article class="world-card world-python">
 								<a href="../images/pyxel-mini-sandbox-world.png" class="sandbox-zoom-link"><img src="../images/pyxel-mini-sandbox-world.png" width="800" height="800" alt="Python箱庭のPyxelアプリ画面に塔、ピラミッド、時計が並ぶ様子（画像を拡大）" /></a>
 								<div>
-									<h4>Python箱庭 <small>（予定）</small></h4>
-									<p>手元のPCで動かす、盆栽サイズの小さなPythonの世界（既定 100×100×100）。コードを書きながら、ひとりで何度でも試せます。</p>
+									<h4>Python箱庭</h4>
+									<p>手元のPCで動かす、盆栽サイズの小さなPythonの世界（既定 100×100×100、TCP <code>25525</code>）。コードを書きながら、ひとりで何度でも試せます。</p>
 									<ul class="socket-list" aria-label="Python箱庭の接続口">
 										<li class="socket-tag socket-app socket-local">Pyxelは同じPCで描画</li>
 										<li class="socket-tag socket-code">リモコン</li>

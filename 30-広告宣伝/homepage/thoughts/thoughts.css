@@ -28,7 +28,8 @@
   margin-bottom: 18px;
 }
 
-.essay h1 {
+.essay h1,
+.essay .essay-heading {
   font-size: 2.2rem;
   line-height: 1.27;
   font-weight: 800;
@@ -89,7 +90,8 @@
     padding: 20px 16px 8px;
   }
 
-  .essay h1 {
+  .essay h1,
+  .essay .essay-heading {
     font-size: 1.5rem;
   }
 

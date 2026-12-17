@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Cache-Control" content="no-cache" />
+	<meta http-equiv="Expires" content="0" />
+	<meta name="robots" content="index, follow" />
+	<meta name="description" content="Guide to mc-remote's two release tracks — Current and LTS — and how sb.mc-remote.com and dotnet-sb.mc-remote.com route traffic." />
+	<title>Current and LTS — mc-remote (Minecraft Remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/lts/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/lts/" />
+	<link rel="stylesheet" href="../../styles.css" />
+	<link rel="stylesheet" href="../../lan/lan.css" />
+	<script src="../../lang-switcher.js" defer></script>
+</head>
+
+<body>
+
+	<!-- Header -->
+	<header>
+		<div class="container nav-container">
+			<a href="../" class="brand-group">
+				<img src="../../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
+			</a>
+			<div class="header-actions">
+				<nav aria-label="Primary navigation">
+					<ul>
+						<li><a href="../#quickstart">Get Started</a></li>
+						<li><a href="../#ecosystem">Ecosystem</a></li>
+						<li><a href="../../roadmap/">Roadmap (JA)</a></li>
+						<li><a href="../releases/">Releases</a></li>
+						<li><a href="../../migration/">Migration (JA)</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">Language</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="en">
+						<option value="ja" lang="ja" data-href="../../lts/" data-keep-hash="true">日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="./" data-keep-hash="true" selected>English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="lan-page">
+		<div class="container">
+			<article class="lan-card">
+				<p class="lan-trail"><a href="../">mc-remote</a>　/　Current and LTS</p>
+				<h1>🗓️ Current and LTS</h1>
+				<p class="lan-lead">Since December 1, 2026, mc-remote has offered two release tracks: <strong>Current</strong> and <strong>LTS</strong>. At the same time, the server behind <code>sb.mc-remote.com</code> moved to the Current track.</p>
+
+				<nav class="lan-entrances" aria-label="In-page navigation">
+					<a href="#sb">🔀 sb Changes</a>
+					<a href="#versions">🗓️ Current vs. LTS</a>
+					<a href="#servers">🖥️ Public Servers &amp; Apps</a>
+					<a href="#sets">🔌 Matching Tracks</a>
+					<a href="#which">🤔 Which Should I Use?</a>
+				</nav>
+
+				<section id="sb">
+					<h2>🔀 <code>sb.mc-remote.com</code> Moved to Current</h2>
+					<p>Since December 1, <code>sb.mc-remote.com</code> has pointed to the <strong>Current</strong> (<code>2400</code>) Public Minecraft Sandbox Server — a separate server with a fresh world compared to November 2026.</p>
+					<p>The pre-December world continues unchanged at <code>sb-lts.mc-remote.com</code> (<strong>LTS</strong>, <code>2321</code>). Connect to <code>sb-lts.mc-remote.com</code> if you want to continue on that world or keep using <code>2321</code> versions of Scratch and Python.</p>
+				</section>
+
+				<section id="versions">
+					<h2>🗓️ Current (Latest) and LTS</h2>
+					<ul>
+						<li><strong>Current</strong>: Receives new features first. Whenever a new version ships, the public Current servers update alongside it.</li>
+						<li><strong>LTS (Long Term Support)</strong>: Designated twice a year (planned for March and September) and maintained for roughly one year so classes and workshops can pin one version throughout an academic term. LTS receives server-side security and bug fixes without breaking changes.</li>
+					</ul>
+					<h3>Provisional LTS During Trial Operation</h3>
+					<p>The current provisional LTS is the <code>2321</code> series released on November 26, 2026 (McRemote <code>2321.2.0</code>). The next provisional LTS switch is scheduled for <strong>December 26, 2026</strong>, moving <code>-lts</code> to <code>2400.3.0</code> (both are trial transitions before full schedule).</p>
+					<p>If you are planning courses or materials starting in April 2027, we recommend adopting the LTS designated in March 2027.</p>
+				</section>
+
+				<section id="servers">
+					<h2>🖥️ Public Servers and Web Pages</h2>
+					<div class="table-wrap">
+						<table class="lan-table">
+							<thead>
+								<tr>
+									<th></th>
+									<th>Current (<code>2400</code>)</th>
+									<th>LTS (<code>2321</code>)</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Minecraft Sandbox Server</td>
+									<td><code>sb.mc-remote.com</code></td>
+									<td><code>sb-lts.mc-remote.com</code></td>
+								</tr>
+								<tr>
+									<td>.NET Sandbox Server</td>
+									<td><code>dotnet-sb.mc-remote.com</code> (TCP <code>25585</code>)</td>
+									<td><code>dotnet-sb-lts.mc-remote.com</code> (TCP <code>25586</code>)</td>
+								</tr>
+								<tr>
+									<td>Unity Web App</td>
+									<td><a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener"><code>unity-app.mc-remote.com</code></a></td>
+									<td><a href="https://unity-app-lts.mc-remote.com/" target="_blank" rel="noopener"><code>unity-app-lts.mc-remote.com</code></a></td>
+								</tr>
+								<tr>
+									<td>Scratch</td>
+									<td><a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><code>scratch.mc-remote.com</code></a></td>
+									<td><a href="https://scratch-lts.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><code>scratch-lts.mc-remote.com</code></a></td>
+								</tr>
+								<tr>
+									<td>WireScope</td>
+									<td><a href="https://wirescope.mc-remote.com/" target="_blank" rel="noopener"><code>wirescope.mc-remote.com</code></a></td>
+									<td><a href="https://wirescope-lts.mc-remote.com/" target="_blank" rel="noopener"><code>wirescope-lts.mc-remote.com</code></a></td>
+								</tr>
+								<tr>
+									<td>Python</td>
+									<td><code>uv add minecraft-remote-api</code> (<code>2400.2.0</code>)</td>
+									<td><code>uv add "minecraft-remote-api==2321.1.0"</code></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<p>Learn about the 3 layers: <a href="../sandbox/">What Will You Build in a Sandbox?</a></p>
+				</section>
+
+				<section id="sets">
+					<h2>🔌 Keeping Clients &amp; Sandboxes on the Same Track</h2>
+					<p>When the major protocol version differs between Current and LTS, Clients from one track cannot connect to Sandboxes on the other. While provisional LTS <code>2321</code> uses protocol <code>23</code> and Current uses protocol <code>24</code>, keep Current Clients paired with Current Sandboxes and LTS Clients with LTS Sandboxes.</p>
+					<ul>
+						<li><strong>Scratch</strong>: Current <code>scratch.mc-remote.com</code> connects to Current servers; LTS <code>scratch-lts.mc-remote.com</code> connects to LTS servers. Only matching targets appear in the connection menu.</li>
+						<li><strong>Python</strong>: Installing without a version specifier pulls Current. To target the <code>2321</code> LTS servers, pin <code>uv add "minecraft-remote-api==2321.1.0"</code>.</li>
+						<li><strong>Your Own Minecraft Server</strong>: Match the Scratch LAN Package to your McRemote plugin version — use <code>2400.2.0</code> with McRemote <code>2400</code> series (such as <code>2400.3.0</code>), or <code>2321.1.0</code> with McRemote <code>2321.2.0</code> (LTS) (<a href="../../lan/scratch/">Scratch LAN Package (JA)</a>).</li>
+					</ul>
+				</section>
+
+				<section id="which">
+					<h2>🤔 Which Should I Use?</h2>
+					<ul>
+						<li>Use <strong>Current</strong> when trying mc-remote individually or following the "Get Started" guides and up-to-date learning materials.</li>
+						<li>Choose <strong>LTS</strong> when a classroom or workshop needs one pinned version for 6 to 12 months (for April 2027 classes, pick the March 2027 LTS).</li>
+					</ul>
+				</section>
+
+				<section id="help">
+					<h2>💬 Need Help?</h2>
+					<p>Ask questions anytime on <a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a>, or report bugs and feedback through our <a href="https://github.com/Naohiro2g/mc-remote-knowledge/issues/new?template=feedback.yml" target="_blank" rel="noopener">Feedback Form (GitHub Issues)</a>.</p>
+				</section>
+			</article>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<div class="container">
+			<div class="footer-links">
+				<a href="../#quickstart">Get Started</a>
+				<a href="../#about">Origin &amp; Mission</a>
+				<a href="../#ecosystem">Ecosystem &amp; Repositories</a>
+				<a href="../../roadmap/">Roadmap (JA)</a>
+				<a href="../releases/">Release Notes</a>
+				<a href="../../migration/">Migration (JA)</a>
+				<a href="https://github.com/Naohiro2g/mc-remote-knowledge/blob/main/LANGUAGE_POLICY.md" target="_blank"
+					rel="noopener">Language Policy (JA)</a>
+				<a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord Community</a>
+			</div>
+
+			<div class="footer-images">
+				<img src="../../images/MinecraftRemote-blue.png" alt="Minecraft Remote Logo" />
+				<img src="../../images/maikura_rimokon-logo.png" alt="mc-remote Japanese Logo" />
+			</div>
+
+			<p style="margin-top: 12px; font-size: 0.85rem;">
+				Minecraft Remote Project &mdash; Run by Code2CreateClub.<br />
+				NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+				Minecraft is a trademark of Mojang Synergies AB.
+			</p>
+			<p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">
+				Copyright &copy; Code2CreateClub All Rights Reserved.
+			</p>
+		</div>
+	</footer>
+
+</body>
+
+</html>

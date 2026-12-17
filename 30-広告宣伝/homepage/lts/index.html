@@ -10,8 +10,11 @@
 	<meta name="robots" content="index, follow" />
 	<meta name="description" content="2026年12月1日から、マイクラリモコンを「最新版」と「LTS」の2つの組で出すことと、sb.mc-remote.com が最新版を指すようになったことの案内。" />
 	<title>最新版とLTS — マイクラリモコン (mc-remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/lts/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/lts/" />
 	<link rel="stylesheet" href="../styles.css" />
 	<link rel="stylesheet" href="../lan/lan.css" />
+	<script src="../lang-switcher.js" defer></script>
 </head>
 
 <body>
@@ -22,16 +25,36 @@
 			<a href="../" class="brand-group">
 				<img src="../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
 			</a>
-			<nav>
-				<ul>
-					<li><a href="../#quickstart">はじめる</a></li>
-					<li><a href="../#ecosystem">エコシステム</a></li>
-					<li><a href="../roadmap/">ロードマップ</a></li>
-					<li><a href="../releases/">リリース</a></li>
-					<li><a href="../migration/">移行</a></li>
-					<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
-				</ul>
-			</nav>
+			<div class="header-actions">
+				<nav aria-label="メインメニュー">
+					<ul>
+						<li><a href="../#quickstart">はじめる</a></li>
+						<li><a href="../#ecosystem">エコシステム</a></li>
+						<li><a href="../roadmap/">ロードマップ</a></li>
+						<li><a href="../releases/">リリース</a></li>
+						<li><a href="../migration/">移行</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">表示言語</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="ja">
+						<option value="ja" lang="ja" data-href="./" data-keep-hash="true" selected>日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="../en/lts/" data-keep-hash="true">English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
 		</div>
 	</header>
 
@@ -86,8 +109,8 @@
 								</tr>
 								<tr>
 									<td>.NET箱庭サーバー</td>
-									<td><code>dotnet-sb.mc-remote.com</code></td>
-									<td><code>dotnet-sb-lts.mc-remote.com</code></td>
+									<td><code>dotnet-sb.mc-remote.com</code>（TCP <code>25585</code>）</td>
+									<td><code>dotnet-sb-lts.mc-remote.com</code>（TCP <code>25586</code>）</td>
 								</tr>
 								<tr>
 									<td>Unity Webアプリ</td>
@@ -121,7 +144,7 @@
 					<ul>
 						<li><strong>Scratch</strong>：最新版の<code>scratch.mc-remote.com</code>は最新版のサーバーへ、LTSの<code>scratch-lts.mc-remote.com</code>はLTSのサーバーへつなぎます。接続先のメニューには、同じ組のサーバーだけが出ます。</li>
 						<li><strong>Python</strong>：版を指定せずに入れると、最新版が入ります。LTSのサーバーにつなぐときは、<code>uv add "minecraft-remote-api==2321.1.0"</code>と版を指定します。</li>
-						<li><strong>自分のマイクラサーバー</strong>：Scratch LANパッケージは、McRemoteの版に合わせます。McRemote <code>2400.0.0</code>には<code>2400.2.0</code>を、McRemote <code>2321.2.0</code>（LTS）には<code>2321.1.0</code>を使います（<a href="../lan/scratch/">Scratch LANパッケージ</a>）。</li>
+						<li><strong>自分のマイクラサーバー</strong>：Scratch LANパッケージは、McRemoteの版に合わせます。McRemote <code>2400</code>系（<code>2400.3.0</code> 等）には<code>2400.2.0</code>を、McRemote <code>2321.2.0</code>（LTS）には<code>2321.1.0</code>を使います（<a href="../lan/scratch/">Scratch LANパッケージ</a>）。</li>
 					</ul>
 				</section>
 

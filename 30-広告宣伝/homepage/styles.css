@@ -91,6 +91,77 @@ header {
   gap: 12px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+
+.lang-switcher:focus-within {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+  border-color: var(--accent-blue);
+}
+
+.lang-switcher-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lang-switcher-select {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: transparent;
+  border: 0;
+  padding: 2px 2px;
+  min-block-size: 28px;
+  cursor: pointer;
+}
+
+.lang-switcher-select:focus-visible {
+  outline: none;
+}
+
+.lang-switcher-select option[disabled] {
+  color: #94a3b8;
+}
+
+@media (pointer: coarse) {
+  .lang-switcher-select {
+    font-size: 1rem;
+    min-block-size: 36px;
+  }
+}
+
 .brand-group {
   display: flex;
   align-items: center;
@@ -1342,8 +1413,17 @@ footer {
     height: auto;
   }
 
-  nav {
+  .header-actions {
     width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+
+  nav {
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
   }
 
@@ -1352,7 +1432,7 @@ footer {
     justify-content: flex-start;
     gap: 16px;
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding-bottom: 2px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }

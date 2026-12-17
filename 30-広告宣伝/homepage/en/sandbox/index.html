@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Cache-Control" content="no-cache" />
+	<meta http-equiv="Expires" content="0" />
+	<meta name="robots" content="index, follow" />
+	<meta name="description" content="Explore the three layers of mc-remote — Sandbox, App, and Client — across Minecraft Sandbox, .NET Sandbox, and Python Sandbox with screenshots and an architecture diagram." />
+	<title>What Will You Build in a Sandbox? — mc-remote (Minecraft Remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/sandbox/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/sandbox/" />
+	<link rel="stylesheet" href="../../styles.css" />
+	<link rel="stylesheet" href="../../sandbox/sandbox.css" />
+	<script src="../../lang-switcher.js" defer></script>
+</head>
+
+<body>
+
+	<!-- Header -->
+	<header>
+		<div class="container nav-container">
+			<a href="../" class="brand-group">
+				<img src="../../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
+			</a>
+			<div class="header-actions">
+				<nav aria-label="Primary navigation">
+					<ul>
+						<li><a href="../#quickstart">Get Started</a></li>
+						<li><a href="../#ecosystem">Ecosystem</a></li>
+						<li><a href="../../roadmap/">Roadmap (JA)</a></li>
+						<li><a href="../releases/">Releases</a></li>
+						<li><a href="../../migration/">Migration (JA)</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">Language</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="en">
+						<option value="ja" lang="ja" data-href="../../sandbox/" data-keep-hash="true">日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="./" data-keep-hash="true" selected>English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="container sandbox-page">
+		<div class="sandbox-hero" id="meaning">
+			<p class="sandbox-trail"><a href="../">mc-remote</a>　/　What Will You Build in a Sandbox?</p>
+			<h1>What Will You Build in a Sandbox?</h1>
+			<figure class="sandbox-hero-photo">
+				<img src="../../images/playground-sandbox-illustration.webp" width="900" height="720" fetchpriority="high" alt="Crayon and colored-pencil park illustration showing children building a sandcastle in a sandbox near a slide" />
+			</figure>
+			<div class="sandbox-hero-copy">
+				<p>Float a moving clock in the Minecraft sky, build houses and pyramids, code board games like Gomoku, or play Rock-Paper-Scissors with a camera. In mc-remote, a world where you can run code and experiment freely is called a <strong>"Sandbox"</strong>. You open a window into that world with an <strong>"App"</strong>, and send commands from a <strong>"Client"</strong> such as Scratch, Python, or Rust.</p>
+				<div class="sandbox-actions">
+					<a class="btn btn-primary" href="#layers">🧩 See How It Works</a>
+					<a class="btn sandbox-start-button" href="../#quickstart">Try in Browser Right Now!</a>
+				</div>
+				<p class="sandbox-hero-note">And Minecraft isn't the only Sandbox waiting for your code!</p>
+			</div>
+		</div>
+
+		<section id="layers" class="sandbox-section" aria-labelledby="layers-title">
+			<h2 id="layers-title">"Sandbox" &middot; "App" &middot; "Client"</h2>
+
+			<figure class="block-example">
+				<figcaption>For example, when a <strong>Client</strong> like Scratch runs a block to place <code>gold_block</code>, a gold block appears inside the <strong>Sandbox</strong> world — and you see the change through an <strong>App</strong>.</figcaption>
+				<img src="../../images/scratch-place-gold-block.png" width="667" height="86" alt="Scratch command block placing gold_block at x=5, y=67, z=5" />
+				<span class="block-example-arrow" aria-hidden="true">→</span>
+				<div class="block-example-result">
+					<a href="../../images/minecraft-gold-block.png" class="sandbox-zoom-link"><img src="../../images/minecraft-gold-block.png" width="550" height="555" alt="Gold block placed atop a glowing pillar inside the Minecraft Sandbox (click to enlarge)" /></a>
+					<span>Result in Minecraft Sandbox</span>
+				</div>
+			</figure>
+
+			<figure class="sandbox-map" aria-labelledby="map-caption">
+				<figcaption id="map-caption">🗺️ Where Do You Look From? Where Do You Code?</figcaption>
+				<p>Every Sandbox has two kinds of ports: one for Apps to enter the world, and one for Clients to send remote-control commands.</p>
+				<p class="map-approach">Any Client can connect to any Sandbox's remote port — reflecting mc-remote's spirit of doing the same thing in multiple ways. <a href="#reinvent">Reinventing the wheel →</a></p>
+				<p class="socket-legend">
+					<span class="socket-tag socket-app">World ↔ App</span>
+					<span class="socket-tag socket-code">Remote ↔ Client</span>
+				</p>
+
+				<div class="map-layout">
+					<div class="map-worlds">
+						<h3 id="world-heading" class="map-row-title map-layer-title">Sandbox <span>World that receives commands &amp; the server that runs it</span></h3>
+						<div class="map-row world-row">
+							<article class="world-card world-minecraft">
+								<a href="../../images/minecraft-sandbox-world.png" class="sandbox-zoom-link"><img src="../../images/minecraft-sandbox-world.png" width="974" height="637" alt="Minecraft world with a tower by the water and floating text and clock in the sky (click to enlarge)" /></a>
+								<div>
+									<h4>Minecraft Sandbox</h4>
+									<p>The classic Minecraft world. Add the McRemote plugin to a Paper server to make it remote-controllable.</p>
+									<ul class="socket-list" aria-label="Public Minecraft Sandbox ports">
+										<li class="socket-tag socket-app">World</li>
+										<li class="socket-tag socket-code">Remote</li>
+									</ul>
+								</div>
+							</article>
+							<article class="world-card world-dotnet">
+								<a href="../../images/dotnet-sandbox-world.png" class="sandbox-zoom-link"><img src="../../images/dotnet-sandbox-world.png" width="539" height="534" alt=".NET Sandbox showing a white voxel statue, clock, and colorful blocks (click to enlarge)" /></a>
+								<div>
+									<h4>.NET Sandbox</h4>
+									<p>A shared 3D world you can enter straight from your browser — no Minecraft account required.</p>
+									<ul class="socket-list" aria-label="Public .NET Sandbox ports">
+										<li class="socket-tag socket-app">World</li>
+										<li class="socket-tag socket-code">Remote</li>
+									</ul>
+								</div>
+							</article>
+							<article class="world-card world-python">
+								<a href="../../images/pyxel-mini-sandbox-world.png" class="sandbox-zoom-link"><img src="../../images/pyxel-mini-sandbox-world.png" width="800" height="800" alt="Pyxel App window rendering a tower, pyramid, and clock inside Python Sandbox (click to enlarge)" /></a>
+								<div>
+									<h4>Python Sandbox</h4>
+									<p>A bonsai-sized local Python world running on your PC (default 100×100×100, TCP <code>25525</code>). Iterate alone as much as you like.</p>
+									<ul class="socket-list" aria-label="Python Sandbox ports">
+										<li class="socket-tag socket-app socket-local">Pyxel renders on same PC</li>
+										<li class="socket-tag socket-code">Remote</li>
+									</ul>
+								</div>
+							</article>
+						</div>
+						<p class="sandbox-credit">Click any Sandbox screenshot to view it larger.</p>
+					</div>
+					<aside class="map-visit" aria-labelledby="visit-heading">
+						<p class="socket-tag socket-app">.NET Sandbox ↔ Unity Web App</p>
+						<h3 id="visit-heading">Want to Peek Inside?</h3>
+						<a class="btn sandbox-start-button" href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Open Public .NET Sandbox in Unity Web App</a>
+						<p class="world-controls">Click to look around. <kbd>Esc</kbd> releases mouse, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moves, <kbd>Space</kbd>/<kbd>Shift</kbd> moves up/down.</p>
+						<details class="map-pairing">
+							<summary>How do I place blocks here from Scratch?</summary>
+							<div class="map-pairing-copy">
+								<p>Open Unity Web App and Scratch from the same track (both Current or both LTS). Select ".NET Sandbox Server" (<span lang="ja">.NET箱庭サーバー</span>) in Scratch, click "Connect" (<span lang="ja">接続する</span>) in WireScope mini, and paste the Pairing Command into the Unity Web App chat and press Enter. Blocks placed by Scratch will appear in the 3D view.</p>
+								<figure class="map-pairing-screenshot">
+									<a href="../../images/dotnet-scratch-pairing.png" class="sandbox-zoom-link"><img src="../../images/dotnet-scratch-pairing.png" width="1360" height="908" alt="Unity Web App showing .NET Sandbox on the left and connected Scratch on the right (click to enlarge)" loading="lazy" /></a>
+									<figcaption>Watch the Sandbox on the left while sending commands from Scratch on the right.</figcaption>
+								</figure>
+								<a href="../#quickstart">See Get Started (1) for full pairing steps →</a>
+							</div>
+						</details>
+					</aside>
+					<div class="map-apps">
+						<h3 id="app-heading" class="map-row-title map-layer-title">App <span>Frontends for entering, looking, and walking around a Sandbox</span></h3>
+						<div class="map-row app-row">
+							<div class="app-card world-minecraft">
+								<p class="app-target socket-app"><span aria-hidden="true">↑</span> To Minecraft Sandbox</p>
+								<h4>🎮 Minecraft App</h4>
+								<p>Enter the world as a player via Java Edition or Bedrock Edition (on PC, tablet, or phone). You can even write code on one device while inspecting the world from a tablet.</p>
+							</div>
+							<div class="app-card world-dotnet">
+								<p class="app-target socket-app"><span aria-hidden="true">↑</span> To .NET Sandbox</p>
+								<h4>🌐 Unity Web App</h4>
+								<p>Walk around and observe in your browser (manual crafting/mining isn't implemented yet). We are also prototyping a <strong>Bevy Web App</strong>.</p>
+							</div>
+							<div class="app-card world-python">
+								<p class="app-target socket-app"><span aria-hidden="true">↑</span> To Python Sandbox</p>
+								<h4>🕹️ Pyxel App</h4>
+								<p>View your builds in a lightweight local window powered by Pyxel (a Rust-backed game engine scripted in Python).</p>
+							</div>
+						</div>
+					</div>
+					<section class="map-code" aria-labelledby="code-heading">
+						<h3 id="code-heading" class="map-row-title">Command Paths <span>Orange lines carry commands into the Sandbox</span></h3>
+						<div class="command-lanes">
+							<div class="command-lane command-web">
+								<p class="command-target socket-code"><span aria-hidden="true">↑</span> To Minecraft / .NET Sandbox</p>
+								<div class="bridge-tile"><strong>🌉 Bridge</strong><span>Relays browser WebSocket from Scratch to Sandbox TCP</span></div>
+								<p class="lane-arrow" aria-hidden="true">↑</p>
+							</div>
+							<div class="command-lane command-direct">
+								<p class="command-target socket-code"><span aria-hidden="true">↑</span> To Selected Sandbox</p>
+								<div class="direct-tile"><strong>Direct TCP</strong><span>Local or console Build Code connects directly over TCP</span></div>
+								<p class="lane-arrow" aria-hidden="true">↑</p>
+							</div>
+						</div>
+
+						<h3 class="map-row-title map-layer-title client-title">Client (Remote Control) <span>Tools where you write and run Build Code</span></h3>
+						<div class="command-lanes client-row">
+							<div class="client-card command-web">
+								<h4>🐱 Scratch</h4>
+								<p>A customized Scratch 3.0 editor that also supports regular Scratch blocks. Sends commands to Sandboxes via Bridge.</p>
+								<p>Scratch's official share/remix cloud features are disabled; instead it adds browser project autosave and expanded workspace tools.</p>
+							</div>
+							<div class="client-card command-direct">
+								<h4>🐍 Python, Rust, and More</h4>
+								<p>A visual <strong>Hello, world!</strong> for text-based languages — your first lines place real blocks immediately.</p>
+								<p>Try Scratch examples in <a href="../#quickstart-python">Python</a> or <a href="https://github.com/Naohiro2g/minecraft-remote-rust#readme" target="_blank" rel="noopener">Rust</a>. TypeScript, Java, and C# Clients are also under active development.</p>
+							</div>
+						</div>
+					</section>
+					<span class="map-wire map-wire-app map-wire-tip" aria-hidden="true"></span>
+					<span class="map-wire map-wire-app map-wire-trunk" aria-hidden="true"></span>
+					<span class="map-wire map-wire-app map-wire-turn" aria-hidden="true"></span>
+					<span class="map-wire map-wire-code map-wire-tip" aria-hidden="true"></span>
+					<span class="map-wire map-wire-code map-wire-trunk" aria-hidden="true"></span>
+					<span class="map-wire map-wire-code map-wire-turn" aria-hidden="true"></span>
+				</div>
+				<p class="map-switch">For example, switch Scratch's target from Minecraft Sandbox to .NET Sandbox and look through the Unity Web App instead of the Minecraft App — you can run the exact same Build Code across both worlds.</p>
+			</figure>
+		</section>
+
+		<section class="sandbox-section sandbox-wheel" id="reinvent">
+			<h2>⚙️ Reinventing the Wheel?</h2>
+			<p class="wheel-question">Why build multiple Sandboxes and Apps at all? Isn't Minecraft alone enough?</p>
+			<p>In mc-remote, writing Build Code leads seamlessly into learning APIs, wire protocols, and server internals — and eventually contributing to open-source Sandboxes and Apps yourself. In short: <strong>Learner = Developer = Learner</strong>.</p>
+			<p>Following Minecraft and .NET, we now have Python Sandbox, an experimental Bevy Web App, and plans for a Rust Sandbox. By reinventing the wheel, we learn how the wheel actually turns — and as the author, I'm still learning right alongside you.</p>
+		</section>
+
+		<section class="sandbox-section" id="start">
+			<h2>Where Would You Like to Start?</h2>
+			<div class="sandbox-next-grid">
+				<a id="try-it" class="sandbox-next-card" href="../#quickstart">
+					<img src="../../images/scratch-place-gold-block.png" width="667" height="86" alt="" loading="lazy" />
+					<strong>Place One Block in Browser</strong>
+					<span>Get Started (1): Try Unity Web App + Scratch right now.</span>
+				</a>
+				<a class="sandbox-next-card" href="../#quickstart-minecraft">
+					<img src="../../images/minecraft-sandbox-world.png" width="974" height="637" alt="" loading="lazy" />
+					<strong>Play with Minecraft &amp; Python</strong>
+					<span>Get Started (2): Connect to the Public Minecraft Sandbox.</span>
+				</a>
+				<a id="your-own" class="sandbox-next-card" href="../#lan">
+					<span class="sandbox-panel-icon" aria-hidden="true">🏠</span>
+					<strong>Run Your Own Sandbox</strong>
+					<span>Get Started (3): Host on your PC or home/school LAN.</span>
+				</a>
+				<a class="sandbox-next-card" href="../lts/#servers">
+					<span class="sandbox-panel-icon" aria-hidden="true">🗓️</span>
+					<strong>Current &amp; LTS Endpoints</strong>
+					<span>Verify Public Sandboxes, Apps, and Client combinations.</span>
+				</a>
+			</div>
+			<p class="sandbox-wire-note">To inspect protocol messages live, open <a href="https://wirescope.mc-remote.com/" target="_blank" rel="noopener">WireScope</a>.</p>
+			<details id="former-name">
+				<summary>When You See the Name "Unity Sandbox"</summary>
+				<p>Before November 28, 2026, the pair of .NET Sandbox and Unity Web App was called "Unity Sandbox". You may still see the old name inside the LTS (<code>2321.2.0</code>) UI.</p>
+			</details>
+		</section>
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<div class="container">
+			<div class="footer-links">
+				<a href="../#quickstart">Get Started</a>
+				<a href="../#about">Origin &amp; Mission</a>
+				<a href="../#ecosystem">Ecosystem &amp; Repositories</a>
+				<a href="../../roadmap/">Roadmap (JA)</a>
+				<a href="../releases/">Release Notes</a>
+				<a href="../../migration/">Migration (JA)</a>
+				<a href="https://github.com/Naohiro2g/mc-remote-knowledge/blob/main/LANGUAGE_POLICY.md" target="_blank"
+					rel="noopener">Language Policy (JA)</a>
+				<a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord Community</a>
+			</div>
+
+			<div class="footer-images">
+				<img src="../../images/MinecraftRemote-blue.png" alt="Minecraft Remote Logo" />
+				<img src="../../images/maikura_rimokon-logo.png" alt="mc-remote Japanese Logo" />
+			</div>
+
+			<p style="margin-top: 12px; font-size: 0.85rem;">
+				Minecraft Remote Project &mdash; Run by Code2CreateClub.<br />
+				NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+				Minecraft is a trademark of Mojang Synergies AB.
+			</p>
+			<p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">
+				Copyright &copy; Code2CreateClub All Rights Reserved.
+			</p>
+		</div>
+	</footer>
+
+	<dialog class="image-zoom-dialog" id="image-zoom-dialog" aria-label="Enlarged image preview">
+		<button class="image-zoom-close" type="button" aria-label="Close">×</button>
+		<img class="image-zoom-preview" src="../../images/minecraft-sandbox-world.png" alt="" />
+	</dialog>
+
+	<script>
+		const zoomDialog = document.querySelector("#image-zoom-dialog");
+		const zoomPreview = zoomDialog.querySelector(".image-zoom-preview");
+		const zoomClose = zoomDialog.querySelector(".image-zoom-close");
+
+		document.querySelectorAll(".sandbox-zoom-link").forEach((link) => {
+			link.addEventListener("click", (event) => {
+				event.preventDefault();
+				const img = link.querySelector("img");
+				zoomPreview.src = link.href;
+				zoomPreview.alt = img ? img.alt : "";
+				zoomDialog.showModal();
+			});
+		});
+		zoomClose.addEventListener("click", () => zoomDialog.close());
+		zoomDialog.addEventListener("click", (event) => {
+			if (event.target === zoomDialog) zoomDialog.close();
+		});
+	</script>
+
+</body>
+
+</html>

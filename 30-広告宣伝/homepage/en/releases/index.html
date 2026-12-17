@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Cache-Control" content="no-cache" />
+	<meta http-equiv="Expires" content="0" />
+	<meta name="robots" content="index, follow" />
+	<meta name="description" content="Verified component versions, protocol compatibility matrix, supported browsers/devices, and release history for mc-remote." />
+	<title>Release Notes &amp; Compatibility — mc-remote (Minecraft Remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/releases/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/releases/" />
+	<link rel="stylesheet" href="../../styles.css" />
+	<script src="../../lang-switcher.js" defer></script>
+</head>
+
+<body>
+
+	<!-- Header -->
+	<header>
+		<div class="container nav-container">
+			<a href="../" class="brand-group">
+				<img src="../../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
+			</a>
+			<div class="header-actions">
+				<nav aria-label="Primary navigation">
+					<ul>
+						<li><a href="../#quickstart">Get Started</a></li>
+						<li><a href="../#ecosystem">Ecosystem</a></li>
+						<li><a href="../../roadmap/">Roadmap (JA)</a></li>
+						<li><a href="../releases/">Releases</a></li>
+						<li><a href="../../migration/">Migration (JA)</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">Language</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="en">
+						<option value="ja" lang="ja" data-href="../../releases/" data-keep-hash="true">日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="./" data-keep-hash="true" selected>English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Releases & Matrix Section -->
+	<main>
+		<section id="releases">
+			<div class="container">
+				<h1 class="section-title">Cross-Component Release Notes &amp; Compatibility</h1>
+				<p class="section-desc">Verified version combinations across mc-remote Sandboxes, Apps, and Clients.</p>
+
+				<table class="matrix-table release-matrix">
+					<thead>
+						<tr>
+							<th>Component</th>
+							<th>Current</th>
+							<th>LTS</th>
+							<th>Minecraft Compatibility / Notes</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong><a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a> (Plugin)</strong></td>
+							<td><a href="https://github.com/Naohiro2g/McRemote/releases/tag/v2400.3.0" target="_blank" rel="noopener"><code>2400.3.0</code></a> (24.1.0)</td>
+							<td><a href="https://github.com/Naohiro2g/McRemote/releases/tag/v2321.2.0" target="_blank" rel="noopener"><code>2321.2.0</code></a> (23.3.0)</td>
+							<td>Paper 1.21.11 / 26.3 (single JAR supports both)</td>
+						</tr>
+						<tr>
+							<td><strong><a href="https://github.com/Naohiro2g/minecraft-remote-api" target="_blank" rel="noopener">minecraft-remote-api</a> (Python)</strong></td>
+							<td><a href="https://github.com/Naohiro2g/minecraft-remote-api/releases/tag/v2400.2.0" target="_blank" rel="noopener"><code>2400.2.0</code></a> (24.0.0)</td>
+							<td><a href="https://github.com/Naohiro2g/minecraft-remote-api/releases/tag/v2321.1.0" target="_blank" rel="noopener"><code>2321.1.0</code></a> (23.2.1)</td>
+							<td>Python 3.10+ (compatible with 24.1.0 servers). Plain <code>uv add</code> installs Current. Legacy protocol pin: <code>==1214.10.13</code></td>
+						</tr>
+						<tr>
+							<td><strong><a href="https://github.com/Naohiro2g/scratch-editor" target="_blank" rel="noopener">scratch-editor</a> (Scratch)</strong></td>
+							<td><a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2400.2.0" target="_blank" rel="noopener"><code>2400.2.0</code></a> (24.0.0)</td>
+							<td><a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2321.1.0" target="_blank" rel="noopener"><code>2321.1.0</code></a> (23.2.1)</td>
+							<td>Browser-ready (Chrome, Safari, Edge, Firefox; compatible with 24.1.0 servers). Local Windows/macOS/Linux ZIPs on the <a href="../../lan/scratch/">Scratch LAN Package (JA)</a> page</td>
+						</tr>
+						<tr>
+							<td><strong>WireScope</strong></td>
+							<td><a href="https://github.com/Naohiro2g/minecraft-remote-tooling/releases/tag/v2400.0.0" target="_blank" rel="noopener"><code>2400.0.0</code></a> (24.0.0)</td>
+							<td><a href="https://github.com/Naohiro2g/minecraft-remote-tooling/releases/tag/v2321.0.0" target="_blank" rel="noopener"><code>2321.0.0</code></a> (23.2.1)</td>
+							<td>Shared wire-inspection Web App (<a href="https://github.com/Naohiro2g/minecraft-remote-tooling" target="_blank" rel="noopener">minecraft-remote-tooling</a>)</td>
+						</tr>
+						<tr>
+							<td><strong><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox" target="_blank" rel="noopener">mc-remote-unity-sandbox</a> (.NET Sandbox &amp; Unity Web App)</strong></td>
+							<td><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox/releases/tag/v2400.3.0" target="_blank" rel="noopener"><code>2400.3.0</code></a> (24.1.0)</td>
+							<td><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox/releases/tag/v2321.2.0" target="_blank" rel="noopener"><code>2321.2.0</code></a> (23.3.0)</td>
+							<td>The .NET Sandbox server also serves the Unity Web App. Local/LAN ZIPs (<strong>.NET Sandbox LAN Package</strong> for Windows/macOS/Linux) are published in GitHub Releases</td>
+						</tr>
+						<tr>
+							<td><strong><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox" target="_blank" rel="noopener">mc-remote-python-sandbox</a> (Python Sandbox &amp; Pyxel App)</strong></td>
+							<td><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox/releases/tag/v2400.3.0" target="_blank" rel="noopener"><code>2400.3.0</code></a> (24.1.0)</td>
+							<td>—</td>
+							<td>Runs locally on your PC (default <code>127.0.0.1:25525</code>, 100×100×100, Pyxel rendering, launched via <code>uv</code>)</td>
+						</tr>
+						<tr>
+							<td><strong>Minecraft Sandbox Server</strong></td>
+							<td><code>sb.mc-remote.com</code></td>
+							<td><code>sb-lts.mc-remote.com</code></td>
+							<td>26.3 — Java Edition: TCP 25565 / Bedrock Edition: TCP/UDP 19132</td>
+						</tr>
+						<tr>
+							<td><strong>.NET Sandbox Server</strong></td>
+							<td><code>dotnet-sb.mc-remote.com</code></td>
+							<td><code>dotnet-sb-lts.mc-remote.com</code></td>
+							<td>mc-remote TCP: Current <code>25585</code>, LTS <code>25586</code> (swapped Dec 19, 2026)</td>
+						</tr>
+						<tr>
+							<td><strong>Unity Web App</strong></td>
+							<td><a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener"><code>unity-app.mc-remote.com</code></a></td>
+							<td><a href="https://unity-app-lts.mc-remote.com/" target="_blank" rel="noopener"><code>unity-app-lts.mc-remote.com</code></a></td>
+							<td>Opens directly in browser</td>
+						</tr>
+					</tbody>
+				</table>
+				<p class="section-desc">Numbers in parentheses show the protocol version. See <a href="../lts/">Current and LTS</a> for track rules and server pairing.</p>
+
+				<h2>Scratch System Requirements (from 2321.1.0)</h2>
+				<p class="section-desc">Supported desktop browsers: Chrome / Edge 124+, Firefox 125+, Safari 17.4+ (baseline raised in <code>2321.1.0</code> in line with upstream Scratch). Reference OS floors for tablets and phones:</p>
+				<table class="matrix-table device-matrix">
+					<thead>
+						<tr>
+							<th>Device</th>
+							<th>OS Version</th>
+							<th>Models</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>iPad</strong></td>
+							<td>iPadOS 17.4+</td>
+							<td>iPad (6th gen+), iPad mini (5th gen+), iPad Air (3rd gen+), iPad Pro 11" (all), 10.5", 12.9" (2nd gen+)</td>
+						</tr>
+						<tr>
+							<td><strong>iPhone</strong></td>
+							<td>iOS 17.4+</td>
+							<td>iPhone XS, XS Max, XR+, iPhone SE (2nd gen+)</td>
+						</tr>
+						<tr>
+							<td><strong>Android</strong></td>
+							<td>Android 8.0+</td>
+							<td>—</td>
+						</tr>
+					</tbody>
+				</table>
+				<p class="section-desc">On iPad, iPhone, and Android, switching away from the Minecraft App disconnects from the server, so pairing between Scratch and Minecraft on the same mobile device doesn't work well. Run one on another device (or use the browser .NET Sandbox).</p>
+
+				<!-- Past History Collapsible -->
+				<details>
+					<summary>📜 Expand Past Release History</summary>
+					<ul class="history-timeline" style="margin-top: 14px;">
+						<li>
+							<div class="history-meta"><span class="history-date">Dec 19, 2026</span><span
+									class="history-version">Protocol 24.1.0 (2400.3.0)</span></div>
+							<div class="history-description">Introduced protocol <code>24.1.0</code> adding per-dimension <code>dimension_constants</code> in <code>hello</code> (backward-compatible with <code>24.0.0</code> clients). Updated Current to <strong>McRemote <code>2400.3.0</code></strong>, <strong>.NET Sandbox / Unity Web App <code>2400.3.0</code></strong>, and shipped the first release of <strong>Python Sandbox <code>2400.3.0</code></strong> (<code>mc-remote-python-sandbox</code> with <code>Pyxel App</code>, default <code>127.0.0.1:25525</code>). Added the first <strong>.NET Sandbox LAN Package</strong> (Windows/macOS/Linux with configurable LAN limits), raised public connection caps, and optimized chunked mesh merging for 20k-block builds. Swapped Public .NET Sandbox TCP ports to Current <code>dotnet-sb.mc-remote.com:25585</code> / LTS <code>dotnet-sb-lts.mc-remote.com:25586</code> and launched primary English pages under <code>/en/</code>.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Dec 12, 2026</span><span
+									class="history-version">Protocol 24.0.0 (2400.2.0)</span></div>
+							<div class="history-description">Released <strong>Scratch <code>2400.2.0</code></strong> and <strong>Python <code>2400.2.0</code></strong> on Current. Scratch added one-click connect/switch/cancel/reset UI in WireScope mini, hid the Connect block from the palette while keeping saved projects working, and refreshed icons across 52 blocks. Python bundled the 39-block starter vocabulary (<code>mc_remote.mc_constants</code>), added auto-reconnect + Build Origin restoration, <code>mcremote forget</code>, <code>wirescope=True</code> wait-on-exit, and PyPI Provenance.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Dec 5, 2026</span><span
+									class="history-version">Protocol 24.0.0 (2400.1.0)</span></div>
+							<div class="history-description">Updated Current .NET Sandbox &amp; Unity Web App to <code>2400.1.0</code>: 39 blocks, 5×5 plots, 800×800 perimeter, synchronized walking player pose for Scratch reporters, double-Q block inspection HUD, and default Build Origin <code>(200, 0, 200)</code>.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Dec 1, 2026</span><span
+									class="history-version">Protocol 24.0.0 (2400.0.0)</span></div>
+							<div class="history-description">Launched Current <code>2400.0.0</code> alongside the first LTS (<code>2321</code>), moving major protocol to <code>24</code> without breaking changes from <code>23.3.0</code>. Introduced .NET Sandbox and Unity Web App, error reporting in WireScope mini, and LAN target setup between Minecraft and .NET Sandbox.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Nov 26, 2026</span><span
+									class="history-version">Protocol 23.3.0 (McRemote 2321.2.0)</span></div>
+							<div class="history-description">First provisional LTS. McRemote added localized in-game messages (JA/EN) and structured rejection reasons/bounds under protocol <code>23.3.0</code> (compatible with <code>23.2.1</code> Scratch and Python). Migrated <code>sb.mc-remote.com</code> and stood up <code>sb-lts.mc-remote.com</code>.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Nov 9, 2026</span><span
+									class="history-version">Protocol 23.2.1 (2321.1.0)</span></div>
+							<div class="history-description">First Stable update: McRemote added the actionbar/HUD showing coordinates, facing, and time (<code>F</code> or <code>/mcr hud</code>); Scratch fixed palette header alignment and added localized block search names; Python switched starter template defaults to <code>sb.mc-remote.com</code>.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Nov 1, 2026</span><span
+									class="history-version">Protocol 23.2.1 (2321.0.0)</span></div>
+							<div class="history-description">Initial Stable release across McRemote, Python, Scratch, and WireScope on protocol <code>23.2.1</code> and Minecraft 26.3.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Oct 22, 2026</span><span
+									class="history-version">Protocol 23.2.1 (rc2)</span></div>
+							<div class="history-description">McRemote release candidate <code>2321.0.0rc2</code> removing legacy config auto-migration in favor of explicit startup diagnostics.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Oct 19, 2026</span><span
+									class="history-version">Protocol 23.2.1 (rc1)</span></div>
+							<div class="history-description">Initial Stable RC1 with Scratch 26.3 Japanese block search names and OS-specific Scratch LAN setup guides.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Oct 14, 2026</span><span
+									class="history-version">Protocol 23.2.0 (b10)</span></div>
+							<div class="history-description">Unified McRemote into a single multi-version JAR for Paper 1.21.11 and 26.3, added tick-sliced <code>setBlocks</code> execution (32,768 blocks default cap), and introduced the Scratch LAN Package ZIPs.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Oct 5, 2026</span><span
+									class="history-version">Protocol 23.2.0 (b9)</span></div>
+							<div class="history-description">API freeze: fixed <code>chat.post</code> response to <code>null</code>, isolated unknown <code>events.poll</code> types, published Python package to PyPI, and moved protocol/WireScope/Bridge into <code>minecraft-remote-tooling</code>.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Oct 3, 2026</span><span
+									class="history-version">Protocol 23.2.0 (b8)</span></div>
+							<div class="history-description">Added <code>getNearbyEntities</code>, entity pose/removal, particle sizing/recipients, sound APIs, and uniform namespace-optional ID normalization.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Sep 3, 2026</span><span
+									class="history-version">Protocol 23.1.0 (b7)</span></div>
+							<div class="history-description">Added player/entity look direction (<code>getDirection</code> / <code>setDirection</code>), <code>strikeLightning</code>, and detached WireScope ZIP distribution.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Aug 28, 2026</span><span
+									class="history-version">Protocol 23.0.0 (b6)</span></div>
+							<div class="history-description">Added sign operations (<code>getSign</code>, <code>setSign</code>, <code>updateSignLine</code>), <code>pickaxe_poke</code> events, and Scratch IndexedDB autosave.
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Aug 23, 2026</span><span
+									class="history-version">Protocol 22.0.0 (b5)</span></div>
+							<div class="history-description">Structured block values (splitting block ID and block state), canonical Minecraft DimensionKey identifiers, and build modes (<code>DEBUG</code>, <code>TRACE</code>, <code>FAST</code>).
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Aug 18, 2026</span><span
+									class="history-version">Protocol 21.0.0 (b4)</span></div>
+							<div class="history-description">Separated build state (dimension + Build Origin) from player identity (<code>setWorld</code> / <code>setBuildOrigin</code>) and added full player pose (<code>getPose</code> / <code>setPose</code>).
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Aug 7, 2026</span><span
+									class="history-version">Protocol 21.0.0 (b3)</span></div>
+							<div class="history-description">Added live catalog retrieval (<code>catalog.get</code>) and typed constant generation (<code>mc_constants</code>).
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Jul 11, 2026</span><span
+									class="history-version">Protocol 21.0.0 (b2)</span></div>
+							<div class="history-description">Established token authentication and one-time pairing (<code>/mcremote pair</code>).
+							</div>
+						</li>
+						<li>
+							<div class="history-meta"><span class="history-date">Jul 3, 2026</span><span
+									class="history-version">Protocol 21.0.0 (b1)</span></div>
+							<div class="history-description">Migrated wire format to JSON-RPC 2.0 across all Client targets.
+							</div>
+						</li>
+					</ul>
+				</details>
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<div class="container">
+			<div class="footer-links">
+				<a href="../#quickstart">Get Started</a>
+				<a href="../#about">Origin &amp; Mission</a>
+				<a href="../#ecosystem">Ecosystem &amp; Repositories</a>
+				<a href="../../roadmap/">Roadmap (JA)</a>
+				<a href="../releases/">Release Notes</a>
+				<a href="../../migration/">Migration (JA)</a>
+				<a href="https://github.com/Naohiro2g/mc-remote-knowledge/blob/main/LANGUAGE_POLICY.md" target="_blank"
+					rel="noopener">Language Policy (JA)</a>
+				<a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord Community</a>
+			</div>
+
+			<div class="footer-images">
+				<img src="../../images/MinecraftRemote-blue.png" alt="Minecraft Remote Logo" />
+				<img src="../../images/maikura_rimokon-logo.png" alt="mc-remote Japanese Logo" />
+			</div>
+
+			<p style="margin-top: 12px; font-size: 0.85rem;">
+				Minecraft Remote Project &mdash; Run by Code2CreateClub.<br />
+				NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+				Minecraft is a trademark of Mojang Synergies AB.
+			</p>
+			<p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">
+				Copyright &copy; Code2CreateClub All Rights Reserved.
+			</p>
+		</div>
+	</footer>
+
+</body>
+
+</html>

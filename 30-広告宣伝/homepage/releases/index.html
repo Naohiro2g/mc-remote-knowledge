@@ -10,7 +10,10 @@
 	<meta name="robots" content="index, follow" />
 	<meta name="description" content="マイクラリモコン（mc-remote）の各コンポーネントの版と互換性、リリースの履歴。" />
 	<title>リリースノートと互換性 — マイクラリモコン (mc-remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/releases/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/releases/" />
 	<link rel="stylesheet" href="../styles.css" />
+	<script src="../lang-switcher.js" defer></script>
 </head>
 
 <body>
@@ -21,16 +24,36 @@
 			<a href="../" class="brand-group">
 				<img src="../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
 			</a>
-			<nav>
-				<ul>
-					<li><a href="../#quickstart">はじめる</a></li>
-					<li><a href="../#ecosystem">エコシステム</a></li>
-					<li><a href="../roadmap/">ロードマップ</a></li>
-					<li><a href="../releases/">リリース</a></li>
-					<li><a href="../migration/">移行</a></li>
-					<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
-				</ul>
-			</nav>
+			<div class="header-actions">
+				<nav aria-label="メインメニュー">
+					<ul>
+						<li><a href="../#quickstart">はじめる</a></li>
+						<li><a href="../#ecosystem">エコシステム</a></li>
+						<li><a href="../roadmap/">ロードマップ</a></li>
+						<li><a href="../releases/">リリース</a></li>
+						<li><a href="../migration/">移行</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">表示言語</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="ja">
+						<option value="ja" lang="ja" data-href="./" data-keep-hash="true" selected>日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="../en/releases/" data-keep-hash="true">English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
 		</div>
 	</header>
 
@@ -52,7 +75,7 @@
 				<tbody>
 					<tr>
 						<td><strong><a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a>（Plugin）</strong></td>
-						<td><a href="https://github.com/Naohiro2g/McRemote/releases/tag/v2400.0.0" target="_blank" rel="noopener"><code>2400.0.0</code></a>（24.0.0）</td>
+						<td><a href="https://github.com/Naohiro2g/McRemote/releases/tag/v2400.3.0" target="_blank" rel="noopener"><code>2400.3.0</code></a>（24.1.0）</td>
 						<td><a href="https://github.com/Naohiro2g/McRemote/releases/tag/v2321.2.0" target="_blank" rel="noopener"><code>2321.2.0</code></a>（23.3.0）</td>
 						<td>Paper 1.21.11 / 26.3（同じJARで両方に対応）</td>
 					</tr>
@@ -60,13 +83,13 @@
 						<td><strong><a href="https://github.com/Naohiro2g/minecraft-remote-api" target="_blank" rel="noopener">minecraft-remote-api</a> (Python)</strong></td>
 						<td><a href="https://github.com/Naohiro2g/minecraft-remote-api/releases/tag/v2400.2.0" target="_blank" rel="noopener"><code>2400.2.0</code></a>（24.0.0）</td>
 						<td><a href="https://github.com/Naohiro2g/minecraft-remote-api/releases/tag/v2321.1.0" target="_blank" rel="noopener"><code>2321.1.0</code></a>（23.2.1）</td>
-						<td>Python 3.10以上対応。版を指定しない<code>uv add</code>で最新版が入る。旧プロトコルの版は<code>==1214.10.13</code></td>
+						<td>Python 3.10以上対応（24.1.0サーバーにも接続可）。版を指定しない<code>uv add</code>で最新版が入る。旧プロトコルの版は<code>==1214.10.13</code></td>
 					</tr>
 					<tr>
 						<td><strong><a href="https://github.com/Naohiro2g/scratch-editor" target="_blank" rel="noopener">scratch-editor</a> (Scratch)</strong></td>
 						<td><a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2400.2.0" target="_blank" rel="noopener"><code>2400.2.0</code></a>（24.0.0）</td>
 						<td><a href="https://github.com/Naohiro2g/scratch-editor/releases/tag/v2321.1.0" target="_blank" rel="noopener"><code>2321.1.0</code></a>（23.2.1）</td>
-						<td>Web版はブラウザ完結（Chrome, Safari, Edge等）。自分のPC・LAN向けのScratch LANパッケージ（Windows／macOS／Linux用ZIP）は<a href="../lan/scratch/">LANパッケージのページ</a>から</td>
+						<td>Web版はブラウザ完結（Chrome, Safari, Edge等。24.1.0サーバーにも接続可）。自分のPC・LAN向けのScratch LANパッケージ（Windows／macOS／Linux用ZIP）は<a href="../lan/scratch/">LANパッケージのページ</a>から</td>
 					</tr>
 					<tr>
 						<td><strong>WireScope</strong></td>
@@ -76,9 +99,15 @@
 					</tr>
 					<tr>
 						<td><strong><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox" target="_blank" rel="noopener">mc-remote-unity-sandbox</a>（.NET箱庭とUnity Webアプリ）</strong></td>
-						<td><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox/releases/tag/v2400.1.0" target="_blank" rel="noopener"><code>2400.1.0</code></a>（24.0.0）</td>
+						<td><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox/releases/tag/v2400.3.0" target="_blank" rel="noopener"><code>2400.3.0</code></a>（24.1.0）</td>
 						<td><a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox/releases/tag/v2321.2.0" target="_blank" rel="noopener"><code>2321.2.0</code></a>（23.3.0）</td>
-						<td>.NET箱庭のサーバーが、Unity Webアプリも配る</td>
+						<td>.NET箱庭のサーバーが、Unity Webアプリも配る。手元・LAN向けの <strong>.NET箱庭 LANパッケージ</strong>（Windows／macOS／Linux用ZIP）もReleasesで配布</td>
+					</tr>
+					<tr>
+						<td><strong><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox" target="_blank" rel="noopener">mc-remote-python-sandbox</a>（Python箱庭とPyxelアプリ）</strong></td>
+						<td><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox/releases/tag/v2400.3.0" target="_blank" rel="noopener"><code>2400.3.0</code></a>（24.1.0）</td>
+						<td>—</td>
+						<td>手元のPC向け（既定 <code>127.0.0.1:25525</code>、100×100×100、Pyxel描画、<code>uv</code>で実行）</td>
 					</tr>
 					<tr>
 						<td><strong>マイクラ箱庭サーバー</strong></td>
@@ -90,7 +119,7 @@
 						<td><strong>.NET箱庭サーバー</strong></td>
 						<td><code>dotnet-sb.mc-remote.com</code></td>
 						<td><code>dotnet-sb-lts.mc-remote.com</code></td>
-						<td>マイクラリモコンのTCP：最新版 <code>25586</code>、LTS <code>25585</code></td>
+						<td>マイクラリモコンのTCP：最新版 <code>25585</code>、LTS <code>25586</code>（2026年12月19日入れ替え）</td>
 					</tr>
 					<tr>
 						<td><strong>Unity Webアプリ</strong></td>
@@ -136,6 +165,12 @@
 			<details>
 				<summary>📜 過去のリリース履歴を展開して確認する</summary>
 				<ul class="history-timeline" style="margin-top: 14px;">
+						<li>
+							<div class="history-meta"><span class="history-date">2026年12月19日</span><span
+									class="history-version">Protocol 24.1.0 (2400.3.0)</span></div>
+							<div class="history-description"><code>hello</code> にディメンションごとの世界定数 <code>dimension_constants</code> を返すプロトコル <code>24.1.0</code> を導入し（<code>24.0.0</code> クライアントとも後方互換接続）、最新版に <strong>McRemote <code>2400.3.0</code></strong>、<strong>.NET箱庭／Unity Webアプリ <code>2400.3.0</code></strong>、および手元で動かせる <strong>Python箱庭 <code>2400.3.0</code></strong>（<code>mc-remote-python-sandbox</code>、<code>Pyxelアプリ</code>同梱、既定 <code>127.0.0.1:25525</code>）を公開しました。.NET箱庭には <strong>LANパッケージ初版</strong>（Windows／macOS／Linux、上限切替付き）、公開上限引き上げ、約2万ブロック配置時のチャンク結合による高速化を入れました。あわせて公開 .NET箱庭サーバーの外向きTCPポートを最新版 <code>dotnet-sb.mc-remote.com:25585</code>／LTS <code>dotnet-sb-lts.mc-remote.com:25586</code> へ入れ替え、主要ページの英語版（<code>en/</code>）を公開しました。
+							</div>
+						</li>
 						<li>
 							<div class="history-meta"><span class="history-date">2026年12月12日</span><span
 									class="history-version">Protocol 24.0.0 (2400.2.0)</span></div>

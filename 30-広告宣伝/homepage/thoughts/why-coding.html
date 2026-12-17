@@ -10,8 +10,11 @@
 	<meta name="robots" content="index, follow" />
 	<meta name="description" content="生成AI時代に、コーディングをこれから学ぶ意味はあるのか。マイクラリモコン開発チームの考え。" />
 	<title>なぜ、今さら、コーディング？ — マイクラリモコン (mc-remote)</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/thoughts/why-coding.html" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/thoughts/why-coding.html" />
 	<link rel="stylesheet" href="../styles.css" />
 	<link rel="stylesheet" href="thoughts.css" />
+	<script src="../lang-switcher.js" defer></script>
 </head>
 
 <body>
@@ -22,17 +25,37 @@
 			<a href="../" class="brand-group">
 				<img src="../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
 			</a>
-			<nav>
-				<ul>
-					<li><a href="../#quickstart">はじめる</a></li>
-					<li><a href="../#about">理念・起源</a></li>
-					<li><a href="../#ecosystem">エコシステム</a></li>
-					<li><a href="../roadmap/">ロードマップ</a></li>
-					<li><a href="../releases/">リリース</a></li>
-					<li><a href="../migration/">移行</a></li>
-					<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
-				</ul>
-			</nav>
+			<div class="header-actions">
+				<nav aria-label="メインメニュー">
+					<ul>
+						<li><a href="../#quickstart">はじめる</a></li>
+						<li><a href="../#about">理念・起源</a></li>
+						<li><a href="../#ecosystem">エコシステム</a></li>
+						<li><a href="../roadmap/">ロードマップ</a></li>
+						<li><a href="../releases/">リリース</a></li>
+						<li><a href="../migration/">移行</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">表示言語</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="ja">
+						<option value="ja" lang="ja" data-href="why-coding.html" selected>日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="../en/thoughts/why-coding.html">English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
 		</div>
 	</header>
 

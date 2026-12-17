@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Cache-Control" content="no-cache" />
+	<meta http-equiv="Expires" content="0" />
+	<meta name="robots" content="index, follow" />
+	<meta name="description"
+		content="Portal for mc-remote (Minecraft Remote), an open-source project for controlling Minecraft worlds with code. Includes browser Scratch, Python API, .NET Sandbox, Python Sandbox, and Paper server plugin." />
+	<title>mc-remote (Minecraft Remote) — Minecraft Remote Project</title>
+	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/" />
+	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/" />
+	<link rel="stylesheet" href="../styles.css" />
+	<script src="../lang-switcher.js" defer></script>
+</head>
+
+<body>
+
+	<!-- Header -->
+	<header>
+		<div class="container nav-container">
+			<a href="#" class="brand-group">
+				<img src="../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
+			</a>
+			<div class="header-actions">
+				<nav aria-label="Primary navigation">
+					<ul>
+						<li><a href="#quickstart">Get Started</a></li>
+						<li><a href="#about">About</a></li>
+						<li><a href="#ecosystem">Ecosystem</a></li>
+						<li><a href="../roadmap/">Roadmap (JA)</a></li>
+						<li><a href="releases/">Releases</a></li>
+						<li><a href="../migration/">Migration (JA)</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">Language</span></label>
+					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="en">
+						<option value="ja" lang="ja" data-href="../" data-keep-hash="true">日本語</option>
+						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
+						<option value="en" lang="en" data-href="./" data-keep-hash="true" selected>English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero Section -->
+	<div class="hero">
+		<div class="container">
+			<span class="hero-badge">Minecraft Remote Portal</span>
+			<h1>Code to make changes in Minecraft Worlds. Learn How to Learn.</h1>
+			<div class="sub-line">
+				<img src="../images/hacking_codeing_tinkering.png" alt="hacking, coding, tinkering"
+					class="sub-line-image" fetchpriority="high" />
+				<div class="sub-line-text">
+					<strong>mc-remote (Minecraft Remote)</strong> is a tool for <strong>learning how to learn</strong> through coding.
+					From absolute beginners asking "What is coding?", to experienced developers in various languages, to first-time open-source contributors, it supports self-directed exploration from ages 8 to 80.<br /><br />
+
+					Instead of a single rigid track, you can enter from many doors and explore freely: placing blocks in Scratch, automating builds in Python and other languages, or modifying mc-remote itself. <strong>We are also exploring AI-assisted learning and development firsthand.</strong>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Sandbox Feature Section -->
+	<section id="sandbox-feature" class="sandbox-feature-section">
+		<div class="container">
+			<div class="sandbox-feature-card">
+				<div class="sandbox-feature-body">
+					<h2><a class="sandbox-feature-title-link" href="sandbox/">What Will You Build in a Sandbox? →</a></h2>
+					<p>Float a working clock in the Minecraft sky, or build a house or pyramid. In mc-remote, a world where you can run code and experiment freely is called a <strong>"Sandbox"</strong>. Alongside standard Minecraft, we also provide a browser-accessible <strong>.NET Sandbox</strong> and a local <strong>Python Sandbox</strong>.</p>
+					<div class="sandbox-feature-actions">
+						<a class="btn btn-primary" href="sandbox/">🧩 See the 3 Sandboxes &amp; Diagram →</a>
+						<a class="btn btn-sandbox-secondary" href="#quickstart">🧱 Try in Browser Right Now ↓</a>
+					</div>
+				</div>
+				<a class="sandbox-feature-media" href="sandbox/" aria-label="Open What Will You Build in a Sandbox page">
+					<img src="../images/playground-sandbox-illustration.webp" width="900" height="720" loading="lazy"
+						alt="Crayon and colored-pencil park illustration showing children building a sandcastle in a sandbox near a slide"
+						class="sandbox-feature-image" />
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<div class="container">
+		<div class="thoughts-content">
+			<details class="thoughts-section" open>
+				<summary>
+					<h2>💡 What the Dev Team Is Thinking</h2>
+				</summary>
+
+				<div class="thoughts-inner">
+					<details class="thoughts-entry">
+						<summary>
+							<h3>Why Remote-Control Minecraft Now?</h3>
+						</summary>
+						<div class="thoughts-body">
+							<p>From RCON to protocol simulators that mimic Minecraft itself, many remote-control approaches already exist. So why build "mc-remote" now?
+							</p>
+							<div>
+								<ul>
+									<li>Our real goal is to offer a tool for <strong>"learning how to learn"</strong> and help beginners build a self-learning approach.</li>
+									<li>We wanted learners to touch <strong>real Scratch, real Python, and Git/GitHub.com</strong> — tools that connect directly to open-source development.</li>
+									<li>Minecraft serves as an inviting stage and Sandbox, and tangible "blocks" — shared with LEGO and Scratch — give coding a hands-on feel.</li>
+								</ul>
+							</div>
+						</div>
+					</details>
+
+					<details class="thoughts-entry">
+						<summary>
+							<h3>Why Coding Now?? Isn't It Obsolete in the Generative AI Era?</h3>
+						</summary>
+						<div class="thoughts-body">
+							<p>In 2026, generative AI can even build "a Minecraft-like app". When disposable apps appear on demand, the value of "having written an app" — and even the point of an "app" — is shifting. More programmers openly say they "barely write code by hand." <strong>So does learning coding still make sense?</strong>
+							</p>
+							<p>Back in 2017, we defined coding as "the act of drawing out human creativity inside a loop of touching, changing, observing, and judging code" (<a
+									href="https://speakerdeck.com/naohiro2g/coding-vs-dot-programming-scratch-meetup-tokyo-august-2017"
+									target="_blank" rel="noopener">Coding vs. Programming (Scratch Meetup Tokyo,
+									2017)</a>, <a href="../thoughts/20170801-Scratch-Meetup-Tokyo.pdf" target="_blank"
+									rel="noopener">PDF</a>). Trying small pieces, combining them, breaking them apart to fix them — that tactile loop, much like playing with blocks, is where creativity lives.</p>
+							<p>In the age of generative AI, this view matters even more. <strong>Let AI handle generation and typing; humans hold the judgment.</strong> As piles of unusable software that "met the spec sheet" have shown, merely writing code was never enough.</p>
+							<p>So yes, learning coding is still worth it — what changes is *what* you learn. Memorization and typing effort fade away; <strong>what remains is coding as scaffolding for judgment. That scaffolding runs from the immediate TODO, past vision, all the way to mission.</strong> mc-remote aims to be a tool for "tactile trial and error."</p>
+							<p><a href="thoughts/why-coding.html">Read the full essay</a></p>
+						</div>
+					</details>
+				</div>
+			</details>
+		</div>
+
+		<details class="connect-guide" id="quickstart" style="margin-top: 10px; text-align: left;">
+			<summary>
+				<h2>🧱 Get Started (1): Place Your First Block in Your Browser (No Minecraft Required!)</h2>
+			</summary>
+			<div class="connect-guide-body">
+				<div>There are two main shared worlds (<a href="sandbox/">Sandboxes</a>) where you can place blocks right away:</div>
+				<ul>
+					<li><strong>Minecraft Sandbox</strong>: Join the Minecraft Sandbox Server with the Minecraft App and build from Scratch while standing in the world. Requires a Minecraft account.</li>
+					<li><strong>.NET Sandbox</strong>: A 3D world built specifically for mc-remote. Enter in your browser through the <strong>Unity Web App</strong> — no Minecraft account needed.</li>
+				</ul>
+				<div>Let's start with the mc-remote <strong>Public .NET Sandbox</strong> (Current). <em>Note: Localized Scratch &amp; Unity Web App interfaces arrive on Dec 26, so Japanese UI labels are shown in parentheses below for reference.</em></div>
+				<ol class="quickstart-steps">
+					<li>Open the <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener"><strong>Unity Web App</strong></a> (<code>https://unity-app.mc-remote.com/</code>).</li>
+					<li>In another tab, open <a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><strong>Scratch</strong></a> (<code>https://scratch.mc-remote.com/?extension=mcremote</code>).
+						<button class="image-zoom-trigger" type="button" aria-label="Enlarge screenshot showing Unity Web App and Scratch side by side"
+							aria-haspopup="dialog">
+							<img src="../images/dotnet-scratch-pairing.png" width="1360" height="908" loading="lazy"
+								alt="Unity Web App displaying the .NET Sandbox on the left and connected Scratch on the right"
+								class="quickstart-pairing-image" />
+						</button>
+						<p class="image-zoom-hint">Watch the world in the Unity Web App on the left, and send commands from Scratch on the right (click to enlarge)</p>
+						<p class="quickstart-split-tip">Tip: Use Chrome/Firefox Split View or Edge Split Screen to dock both tabs side by side or top and bottom.</p>
+					</li>
+					<li>In Scratch's top menu, choose "Settings &rarr; Connection Target" (<span lang="ja">設定 → 接続先</span>) and select "<strong>.NET Sandbox Server</strong>" (<span lang="ja">.NET箱庭サーバー</span>).
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="Enlarge screenshot selecting .NET Sandbox Server in Scratch Settings"
+							aria-haspopup="dialog">
+							<img src="../images/scratch-select-dotnet-target.png" width="589" height="237" loading="lazy"
+								alt="Scratch settings dropdown showing the .NET Sandbox Server target selected"
+								class="quickstart-step-image quickstart-target-image" />
+						</button>
+					</li>
+					<li>Click "Connect" (<span lang="ja">接続する</span>) in <strong>WireScope mini</strong> at the top-right to enter Pairing wait state, then click "<strong>Copy</strong>" (<span lang="ja">コピー</span>) next to the Pairing Command (<code>/mcremote pair NNN-NNN</code>).
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="Enlarge screenshot of WireScope mini showing the pairing command and copy button"
+							aria-haspopup="dialog">
+							<img src="../images/wirescope-mini-pair-command.png" width="467" height="274" loading="lazy"
+								alt="WireScope mini waiting for pairing, displaying the pair code and /mcremote pair 211-058 with a Copy button"
+								class="quickstart-step-image quickstart-pair-cmd-image" />
+						</button>
+					</li>
+					<li>Paste the command into the chat box at the bottom-left of the Unity Web App and press Enter (or click "Send" / <span lang="ja">送信</span>). You will see a pairing-approved message and connect.
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="Enlarge screenshot showing pairing approved in Unity Web App chat"
+							aria-haspopup="dialog">
+							<img src="../images/unity-chat-pair-approved.png" width="567" height="73" loading="lazy"
+								alt="Unity Web App chat showing the pairing-approved notification above the chat input"
+								class="quickstart-step-image quickstart-chat-image" />
+						</button>
+					</li>
+					<li>Run a Scratch script that places a block, and watch it appear inside the Unity Web App!</li>
+				</ol>
+				<div class="server-guide-box wirescope-guide-box">
+					<div class="wirescope-guide-copy">
+						<h4>🔍 Peek Inside the Messages with WireScope</h4>
+						<p>Once paired and connected, click "<strong>Open WireScope</strong>" (<span lang="ja">WireScope を開く</span>) inside WireScope mini. You can observe the real JSON-RPC handshake and command messages flowing between Scratch and the Sandbox server in real time.</p>
+						<button class="image-zoom-trigger quickstart-step-shot" type="button" aria-label="Enlarge screenshot of WireScope stream header"
+							aria-haspopup="dialog">
+							<img src="../images/wirescope-live-header.png" width="380" height="238" loading="lazy"
+								alt="WireScope header showing 1 active stream and the Scratch client session ID"
+								class="wirescope-header-image" />
+						</button>
+					</div>
+					<div class="wirescope-guide-preview">
+						<button class="image-zoom-trigger" type="button" aria-label="Enlarge screenshot of the full WireScope live view"
+							aria-haspopup="dialog">
+							<img src="../images/wirescope-live-handshake.jpg" width="819" height="900" loading="lazy"
+								alt="Full WireScope live view showing handshake metadata and hello JSON-RPC frames"
+								class="wirescope-full-image" />
+						</button>
+						<p class="image-zoom-hint">Handshake metadata and wire frames (click to enlarge)</p>
+					</div>
+				</div>
+				<div>Touch controls for moving and looking around on tablets inside the 3D Web App are still on our to-do list.</div>
+				<p></p>
+				<div>If you need a pinned version for a 6-to-12-month class or workshop, see <a href="lts/">Current and LTS</a> (<a href="sandbox/">What Will You Build in a Sandbox?</a>).</div>
+			</div>
+		</details>
+
+		<details class="connect-guide" id="quickstart-minecraft" style="margin-top: 16px; text-align: left;">
+			<summary>
+				<h2>🌍 Get Started (2): Connect to the Public Minecraft Sandbox Server with Your Minecraft Account!</h2>
+			</summary>
+			<div class="connect-guide-body">
+				<div>
+					You can also host your own server, of course, but a great first step is joining the mc-remote <strong>Public Minecraft Sandbox Server</strong> with your Minecraft App. <strong>Depending on your age/account settings, a parent or guardian may need to enable multiplayer permissions.</strong> Note that the Public Minecraft Sandbox (<code>sb</code>) is reset periodically — think of it like a public park sandbox: if you keep your Build Code, you can rebuild anything anytime!
+				</div>
+				<p></p>
+				<ul>
+					<li><strong>Minecraft Server Address</strong>
+						<ul>
+							<li><strong>Hostname</strong>: <strong><code>sb.mc-remote.com</code></strong> (Public Minecraft Sandbox Server, Current)</li>
+							<li>Server type: Paper (Java Edition plugin server)</li>
+							<li>Minecraft version: <strong>26.3</strong></li>
+						</ul>
+					</li>
+					<li><strong>Java Edition (PC)</strong>
+						<ul>
+							<li>Client versions: Almost any recent version works (via ViaVersion / ViaBackwards).</li>
+							<li>Port: <code>25565</code> (default, can be omitted).</li>
+						</ul>
+					</li>
+					<li><strong>Bedrock Edition (PC / Tablet / Phone / Console where supported)</strong>
+						<ul>
+							<li>Version: Updates automatically — watch out right after a major Mojang release.</li>
+							<li>Port: <code>19132</code> (default, can be omitted).</li>
+							<li>On first join you may see "Do you trust this server?" — confirm before it times out.</li>
+						</ul>
+					</li>
+				</ul>
+				<div><code>sb.mc-remote.com</code> points to the <strong>Current</strong> Public Minecraft Sandbox Server. To use <strong>LTS</strong>, connect to <code>sb-lts.mc-remote.com</code> and open LTS Scratch at <code>scratch-lts.mc-remote.com</code>.</div>
+				<p></p>
+				<div class="warning-note">
+					⚠️ <strong>Bedrock Edition Note</strong>:
+					Immediately after a major Minecraft Bedrock update, joining may be unavailable for a few days while Geyser/Floodgate updates catch up.
+				</div>
+			<div class="action-cards">
+				<!-- Scratch Card -->
+				<div class="card">
+					<div class="card-tag scratch">Visual Coding (Ages 8+)</div>
+					<h2>🎮 Start Right Now with Scratch</h2>
+					<p>Zero installation needed. Open Minecraft on your PC, tablet, or phone and open Scratch in your browser to control the Minecraft world interactively.</p>
+					<a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"
+						class="btn btn-scratch">👉 Open Web Scratch Editor</a>
+					<p></p>
+					<div class="server-guide-box">
+						<h4>🔑 Connecting and Pairing with Minecraft</h4>
+						<p>Click "Connect" (<span lang="ja">接続する</span>) in <strong>WireScope mini</strong> at the top-right to get your Pairing Command <code>/mcremote pair NNN-NNN</code>, paste it into Minecraft's in-game chat, and press Enter (make sure there is no leading space before <code>/</code>; in LTS <code>scratch-lts</code>, run the Connect block in the palette instead — and older projects using that block still work in Current too).</p>
+						<button class="image-zoom-trigger" type="button" aria-label="Enlarge screenshot showing Scratch connected to Minecraft"
+							aria-haspopup="dialog">
+							<img src="../images/scratch-MC-connect.png" alt="Scratch connected to Minecraft"
+								class="scratch-connect-image" />
+						</button>
+						<p class="image-zoom-hint">Click the image to enlarge</p>
+					</div>
+					<p>Selecting ".NET Sandbox Server" in Scratch's connection menu lets you switch to the .NET Sandbox: view it in the <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Web App</a> (<code>https://unity-app.mc-remote.com/</code>) and paste the Pairing Command into the Unity Web App chat.</p>
+					<p>Check block details in the <a href="../api/scratch/">Scratch Blocks Reference (JA)</a>.</p>
+					<h4>First Steps in Scratch:</h4>
+					<button class="image-zoom-trigger" type="button" aria-label="Enlarge screenshot of first Scratch stack"
+						aria-haspopup="dialog">
+						<img src="../images/scratch-stack.png" alt="First Scratch stack placing a block"
+							class="scratch-stack-image" />
+					</button>
+					<p class="image-zoom-hint">Click the image to enlarge</p>
+					<div class="server-guide-box">
+						<h4>📍 What Is Build Origin?</h4>
+						Coordinates in mc-remote are relative to your <strong>Build Origin</strong>. Simply shifting your Build Origin lets shared Build Codes place a temple beside a pyramid — or lets many participants build together in the same world without colliding. For example, with Build Origin <code>(200, 0, 200)</code>, setting <code>(5, 67, 5)</code> places a block at world coordinates <code>(205, 67, 205)</code>.
+					</div>
+				</div>
+
+				<!-- Python Card -->
+				<div class="card" id="quickstart-python">
+					<div class="card-tag python">First Step into Open-Source Dev</div>
+					<h2>🐍 Hello, world! in Python</h2>
+					<p>Our Python Client library gives you IDE autocomplete for block IDs and world constants, letting you turn your ideas into Build Code for Minecraft and local Sandboxes.</p>
+					<p>Install the package in your terminal in just a few commands:</p>
+
+					<div style="margin-top: 8px;">
+						<h4>Install the Python Client (<code>minecraft-remote-api</code>):</h4>
+						<p>After installing <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>, initialize a project and add the package. Adding without a version pin installs Current (<code>2400.2.0</code>). For LTS servers (<code>sb-lts.mc-remote.com</code>, <code>dotnet-sb-lts.mc-remote.com</code>), pin <code>uv add "minecraft-remote-api==2321.1.0"</code>.</p>
+						<pre><code>uv init --python 3.13 mc-hello
+cd mc-hello
+uv add minecraft-remote-api</code></pre>
+					</div>
+					<p></p>
+					<p>Running cell-by-cell in VS Code Jupyter Notebooks is also great — see <a href="https://github.com/Naohiro2g/minecraft-remote-api#jupyter" target="_blank" rel="noopener">the minecraft-remote-api README</a>.</p>
+
+					<div style="margin-top: 8px;">
+						<h4>Minimal Example (<code>hello.py</code>):</h4>
+						<pre><code>from mc_remote.minecraft import Minecraft
+# Connect to the Public Minecraft Sandbox Server (Current)
+mc = Minecraft.create(address="sb.mc-remote.com", port=25575)
+
+# Set Build Origin
+mc.setBuildOrigin(200, 0, 200)
+
+# Send a chat message
+mc.postToChat("Hello, Minecraft from Python!")
+
+# Move player and set look direction
+mc.setPos("overworld", 30, 120, 30)  # moves to (230, 120, 230)
+mc.setDirection(-1, -2, -1)
+
+# Place a block
+# Relative to Build Origin, this places at (205, 67, 205)
+mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
+					</div>
+
+					<div class="server-guide-box" style="margin-top: 10px;">
+						<h4>🔑 Run and Pair</h4>
+						<p>
+							Run <code>uv run hello.py</code>, paste the printed <code>/mcremote pair NNN-NNN</code> command into in-game chat, and press Enter. Tokens stay valid for 2 hours.
+						</p>
+					</div>
+					<p>To connect to the Public .NET Sandbox instead, use <code>Minecraft.create(address="dotnet-sb.mc-remote.com", port=25585)</code> and paste the Pairing Command into the <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener">Unity Web App</a> chat (<code>https://unity-app.mc-remote.com/</code>).</p>
+				</div>
+			</div>
+			</div>
+		</details>
+
+		<details class="connect-guide" id="lan" style="margin-top: 16px; text-align: left;">
+			<summary>
+				<h2>🏠 Get Started (3): Run Your Own Local or LAN Sandbox!</h2>
+			</summary>
+			<div class="connect-guide-body">
+				<div>
+					Install the <strong>McRemote</strong> plugin on a Paper server on your own PC or home/classroom network (LAN) to make it your own Minecraft Sandbox — or run a local Sandbox without Minecraft at all.
+				</div>
+				<ol>
+					<li><strong>Prepare a Minecraft Server</strong>: Put the <strong>McRemote</strong> plugin into Paper and join with your Minecraft App. See the <a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemote README</a>.</li>
+					<li><strong>Use with Scratch</strong>: Download and launch the <strong>Scratch LAN Package</strong> for your OS.<br />
+						👉 <a href="../lan/scratch/"><strong>Scratch LAN Package Page (JA)</strong></a> (Windows / macOS / Linux)</li>
+					<li><strong>Use with Python</strong>: Point <code>Minecraft.create(address=...)</code> to your server's host (<code>127.0.0.1</code>, port <code>25575</code> on the same PC).</li>
+					<li><strong>Connect &amp; Pair</strong>: Same flow — paste <code>/mcremote pair NNN-NNN</code> into Minecraft chat.</li>
+					<li><strong>No-Minecraft Local Sandboxes (.NET Sandbox LAN / Python Sandbox)</strong>: You can also run the <a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox/releases" target="_blank" rel="noopener">.NET Sandbox LAN Package</a> (default <code>127.0.0.1:25585</code>) or <a href="https://github.com/Naohiro2g/mc-remote-python-sandbox#readme" target="_blank" rel="noopener">Python Sandbox</a> (launched via <code>uv</code>, rendered with <code>Pyxel App</code>, default <code>127.0.0.1:25525</code>). To connect Scratch LAN <code>2400.2.0</code> to Python Sandbox, add a target row in the launcher settings UI for <code>127.0.0.1</code> / <code>25525</code>.</li>
+				</ol>
+			</div>
+		</details>
+	</div>
+
+	<!-- Pages Section -->
+	<section id="pages" class="pages-section">
+		<div class="container">
+			<div class="page-links">
+				<a class="page-link" href="sandbox/">
+					<strong>What Will You Build in a Sandbox? →</strong>
+					<span>How Sandboxes, Apps, and Clients fit together across three worlds.</span>
+				</a>
+				<a class="page-link" href="lts/">
+					<strong>🗓️ Current and LTS</strong>
+					<span>Two release tracks and how sb.mc-remote.com works.</span>
+				</a>
+				<a class="page-link" href="../roadmap/">
+					<strong>🗺️ Roadmap (JA)</strong>
+					<span>Where we are now and what comes next.</span>
+				</a>
+				<a class="page-link" href="releases/">
+					<strong>📦 Releases</strong>
+					<span>Component versions, protocol compatibility, and release history.</span>
+				</a>
+				<a class="page-link" href="../migration/">
+					<strong>🔄 Migration (JA)</strong>
+					<span>Notes for users migrating from pre-Nov 2026 versions.</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Gemini Notebook Section -->
+	<section id="notebook">
+		<div class="container">
+			<div class="notebook-panel">
+				<h2>📚 Ask Professor Notebook!</h2>
+				<p>Ask our Gemini Notebook questions grounded in the mc-remote knowledge base — including setup steps and example code. (The underlying knowledge base is written in Japanese, and you can ask questions in English. Requires Google account sign-in.)</p>
+				<a href="https://bit.ly/mcr-book" target="_blank" rel="noopener" class="btn btn-notebook">👉 Open Professor Notebook (Gemini Notebook)</a>
+				<p class="notebook-note">While usually accurate, schedule answers can occasionally confuse planned or exploratory items with shipped features. Verify against cited sources or ask on <a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a>.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- What's New Section -->
+	<section id="news" class="news-section">
+		<div class="container">
+			<div class="news-panel">
+				<h2>📣 What's New in mc-remote</h2>
+				<p class="news-status"><span>●</span> Status: <strong>Current <code>2400.3</code> Live</strong>　／　<strong>LTS <code>2321</code></strong></p>
+				<ul class="news-list">
+					<li><span class="news-date">Dec 19, 2026</span>Updated Current to <code>2400.3.0</code> (protocol <code>24.1.0</code>: McRemote, .NET Sandbox / Unity Web App, and first release of <strong><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox" target="_blank" rel="noopener">Python Sandbox</a></strong> with <code>Pyxel App</code> on default <code>127.0.0.1:25525</code>). Also shipped the first <strong>.NET Sandbox LAN Package</strong> (Windows / macOS / Linux with dynamic LAN limits and 20k-block chunked mesh speedup), swapped Public .NET Sandbox TCP ports to Current <code>dotnet-sb.mc-remote.com:25585</code> / LTS <code>dotnet-sb-lts.mc-remote.com:25586</code> (Scratch &amp; Python <code>2400.2.0</code> remain compatible), and launched primary English pages under <code>/en/</code>. LTS stays on <code>2321</code> until Dec 26 (<code>2400.3.0</code> provisional LTS transition).</li>
+				</ul>
+				<ul class="news-digest">
+					<li>Dec 12: Shipped <code>Scratch 2400.2.0</code> (WireScope mini connection UI, 52 blocks) and <code>Python 2400.2.0</code> (bundled 39-block <code>mc_constants</code>, auto-reconnect, PyPI Provenance).</li>
+					<li>Dec 5: Updated Current .NET Sandbox &amp; Unity Web App to <code>2400.1.0</code> (39 blocks, 5×5 plots).</li>
+					<li>Dec 1: Launched <code>2400.0.0</code> as Current alongside .NET Sandbox &amp; Unity Web App, starting the Current + LTS two-track model.</li>
+				</ul>
+				<div class="news-foot">
+					<details class="news-more">
+						<summary>Show Full History</summary>
+						<ul class="news-list">
+							<li><span class="news-date">Dec 12, 2026</span>Updated Current to <code>2400.2.0</code> (Scratch and Python). <strong>Scratch <code>2400.2.0</code></strong> added connect, reconnect, saved-pairing clear, and target switching directly in <strong>WireScope mini</strong>, streamlined the palette to 52 blocks (existing projects with Connect blocks keep working), and refreshed block icons. <strong>Python <code>2400.2.0</code></strong> bundled the 39-block starter vocabulary (<code>mc_remote.mc_constants</code>), added automatic reconnect and Build Origin restoration, <code>mcremote forget</code>, <code>wirescope=True</code> wait-on-exit, and PyPI Provenance.</li>
+							<li><span class="news-date">Dec 5, 2026</span>Updated Current .NET Sandbox &amp; Unity Web App to <code>2400.1.0</code>: expanded from 10 to 39 blocks (16 wools, 7 brick types, ice, etc.), expanded plots to 5×5 inside an 800×800 perimeter, synchronized walking player pose back to Scratch reporters, added double-Q block inspection HUD, and set default Build Origin to <code>(200, 0, 200)</code>.</li>
+							<li><span class="news-date">Dec 1, 2026</span>Launched <code>2400.0.0</code> as <strong>Current</strong> on protocol <code>24.0.0</code> along with the <strong>.NET Sandbox</strong> and <strong>Unity Web App</strong>. Split public deployments into Current and LTS (<code>sb.mc-remote.com</code> moved to Current; prior world continued on <code>sb-lts.mc-remote.com</code>; legacy <code>sb-retro.mc-remote.com</code> retired at end of Nov).</li>
+							<li><span class="news-date">Nov 26, 2026</span>Released McRemote <code>2321.2.0</code> (first provisional <strong>LTS</strong>, protocol <code>23.3.0</code>) with localized in-game chat (JA/EN) and structured rejection reasons/bounds.</li>
+							<li><span class="news-date">Nov 9, 2026</span>Released <code>2321.1.0</code> (McRemote HUD, Scratch picker search improvements, updated Python template defaults).</li>
+							<li><span class="news-date">Nov 1, 2026</span>Released initial Stable <code>2321.0.0</code> on protocol <code>23.2.1</code> and Minecraft 26.3.</li>
+						</ul>
+					</details>
+					<p class="news-links"><a href="releases/">Release Notes &amp; Compatibility</a>　／　<a href="../roadmap/">Roadmap (JA)</a>　／　<a href="../migration/">Migration (JA)</a></p>
+				</div>
+			</div>
+
+			<div class="news-panel" id="versions" style="margin-top: 16px;">
+				<h2>🗓️ Current and LTS</h2>
+				<p>mc-remote provides two tracks: <strong>Current</strong> and <strong>LTS</strong> (stable for multi-month courses). While LTS scheduling is in trial operation, switch dates are irregular; for courses starting in April 2027, we recommend choosing the LTS designated in March 2027.</p>
+				<p><a href="lts/#versions">Read more →</a></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- About & Mission Section -->
+	<section id="about">
+		<div class="container">
+			<h2 class="section-title">Origin &amp; Mission</h2>
+			<p class="section-desc">Building on the work of pioneers, shifting from traditional "Education" to "Supporting Learning."</p>
+
+			<div class="about-content">
+				<h3>About the Minecraft Remote Project</h3>
+				<p>Minecraft Remote (<code>mc-remote</code>) is an open-source system for controlling Minecraft worlds from external Build Code. It combines a PaperMC plugin (<code>McRemote</code>) and standalone Sandboxes with Client libraries across programming environments.
+				</p>
+				<p>This project builds upon the pioneering work of <strong>RaspberryJuice</strong> (zhuowei), <strong>mcpi</strong> (Martin O'Hanlon), and <strong>JuicyraspberryPie</strong> (wensheng), rebuilt for modern Minecraft and multi-language learning.
+				</p>
+
+				<div class="highlight-quote">
+					"Rather than one-way <strong>'EDUCATION'</strong>, we aim for <strong>'SUPPORT LEARNING'</strong> — where learners inquire and create for themselves. This philosophy is deeply inspired by MIT Media Lab's Lifelong Kindergarten group (Dr. Mitchel Resnick)."
+				</div>
+
+				<p>Pioneer References:</p>
+				<ul>
+					<li><a href="https://github.com/zhuowei/RaspberryJuice" target="_blank"
+							rel="noopener">RaspberryJuice by zhuowei</a></li>
+					<li><a href="https://github.com/martinohanlon/mcpi" target="_blank" rel="noopener">mcpi by Martin
+							O'Hanlon</a></li>
+					<li><a href="https://github.com/wensheng/JuicyraspberryPie" target="_blank"
+							rel="noopener">JuicyraspberryPie by wensheng</a></li>
+					<li><a href="https://www.media.mit.edu/groups/lifelong-kindergarten" target="_blank"
+							rel="noopener">MIT Media Lab Lifelong Kindergarten</a></li>
+				</ul>
+
+				<h3>The Clear Mission</h3>
+				<p><strong>Help beginners acquire a Self-Learning Approach.</strong>
+					Programming syntax is secondary; our top priority is nurturing the habit of finding questions, experimenting, and learning independently. Not learning <em>about</em> coding — <strong>learning <em>through</em> coding.</strong>
+				</p>
+
+				<h4 class="section-subheading">Three Technical Skills Gained Along the Way</h4>
+				<ul>
+					<li><strong>Core concepts and craft of coding</strong></li>
+					<li><strong>Practical open-source (OSS) collaboration with Git/GitHub</strong></li>
+					<li><strong>Turning your own ideas into tangible creations in a shared world</strong></li>
+				</ul>
+
+				<h4 class="section-subheading">Keeping Self-Directed Motivation Alive</h4>
+				<ul>
+					<li>Keep an inviting, current-version Minecraft Sandbox ready to explore</li>
+					<li>Reuse and remix code assets built across earlier projects</li>
+					<li>Grow naturally across Scratch, Python, Rust, TypeScript, Java, and C#</li>
+					<li>Connect beyond Minecraft into Blender/Houdini 3D workflows, physical I/O, and AI/ML</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- Ecosystem Section -->
+	<section id="ecosystem">
+		<div class="container">
+			<h2 class="section-title">Ecosystem &amp; Repositories</h2>
+			<div class="ecosystem-intro">
+				<img src="../images/TNT.png" alt="TNT block" class="tnt-image" />
+				<div class="section-desc">Open-source repositories that make up the mc-remote ecosystem.</div>
+			</div>
+
+			<div class="ecosystem-grid">
+				<div class="repo-card">
+					<h3>🔌 McRemote</h3>
+					<h4>(Plugin / mc-remote Server)</h4>
+					<p>PaperMC plugin acting as a fast, pairing-authenticated JSON-RPC 2.0 mc-remote Server.</p>
+					<a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>🐱 scratch-editor</h3>
+					<h4>(mc-remote Client)</h4>
+					<p>Customized browser Scratch 3.0 editor with mc-remote blocks, WireScope mini, and IndexedDB autosave.</p>
+					<a href="https://github.com/Naohiro2g/scratch-editor" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>🐍 minecraft-remote-api</h3>
+					<h4>(mc-remote Client)</h4>
+					<p>Python Client package with bundled starter constants, catalog projection, auto-reconnect, and PyPI Provenance.</p>
+					<a href="https://github.com/Naohiro2g/minecraft-remote-api" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>🔍 WireScope</h3>
+					<h4>(Live Wire Inspector)</h4>
+					<p>Real-time wire observer showing live JSON-RPC messages flowing between Clients and Sandboxes.</p>
+					<a href="https://wirescope.mc-remote.com/" target="_blank" rel="noopener"
+						class="repo-link">Open WireScope →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>☕ minecraft-remote-java</h3>
+					<h4>(mc-remote Client)</h4>
+					<p>Java Client library for connecting to mc-remote Servers from Java environments.</p>
+					<a href="https://github.com/Naohiro2g/minecraft-remote-java" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>🎮 mc-remote-unity-sandbox</h3>
+					<h4>(.NET Sandbox / Unity Web App)</h4>
+					<p>.NET Sandbox server paired with the browser Unity Web App, plus Windows/macOS/Linux LAN packages.</p>
+					<a href="https://github.com/Naohiro2g/mc-remote-unity-sandbox" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>🕹️ mc-remote-python-sandbox</h3>
+					<h4>(Python Sandbox / Pyxel App)</h4>
+					<p>Self-contained Python world server and Pyxel window (default 100×100×100, TCP <code>25525</code>) for instant local testing without pairing.</p>
+					<a href="https://github.com/Naohiro2g/mc-remote-python-sandbox" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>📦 mc-remote-stack</h3>
+					<h4>(Deployment Package)</h4>
+					<p>Reproducible deployment tooling for hosting Minecraft, Bridge, Scratch, WireScope, and Web Apps.</p>
+					<a href="https://github.com/Naohiro2g/mc-remote-stack" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>📖 mc-remote-knowledge</h3>
+					<h4>(Knowledge SSOT, Japanese)</h4>
+					<p>Single source of truth for system architecture, DECISIONS, wire contracts, and AI-assisted knowledge workflows.</p>
+					<a href="https://github.com/Naohiro2g/mc-remote-knowledge" target="_blank" rel="noopener"
+						class="repo-link">View on GitHub →</a>
+				</div>
+
+				<div class="repo-card">
+					<h3>📚 API Reference (JA)</h3>
+					<h4>(Protocol API / Scratch Blocks)</h4>
+					<p>Auto-generated tables of protocol methods, parameters, responses, errors, and versioned Scratch blocks.</p>
+					<a href="../api/" class="repo-link">View API Reference (JA) →</a><br />
+					<a href="../api/scratch/" class="repo-link">View Scratch Blocks (JA) →</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer>
+		<div class="container">
+			<div class="footer-links">
+				<a href="#quickstart">Get Started</a>
+				<a href="#about">Origin &amp; Mission</a>
+				<a href="#ecosystem">Ecosystem &amp; Repositories</a>
+				<a href="../roadmap/">Roadmap (JA)</a>
+				<a href="releases/">Release Notes</a>
+				<a href="../migration/">Migration (JA)</a>
+				<a href="https://github.com/Naohiro2g/mc-remote-knowledge/blob/main/LANGUAGE_POLICY.md" target="_blank"
+					rel="noopener">Language Policy (JA)</a>
+				<a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord Community</a>
+			</div>
+
+			<div class="footer-images">
+				<img src="../images/MinecraftRemote-blue.png" alt="Minecraft Remote Logo" />
+				<img src="../images/maikura_rimokon-logo.png" alt="mc-remote Japanese Logo" />
+			</div>
+
+			<p style="margin-top: 12px; font-size: 0.85rem;">
+				Minecraft Remote Project &mdash; Run by Code2CreateClub.<br />
+				NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+				Minecraft is a trademark of Mojang Synergies AB.
+			</p>
+			<p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">
+				Copyright &copy; Code2CreateClub All Rights Reserved.
+			</p>
+		</div>
+	</footer>
+
+	<dialog class="image-zoom-dialog" id="image-zoom-dialog" aria-label="Enlarged image preview">
+		<button class="image-zoom-close" type="button" aria-label="Close">×</button>
+		<img class="image-zoom-preview" src="../images/scratch-MC-connect.png" alt="" />
+	</dialog>
+
+	<script>
+		const imageZoomTriggers = document.querySelectorAll(".image-zoom-trigger");
+		const imageZoomDialog = document.querySelector("#image-zoom-dialog");
+		const imageZoomPreview = imageZoomDialog.querySelector(".image-zoom-preview");
+		const imageZoomClose = imageZoomDialog.querySelector(".image-zoom-close");
+
+		imageZoomTriggers.forEach((trigger) => {
+			const image = trigger.querySelector("img");
+			trigger.addEventListener("click", () => {
+				imageZoomPreview.src = image.src;
+				imageZoomPreview.alt = image.alt;
+				imageZoomDialog.showModal();
+			});
+		});
+		imageZoomClose.addEventListener("click", () => imageZoomDialog.close());
+		imageZoomDialog.addEventListener("click", (event) => {
+			if (event.target === imageZoomDialog) imageZoomDialog.close();
+		});
+
+		const openLinkedDetails = () => {
+			const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+			if (!target) return;
+			const details = target instanceof HTMLDetailsElement ? target : target.closest("details");
+			if (details) details.open = true;
+		};
+		window.addEventListener("hashchange", openLinkedDetails);
+		openLinkedDetails();
+		document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+			anchor.addEventListener("click", () => {
+				const id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+				if (!id) return;
+				const target = document.getElementById(id);
+				const details = target instanceof HTMLDetailsElement ? target : target && target.closest("details");
+				if (details) details.open = true;
+			});
+		});
+	</script>
+
+</body>
+
+</html>
