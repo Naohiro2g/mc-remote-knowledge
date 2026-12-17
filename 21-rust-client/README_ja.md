@@ -22,7 +22,7 @@
   得た語彙（`src/mc_constants.rs`）、建築コード（`&Client`だけを受け取る関数）を分ける。evcxr_jupyterのnotebookと、CLI（`hello`、
   `hello2`、`with_constants`。Pythonからの最短の移植と、Rustらしい書き方を並べる）。`param.template.rs`には、接続先を4つ入れ、
   コメントで切り替える（手元のPaper `25575`、手元の.NET箱庭 `25585`、公式のマイクラ箱庭`sb.mc-remote.com:25575`、公式の.NET箱庭
-  `dotnet-sb.mc-remote.com:25586`）
+  `dotnet-sb.mc-remote.com:25586`。なお公開.NET箱庭最新版の外向きportは`2026-12-17-01`で12/19から`25585`へ入れ替わるため、repo側は1月追従）
 - READMEは、日本語の`README.md`と英語の`README_en.md`を行き来できる（starterも同じ）。言語方針の見直しの先行の例（hub NOTESの
   「言語方針の見直し」）
 

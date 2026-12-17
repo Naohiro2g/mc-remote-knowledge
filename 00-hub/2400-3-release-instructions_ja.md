@@ -235,6 +235,19 @@
 - **リポ内の機械識別子**：`pyproject.toml` の `[project] name` は `"mc-remote-python-sandbox"`、`hello` 応答の `server`（`2026-11-14-03`）は `{ "name": "mc-remote-python-sandbox", "version": "2400.3.0" }` に揃える。
 - **配置先案内（`2026-12-14-01` の更新）**：無改造で箱庭ツールとして動かす場合は `HOME/mc-remote/tools/mc-remote-python-sandbox/`、エディタや LLM エージェント・`.venv` で自分用に改造する場合は最初から `HOME/mc-remote/projects/python/` 側（後からフォルダー移動・改名しない）を `README.md` で案内する。
 
+### 7. 追補（2026-12-17、公開`.NET箱庭`ポート入れ替えとホームページ主要ページ英語先行 `2026-12-17-01`・`2026-12-17-02`）
+
+> 12/19（土）#51 に前倒しで同時実施する変更です（`2026-12-17-01`・`2026-12-17-02`）。
+
+- **公開 `.NET箱庭サーバー` の外向き TCP ポート入れ替え（`2026-12-17-01`）**：
+  - 最新版 `dotnet-sb.mc-remote.com`（旧名 `unity-sb` 含む）：`25586` → **`25585`（既定値）**
+  - LTS `dotnet-sb-lts.mc-remote.com`（旧名 `unity-sb-lts` 含む）：`25585` → **`25586`**
+  - コンテナ内部ネットワーク `app` 上の `25575`（Web版 Scratch や Unity/Bevy Webアプリが通る経路）は変えない。
+  - **Stack**：`Naohiro2g/mc-remote-stack#102`（`public-web-paper@22`）自体の変更は不要。12/19 の公開 VPS apply 時に `operator/unity-sandboxes/sandboxes.toml` の外向きポート入れ替え（`latest` `25585`／`lts` `25586`）・firewall・見張り・private ops 一覧・`mc-remote-stack` ガイド文書を合わせて反映し、外からの確認も `dotnet-sb:25585`（`24.1.0` `auth_required`）と `dotnet-sb-lts:25586`（`23.3.0` `auth_required`）で行う。
+  - **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox` PR #1）**：候補凍結前に、案内コメントの `dotnet-sb.mc-remote.com:25586`（2か所）を **`dotnet-sb.mc-remote.com:25585`** へ更新する。
+- **ホームページ主要ページの英語先行投入（`2026-12-17-02`）**：
+  - 現行 `main` の `30-広告宣伝/homepage/` の主要ページ（トップ、`sandbox/`、`lts/` 等）へ英語（`en`）を先行投入し、`00-hub/terms-glossary_ja.md` の固定対訳表に沿って人間品質チェックを通したうえで、12/19 の公開同期（`.NET箱庭` 新ポート `25585`／`25586` と `2400.3.0` 反映と同時）で公開する（12/26 の13ロケール展開の基準にする）。
+
 ## 返却と照合
 
 ### McRemoteの候補と確定搬送票の照合（2026-12-14）
@@ -321,3 +334,8 @@
   - 事実：公開VPSのWeb版Scratch（`scratch.mc-remote.com`）→ `bridge-1` → `.NET箱庭`はDocker内部ネットワーク`app`（動的IPAM、起動ごとに`bridge-1`のIPが変化）を通るため公開Web版Scratch経由の全接続が`bridge-1`の単一内部IPに合算される一方、Unity `5e3a913`の`ParseTrustedProxyIps`は単一IP指定のみでCIDR・DNS名に非対応であり、`vps-server@24`（`compose@26`）のままでは静的IPを決定論的にrenderできない。
   - 方針：**12/19 `2400.3.0`は案A（`vps-server@24`据え置き・`UNITY_SANDBOX_TRUSTED_PROXY_IPS`未設定）** で進める（IP別既定上限が同時64本・`pairBegin` 60回/分へ引き上げ済みで30〜40人規模の教室利用では飽和せず、候補の再ビルドも不要なため）。将来、公開Web版Scratch経由の同時65接続超を見込む段階では、Compose側で固定サブネット管理を抱える案B2ではなく、`.NET箱庭`側の`--trusted-proxy-ips`にDNS名（`bridge`）解決またはCIDR対応を追加する**案B1**を第一候補とする（`00-hub/NOTES_ja.md` `2026-11-24`の行へ記録）。
   - 公開VPSへのapplyは、12/19（土）朝のhuman ownerゴー → McRemote PR #24・Unity PR #7・Stack PR #102マージおよび`v2400.3.0` Release / GHCR公開後に実施する。
+
+### 公開`.NET箱庭`ポート入れ替えと英語先行の12/19追加手配（2026-12-17）
+
+- **Stack**：`2026-12-17-01` により、12/19 の `2400.3.0` 公開 VPS apply に合わせて公開 `.NET箱庭サーバー` の外向き TCP ポートを入れ替えます（`dotnet-sb:25585`／`dotnet-sb-lts:25586`、PR #102 本体の変更は不要、`sandboxes.toml`・firewall・見張り・`mc-remote-stack` ガイド文書・外向き疎通確認で対応）。あわせて 12/19 公開同期の現行ホームページ主要ページへ英語先行（`2026-12-17-02`）と新ポート表記を含めます。
+- **`Python箱庭`（`mc-remote-python-sandbox` PR #1）**：公開 `.NET箱庭` の案内 2 か所を `dotnet-sb.mc-remote.com:25585` へ直したうえで最終候補へ進んでください。

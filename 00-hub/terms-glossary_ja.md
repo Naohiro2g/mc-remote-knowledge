@@ -96,7 +96,7 @@ Scratch ClientはTypeScript／JavaScriptで実装されていても、Scratch fo
 | --- | --- | --- |
 | 箱庭 | リモコン命令を受け付ける世界と、その状態を持つserverの層。英語ではSandbox。実装ごとに並べる（マイクラ箱庭、.NET箱庭、Python箱庭、Rust箱庭）。マイクラリモコンが公開しているものだけでなく、利用者が自分で立てたものも箱庭（自分のMinecraftのserverにMcRemoteを入れれば、マイクラ箱庭）。公式が公開しているものは「公式の箱庭」と呼ぶ（human owner 2026-11-30「箱庭に関しては、世界サーバー＋リモコン機能の認識に変える。今までは、公式の、好きに使って良い、公園の砂場、という意味だったが。なので、マイクラ箱庭、.NET箱庭、Rust箱庭をOSS利用者も自分で持つことになる。」「（公式が）公開しているものは「公開の箱庭」　「公式の箱庭」で。」） | 層の名前なので、1つの箱庭を指すときは名前で書く。「箱庭サーバー」だけで書かない。2026年11月までのホームページの「箱庭」は、公式の公開server（だれでも好きに使ってよい、公園の砂場）を指す |
 | マイクラ箱庭 | Minecraftのserverに、McRemoteを入れた箱庭。公開は`sb`（最新版）と`sb-lts`（LTS）。接続先として言うときは「マイクラ箱庭サーバー」（`2026-11-25-01`） | この決定より前の記録の「箱庭サーバー」は、Minecraftの公開serverを指す（`2026-11-13-04`⑤） |
-| .NET箱庭 | .NETで作った世界のserverに、リモコン命令を受ける機能を組み込んだ箱庭。公開は`dotnet-sb`（最新版、TCP `25586`）と`dotnet-sb-lts`（LTS、TCP `25585`）。接続先として言うときは「.NET箱庭サーバー」（`2026-11-28-02`） | 分けるまでは、Unity Webアプリと同じrepo `mc-remote-unity-sandbox`、image、containerに同居し、版も組の版（`2026-11-28-01`④）。helloの`server.name`は`mc-remote-unity-sandbox`のまま |
+| .NET箱庭 | .NETで作った世界のserverに、リモコン命令を受ける機能を組み込んだ箱庭。公開は`dotnet-sb`（最新版、12月19日の`2400.3.0`からTCP `25585`、それ以前は`25586`）と`dotnet-sb-lts`（LTS、12月19日からTCP `25586`、それ以前は`25585`、`2026-12-17-01`）。接続先として言うときは「.NET箱庭サーバー」（`2026-11-28-02`） | 分けるまでは、Unity Webアプリと同じrepo `mc-remote-unity-sandbox`、image、containerに同居し、版も組の版（`2026-11-28-01`④）。helloの`server.name`は`mc-remote-unity-sandbox`のまま |
 | Python箱庭 | Pythonで作った世界のserverに、リモコン命令を受ける機能を組み込んだ箱庭（既定は100×100×100、TCP `25585`、39種類カタログ）。`Pyxelアプリ`と同じrepo `mc-remote-python-sandbox`に同居し、helloの`server.name`は`mc-remote-python-sandbox`（`2026-12-15-01`） | 規模を名前に固定しない（「Pythonミニ箱庭」「ミニ箱庭」「`pyxel-mini-sandbox`」は`2026-12-15-01`より前の仮称。一般向けのサイズ感として「盆栽サイズ」等と呼ぶのは可） |
 | Rust箱庭 | Rustで作る箱庭。検討中（`2026-11-28-01`③） | `2026-11-27-01`の「serverもRustにするか」のこと |
 | 参加アプリ | 箱庭に入って、描画、視点移動、歩行をするフロントエンドの層。ふつうは「アプリ」。英語ではApp（マイクラアプリ、Unity Webアプリ、Bevy Webアプリ、Pyxelアプリ。デスクトップ版は検討中） | 一般の呼び方の「クライアント」と呼ばない。Unity WebアプリとBevy Webアプリは`/ws/sync`でつなぎ、JSON-RPCのclientではない |
@@ -249,6 +249,29 @@ release運用では、物理host、deployment、実装、進行、最終批准�
 | 捕捉 | Captured | `captured` |
 | 工房 | Tinker | `tinker` |
 | サーフェス | Surface | `surface` |
+
+### 公開面・L10N の固定対訳と `ja-Hira` 表記原則（`2026-12-17-02`）
+
+Web・GUI 面（ホームページ、Scratch、WireScope、Unity Webアプリ、Bevy Webアプリ）は **`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` の 13 ロケール**、OS ロケールに `ja-Hira` が存在しない文字コード系クライアント（Python、Rust、TypeScript、C#、Java 等）は `ja-Hira` を除く **12 ロケール**とし、未対応ロケールは `en` へフォールバックする。公開面では日本語原文からまず英語（`en`）を作って下記の固定対訳で品質確認し、他言語は「日本語原文＋確定英語＋固定対訳表」を入力として翻訳する。
+
+| 日本語正典語 | 推奨英語表記 | ドリフト注意（避ける揺れ） |
+| --- | --- | --- |
+| マイクラリモコン | `mc-remote`（初出補足で `mc-remote (Minecraft Remote)` 可） | 無修飾の独自製品名へ変えない |
+| 箱庭／公式の箱庭／〜箱庭サーバー | `Sandbox` / `Official Sandboxes` / `... Sandbox Server` | 工房 `tinker`・個人利用一般と混ぜない |
+| マイクラ箱庭／.NET箱庭／Python箱庭／Rust箱庭 | `Minecraft Sandbox` / `.NET Sandbox` / `Python Sandbox` / `Rust Sandbox` | `Unity Sandbox`（旧称）を使わない、規模語を入れない |
+| 参加アプリ（アプリ） | `App`（層説明では `App (Participant App)` 可） | **`Client` と訳さない**（3層目のクライアントと衝突） |
+| マイクラアプリ（Java版／統合版） | `Minecraft App (Java Edition / Bedrock Edition)` | クライアント呼ばわりしない |
+| Unity Webアプリ／Bevy Webアプリ／Pyxelアプリ | `Unity Web App` / `Bevy Web App` / `Pyxel App` | Web クライアントと書かない |
+| クライアント／建築コード | `Client` / `Build Code` | 参加アプリ層を含めない |
+| 最新版／LTS／最新版候補 | `Current`（初見向け見出し等で `Current (Latest)` 補足可）／`LTS`／`Release Candidate (RC)` | `Newest` 等へ散らさない（`2026-11-21-02`） |
+| 建築原点／建築範囲／次元 | `Build Origin` / `Build Range` / `Dimension` | `Spawn` と建築原点を混同しない |
+| ペアリング／ペアコード／ペアリングコマンド | `Pairing` / `Pair Code` / `Pairing Command` | `Login`・`Auth Code` 等へ散らさない |
+| LANパッケージ | `LAN Package` | 本番サーバー用バンドルと混ぜない |
+
+**`ja-Hira`（にほんご）表記 3 原則**（Scratch 本家に倣う）：
+1. **文節ごとの半角スペース分かち書き**にする。
+2. **製品名・固有名詞・コード識別子・コマンド文字列**（`Scratch`, `Minecraft`, `WireScope`, `Python`, `.NET`, `Unity`, `Bevy`, `Pyxel`, `/mcremote pair`, `y_sea` 等）はひらがなに開かず**英字のまま維持**する。
+3. **定着したカタカナ語**（「ブロック」「サーバー」「アプリ」「クライアント」「ペアリング」「ペアコード」「コマンド」「エラー」「リセット」等）は**カタカナのまま維持**する（「ぶろっく」「さーばー」へ開かない）。
 
 ## 判断スコープ
 
