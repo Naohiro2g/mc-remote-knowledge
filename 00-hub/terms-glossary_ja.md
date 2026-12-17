@@ -94,7 +94,7 @@ Scratch ClientはTypeScript／JavaScriptで実装されていても、Scratch fo
 
 | 正典表記 | 技術的な意味 | ドリフト注意 |
 | --- | --- | --- |
-| 箱庭 | リモコン命令を受け付ける世界と、その状態を持つserverの層。英語ではSandbox。実装ごとに並べる（マイクラ箱庭、.NET箱庭、Python箱庭、Rust箱庭）。マイクラリモコンが公開しているものだけでなく、利用者が自分で立てたものも箱庭（自分のMinecraftのserverにMcRemoteを入れれば、マイクラ箱庭）。公式が公開しているものは「公式の箱庭」と呼ぶ（human owner 2026-11-30「箱庭に関しては、世界サーバー＋リモコン機能の認識に変える。今までは、公式の、好きに使って良い、公園の砂場、という意味だったが。なので、マイクラ箱庭、.NET箱庭、Rust箱庭をOSS利用者も自分で持つことになる。」「（公式が）公開しているものは「公開の箱庭」　「公式の箱庭」で。」） | 層の名前なので、1つの箱庭を指すときは名前で書く。「箱庭サーバー」だけで書かない。2026年11月までのホームページの「箱庭」は、公式の公開server（だれでも好きに使ってよい、公園の砂場）を指す |
+| 箱庭 | リモコン命令を受け付ける世界と、その状態を持つserverの層。英語ではSandbox。実装ごとに並べる（マイクラ箱庭、.NET箱庭、Python箱庭、Rust箱庭）。マイクラリモコンが公開しているものだけでなく、利用者が自分で立てたものも箱庭（自分のMinecraftのserverにMcRemoteを入れれば、マイクラ箱庭）。公式が公開しているものは「公式の箱庭」と呼ぶ（human owner 2026-11-30「箱庭に関しては、世界サーバー＋リモコン機能の認識に変える。今までは、公式の、好きに使って良い、公園の砂場、という意味だったが。なので、マイクラ箱庭、.NET箱庭、Rust箱庭をOSS利用者も自分で持つことになる。」「（公式が）公開しているものは「公開の箱庭」　「公式の箱庭」で。」） | 層の名前なので、1つの箱庭を指すときは名前で書く。「箱庭サーバー」だけで書かない。2026年11月までのホームページの「箱庭」は、公式の公開server（だれでも好きに使ってよい、公園の砂場）を指す。英語では公開サーバーを`Public Sandbox`／`Public Sandboxes`と書き、`Official Minecraft ...`は使わない（`2026-12-17-04`） |
 | マイクラ箱庭 | Minecraftのserverに、McRemoteを入れた箱庭。公開は`sb`（最新版）と`sb-lts`（LTS）。接続先として言うときは「マイクラ箱庭サーバー」（`2026-11-25-01`） | この決定より前の記録の「箱庭サーバー」は、Minecraftの公開serverを指す（`2026-11-13-04`⑤） |
 | .NET箱庭 | .NETで作った世界のserverに、リモコン命令を受ける機能を組み込んだ箱庭。公開は`dotnet-sb`（最新版、12月19日の`2400.3.0`からTCP `25585`、それ以前は`25586`）と`dotnet-sb-lts`（LTS、12月19日からTCP `25586`、それ以前は`25585`、`2026-12-17-01`）。接続先として言うときは「.NET箱庭サーバー」（`2026-11-28-02`） | 分けるまでは、Unity Webアプリと同じrepo `mc-remote-unity-sandbox`、image、containerに同居し、版も組の版（`2026-11-28-01`④）。helloの`server.name`は`mc-remote-unity-sandbox`のまま |
 | Python箱庭 | Pythonで作った世界のserverに、リモコン命令を受ける機能を組み込んだ箱庭（既定は100×100×100、TCP `25525`、`2026-12-17-03`、39種類カタログ）。`Pyxelアプリ`と同じrepo `mc-remote-python-sandbox`に同居し、helloの`server.name`は`mc-remote-python-sandbox`（`2026-12-15-01`） | 規模を名前に固定しない（「Pythonミニ箱庭」「ミニ箱庭」「`pyxel-mini-sandbox`」は`2026-12-15-01`より前の仮称。一般向けのサイズ感として「盆栽サイズ」等と呼ぶのは可） |
@@ -250,14 +250,14 @@ release運用では、物理host、deployment、実装、進行、最終批准�
 | 工房 | Tinker | `tinker` |
 | サーフェス | Surface | `surface` |
 
-### 公開面・L10N の固定対訳と `ja-Hira` 表記原則（`2026-12-17-02`）
+### 公開面・L10N の固定対訳と `ja-Hira` 表記原則（`2026-12-17-02`・`2026-12-17-04`）
 
-Web・GUI 面（ホームページ、Scratch、WireScope、Unity Webアプリ、Bevy Webアプリ）は **`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` の 13 ロケール**、OS ロケールに `ja-Hira` が存在しない文字コード系クライアント（Python、Rust、TypeScript、C#、Java 等）は `ja-Hira` を除く **12 ロケール**とし、未対応ロケールは `en` へフォールバックする。公開面では日本語原文からまず英語（`en`）を作って下記の固定対訳で品質確認し、他言語は「日本語原文＋確定英語＋固定対訳表」を入力として翻訳する。
+Web・GUI 面（ホームページ、Scratch、WireScope、Unity Webアプリ、Bevy Webアプリ）は **`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` の 13 ロケール**、OS ロケールに `ja-Hira` が存在しない文字コード系クライアント（Python、Rust、TypeScript、C#、Java 等）は `ja-Hira` を除く **12 ロケール**とし、未対応ロケールは `en` へフォールバックする。公開面では日本語原文からまず英語（`en`）を作って下記の固定対訳で品質確認し、他言語は「日本語原文＋確定英語＋固定対訳表」を入力として翻訳する。各公開リポの多言語 README は、ルート直下の日本語 `README.md`（冒頭に言語切替リンク）＋`README_L10N/README.<locale>.md` に統一する（`2026-12-17-04`）。
 
 | 日本語正典語 | 推奨英語表記 | ドリフト注意（避ける揺れ） |
 | --- | --- | --- |
 | マイクラリモコン | `mc-remote`（初出補足で `mc-remote (Minecraft Remote)` 可） | 無修飾の独自製品名へ変えない |
-| 箱庭／公式の箱庭／〜箱庭サーバー | `Sandbox` / `Official Sandboxes` / `... Sandbox Server` | 工房 `tinker`・個人利用一般と混ぜない |
+| 箱庭／公開（公式）の箱庭／〜箱庭サーバー | `Sandbox` / `Public Sandboxes`（個別 `Public Minecraft Sandbox`, `Public .NET Sandbox`、運営主体明示時は `mc-remote Public Sandboxes`）/ `... Sandbox Server` | **`Official Minecraft ...` は使わない**（Mojang 公式と誤認されるため、`2026-12-17-04`）。工房 `tinker`・個人利用一般と混ぜない |
 | マイクラ箱庭／.NET箱庭／Python箱庭／Rust箱庭 | `Minecraft Sandbox` / `.NET Sandbox` / `Python Sandbox` / `Rust Sandbox` | `Unity Sandbox`（旧称）を使わない、規模語を入れない |
 | 参加アプリ（アプリ） | `App`（層説明では `App (Participant App)` 可） | **`Client` と訳さない**（3層目のクライアントと衝突） |
 | マイクラアプリ（Java版／統合版） | `Minecraft App (Java Edition / Bedrock Edition)` | クライアント呼ばわりしない |

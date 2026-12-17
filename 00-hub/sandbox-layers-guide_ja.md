@@ -91,7 +91,7 @@ The **mc-remote** ecosystem is structured into three distinct layers: **Sandbox*
     <tr>
       <th>Layer</th>
       <th>Role</th>
-      <th>Official Minecraft Setup</th>
+      <th>Minecraft Setup</th>
       <th>mc-remote Setup</th>
     </tr>
   </thead>
@@ -124,10 +124,10 @@ The **mc-remote** ecosystem is structured into three distinct layers: **Sandbox*
 
 A "sandbox" world where blocks can be freely placed and manipulated via remote commands, along with the server managing its state.
 
-A sandbox is not limited to the "official sandboxes" that C2CC (Code2Create.Club) hosts publicly; one that users set up themselves is also a sandbox. For example, your own Minecraft server with the mc-remote plugin installed is a Minecraft Sandbox.
+A sandbox is not limited to the "public sandboxes" that C2CC (Code2Create.Club) hosts publicly; one that users set up themselves is also a sandbox. For example, your own Minecraft server with the mc-remote plugin installed is a Minecraft Sandbox.
 
-* **Minecraft Sandbox**: An official Minecraft server running the **mc-remote plugin (server)**.<br>— C2CC (Code2Create.Club) public examples: (Latest) `sb.mc-remote.com`, (LTS) `sb-lts.mc-remote.com`
-* **.NET Sandbox**: A custom world server implemented in `.NET` with integrated **mc-remote server** functionality.<br>— C2CC (Code2Create.Club) public examples: (Latest) `dotnet-sb.mc-remote.com`, (LTS) `dotnet-sb-lts.mc-remote.com`<br>— It currently shares one repository (`mc-remote-unity-sandbox`), image and container with the Unity Web App; the .NET Sandbox server also serves the Unity Web App.
+* **Minecraft Sandbox**: A Minecraft server running the **McRemote plugin (mc-remote server)**.<br>— C2CC (Code2Create.Club) public examples: (Current) `sb.mc-remote.com`, (LTS) `sb-lts.mc-remote.com`
+* **.NET Sandbox**: A custom world server implemented in `.NET` with integrated **mc-remote server** functionality.<br>— C2CC (Code2Create.Club) public examples: (Current) `dotnet-sb.mc-remote.com`, (LTS) `dotnet-sb-lts.mc-remote.com`<br>— It currently shares one repository (`mc-remote-unity-sandbox`), image and container with the Unity Web App; the .NET Sandbox server also serves the Unity Web App.
 * **Python Sandbox**: A custom world server implemented in `Python` with integrated **mc-remote server** functionality (for local PCs, defaulting to a bonsai-sized 100×100×100 world).<br>— It shares one repository (`mc-remote-python-sandbox`) with the **Pyxel App** (`2026-12-15-01`).
 * **Rust Sandbox**: A Rust implementation is similarly under consideration.
 
@@ -135,9 +135,9 @@ A sandbox is not limited to the "official sandboxes" that C2CC (Code2Create.Club
 
 The frontend that connects to a sandbox to render the 3D space and handle camera/player movement. A "frontend" is the user-facing end operated directly by the user; while it is commonly referred to as a "client," **mc-remote** calls it an **"App"** to avoid confusion.
 
-* **Minecraft App**: The official Minecraft app.
+* **Minecraft App**: The Minecraft game app (Java Edition / Bedrock Edition).
 * **mc-remote App**: A rendering app that connects to an **mc-remote**-setup sandbox (such as the `.NET Sandbox` or `Python Sandbox`). Distinguished by engine and distribution format:
-  * **Unity Web App**<br>— C2CC (Code2Create.Club) public examples: (Latest) https://unity-app.mc-remote.com/, (LTS) https://unity-app-lts.mc-remote.com/
+  * **Unity Web App**<br>— C2CC (Code2Create.Club) public examples: (Current) <https://unity-app.mc-remote.com/>, (LTS) <https://unity-app-lts.mc-remote.com/>
   * **Unity Desktop App**
   * **Bevy Web App** (prototype)
   * **Bevy Desktop App**

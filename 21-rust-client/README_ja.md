@@ -24,7 +24,7 @@
   コメントで切り替える（手元のPaper `25575`、手元の.NET箱庭 `25585`、公式のマイクラ箱庭`sb.mc-remote.com:25575`、公式の.NET箱庭
   `dotnet-sb.mc-remote.com:25586`。なお公開.NET箱庭最新版の外向きportは`2026-12-17-01`で12/19から`25585`へ入れ替わり、`Python箱庭`の既定portは`2026-12-17-03`で`127.0.0.1:25525`となったため、repo側の追従・追記は1月実施）
 - READMEは、日本語の`README.md`と英語の`README_en.md`を行き来できる（starterも同じ）。言語方針の見直しの先行の例（hub NOTESの
-  「言語方針の見直し」）
+  「言語方針の見直し」。なお`2026-12-17-04`で全リポ共通配置がルート`README.md`＋`README_L10N/README.<locale>.md`に決まったため、2027年1月末までの多言語整備で移行予定）
 
 - repository: `Naohiro2g/minecraft-remote-rust`（human ownerが2026-11-26に作った。public、LICENSEはMIT、default branchは`main`）
 - 入口（2026-11-26、coordinator）: dev-repo protocolの雛形の`AGENTS.md`と、`.gitignore`へoperator-localのfile（`CLAUDE.md`、
