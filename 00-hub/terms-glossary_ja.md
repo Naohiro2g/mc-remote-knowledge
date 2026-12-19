@@ -250,28 +250,42 @@ release運用では、物理host、deployment、実装、進行、最終批准�
 | 工房 | Tinker | `tinker` |
 | サーフェス | Surface | `surface` |
 
-### 公開面・L10N の固定対訳と `ja-Hira` 表記原則（`2026-12-17-02`・`2026-12-17-04`）
+### 公開面・L10N の固定対訳と言語切替 UI・`ja-Hira` 原則（`2026-12-17-02`・`2026-12-17-04`・`2026-12-19-01`）
 
-Web・GUI 面（ホームページ、Scratch、WireScope、Unity Webアプリ、Bevy Webアプリ）は **`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` の 13 ロケール**、OS ロケールに `ja-Hira` が存在しない文字コード系クライアント（Python、Rust、TypeScript、C#、Java 等）は `ja-Hira` を除く **12 ロケール**とし、未対応ロケールは `en` へフォールバックする。公開面では日本語原文からまず英語（`en`）を作って下記の固定対訳で品質確認し、他言語は「日本語原文＋確定英語＋固定対訳表」を入力として翻訳する。各公開リポの多言語 README は、ルート直下の日本語 `README.md`（冒頭に言語切替リンク）＋`README_L10N/README.<locale>.md` に統一する（`2026-12-17-04`）。
+Web・GUI 面（ホームページ、Scratch、WireScope、Unity Webアプリ、Bevy Webアプリ）は **`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` の 13 ロケール**、OS ロケールに `ja-Hira` が存在しない文字コード系クライアント（Python、Rust、TypeScript、C#、Java 等）は `ja-Hira` を除く **12 ロケール**とし、未対応ロケールは `en` へフォールバックする。公開面では日本語原文からまず英語（`en`）を作って下記の固定対訳で品質確認し、他言語は「日本語原文＋確定英語＋固定対訳表」を入力として翻訳する。各公開リポの多言語 README は、ルート直下の日本語 `README.md`（冒頭に言語切替リンク）＋`README_L10N/README.<locale>.md` に統一する（`2026-12-17-04`）。また、ホームページの API リファレンス（`api/<protocol>/`）および Scratch ブロック一覧（`api/scratch/<version>/`）は、版別ページを **最新版 1 つ＋現役 LTS 最大 2 つ** に限り、多言語化（13 ロケール）は**最新版以降のみ**に限定して過去・既存の LTS へは遡及適用しない（`2026-12-19-01`）。
+
+**独自言語切替 UI の世界共通標準（`2026-12-19-01`）**：Scratch 本家の既存地球儀バーを除く全公開 Web／GUI 面（ホームページ、WireScope、Unity Webアプリ、Bevy Webアプリ、多言語化リファレンス頁）では、誤って読めない言語へ切り替えても迷わず戻せるよう、UI ラベルを**全 13 ロケール共通で「地球儀アイコン（SVG／ベクターアイコンまたは `🌐` 絵文字）＋ 固定英字ラベル `Language`」**に統一し、選択肢 `nativeName` も下記 13 種で統一する（`Language` や `nativeName` を表示言語ごとに翻訳しない）。
+
+- `ja`: `日本語` / `ja-Hira`: `にほんご` / `en`: `English` / `it`: `Italiano` / `es`: `Español` / `fr`: `Français` / `de`: `Deutsch` / `nl`: `Nederlands` / `sv`: `Svenska` / `pt-BR`: `Português (Brasil)` / `hi`: `हिन्दी` / `zh-TW`: `繁體中文` / `zh-CN`: `简体中文`
 
 | 日本語正典語 | 推奨英語表記 | ドリフト注意（避ける揺れ） |
 | --- | --- | --- |
-| マイクラリモコン | `mc-remote`（初出補足で `mc-remote (Minecraft Remote)` 可） | 無修飾の独自製品名へ変えない |
+| マイクラリモコン | `mc-remote`（初出補足で `mc-remote (Minecraft Remote)` 可。Paper プラグイン名・ブランド名として固有言及する場合のみ `McRemote`、形容詞的修飾は小文字 `mc-remote` を優先） | 無修飾の独自製品名へ変えない、`McRemote Bevy Web App` のような不統一な大文字混在を避ける |
+| 遊びながら学び方をつかむ／小さくまとまった（ミニ・盆栽規模） | `Learn How to Learn` / `Bonsai-sized`（または `minimal` / `compact`） | `Study Method` や規模固定の `Mini` を製品名に残さない（`2026-12-15-01`） |
 | 箱庭／公開（公式）の箱庭／〜箱庭サーバー | `Sandbox` / `Public Sandboxes`（個別 `Public Minecraft Sandbox`, `Public .NET Sandbox`、運営主体明示時は `mc-remote Public Sandboxes`）/ `... Sandbox Server` | **`Official Minecraft ...` は使わない**（Mojang 公式と誤認されるため、`2026-12-17-04`）。工房 `tinker`・個人利用一般と混ぜない |
 | マイクラ箱庭／.NET箱庭／Python箱庭／Rust箱庭 | `Minecraft Sandbox` / `.NET Sandbox` / `Python Sandbox` / `Rust Sandbox` | `Unity Sandbox`（旧称）を使わない、規模語を入れない |
 | 参加アプリ（アプリ） | `App`（層説明では `App (Participant App)` 可） | **`Client` と訳さない**（3層目のクライアントと衝突） |
 | マイクラアプリ（Java版／統合版） | `Minecraft App (Java Edition / Bedrock Edition)` | クライアント呼ばわりしない |
 | Unity Webアプリ／Bevy Webアプリ／Pyxelアプリ | `Unity Web App` / `Bevy Web App` / `Pyxel App` | Web クライアントと書かない |
 | クライアント／建築コード | `Client` / `Build Code` | 参加アプリ層を含めない |
-| 最新版／LTS／最新版候補 | `Current`（初見向け見出し等で `Current (Latest)` 補足可）／`LTS`／`Release Candidate (RC)` | `Newest` 等へ散らさない（`2026-11-21-02`） |
+| 最新版／LTS／仮LTS／最新版候補 | `Current`（初見向け見出し等で `Current (Latest)` 補足可）／`LTS`／`Provisional LTS`／`Release Candidate (RC)` | `Newest` や `Temporary LTS` 等へ散らさない（`2026-11-21-02`） |
 | 建築原点／建築範囲／次元 | `Build Origin` / `Build Range` / `Dimension` | `Spawn` と建築原点を混同しない |
-| ペアリング／ペアコード／ペアリングコマンド | `Pairing` / `Pair Code` / `Pairing Command` | `Login`・`Auth Code` 等へ散らさない |
+| 相対座標／世界座標 | `Relative Coordinates` / `World Coordinates` | 建築原点基準と Minecraft 実世界座標を混ぜない |
+| 世界定数／次元ごとの定数／海抜／地面の高さ | `World Constants` / `Dimension Constants` / `Sea Level` / `Ground Level` | `y_sea`・`dimension_constants` 等の JSON キー説明時以外で表記揺れしない |
+| 区画／再同期／ワールドリセット | `Plot` / `Resync` / `World Reset` | `Chunk`（技術単位 `16×16`）や `Reload` と混ぜない |
+| ブロックカタログ／39種基本セット | `Block Catalog` / `39-Block Basic Set` | `Block List` だけへ崩さない |
+| 建築モード／`DEBUG`・`TRACE`・`FAST` | `Build Mode` / `DEBUG`, `TRACE`, `FAST`（モード識別子は大文字固定・非翻訳） | `DEBUG`/`TRACE`/`FAST` を翻訳・小文字化しない |
+| 接続先／設定先／実接続先／保存したペアリングを消す | `Connection Target`（Scratch 設定メニュー見出しは既存 `Connection` 維持可）／`Configured target` / `Actual target` / `Forget Saved Pairing` | `Server URL`・`Clear Auth` 等へ散らさない（Scratch 既実装と整合） |
+| ペアリング／ペアコード／ペアリングコマンド | `Pairing` / `Pair Code` / `Pair Command`（補助文では `Pairing Command` 可） | `Login`・`Auth Code` 等へ散らさない。WireScope 観戦局コード `Attach Code` と混同しない |
+| 観戦コード（WireScope 観測局の接続コード） | `Attach Code` | `Pair Code` と混同しない |
+| 接続状態（未接続／接続中／ペア待ち／接続済み／切断／エラー） | `Not connected` / `Connecting` / `Pairing` / `Connected` / `Disconnected` / `Error` | 同じ状態の表現を面ごとにバラつかせない |
+| 言語切替ラベル／表示言語（全ロケール固定） | **`Language`**（＋ 地球儀アイコン `🌐` 等、全 13 ロケールで非翻訳固定） | `表示言語`・`言語`・`ことば`・`Lang` 等へ翻訳・分散しない（`2026-12-19-01`） |
 | LANパッケージ | `LAN Package` | 本番サーバー用バンドルと混ぜない |
 
 **`ja-Hira`（にほんご）表記 3 原則**（Scratch 本家に倣う）：
 1. **文節ごとの半角スペース分かち書き**にする。
-2. **製品名・固有名詞・コード識別子・コマンド文字列**（`Scratch`, `Minecraft`, `WireScope`, `Python`, `.NET`, `Unity`, `Bevy`, `Pyxel`, `/mcremote pair`, `y_sea` 等）はひらがなに開かず**英字のまま維持**する。
-3. **定着したカタカナ語**（「ブロック」「サーバー」「アプリ」「クライアント」「ペアリング」「ペアコード」「コマンド」「エラー」「リセット」等）は**カタカナのまま維持**する（「ぶろっく」「さーばー」へ開かない）。
+2. **製品名・固有名詞・コード識別子・コマンド・定数識別子**（`Scratch`, `Minecraft`, `WireScope`, `WireScope mini`, `Python`, `.NET`, `Unity`, `Bevy`, `Pyxel`, `/mcremote pair`, `y_sea`, `DEBUG` 等、および固定 `Language` ラベル）はひらがなに開かず**英字のまま維持**する。
+3. **定着したカタカナ語**（「ブロック」「サーバー」「アプリ」「クライアント」「ペアリング」「ペアコード」「コマンド」「エラー」「リセット」「コード」「ブラウザ」「ストリーム」「フィルター」等）は**カタカナのまま維持**する（「ぶろっく」「さーばー」へ開かない）。
 
 ## 判断スコープ
 

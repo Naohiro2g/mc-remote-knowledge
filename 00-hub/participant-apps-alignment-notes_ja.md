@@ -28,7 +28,7 @@
 | 区画とワープ | 先行実装：5×5、25個のボタン | 追従待ち：3×3、9個のボタン | — |
 | 地面と歩ける範囲 | 先行実装：外周（800）で止まる（Unityの返却） | 追従待ち：地面は`-200〜199`、`±205`を越えると初期位置へ戻る | — |
 | HUDの札 | 先行実装：`脚 L`と`照準 +`（`Q`を2回で替わる） | 追従待ち：`[脚]`と`[照準]` | — |
-| L10N | 追従待ち：日本語と英語 | 先行実装：13の言語（`preview-20261215`で公開済み） | BevyはUIを全部HTMLとCSSで重ねているので、言語を先に増やせた（Unityの見立て、2026-12-03） |
+| L10N | 12/26 13ロケール試行予定（現在：日本語・英語、`Language`ラベル＋地球儀アイコン統一） | 先行実装：13の言語（`preview-20261215`公開済み。次回更新で`🌐 Language`・`mc-remote Bevy Web App`・`Português (Brasil)`へ揃える） | BevyはUIを全部HTMLとCSSで重ねているので言語を先に増やせた（2026-12-03）。`2026-12-19-01`で独自UI共通の`🌐 Language`・`nativeName`一覧・対訳表（`Plot`/`Resync`・小文字`mc-remote`等）に揃える |
 
 出典：`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`、`00-hub/unity-2400-1-release-instructions_ja.md`の
 「Bevyの返却と照合（2026-12-05）」、`00-hub/bevy-advance-deploy-instructions_ja.md`の「Bevyの2回目の先行デプロイ返却と照合（`preview-20261215`、2026-12-15）」「Stackの`preview-20261215` apply返却と照合（2026-12-15〜16）」。
