@@ -52,6 +52,7 @@
   違い（軸A）は、このrepoの中の文書に置く（hub NOTESの「軸Aの文書」の行）。Unity WebアプリとBevy Webアプリの違い（軸B）は、
   `00-hub/participant-apps-alignment-notes_ja.md`の表。L10Nは、Bevy Webアプリが先に作り、Unity Webアプリが後から合わせる
 - 2026-12-15：`2400.3.0`候補（[PR #7](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/7)、head `5e3a91372158d0ec010c1d7a49e8dcde1ebac2c3`、GHCR `candidate-5e3a913` `sha256:495effd6…`）を提出（照合は`00-hub/2400-3-release-instructions_ja.md`）。`protocol: "24.1.0"`の`dimension_constants`（`minecraft:overworld`の8キー、`2026-12-09-04`）、`.NET箱庭 LAN`初版3 OS ZIP（配置案内 `HOME/mc-remote/tools/mc-remote-dotnet-sandbox-LAN/<version>/`、HTTP `8701`・TCP `25585`、`/launcher`ホット切替・`setBlocks`上限切替、macOS `arm64` ad-hoc署名＋CoreCLR JIT entitlements復元、5者ライセンス表記）、公開送り元上限引き上げ（`64本`・`pairBegin 60/分`）＋`--trusted-proxy-ips`、未ペアリング画面chatの送信元エコー隔離、`DemoBlocks`の`16×16×16`疎チャンク＋フレーム単位貪欲結合による2万ブロックFPS低下修正、軸A文書`docs/dotnet-sandbox-vs-minecraft_ja.md`新設、2段のWebGL検査（`scripts/lan/check_webgl_data.py`＋ヘッドレスChrome WebGL CDP）を統合した（macOS Apple Silicon実機での`.command`ダブルクリック起動は12/18のhuman owner実機確認で確認予定）
+- 2026-12-19：human ownerが3 OS（Ubuntu・Windows 11・macOS `arm64`）で`.NET箱庭 LAN 2400.3.0`候補を実機確認し（`14-evidence/records/2026-12-19-2400-3-candidate-and-release-live-human_ja.md`）、PR #7マージ（`854af78`）・`v2400.3.0` GitHub Release（3 OS LAN ZIP）・GHCR `v2400.3.0`（`sha256:495effd6…`）公開・公開VPS最新版差し替えおよび外向きTCPポート入れ替え（最新版`dotnet-sb:25585`／LTS `dotnet-sb-lts:25586`、`2026-12-17-01`）を完了した（`00-hub/2400-3-release-instructions_ja.md`）
 
 ## 公開Unity箱庭
 
