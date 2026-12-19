@@ -9,8 +9,16 @@
 	<meta http-equiv="Expires" content="0" />
 	<meta name="robots" content="index, follow" />
 	<meta name="description"
-		content="マインクラフトの世界をプログラムで動かすオープンソースプロジェクト「マイクラリモコン（mc-remote）」の公式ポータルです。ブラウザ版Scratch、Python API、サーバープラグインを提供します。" />
-	<title>マイクラリモコン (mc-remote) — Minecraft Remote Project</title>
+		content="ScratchやPythonでマインクラフトやブラウザの3D箱庭を動かしてプログラミングを学ぶオープンソースプロジェクト「マイクラリモコン（mc-remote）」。マイクラのアカウントがなくてもブラウザだけで試せます。" />
+	<title>マイクラリモコン (mc-remote) — Scratch・Pythonでマインクラフトをプログラミング</title>
+	<link rel="canonical" href="https://mc-remote.com/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="マイクラリモコン (mc-remote)" />
+	<meta property="og:locale" content="ja_JP" />
+	<meta property="og:title" content="マイクラリモコン (mc-remote) — Scratch・Pythonでマインクラフトをプログラミング" />
+	<meta property="og:description" content="ScratchやPythonでマインクラフトやブラウザの3D箱庭を動かしてプログラミングを学ぶオープンソースプロジェクト。マイクラのアカウントがなくてもブラウザだけで試せます。" />
+	<meta property="og:url" content="https://mc-remote.com/" />
+	<meta property="og:image" content="https://mc-remote.com/images/hacking_codeing_tinkering.png" />
 	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/" />
 	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/" />
 	<link rel="stylesheet" href="styles.css" />
@@ -40,7 +48,7 @@
 					</ul>
 				</nav>
 				<div class="lang-switcher">
-					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">表示言語</span></label>
+					<label for="site-lang-select" class="lang-switcher-label" lang="en"><span aria-hidden="true">🌐</span><span>Language</span></label>
 					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="ja">
 						<option value="ja" lang="ja" data-href="./" data-keep-hash="true" selected>日本語</option>
 						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
@@ -322,7 +330,7 @@
 
 					<div style="margin-top: 8px;">
 						<h4>Pythonモジュール（クライアント/API）のインストール：</h4>
-						<p><a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>をインストールしたら、プロジェクトを作ってモジュールを追加します。PyPIから、版を指定せずに追加すると、最新版（<code>2400.2.0</code>）が入ります。LTSのサーバー（<code>sb-lts.mc-remote.com</code>、<code>dotnet-sb-lts.mc-remote.com</code>）につなぐときは、<code>uv add "minecraft-remote-api==2321.1.0"</code> と版を指定します。</p>
+						<p><a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>をインストールしたら、プロジェクトを作ってモジュールを追加します。PyPIから、版を指定せずに追加すると、最新版（<code>2400</code>系列、コンポーネント別の版番号は<a href="releases/">リリースノート</a>）が入ります。LTSのサーバー（<code>sb-lts.mc-remote.com</code>、<code>dotnet-sb-lts.mc-remote.com</code>）につなぐときは、<code>uv add "minecraft-remote-api==2321.1.0"</code> と版を指定します。</p>
 						<pre><code>uv init --python 3.13 mc-hello
 cd mc-hello
 uv add minecraft-remote-api</code></pre>

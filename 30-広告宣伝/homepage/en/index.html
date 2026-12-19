@@ -9,8 +9,16 @@
 	<meta http-equiv="Expires" content="0" />
 	<meta name="robots" content="index, follow" />
 	<meta name="description"
-		content="Portal for mc-remote (Minecraft Remote), an open-source project for controlling Minecraft worlds with code. Includes browser Scratch, Python API, .NET Sandbox, Python Sandbox, and Paper server plugin." />
-	<title>mc-remote (Minecraft Remote) — Minecraft Remote Project</title>
+		content="Program Minecraft and browser 3D Sandboxes using Scratch, Python, and more with mc-remote (Minecraft Remote), an open-source educational project. Try right in your browser with no Minecraft account required." />
+	<title>mc-remote (Minecraft Remote) — Program Minecraft Worlds with Scratch &amp; Python</title>
+	<link rel="canonical" href="https://mc-remote.com/en/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="mc-remote (Minecraft Remote)" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:title" content="mc-remote (Minecraft Remote) — Program Minecraft Worlds with Scratch &amp; Python" />
+	<meta property="og:description" content="Control Minecraft and browser 3D Sandboxes with code in Scratch, Python, and Rust. Try in your browser with no Minecraft account required." />
+	<meta property="og:url" content="https://mc-remote.com/en/" />
+	<meta property="og:image" content="https://mc-remote.com/images/hacking_codeing_tinkering.png" />
 	<link rel="alternate" hreflang="ja" href="https://mc-remote.com/" />
 	<link rel="alternate" hreflang="en" href="https://mc-remote.com/en/" />
 	<link rel="stylesheet" href="../styles.css" />
@@ -38,7 +46,7 @@
 					</ul>
 				</nav>
 				<div class="lang-switcher">
-					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">Language</span></label>
+					<label for="site-lang-select" class="lang-switcher-label" lang="en"><span aria-hidden="true">🌐</span><span>Language</span></label>
 					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="en">
 						<option value="ja" lang="ja" data-href="../" data-keep-hash="true">日本語</option>
 						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
@@ -300,7 +308,7 @@
 
 					<div style="margin-top: 8px;">
 						<h4>Install the Python Client (<code>minecraft-remote-api</code>):</h4>
-						<p>After installing <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>, initialize a project and add the package. Adding without a version pin installs Current (<code>2400.2.0</code>). For LTS servers (<code>sb-lts.mc-remote.com</code>, <code>dotnet-sb-lts.mc-remote.com</code>), pin <code>uv add "minecraft-remote-api==2321.1.0"</code>.</p>
+						<p>After installing <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>, initialize a project and add the package. Adding without a version pin installs Current (<code>2400</code> series; see <a href="releases/">Release Notes</a> for exact component versions). For LTS servers (<code>sb-lts.mc-remote.com</code>, <code>dotnet-sb-lts.mc-remote.com</code>), pin <code>uv add "minecraft-remote-api==2321.1.0"</code>.</p>
 						<pre><code>uv init --python 3.13 mc-hello
 cd mc-hello
 uv add minecraft-remote-api</code></pre>

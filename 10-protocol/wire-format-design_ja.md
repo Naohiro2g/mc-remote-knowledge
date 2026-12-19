@@ -140,7 +140,7 @@ lockへ記録し、b8実装後・API freeze前の負荷較正でruntime policy�
 
 | method | params（位置） | 応答 | 備考 |
 | --- | --- | --- | --- |
-| `hello` | object（§6） | あり | 接続ハンドシェイク。1接続に1回。identity/auth/build を担う |
+| `hello` | object（§6） | あり | 接続ハンドシェイク。1接続に1回。identity/auth/build を担う（24.1.0 から成功応答に `dimension_constants` を追加、§6.2） |
 | `build.setDimension` | `[dimension_ref]` | `{dimension,origin}` | protocol 22のstream-local DimensionKeyを変更（§5.1） |
 | `build.setOrigin` | `[x, y, z]` | `{dimension,origin}` | build originを変更し、server正準build contextを返す |
 | `chat.post` | `[msg]` | id付きrequestの成功resultは`null`（b9から、`2026-10-03-01`） / notification 時なし | チャット送信 |

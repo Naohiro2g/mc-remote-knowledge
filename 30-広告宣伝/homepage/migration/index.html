@@ -35,7 +35,7 @@
 					</ul>
 				</nav>
 				<div class="lang-switcher">
-					<label for="site-lang-select" class="lang-switcher-label"><span aria-hidden="true">🌐</span><span class="visually-hidden">表示言語</span></label>
+					<label for="site-lang-select" class="lang-switcher-label" lang="en"><span aria-hidden="true">🌐</span><span>Language</span></label>
 					<select id="site-lang-select" class="lang-switcher-select" data-current-lang="ja">
 						<option value="ja" lang="ja" data-href="./" selected>日本語</option>
 						<option value="ja-Hira" lang="ja-Hira" disabled>にほんご</option>
@@ -195,7 +195,7 @@
 					<h2>🐍 Python</h2>
 
 					<h3>何が変わったか</h3>
-					<p>初回Stableの公開から、版を指定しない<code>pip install minecraft-remote-api</code>や<code>uv add minecraft-remote-api</code>で入るのは、新しい版になりました（今は最新版の<code>2400.0.0</code>。LTSは<code>2321.1.0</code>）。新しい版は旧プロトコルのサーバーにはつながりません。また、旧版のプログラムは、接続のしかたなどが変わるため、そのままでは動かないものがあります。</p>
+					<p>初回Stableの公開から、版を指定しない<code>pip install minecraft-remote-api</code>や<code>uv add minecraft-remote-api</code>で入るのは、新しい版になりました（<code>2400</code>系などの最新版。現行の版番号は<a href="../releases/">リリースノート</a>を参照）。新しい版は旧プロトコルのサーバーにはつながりません。また、旧版のプログラムは、接続のしかたなどが変わるため、そのままでは動かないものがあります。</p>
 
 					<h3>旧版を使い続けた方へ</h3>
 					<p>11月の間は、旧版を版を指定して入れ、箱庭サーバーのつなぎ先を<code>sb-retro.mc-remote.com</code>に変えて使えました。<code>sb-retro.mc-remote.com</code>は11月末で引退し、旧版でつなげる箱庭サーバーはなくなりました。旧プロトコルのサーバーを自分で動かしている間は、旧版を版を指定して入れます。</p>
@@ -225,7 +225,7 @@
 
 				<section id="server">
 					<h2>🖥️ マイクラサーバー</h2>
-					<p>Forgeのmod（RemoteControllerMod）、JuicyRaspberryPie、旧版のMcRemote（<code>v1.21.8-1.4.0</code>など）から、Paperサーバーと、そこへ入れる新しいプラグイン<strong><a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a></strong>（今は最新版の<code>2400.0.0</code>。LTSは<code>2321.2.0</code>）へ移ります。対応するマイクラの版は1.21.11と26.3です。PaperのJavaは、Temurinの21（マイクラ1.21.11）と25（26.3）を使い、最新のパッチを勧めます。準備のしかたは<a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemoteのREADME</a>にあります。</p>
+					<p>Forgeのmod（RemoteControllerMod）、JuicyRaspberryPie、旧版のMcRemote（<code>v1.21.8-1.4.0</code>など）から、Paperサーバーと、そこへ入れる新しいプラグイン<strong><a href="https://github.com/Naohiro2g/McRemote" target="_blank" rel="noopener">McRemote</a></strong>（<code>2400</code>系の最新版とLTS。現行の版番号は<a href="../releases/">リリースノート</a>を参照）へ移ります。対応するマイクラの版は1.21.11と26.3です。PaperのJavaは、Temurinの21（マイクラ1.21.11）と25（26.3）を使い、最新のパッチを勧めます。準備のしかたは<a href="https://github.com/Naohiro2g/McRemote#readme" target="_blank" rel="noopener">McRemoteのREADME</a>にあります。</p>
 					<p>統合版でも遊べるようにGeyserを入れている場合は、Geyserを新しい版にして、TCPとUDPの両方で<code>19132</code>を開けます（<a href="https://geysermc.org/blog/preparing-for-nethernet/" target="_blank" rel="noopener">Geyserの案内</a>）。XServer GAMEsの無料サーバーでは、統合版も使いたいときに制約があります。統合版26.60のマイクラをつなぐには、26.60に対応したGeyserの版が要ります。</p>
 				</section>
 

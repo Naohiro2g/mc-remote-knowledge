@@ -3,10 +3,9 @@
   "schema_version": 2,
   "note": "API一覧（2026-09-30-05）の生成用metadata。契約の中身（params、result、reason）は書かず、wire-format-design_ja.mdの表から読む。ここに置くのは、載せるprotocolの版、分類、一行の用途だけ。",
   "protocol": {
-    "version": "24.0.0",
-    "artifact_prefix": "2400",
-    "since": "2400.0.0",
-    "note": "中身はprotocol 23.3.0と同じです。大きな番号が違うので、protocol 23のPythonやScratchとはつながりません。"
+    "version": "24.1.0",
+    "applies_to": "McRemote `2400.3.0`、.NET箱庭 `2400.3.0`、Python箱庭 `2400.3.0` から、このAPIで応えます（`2400.0`〜`2400.2` は protocol `24.0.0`）。protocol `24.0.0` のクライアント（Python・Scratch の `2400.2.0` など）からもそのままつながります。",
+    "note": "protocol 24.0.0 からの変更は、`hello` の成功応答にディメンションごとの世界定数 `dimension_constants`（8キー）が増えたことだけです。コマンドの一覧と `error` の `reason` は 24.0.0 と同じです。大きな番号が違うので、protocol 23（LTS 2321系）とはつながりません。"
   },
   "categories": [
     {
