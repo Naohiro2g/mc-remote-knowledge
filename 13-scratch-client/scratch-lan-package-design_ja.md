@@ -120,7 +120,7 @@ HOME/mc-remote/
 - **既定値とloopback管理境界**：ランチャー（`8601`）の既定待ち受けは`127.0.0.1`（このPCのみ）を維持する。設定画面（`/`）の表示および設定変更API（接続先の編集やLAN公開切替等）はホストPC自身のloopbackからのアクセスに限定し、非loopbackからの設定変更API呼び出しはすべて拒否（fail closed）する。LAN側の生徒・参加者端末が`http://<LAN-IP>:8601/`へアクセスした場合は設定画面を出さず、直接エディター（`/editor/?extension=mcremote`）へ誘導する。
 - **ホット切替とオフラインQRコード**：ホストPCの設定画面から「LANに公開（`0.0.0.0`）」へホット切替でき、物理LAN IPv4を優先検出（仮想インターフェースを除外）して、追加npm依存なしのオフラインSVG QRコードとアクセスURLを表示する。
 - **same-origin `/ws`中継と独立WireScope連動**：Bridgeプロセス（`8602`）は常に`127.0.0.1`バインドのまま外部へ露出させず、Scratch配信HTTPサーバー（`8601`）が`/ws`（`?sandbox=<id>`保持）のWebSocket Upgradeを内部Bridgeへ中継するsame-origin WSとする。独立WireScope（`8603`）はLAN公開ON時に連動して`0.0.0.0`で待ち受け、別ポートによる別オリジン分離と`MessageChannel` 1回限りgrant（`2026-08-10-02`）を維持する。`runtime-config`（`schema_version: 2`）は明示LAN簡易modeフラグを有効化し、`http:`ページでのみsame-origin `ws:` `bridge_url`と同一`hostname`・別ポートの`http:` `wirescope_url`を受理する（`minecraft-remote-tooling`の固定済みBridge／WireScope成果物は変更しない）。
-- **非Secure Context対策とHTTP制限の明示**：平文`http://<LAN-IP>:8601`では`crypto.subtle`や`crypto.randomUUID`が使えないため、Scratch VMのカタログSHA-256検証（`catalog.js`）に純JSのSHA-256フォールバックを設け、パッケージ注入スクリプト（`editor-tab.mjs`）も非Secure Contextで例外を出さない実装とする。ブラウザ仕様上HTTPで使えない機能（カメラ・マイク・音声認識、`storage.persist()`による永続化保護、File System Access APIによる直接書き出し）はランチャーのLAN公開欄に明示する。
+- **非Secure Context対策とHTTP制限の明示**：平文`http://<LAN-IP>:8601`では`crypto.subtle`や`crypto.randomUUID`が使えないため、Scratch VMのカタログSHA-256検証（`catalog.js`）に純JSのSHA-256フォールバックを設け、パッケージ注入スクリプト（`editor-tab.mjs`）も非Secure Contextで例外を出さない実装とする。ブラウザ仕様上HTTPで使えない機能（カメラ・マイク・音声認識、`navigator.clipboard`［コピーボタン等は`execCommand('copy')`フォールバックまたは手入力を使う］、`storage.persist()`による永続化保護、File System Access APIによる直接書き出し）はランチャーのLAN公開欄に明示する（`2026-12-20-02`④）。
 
 ## 6. 再開と更新
 
@@ -162,7 +162,7 @@ LAN公開ON時に別端末（iPad、Chromebook、教室の共用端末等）か�
 | 設定画面 | 保存の後に設定画面を閉じ、必要なら開き直す | Scratchを使い続け、案内と詳しい出力に行き着くか |
 | 1台／LAN | 接続、ペアリング、小さな操作。LANでは別PCのサーバーへ | どのPCで何をするか分かるか |
 | 複数人 | 複数のPC、各自のプレイヤー | 各自の接続とペアリングを混同しないか |
-| LAN公開（iPad／Chromebook等） | ホストPCでLAN公開をONにしてQR／URLを出し（`.NET箱庭 LAN`並走含む）、iPad・Chromebook等の別端末から開く | 生徒端末で設定画面が出ずエディターへ入り、非loopback設定変更が拒否され、ペアリング・操作・独立WireScope・`.sb3`保存案内が通るか |
+| LAN公開（iPad／Chromebook等） | ホストPCでLAN公開をONにして数値IPv4のQR／URLを出し（`.NET箱庭 LAN`並走含む）、OS初回ファイアウォール許可後、iPad・Chromebook等の別端末で2つの入口（`8601`・`8701`）を開いてブックマークする | 生徒端末で設定画面が出ずエディターへ入り、非loopback設定変更が拒否され、タッチでの視点移動・ペアリングコマンドのコピーと`[入力補助]`入力・ブロック操作・独立WireScope・WebGL読み込み・`.sb3`保存案内が通るか（`2026-12-20-02`） |
 | 保存・再開 | 作品を保存し、翌日に開き直す | 起動場所と作品を見つけるか |
 | 更新 | 新しい版を隣に置き、普段の入口を変える | 起動する版を見分け、設定の引き継ぎが分かるか |
 | つまずき | サーバーの停止、接続先の違いなど | 案内から次の操作を選べるか |
