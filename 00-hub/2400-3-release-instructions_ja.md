@@ -358,3 +358,20 @@
 
 - **Stack**：`2026-12-17-01` により、12/19 の `2400.3.0` 公開 VPS apply に合わせて公開 `.NET箱庭サーバー` の外向き TCP ポートを入れ替えます（`dotnet-sb:25585`／`dotnet-sb-lts:25586`、PR #102 本体の変更は不要、`sandboxes.toml`・firewall・見張り・`mc-remote-stack` ガイド文書・外向き疎通確認で対応）。あわせて 12/19 公開同期の現行ホームページ主要ページへ英語先行（`2026-12-17-02`）と新ポート表記を含めます。
 - **`Python箱庭`（`mc-remote-python-sandbox` PR #1）**：追補7・追補8のとおり、待ち受け既定と接続例を `127.0.0.1:25525` へ変更（`2026-12-17-03`）、`README.md` に Scratch LAN `v2400.2.0` 設定画面での `[＋ 接続先を追加]`（`127.0.0.1` / `25525`）手順を追記、および公開 `.NET箱庭` 案内コメント 2 か所を `dotnet-sb.mc-remote.com:25585` へ更新（`2026-12-17-01`）したうえで最終候補へ進んでください。
+
+### Python・Python箱庭の最終候補（マージ済み）照合と`.NET箱庭 LAN` Linux実機確認（2026-12-19）
+
+- **参照knowledge commit**：`7686b7ec742d112435cebf70c1db58ce6ef45edf`
+- **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox` `2400.3.0`、最終候補確定）**：
+  - [Python箱庭 PR #1](https://github.com/Naohiro2g/mc-remote-python-sandbox/pull/1)（MERGED、65ファイル変更、SHA-256 Gitリポジトリのため64桁SHA：マージ時点PR head `a930aef9f977f42e3847dba91e64672c2f11fc512a1d84fe0c3f433c95c5d4f4` → `main` merge commit `a44c2502535e3d9ad89f01e7341f213d198ff4893b2570b573165a711b033f9c`）をGitHub APIで照合した。
+  - 既定待ち受け`127.0.0.1:25525`（`2026-12-17-03`）、`examples/`配下`param_mc_remote.template.py`の既定`localhost:25525`と公開`.NET箱庭`コメント`dotnet-sb.mc-remote.com:25585`（`2026-12-17-01`）、`hello`応答（`protocol: "24.1.0"`、`mc_version: "1.21.11"`、`server: {"name": "mc-remote-python-sandbox", "version": "2400.3.0"}`、`world_constants: {"y_sea": 62}`、`dimension_constants["minecraft:overworld"]` 8キー `y_min: 56, y_max: 155, y_steve_min: 56, y_steve_max: 156, y_ground: 63, y_sea: 62, y_lava: null, y_cloud: null`、39種`catalogHash: f5d3af41641642e84ec8fce0f81d78c670a78b00821dbbb6d96e6b027b35ebac`）、PyPI `minecraft-remote-api>=2400.2.0`依存、同梱フォント`PixelMplus`（`LICENSE_PixelMplus.txt`付）と3D OBJ作例、`examples/hello.ipynb`出力セル空、`mc_constants.*`・`uv.lock`・`videos/`・`FRAMES/`混入なし、`README.md`言語切替リンクと`README_L10N/README.en.md`（`2026-12-17-04`、`Public Sandbox`表記・`../`相対リンク補正）を確認済み。公開ゴー後に`main`（`a44c2502…`）へannotated tag `v2400.3.0`とGitHub Release（`Latest`）を作成する。
+- **`Python`（`Naohiro2g/minecraft-remote-api`、`2400.2.0` 据え置き）**：
+  - [Python PR #23](https://github.com/Naohiro2g/minecraft-remote-api/pull/23)（MERGED、head `b7b1ef56ffb9691f60fb32bd3ae4d7b4a8de2c21` → `main` `d7a6051cc1cd1c393c1a14332854d765e9b98a5a`、CI [run 50421971357](https://github.com/Naohiro2g/minecraft-remote-api/actions/runs/50421971357) `success`）で、コード・PyPI配布物（`2400.2.0`）を変えずに`README.md`言語案内と`README_L10N/README.en.md`（`2026-12-17-04`）のみが反映されたことをGitHub APIで照合した。
+- **`.NET箱庭 LAN 2400.3.0` Linux実機確認（human owner、2026-12-19）**：
+  - 環境：Ubuntu 24.04.5 LTS（kernel `7.0.0-44-generic`）、Google Chrome `158.0.8127.88`
+  - `mc-remote-dotnet-sandbox-LAN-2400.3.0-linux-x64.zip` のSHA-256 `be91897c35978939e3c1afff1ab89f10aa3ed39c94604cd623bfc03e264c8be5` 一致を確認したうえで展開・起動し、次を全件PASSで確認した：
+    1. `http://127.0.0.1:8701/launcher`、`http://127.0.0.1:8701/`（Unity Webアプリ）、および同梱`はじめに.html`の表示
+    2. Scratch LAN `2400.2.0` → `.NET箱庭`（`127.0.0.1:25585`）でのWireScope miniペアリング・ブロック設置反映、および未ペアリング別タブからの通常チャットが他画面へ流れない隔離動作
+    3. 2万ブロック設置時の描画・FPS維持、および4万ブロック設置が既定上限（`32,768`）で`McRpcError: [block_count_limit_exceeded]`となった後、`/launcher`からの上限拡大ホット切り替え（再起動・再ペアリングなし）で通ること
+    4. LAN／教室共有モード（`0.0.0.0:8701`）への切り替えと別端末（iPhoneおよびWindows 11）からの閲覧、ワールドリセット時のペアリング維持、`/launcher`「安全に終了」による切断・停止
+  - 軽微な気づき（非ブロッカー）：端末の起動案内バナー直後にサーバーログが流れてバナーが読まれなくなるため、次回以降の改善項目として`00-hub/NOTES_ja.md`へ記録した。残る人間実機確認はWindows 11（および`Python箱庭`の`uv`起動・Scratch LAN `127.0.0.1:25525`接続）とmacOS `arm64`。
