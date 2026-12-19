@@ -20,7 +20,7 @@ public 正本世代の入口です。ここに載る path は、このリポ内�
 | `00-hub/claude-ai-guide_ja.md` | session loop と surface 間の着地方法 |
 | `00-hub/claude-ai-instructions_ja.md` | claude.ai instructions |
 | `00-hub/llm-agent-boundary-guide_ja.md` | agent の権限・実行・検証境界 |
-| `00-hub/release-operations-responsibility-design_ja.md` | 公開runbook、物理host、deployment、component担当、gate coordinator、人間release ownerの責務、test tier／change cone／常設dev harness／gate manifest／release close |
+| `00-hub/release-operations-responsibility-design_ja.md` | 公開runbook、物理host、deployment、component担当、gate coordinator、人間release ownerの責務、test tier／change cone／常設dev harness／gate manifest／release close、公開マイクラ箱庭の周辺プラグイン定例更新ルーチン（`2026-12-19-03`） |
 | `00-hub/release-gate-notes_ja.md` | 公開release gateの確認票、coordinator、phase、exact set、許可済み次操作の状態集約 |
 | `00-hub/release-train-notes_ja.md` | 横断の版（X.Y）の台帳。X.Yごとに出したcomponentと版、そのときのセット、protocolの版 |
 | `00-hub/23212-gate-scratch-unity-test-instructions_ja.md` | `2321.2`横断release gateで、凍結した`2321.2-set-1`のScratchとUnity箱庭を試すhuman owner向けの実施票（LANの接続先の一覧と切り替え、両方の接続先でのペアリングとerrorの表示、Unity箱庭の建築とプレイヤーとチャット、パレットとpicker、Windowsのランチャー） |

@@ -194,7 +194,7 @@ coordinatorがexact setと許可済み操作を示した後に行う。Stack担�
 orderへ具体化し、必要ならそのrelease tagのmanifest.jsonで確定したartifact setからpresetを作成する。採用した
 exact identityをpreset／lockへ残す。
 既存worldを引き継ぐupdateでMinecraft releaseを後退させる場合だけ拒否し、独立した新規deployment／新規worldへ
-一般化しない。
+一般化しない。公開マイクラ箱庭（`sb` および `sb-lts`）における稼働中サーバー版向けの周辺プラグイン定例最新化ルーチンは§16による（`2026-12-19-03`）。
 
 ### 人間参加者
 
@@ -395,3 +395,16 @@ providerはroleの固定条件にせず、今回のようにknowledgeをCodex、
 
 結果は`release-gate-notes_ja.md`へ「基準set＋差し替え」として1件書く。DECISIONSとStack lockには書かず、
 apply時にツールで照合しない（`2026-09-27-04`）。
+
+## 16. 公開マイクラ箱庭の周辺プラグイン定例更新ルーチン
+
+公開マイクラ箱庭（`sb` および `sb-lts`）を運用する Stack／`mc-remote-backstage` では、**現在稼働中のサーバーバージョン（例：Paper `26.3`）に対応する周辺プラグインの最新化**を、クライアント接続互換の緊急度に応じた次の3段階の優先度で定例ルーチンとする（`2026-12-19-03`）。手元 localhost 試験での dogfooding（`2026-11-07-02`）とは別に、公開面の接続維持を継続運用として担保するための規則である。
+
+1. **最優先・随時単独追従（`Geyser-Spigot`／`Floodgate`）**：最新優先とし、週次リリース（`2026-12-03-01`）や他コンポーネント変更の機会がなくても単独で追従する（統合版クライアントの自動更新による接続不能を防ぐため）。
+2. **準最優先・最新優先（`ViaVersion`／`ViaBackwards`）**：緊急性は `Geyser`／`Floodgate` に次ぐ最新優先で追従する。通常は最新安定版を優先し、Java 版新リリース直後など接続互換のため必要な場合は snapshot 採用も判断できる（公開箱庭での `block-versions` 制限は `2026-11-21-04` を維持する）。
+3. **機会ベースの安定版最新化（`LuckPerms`／`WorldEdit`／`AdvancedPortals`／`DiscordSRV`／`ServerBackup`）**：リリースや公開 VPS 適用などの保守機会ごとに、現行サーバー版対応の最新安定版を確認・更新する。明示的な必要がない限り beta／SNAPSHOT は採用しない。
+
+運用上の境界と同期規則は次のとおりとする。
+
+- **サーバー本体系統の移行確認との分離**：この定例ルーチンは現在稼働中のサーバーバージョン向けの周辺プラグイン最新化に限定し、新 Minecraft／Paper 系統（未安定版や unsupported 見込み系統を含む）への本体移行調査とは切り離す。サーバー本体系統の更新は別途 human release owner が判断する。
+- **SHA-256 固定と `sb`／`sb-lts` 両系統同期**：適用時は Stack の宣言的入力（`operator/minecraft-plugins/plugins.toml`）と content-addressed store の SHA-256 固定で差し替え、外部 LTS 箱庭（`sb-lts`）にも LTS のサーバー側保守（`2026-11-21-03`④）として同一の検証済み JAR セットを渡して揃える。戻し先 artifact と `mc-remote-backstage` の運用記録を保持し、private 実値は公開リポへ複製しない（§1.1、§2）。
