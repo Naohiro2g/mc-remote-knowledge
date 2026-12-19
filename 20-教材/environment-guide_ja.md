@@ -63,21 +63,17 @@ Python の定数（`mc_constants.py`）は**同梱されず、初回の接続成
 - **deployment LAN profile**：stationやMinecraftをLAN、VPN、閉域網内で提供する。all-in-one hostである
   必要はない。
 - **限定公開／OSS operator profile**：利用者が管理するLANまたはHTTPS deploymentとして提供する。
-- **ケータリング型簡易版**（自分のPC／LANの最短構成、b10から、`2026-10-07-04`）：標準のケータリング型から、Docker、証明書の設定、
-  Stackのpreset／orderを除いたもの。OS別ZIP（Scratch Local版）でScratchとBridgeを各PCのlocalhostに置き、Minecraftサーバーは
-  同じPCかLAN内の1台に置く。証明書が無いので、ZIPを動かせない端末（iPad、Chromebookなど）は対象にならない。
+- **ケータリング型簡易版（LANパッケージ群、`2026-10-07-04`・`2026-10-13-02`・`2026-11-16-04`・`2026-12-20-01`）**：標準のケータリング型から、Docker、証明書の設定、
+  Stackのpreset／orderを除き、OS別ZIPとランチャーで動かす構成。使う側（`Scratch LANパッケージ`）とサーバー役（`.NET箱庭 LAN`、`Paper + McRemote`、`Python箱庭`）を別配布物とし、既定は各PCの`127.0.0.1`待ち受けとする。さらに`2026-12-20-01`により、`Scratch LANパッケージ`にも`.NET箱庭 LAN`（`2400.3.0`）と同型の明示LAN簡易mode（「LANに公開」トグル＋オフラインQR＋same-origin `/ws`中継＋loopback管理境界）を導入したことで、**1台の先生／ホストPCで`.NET箱庭 LAN`と`Scratch LAN`を並べて起動してLAN公開をONにすれば、ZIPを直接動かせないiPadやChromebook等のブラウザからもインターネット不要のオフラインLANで利用できる**（学校環境導入の本線、`2026-12-19-04`③；Pythonへの道は1台完結の`Python箱庭`）。
 
 WireScopeを使う場合、browserは対象deploymentのtop-level WireScopeを直接開く。QRはそのtop-level URLを
 示し、公開案内pageからlocal resourceをfetchしない（`2026-08-10-02`）。
 
-`classroom-all-in-one`構成では、生徒端末は専用SSIDへ接続し、固定gateway IPまたはQR codeから開始する。
-mDNS名はbest effortで、必ず数値IP fallbackを用意する。HTTP＋same-origin WSの簡易modeではMcRemote自体は
-使えるが、camera、microphone、Web Crypto等のsecure-context機能が制限される可能性を案内する。HTTPSを
-求める場合は端末へのlocal CA導入か、実domain＋DNS-01＋local DNSを選ぶ。
+`classroom-all-in-one`構成やLAN公開構成では、生徒端末は対象LAN（または専用SSID）へ接続し、数値IPまたはQR codeから開始する。
+mDNS名はbest effortで、必ず数値IP fallbackを用意する。LAN／教室向けのbrowser transportは、MDM管理端末で導入困難なinternal CA（local CA）の各端末配布を選択肢から外し、①証明書なしの**明示LAN簡易mode（HTTP＋same-origin WS）**と、②学校外で正規公開CA証明書をDNS-01等で事前取得・更新し専用AP＋ローカルDNSで配る**標準ケータリングPC（HTTPS／WSS）**の二本立てとする（`2026-12-20-01`）。
 
-簡易modeはtopology上の許容であり、全releaseのScratchが実装済みという意味ではない。b7 Scratch runtime contractは
-平文WSをHTTP loopback page／loopback Bridgeの組だけに制限するため、非loopbackのLAN簡易modeを受理しない。
-b7の`classroom-all-in-one`相当を動かす場合はHTTPS／WSSを選ぶか、後続Scratchでsame-origin簡易modeを実装・検証して
-から使う。
+平文`http://<LAN-IP>`（非Secure Context）の明示LAN簡易modeでは、ScratchのカタログSHA-256検証は純JSフォールバックで維持される一方、ブラウザ仕様上カメラ・マイク・音声認識、`storage.persist()`、File System Access APIは利用できない。ランチャー等でこの制限を明示し、共有端末や授業での作品保存・提出には通常の`.sb3`ダウンロード保存と各校の既存ファイル共有・LMS等の利用を案内する（`2026-12-19-04`④、`2026-12-20-01`④）。
+
+なお`2400.2.0`以前のScratchは平文WSをHTTP loopback page／loopback Bridgeの組だけに制限しているため非loopbackのLAN簡易modeを受理しない。非loopbackの明示LAN簡易modeは、`2026-12-20-01`の`runtime-config`（`schema_version: 2`）明示LAN簡易modeフラグを実装したScratch（`#1`＝2027-01-09枠目標）以降で利用する。
 
 Minecraft identityを守るため`online-mode=true`を維持し、school Ethernet、USB tether等をInternet upstreamに使う。USB Wi-Fi adapterは製品名だけでなくchipset / VID:PID / Ubuntu 24.04 driver / AP mode / 想定台数 / suspend / 発熱を検証済み機材として固定する。学校network上の無許可APにしない。
