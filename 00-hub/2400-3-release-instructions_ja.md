@@ -375,3 +375,13 @@
     3. 2万ブロック設置時の描画・FPS維持、および4万ブロック設置が既定上限（`32,768`）で`McRpcError: [block_count_limit_exceeded]`となった後、`/launcher`からの上限拡大ホット切り替え（再起動・再ペアリングなし）で通ること
     4. LAN／教室共有モード（`0.0.0.0:8701`）への切り替えと別端末（iPhoneおよびWindows 11）からの閲覧、ワールドリセット時のペアリング維持、`/launcher`「安全に終了」による切断・停止
   - 軽微な気づき（非ブロッカー）：端末の起動案内バナー直後にサーバーログが流れてバナーが読まれなくなるため、次回以降の改善項目として`00-hub/NOTES_ja.md`へ記録した。残る人間実機確認はWindows 11（および`Python箱庭`の`uv`起動・Scratch LAN `127.0.0.1:25525`接続）とmacOS `arm64`。
+
+### `Python箱庭` `v2400.3.0` 公開照合と`.NET箱庭 LAN` Windows 11実機確認（2026-12-19）
+
+- **`Python箱庭`（`Naohiro2g/mc-remote-python-sandbox`）`v2400.3.0` 公開完了の照合**：
+  - 参照knowledge commit：`b266033a9b21d6ac3c19ac8155602a124176a49e`
+  - annotated tag `v2400.3.0`（tag object `4b1a4c05ec503f20fd28848e33d347a65cd3d3081a1f3eb49c2808b11b9e3405` → `main` `a44c2502535e3d9ad89f01e7341f213d198ff4893b2570b573165a711b033f9c`）および GitHub Release [mc-remote-python-sandbox 2400.3.0](https://github.com/Naohiro2g/mc-remote-python-sandbox/releases/tag/v2400.3.0)（`draft: false`、`prerelease: false`、`Latest`、公開日時 `2026-12-19T02:30:18Z`）を GitHub API で照合した（`Naohiro2g/minecraft-remote-api` は `2400.2.0` 据え置き・無変更）。
+- **`.NET箱庭 LAN 2400.3.0` Windows 11実機確認（human owner、2026-12-19）**：
+  - 環境：Microsoft Windows 11（`Version 10.0.26300.10251`）
+  - `mc-remote-dotnet-sandbox-LAN-2400.3.0-windows-x64.zip` のSHA-256 `902ab80e6fa424232efddd3fae779cf351c19485ab46e1486d8c5615d3f6afb1` 一致を確認したうえで、`start-dotnet-sandbox.cmd` ダブルクリック起動、`http://127.0.0.1:8701/`（Unity Webアプリ）・`http://127.0.0.1:8701/launcher` 表示、Scratch LAN `2400.2.0` → `.NET箱庭`（`127.0.0.1:25585`）でのペアリング・ブロック設置反映、およびターミナルウィンドウ「×」閉鎖時の即時切断を全件PASSで確認した。
+  - **LAN ZIP 内部階層と置き方案内の確認**：Scratch LAN `v2400.2.0` Release 本文・`13-scratch-client/scratch-lan-package-design_ja.md` §4 と `.NET箱庭 LAN 2400.3.0` 同梱 `README_ja.md` §2 を照合し、どちらも ZIP 内 `mc-remote-*-LAN/<version>/` の2階層構造＋「展開後、初回は `mc-remote-*-LAN` フォルダーを `HOME/mc-remote/tools/` へ置き、更新時は中の `<version>` フォルダーだけを既存の `mc-remote-*-LAN/` 内（旧版の隣）へ置く」案内で揃っていることを確認した（Unity `v2400.3.0` GitHub Release 本文にも同じ初回／更新時の置き方を明記する）。残る人間実機確認は macOS `arm64`。
