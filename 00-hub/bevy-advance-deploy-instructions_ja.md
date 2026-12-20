@@ -196,3 +196,31 @@ human ownerの確認（2026-12-04）：4つのhostを並べて開き、Scratch�
   - `bevy-app.mc-remote.com` と `bevy-app-lts.mc-remote.com` の双方で、圧縮なし（`Accept-Encoding: identity`）の全19アセットが HTTP 200 かつ `bevy-app-web.manifest.json` の `bytes`・`sha256` と全桁一致した（`index.html` 36,465 bytes、`i18n/index.json` 715 bytes、`i18n/ja.json` 3,830 bytes ほか全12ロケールと `LICENSE`・`style.css`）。
   - `/dist/bevy-app_bg.wasm`（`Accept-Encoding: gzip`）は両ホストで HTTP 200、`Content-Encoding: gzip`、`Content-Type: application/wasm`、転送 `8,066,216` bytes（`22332526…`、展開後 SHA-256 `9eecb279…` で manifest 一致）、`If-None-Match` 再要求で HTTP 304。`/dist/bevy-app.js` gzip は転送 `16,254` bytes（`52c51b9f…`）。
   - `/bevy-app-web.manifest.json` 200（`4,481` bytes、`c411ca4c…`）、`/app-config.json` 404、`/healthz` 200（`bevy-app` `2400.1.0` / `24.0.0`、`bevy-app-lts` `2321.2.0` / `23.3.0`）、`/ws/sync` は正規 Origin で 101、Origin 欠落・不正 Origin（`https://evil.example`）で 403 となることを照合した。
+
+## Bevyの3回目の先行デプロイ返却と照合（`preview-20261220`、2026-12-20）
+
+- 参照 knowledge commit：`739b55ef688ff222398557830d2d517fbd1655fc`
+- 搬送素材：`mc-remote-bevy-app` `handoff-materials/2026-12-20-bevy-app-preview-20261220-return/materials/return-handoff_ja.md`
+- タグ・commit：annotated tag `preview-20261220`（tag object `a549f81afc1e0e209e898f7bd8ef890a51a8fb4f`）→ `main` `bd3200b8b76e16a49a04558a49b93ce81b3b2868`
+  - 内包 PR（`preview-20261215` 以降）：PR #9（ルート `README.md` の `LANGUAGE_POLICY.md` 注記＋英語版 `README_L10N/README.en.md`、`7fd47eb`）、PR #10（`.NET箱庭 2400.3.0` 追従：39種ブロックのコード生成 PBR／プロシージャルテクスチャ描画、`16×16×16` 疎チャンク 3D 貪欲結合、5×5 区画、`800×800` 外周、HUD 札 `脚 L` / `照準 +`、13 ロケール `🌐 Language`・小文字 `mc-remote`・`Português (Brasil)` 統一、`75e9c17`）、PR #11（切替式タッチ操作 `タッチ:ON/OFF`・仮想 D-pad・飛行/下降・ドラッグ視点・Pointer Lock 堅牢化、個人版昼夜ライティング［`0..23999` tick・進行既定 ON・南中 55°・WebGL2 単一カスケード `200m` `Gaussian`・1秒毎影向き更新・補助線 `NotShadowCaster`］＆夜間発光［`sea_lantern` / `unstable_tnt`＋近傍 `PointLight`］、`ja-Hira` 中黒 8 方位、`bd3200b`）
+- CI / Release Workflow：`ci.yml` Run `50580618705`（`success`）、`release-web.yml` Run `50580683739`（`completed` / `success`）。Release は pre-release（`draft: false`、`releases/latest` なし）
+
+| file | URL | bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `bevy-app-web.zip` | `https://github.com/Naohiro2g/mc-remote-bevy-app/releases/download/preview-20261220/bevy-app-web.zip` | 8,182,729 | `ff910f5126fbd569175fd8fcd55fe3344169b0b7060fbf840026273c45f06c43` |
+| `bevy-app-web.manifest.json` | `https://github.com/Naohiro2g/mc-remote-bevy-app/releases/download/preview-20261220/bevy-app-web.manifest.json` | 4,482 | `308a6910d57a284e6874d2aee9bda479ea8c9e591d74980b640aed0071e2db35` |
+
+- **human owner の実機確認（LAN 検証環境、`.NET箱庭 v2400.3.0` コンテナ相手）**：
+  - デスクトップブラウザ：Scratch ペアリング・操作、`にほんご`（`ja-Hira`）の中黒 8 方位、昼夜ライティング（影のちらつき・途切れなし）および夜間の `sea_lantern` 発光と近傍 `PointLight` を目視確認した。
+  - モバイル実機（iPad 第 6 世代 / iPhone）：両機でタッチ操作（`タッチ:ON/OFF` 切替・仮想 D-pad・ジャンプ/飛行/下降・ドラッグ視点）を含め一連の動作を確認した（410 ブロック表示時の iPad 第 6 世代は約 10 FPS ながら観察用途に支障なし、iPhone はより良好）。
+  - 次回改善メモ（非ブロッキング）：iPad 等でのタッチコントローラー位置をもう少し画面中央寄りへ調整すること、および低スペック端末向けの影 ON/OFF トグル検討。
+- **coordinator が見たこと**：
+  - GitHub API で `preview-20261220`（annotated tag `a549f81…` → `main` `bd3200b…`）と `ci.yml` Run `50580618705`・`release-web.yml` Run `50580683739` の成功を確認した。
+  - 上記 2 件を実ダウンロードして照合し、`manifest.json` の `source.commit`（`bd3200b8b76e16a49a04558a49b93ce81b3b2868`）、`protocols.display_sync_contract.commit`（`854af789698578d3be1934d8c8c85ddbf5efc728`、`/ws/sync` 契約変更なし）、`archive`（`8,182,729` bytes、`ff910f51…`）と一致した。
+  - `zip` 内の全 19 ファイル（`LICENSE`、`index.html`、`style.css`、`dist/bevy-app.js` 116,332 bytes、`dist/bevy-app_bg.wasm` 25,828,546 bytes、`i18n/index.json` ＋ 13 ロケール JSON 計 14 ファイル）がすべて `manifest.json` の `assets` の `bytes`・`sha256` と一致し、`app-config.json`・事前圧縮ファイル（`.gz`/`.br`/`.zst`）・`..` を含む path が存在しないことを確認した。
+
+### Stackへの`preview-20261220`差し替え依頼（2026-12-20、本日単独apply）
+
+- 日曜（金曜・土曜の公開 release 作業日外、`2026-12-04-02`②）の単独 apply として、`public-beta-2400-20261125`（現行 `vps-server@25` / `compose@27` / `public-web-paper@22` 維持）の `bevy-web@1` 入力を上記 `preview-20261220` の `zip`・`manifest` へ差し替える。`/ws/sync` 契約不変のため `bevy-app` と `bevy-app-lts` の両方が対象。
+- 構成ファイル数（全 19 ファイル）は `preview-20261215` と同一のため既存 `bevy-web@1`・`compose@27` のまま差し替えできる。検証機で全 19 アセット展開・gzip 生成・`doctor` を事前確認して片付けた上で公開 VPS へ apply する。
+- **返却**：apply 時刻・停止時間・新しい `lock_identity`・`mcrctl doctor` 全 11 行・外からの確認（`bevy-app` と `bevy-app-lts` の `/`、`dist/bevy-app_bg.wasm` gzip・ETag `304`、`i18n/index.json` と `i18n/ja-Hira.json` の HTTP `200`、`/app-config.json` `404`、`/ws/sync` 許可 Origin `101`・Origin 欠落/不正 `403`）。

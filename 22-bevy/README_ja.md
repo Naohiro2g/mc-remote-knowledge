@@ -44,7 +44,7 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 - repoの形：Cargo workspace。`crates/sync-core`（Bevyに依存しない。`/ws/sync`のmessage、座標の換算、地形と箱の差分）と
   `crates/bevy-app`（相談の返却の2）
 - `/ws/sync`を読むcommit：`mc-remote-unity-sandbox`の`6ce475e`（`2400.0.0rc1`）。`2400.0.0`との差は版と画面の文字だけで、
-  契約は同じ。12月から1月の版で契約が変わったら、読み直す
+  契約は同じ。`preview-20261220`でも`mc-remote-unity-sandbox` `854af78`（`v2400.3.0`）を読み`/ws/sync`契約不変を確認した。12月から1月の版で契約が変わったら、読み直す
 - 名前：ブラウザのviewerの保存のkeyは`mc_remote_bevy_viewer_id_v1`（参加アプリごとに分ける）、nativeの接続先の環境変数は
   `MC_REMOTE_APP_WS_URL`（hub NOTESの「参加アプリと箱庭の内部の名前」。最初のsliceの票で決めた）
 - 12月：手元で最初のsliceを進め、12月末に何らかのトライアル公開をする（human owner 2026-11-27「平行して、Bevy箱庭の
@@ -84,6 +84,9 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 - .NET箱庭`2400.1.0`の候補での確かめ（2026-12-05）：`preview-20261203`のまま、落ちずに43個を描いた。新しい29種類のブロックは
   薄紫の格子で描く。地面は`-200〜199`の内側だけ、区画のボタンは9個のまま。照合は`00-hub/unity-2400-1-release-instructions_ja.md`の
   「Bevyの返却と照合（2026-12-05）」
+- 2回目・3回目の先行デプロイ（2026-12-15〜20、`00-hub/bevy-advance-deploy-instructions_ja.md`）：
+  - `preview-20261215`（`4121317`、PR #7・#8）：Wasm WebSocket `onerror` 修正＋13 言語 L10N ＋構造化 HUD ブリッジを先行実装し、Stack が `bevy-app`・`bevy-app-lts` 双方へ適用・外向き照合した。
+  - `preview-20261220`（`bd3200b`、PR #9・#10・#11）：英語 README 追加（`README_L10N/README.en.md`、`2026-12-17-04`）、`.NET箱庭 2400.3.0` 追従（39種ブロック・`16×16×16` 疎チャンク貪欲結合・5×5 区画・`800×800` 外周・HUD 札 `脚 L` / `照準 +`）と L10N 統一（`2026-12-19-01`・`2026-12-19-02`）、切替式タッチ操作・Pointer Lock 堅牢化・個人版昼夜ライティング＆夜間 `sea_lantern` / 不安定 TNT 発光を実装し、デスクトップ・iPad 第 6 世代・iPhone で実機確認したうえで Stack へ `bevy-web@1` 差し替えを依頼済み。
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 
