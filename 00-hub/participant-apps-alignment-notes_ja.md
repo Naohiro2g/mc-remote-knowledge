@@ -20,7 +20,7 @@
 
 ## 表
 
-基準は.NET箱庭`2400.3.0`（2026-12-19、描画・区画仕様は`2400.1.0`から継続）。Unity Webアプリは`2400.3.0`、Bevy Webアプリは`preview-20261220`（2026-12-20、公開VPSの`bevy-app`と`bevy-app-lts`へ差し替え依頼済み）。
+基準は.NET箱庭`2400.3.0`（2026-12-19、描画・区画仕様は`2400.1.0`から継続）。Unity Webアプリは`2400.3.0`、Bevy Webアプリは`preview-20261220`（公開VPSの`bevy-app`と`bevy-app-lts`、2026-12-20反映済み）。
 
 | 項目 | Unity Webアプリ | Bevy Webアプリ (`preview-20261220`) | 事情と乗り越えの軌跡 |
 | --- | --- | --- | --- |
@@ -35,4 +35,4 @@
 | 個人版の昼夜・夜間発光 | 追従待ち | **先行実装**：`0〜23999` tick 個人時刻（既定 20 ticks/s 進行 ON、南中 55°、1秒影更新）、太陽・月＋夜間 `sea_lantern` / 不安定 TNT 発光・近傍 `PointLight` | WebGL2 は単一カスケード `200m`＋`Gaussian`＋1秒ステップ更新で影ちらつきと GPU 負荷を両立 |
 
 出典：`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`、`00-hub/unity-2400-1-release-instructions_ja.md`の
-「Bevyの返却と照合（2026-12-05）」、`00-hub/bevy-advance-deploy-instructions_ja.md`の「Bevyの2回目の先行デプロイ返却と照合（`preview-20261215`、2026-12-15）」「Stackの`preview-20261215` apply返却と照合（2026-12-15〜16）」「Bevyの3回目の先行デプロイ返却と照合（`preview-20261220`、2026-12-20）」。
+「Bevyの返却と照合（2026-12-05）」、`00-hub/bevy-advance-deploy-instructions_ja.md`の「Bevyの2回目の先行デプロイ返却と照合（`preview-20261215`、2026-12-15）」「Stackの`preview-20261215` apply返却と照合（2026-12-15〜16）」「Bevyの3回目の先行デプロイ返却と照合（`preview-20261220`、2026-12-20）」「Stackの`preview-20261220` apply返却と照合（2026-12-20）」。
