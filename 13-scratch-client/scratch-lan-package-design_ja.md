@@ -28,7 +28,7 @@ Chromeでつなぐのと同じ難易度と簡便さ）。サーバー役の**.NE
 
 設定画面では、①**接続先の箱庭サーバー**（どのPCで、どの種類の箱庭が動いているか）と、②**Scratchを開く端末の範囲**（このPCのみ／LANに公開、`2026-12-20-01`）の二つを分けて扱う。
 
-- **接続先の箱庭サーバー**：「このPC」または「LAN内の別のPC」から選び、`.NET箱庭`（通常`25585`）、`マイクラ箱庭／Paper＋McRemote`（通常`25575`）、`Python箱庭`（通常`25525`、`2026-12-17-03`）などを接続先一覧へ登録・切替する。
+- **接続先の箱庭サーバー**：「このPC」または「LAN内の別のPC」から選び、初期プリセット（`connection-targets.mjs`）は`Minecraft`（`25575`）、`.NET箱庭`（`25585`）、`Python箱庭`（`127.0.0.1:25525`、`2026-12-17-03`）の3件構成とする。
 
 | 項目 | このPC | LAN内の別のPC |
 | --- | --- | --- |
@@ -115,12 +115,12 @@ HOME/mc-remote/
 
 ### 5.1 LANに公開（明示LAN簡易モード）と管理境界（`2026-12-20-01`）
 
-1台のホストPCから教室・家庭LAN内のiPad・Chromebook・別PCへScratchを配信するため、`.NET箱庭 LAN`（`2400.3.0`）と同型のLAN公開機能を備える。
+1台のホストPCから教室・家庭LAN内のiPad・Chromebook・別PCへScratchを配信するため、`.NET箱庭 LAN`（`2400.3.0`）と同型のLAN公開機能を備える（実装：[scratch-editor PR #46](https://github.com/Naohiro2g/scratch-editor/pull/46)）。
 
-- **既定値とloopback管理境界**：ランチャー（`8601`）の既定待ち受けは`127.0.0.1`（このPCのみ）を維持する。設定画面（`/`）の表示および設定変更API（接続先の編集やLAN公開切替等）はホストPC自身のloopbackからのアクセスに限定し、非loopbackからの設定変更API呼び出しはすべて拒否（fail closed）する。LAN側の生徒・参加者端末が`http://<LAN-IP>:8601/`へアクセスした場合は設定画面を出さず、直接エディター（`/editor/?extension=mcremote`）へ誘導する。
-- **ホット切替とオフラインQRコード**：ホストPCの設定画面から「LANに公開（`0.0.0.0`）」へホット切替でき、物理LAN IPv4を優先検出（仮想インターフェースを除外）して、追加npm依存なしのオフラインSVG QRコードとアクセスURLを表示する。
-- **same-origin `/ws`中継と独立WireScope連動**：Bridgeプロセス（`8602`）は常に`127.0.0.1`バインドのまま外部へ露出させず、Scratch配信HTTPサーバー（`8601`）が`/ws`（`?sandbox=<id>`保持）のWebSocket Upgradeを内部Bridgeへ中継するsame-origin WSとする。独立WireScope（`8603`）はLAN公開ON時に連動して`0.0.0.0`で待ち受け、別ポートによる別オリジン分離と`MessageChannel` 1回限りgrant（`2026-08-10-02`）を維持する。`runtime-config`（`schema_version: 2`）は明示LAN簡易modeフラグを有効化し、`http:`ページでのみsame-origin `ws:` `bridge_url`と同一`hostname`・別ポートの`http:` `wirescope_url`を受理する（`minecraft-remote-tooling`の固定済みBridge／WireScope成果物は変更しない）。
-- **非Secure Context対策とHTTP制限の明示**：平文`http://<LAN-IP>:8601`では`crypto.subtle`や`crypto.randomUUID`が使えないため、Scratch VMのカタログSHA-256検証（`catalog.js`）に純JSのSHA-256フォールバックを設け、パッケージ注入スクリプト（`editor-tab.mjs`）も非Secure Contextで例外を出さない実装とする。ブラウザ仕様上HTTPで使えない機能（カメラ・マイク・音声認識、`navigator.clipboard`［コピーボタン等は`execCommand('copy')`フォールバックまたは手入力を使う］、`storage.persist()`による永続化保護、File System Access APIによる直接書き出し）はランチャーのLAN公開欄に明示する（`2026-12-20-02`④）。
+- **既定値・非永続化とloopback管理境界**：ランチャー（`8601`／独立WireScope `8603`）は起動時に毎回`127.0.0.1`（このPCのみ）で待ち受け、PCを別ネットワーク（カフェ・別教室等）へ持ち出した次回起動時の意図しない外部公開を防ぐためLAN公開ON状態は`settings.json`へ永続化しない。設定画面および管理ルート（`GET/POST /target`、`GET /lan-status`、`POST /lan-mode`、`/setup.mjs`等）はloopbackソケット＋loopback `Host`ヘッダーの二重検証（DNS rebinding遮断）で保護して非loopbackからは`403`で拒否し、非loopbackからの`GET /`は`302`で直接エディター（`/editor/?extension=mcremote`）へ誘導する。
+- **無停止ホット切替とオフラインQRコード**：ホストPCの設定画面から`POST /lan-mode`で「LANに公開（`0.0.0.0`）」へ無停止ホット切替（失敗時ロールバック付き）でき、仮想NIC・リンクローカルを除外した物理LAN IPv4優先候補＋NIC選択UIと、追加npm依存なしのオフラインSVG QRコードおよびアクセスURL（`execCommand('copy')`フォールバック付きコピー）を表示する。
+- **same-origin `/ws`中継と`"lan_http_mode"`**：内部Bridge（`8602`）は再起動せず常時`127.0.0.1`バインドのまま外部へ露出させず、Scratch配信HTTPサーバー（`8601`）が`Origin === http://Host`を検証したうえで`/ws`（`?sandbox=<id>`保持）のWebSocket Upgradeを内部BridgeへTCP中継する。独立WireScope（`8603`）はLAN公開ON時に連動して`0.0.0.0`で待ち受け、別ポートによる別オリジン分離と`MessageChannel` 1回限りgrant（`2026-08-10-02`）を維持する。`runtime-config`（`schema_version: 2`）は`"lan_http_mode": true`を有効化し、`http:`ページでのみ同一`host`（`hostname:port`一致）の`ws:` `bridge_url`と同一`hostname`・別ポートの`http:` `wirescope_url`を受理する（`minecraft-remote-tooling`の固定済みBridge／WireScope成果物は変更しない）。
+- **非Secure Context対策とHTTP制限の明示**：平文`http://<LAN-IP>:8601`では`crypto.subtle`や`crypto.randomUUID`が使えないため、Scratch VMのカタログSHA-256検証（`catalog.js`）にゼロ依存の純JS FIPS 180-4 SHA-256フォールバックを設け、パッケージ注入スクリプト（`editor-tab.mjs`）も非Secure Contextで例外を出さない実装とする。ブラウザ仕様上HTTPで使えない6機能（カメラ・マイク・音声認識、`navigator.clipboard`、`storage.persist()`、File System Access API）に加え、`.sb3`ダウンロード保存運用・IP固定（DHCP予約）推奨・OSファイアウォール案内をランチャーのLAN公開欄に明示する（`2026-12-20-02`④）。
 
 ## 6. 再開と更新
 

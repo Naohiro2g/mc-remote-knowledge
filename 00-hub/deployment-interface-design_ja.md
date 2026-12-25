@@ -132,7 +132,7 @@ imageには特定deploymentへ接続しないdisabled runtime configを同梱で
 接続先ごとにhostとportを持つ形は`schema_version: 2`で、`default_target_id`と`{id, label, host, port}`の
 `connection_targets`を持つ（§6、`2026-11-16-01`）。
 
-`schema_version: 2`では任意フィールドとして明示的なLAN簡易modeフラグ（exactなフィールド名と型は`packages/scratch-gui/contracts/runtime-config/schema.json`を正本とする、`2026-12-20-01`）を持てる。既定（省略または`false`）では非loopbackの平文`ws:`／`http:` URLを拒否（fail closed）し、`https:`／`wss:`または`http:` loopbackページとloopback Bridge／WireScopeの組だけを受理する。同フラグが`true`かつScratchページ自体が`http:`で配信されているときに限り、same-originの`ws:` `bridge_url`（ページと同一`host`、例：`ws://<host>/ws`による内部loopback Bridge中継）と、同一`hostname`・別ポートの`http:` `wirescope_url`（例：`http://<hostname>:8603/`、別オリジン分離と`MessageChannel` 1回限りgrant `2026-08-10-02`を維持）を受理する。`https:`ページ上では同フラグがあっても平文`ws:`／`http:`を受理しない。
+`schema_version: 2`では任意のbooleanフィールドとして**`"lan_http_mode"`**（正本：`packages/scratch-gui/contracts/runtime-config/schema.json`、`2026-12-20-01`、[scratch-editor PR #46](https://github.com/Naohiro2g/scratch-editor/pull/46)）を持てる（`schema_version: 1`では未知フィールドとして拒否される）。既定（省略または`false`）では非loopbackの平文`ws:`／`http:` URLを拒否（fail closed）し、`https:`／`wss:`または`http:` loopbackページとloopback Bridge／WireScopeの組だけを受理する。`"lan_http_mode": true`かつScratchページ自体が`http:`で配信されているときに限り、同一`host`（`hostname:port`完全一致）のsame-origin `ws:` `bridge_url`（例：`ws://<host>/ws`による内部loopback Bridge中継）と、同一`hostname`・別ポートの`http:` `wirescope_url`（例：`http://<hostname>:8603/`、別オリジン分離と`MessageChannel` 1回限りgrant `2026-08-10-02`を維持）を受理する。`https:`ページ上では`"lan_http_mode": true`であっても平文`ws:`／`http:`を受理しない。
 
 運用者告知はStackが配信先に応じて選ぶ（`2026-12-12-01`）。現行の公開運用では最新版とbetaで同じ告知を
 使い、LTSには専用の告知を渡す。Stackの `lts-web@1` は任意の `[[notices]]` を受け、指定がなければ
@@ -280,7 +280,7 @@ Web edge／Sandbox分離型のいずれも、対応profileとartifactがあれ�
 
 一体型をprivate network／教室だけで使う場合は、次の二本立てからbrowser transportを選ぶ（Caddy等のinternal CAで自前ルート証明書を発行し各PC／tabletへ信頼配布する方式は、MDM管理下の学校iPad／Chromebook等で導入できず教室規模の手動運用にも耐えないため選択肢から外した、`2026-12-20-01`）。
 
-- **証明書なしの明示LAN簡易mode（HTTP＋same-origin WS）**：`Scratch LANパッケージ`の「LANに公開」ON時（`2026-12-20-01`）や`classroom-all-in-one`等の明示profileに限り、`runtime-config`（`schema_version: 2`）の明示LAN簡易modeフラグを有効にしてHTTP配信＋同一`host`の`/ws`中継（same-origin WS）＋同一`hostname`別ポートのHTTP独立WireScopeを使う。証明書作業やInternet接続なしにiPad／Chromebook等から利用できる一方、平文`http://<LAN-IP>`（非Secure Context）となるため、カメラ・マイク・音声認識、`storage.persist()`、File System Access API等のsecure-context必須機能が制限されることをランチャー等で利用者へ明示する（カタログSHA-256検証は純JSフォールバックで維持する。なおb7〜`2400.2.0`以前のScratchはこのフラグを持たないため非loopback平文WSを受理しない）。
+- **証明書なしの明示LAN簡易mode（HTTP＋same-origin WS）**：`Scratch LANパッケージ`の「LANに公開」ON時（`2026-12-20-01`）や`classroom-all-in-one`等の明示profileに限り、`runtime-config`（`schema_version: 2`）の`"lan_http_mode": true`を有効にしてHTTP配信＋同一`host`の`/ws`中継（same-origin WS）＋同一`hostname`別ポートのHTTP独立WireScopeを使う。証明書作業やInternet接続なしにiPad／Chromebook等から利用できる一方、平文`http://<LAN-IP>`（非Secure Context）となるため、カメラ・マイク・音声認識、`storage.persist()`、File System Access API等のsecure-context必須機能が制限されることをランチャー等で利用者へ明示する（カタログSHA-256検証は純JSフォールバックで維持する。なおb7〜`2400.2.0`以前のScratchはこのフラグを持たないため非loopback平文WSを受理しない）。
 - **公開DNS名と正規public CA証明書（標準ケータリングPC等のHTTPS／WSS）**：Secure Contextを含むフル機能が必要な場合は公開CA証明書を使う。学校・閉域LANへ持ち込む標準ケータリングPCでは、学校環境外でACME DNS-01等により正規証明書を事前取得・更新し、専用AP＋ローカルDNSと組み合わせてHTTPS／WSSを配信する（Internet到達がある環境でのACME HTTP-01 validationにはTCP/80、公開HTTPS surfaceの提供には別にTCP/443への到達が必要。DNS-01等を使う場合はDNS provider、credential、Caddy buildを別途確定する）。
 
 通常devはこの問題をserver側で解いているのではない。Scratch browserとBridgeをworkstationのloopbackへ置き、

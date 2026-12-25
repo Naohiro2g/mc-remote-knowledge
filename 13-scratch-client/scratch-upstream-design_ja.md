@@ -22,6 +22,7 @@
 - 作業場所: 既存 McRemote 開発 clone `scratch-editor/`（repository: `Naohiro2g/scratch-editor`）。
 - 担当範囲: upstream 差分確認（ahead/behind・commit・変更ファイル分類）／McRemote 変更箇所との重複確認／追従用 branch・PR／McRemote 固有 build・test／alpha/beta 回帰確認。
 - 扱わないもの: 公式向け一般バグ修正 PR、upstream 貢献のための実装、全体リリース計画の決定。
+- 追従到達点（2026-12時点）：公式 `develop@87953eedf9`（`v16.0.1`、`@scratch/scratch-blocks` monorepo 統合、[PR #43](https://github.com/Naohiro2g/scratch-editor/pull/43)）に続き、`develop@ab2a198d5f`（`v16.1.0`、Blockly `13.5.1`）までを [PR #45](https://github.com/Naohiro2g/scratch-editor/pull/45)（`develop@546bd6b005`）で統合済み。公式側修正と重複していた `packages/scratch-render` のフォーク独自テストを削除し、同パッケージの公式差分をゼロ化した（`browserslist` の `baseline widely available` に伴う iPadOS 下限見通しは §6 および `00-hub/NOTES_ja.md` 参照）。
 
 ### B. upstream 貢献（公式側）
 
