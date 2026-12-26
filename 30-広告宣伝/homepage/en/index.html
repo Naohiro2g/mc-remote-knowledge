@@ -172,7 +172,7 @@
 					<li><strong>Minecraft Sandbox</strong>: Join the Minecraft Sandbox Server with the Minecraft App and build from Scratch while standing in the world. Requires a Minecraft account.</li>
 					<li><strong>.NET Sandbox</strong>: A 3D world built specifically for mc-remote. Enter in your browser through the <strong>Unity Web App</strong> — no Minecraft account needed.</li>
 				</ul>
-				<div>Let's start with the mc-remote <strong>Public .NET Sandbox</strong> (Current). <em>Note: Localized Scratch &amp; Unity Web App interfaces arrive on Dec 26, so Japanese UI labels are shown in parentheses below for reference.</em></div>
+				<div>Let's start with the mc-remote <strong>Public .NET Sandbox</strong> (Current). <em>Note: Localized Scratch &amp; Unity Web App interfaces arrive in January 2027, so Japanese UI labels are shown in parentheses below for reference.</em></div>
 				<ol class="quickstart-steps">
 					<li>Open the <a href="https://unity-app.mc-remote.com/" target="_blank" rel="noopener"><strong>Unity Web App</strong></a> (<code>https://unity-app.mc-remote.com/</code>).</li>
 					<li>In another tab, open <a href="https://scratch.mc-remote.com/?extension=mcremote" target="_blank" rel="noopener"><strong>Scratch</strong></a> (<code>https://scratch.mc-remote.com/?extension=mcremote</code>).
@@ -286,7 +286,7 @@
 					<p></p>
 					<div class="server-guide-box">
 						<h4>🔑 Connecting and Pairing with Minecraft</h4>
-						<p>Click "Connect" (<span lang="ja">接続する</span>) in <strong>WireScope mini</strong> at the top-right to get your Pairing Command <code>/mcremote pair NNN-NNN</code>, paste it into Minecraft's in-game chat, and press Enter (make sure there is no leading space before <code>/</code>; in LTS <code>scratch-lts</code>, run the Connect block in the palette instead — and older projects using that block still work in Current too).</p>
+						<p>Click "Connect" (<span lang="ja">接続する</span>) in <strong>WireScope mini</strong> at the top-right to get your Pairing Command <code>/mcremote pair NNN-NNN</code>, paste it into Minecraft's in-game chat, and press Enter (make sure there is no leading space before <code>/</code>; older saved projects containing the palette Connect block continue to work as well).</p>
 						<button class="image-zoom-trigger" type="button" aria-label="Enlarge screenshot showing Scratch connected to Minecraft"
 							aria-haspopup="dialog">
 							<img src="../images/scratch-MC-connect.png" alt="Scratch connected to Minecraft"
@@ -318,7 +318,7 @@
 
 					<div style="margin-top: 8px;">
 						<h4>Install the Python Client (<code>minecraft-remote-api</code>):</h4>
-						<p>After installing <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>, initialize a project and add the package. Adding without a version pin installs Current (<code>2400</code> series; see <a href="releases/">Release Notes</a> for exact component versions). For LTS servers (<code>sb-lts.mc-remote.com</code>, <code>dotnet-sb-lts.mc-remote.com</code>), pin <code>uv add "minecraft-remote-api==2321.1.0"</code>.</p>
+						<p>After installing <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a>, initialize a project and add the package. Adding without a version pin installs Current (<code>2400</code> series; see <a href="releases/">Release Notes</a> for exact component versions). To pin to the Provisional LTS (<code>2400.3</code> series) servers (<code>sb-lts.mc-remote.com</code>, <code>dotnet-sb-lts.mc-remote.com</code>), run <code>uv add "minecraft-remote-api==2400.2.0"</code>.</p>
 						<pre><code>uv init --python 3.13 mc-hello
 cd mc-hello
 uv add minecraft-remote-api</code></pre>
@@ -424,11 +424,12 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 		<div class="container">
 			<div class="news-panel">
 				<h2>📣 What's New in mc-remote</h2>
-				<p class="news-status"><span>●</span> Status: <strong>Current <code>2400.3</code> Live</strong>　／　<strong>LTS <code>2321</code></strong></p>
+				<p class="news-status"><span>●</span> Status: <strong>Current <code>2400.3</code> Live</strong>　／　<strong>Provisional LTS <code>2400.3</code> (switched Dec 27, 2026)</strong></p>
 				<ul class="news-list">
-					<li><span class="news-date">Dec 19, 2026</span>Updated Current to <code>2400.3.0</code> (protocol <code>24.1.0</code>: McRemote, .NET Sandbox / Unity Web App, and first release of <strong><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox" target="_blank" rel="noopener">Python Sandbox</a></strong> with <code>Pyxel App</code> on default <code>127.0.0.1:25525</code>). Also shipped the first <strong>.NET Sandbox LAN Package</strong> (Windows / macOS / Linux with dynamic LAN limits and 20k-block chunked mesh speedup), swapped Public .NET Sandbox TCP ports to Current <code>dotnet-sb.mc-remote.com:25585</code> / LTS <code>dotnet-sb-lts.mc-remote.com:25586</code> (Scratch &amp; Python <code>2400.2.0</code> remain compatible), and launched primary English pages under <code>/en/</code>. LTS stays on <code>2321</code> until Dec 26 (<code>2400.3.0</code> provisional LTS transition).</li>
+					<li><span class="news-date">Dec 27, 2026</span>Switched the public <code>-lts</code> endpoints (<code>sb-lts.mc-remote.com</code>, <code>dotnet-sb-lts.mc-remote.com:25586</code>, <code>unity-app-lts</code>, <code>scratch-lts</code>, <code>wirescope-lts</code>) from <code>2321</code> to <strong>Provisional LTS <code>2400.3</code></strong> (McRemote and .NET Sandbox / Unity Web App <code>2400.3.0</code>, Scratch and Python <code>2400.2.0</code>, WireScope <code>2400.0.0</code>, protocol <code>24.1.0</code> / <code>24.0.0</code>; see <a href="lts/">Current and LTS</a>), and retired the trial <code>-beta</code> endpoints (<code>sb-beta</code>, <code>scratch-beta</code>, <code>wirescope-beta</code>). Use this Provisional LTS for January–February trials, and adopt the formal LTS designated in March 2027 for courses starting in April 2027.</li>
 				</ul>
 				<ul class="news-digest">
+					<li>Dec 19: Updated Current to <code>2400.3.0</code> (protocol <code>24.1.0</code>); launched <code>Python Sandbox</code> (<code>Pyxel App</code>), first <code>.NET Sandbox LAN Package</code>, and primary English pages.</li>
 					<li>Dec 12: Shipped <code>Scratch 2400.2.0</code> (WireScope mini connection UI, 52 blocks) and <code>Python 2400.2.0</code> (bundled 39-block <code>mc_constants</code>, auto-reconnect, PyPI Provenance).</li>
 					<li>Dec 5: Updated Current .NET Sandbox &amp; Unity Web App to <code>2400.1.0</code> (39 blocks, 5×5 plots).</li>
 					<li>Dec 1: Launched <code>2400.0.0</code> as Current alongside .NET Sandbox &amp; Unity Web App, starting the Current + LTS two-track model.</li>
@@ -437,6 +438,7 @@ mc.setBlock(5, 67, 5, "sea_lantern")</code></pre>
 					<details class="news-more">
 						<summary>Show Full History</summary>
 						<ul class="news-list">
+							<li><span class="news-date">Dec 19, 2026</span>Updated Current to <code>2400.3.0</code> (protocol <code>24.1.0</code>: McRemote, .NET Sandbox / Unity Web App, and first release of <strong><a href="https://github.com/Naohiro2g/mc-remote-python-sandbox" target="_blank" rel="noopener">Python Sandbox</a></strong> with <code>Pyxel App</code> on default <code>127.0.0.1:25525</code>). Also shipped the first <strong>.NET Sandbox LAN Package</strong> (Windows / macOS / Linux with dynamic LAN limits and 20k-block chunked mesh speedup), swapped Public .NET Sandbox TCP ports to Current <code>dotnet-sb.mc-remote.com:25585</code> / LTS <code>dotnet-sb-lts.mc-remote.com:25586</code> (Scratch &amp; Python <code>2400.2.0</code> remain compatible), and launched primary English pages under <code>/en/</code>. At release time LTS remained on <code>2321</code> (switched to Provisional LTS <code>2400.3</code> on Dec 27).</li>
 							<li><span class="news-date">Dec 12, 2026</span>Updated Current to <code>2400.2.0</code> (Scratch and Python). <strong>Scratch <code>2400.2.0</code></strong> added connect, reconnect, saved-pairing clear, and target switching directly in <strong>WireScope mini</strong>, streamlined the palette to 52 blocks (existing projects with Connect blocks keep working), and refreshed block icons. <strong>Python <code>2400.2.0</code></strong> bundled the 39-block starter vocabulary (<code>mc_remote.mc_constants</code>), added automatic reconnect and Build Origin restoration, <code>mcremote forget</code>, <code>wirescope=True</code> wait-on-exit, and PyPI Provenance.</li>
 							<li><span class="news-date">Dec 5, 2026</span>Updated Current .NET Sandbox &amp; Unity Web App to <code>2400.1.0</code>: expanded from 10 to 39 blocks (16 wools, 7 brick types, ice, etc.), expanded plots to 5×5 inside an 800×800 perimeter, synchronized walking player pose back to Scratch reporters, added double-Q block inspection HUD, and set default Build Origin to <code>(200, 0, 200)</code>.</li>
 							<li><span class="news-date">Dec 1, 2026</span>Launched <code>2400.0.0</code> as <strong>Current</strong> on protocol <code>24.0.0</code> along with the <strong>.NET Sandbox</strong> and <strong>Unity Web App</strong>. Split public deployments into Current and LTS (<code>sb.mc-remote.com</code> moved to Current; prior world continued on <code>sb-lts.mc-remote.com</code>; legacy <code>sb-retro.mc-remote.com</code> retired at end of Nov).</li>

@@ -2,7 +2,7 @@
 
 > `#52`の公開切り替え実施を当初の12月26日（土）から **2026-12-27（日）午前（12:00 JST まで）** へ1日順延し、`2400.3.0` を仮の LTS へ切り替え（`2026-12-03-03`・`2026-12-03-04`④）、`-beta` 3 系統（`sb-beta`・`scratch-beta`・`wirescope-beta`）を停止する**運用切り替え回**とする。新しいリリース番号（`2400.4`）は採番せず、新規ビルド・タグ作成も行わない。
 >
-> 参照する knowledge commit は、この依頼が入った `main` の commit。公開 VPS への実際の apply は **12/27（日）午前の human owner ゴーの後**に行い、Stack の事前 PR・検証機確認は **12/26（土）中まで**に済ませる（2026-12-25 時点で `mc-remote-stack` `main@c1b3c0d` 上に `#52` 準備 PR は未作成）。
+> 参照する knowledge commit は、この依頼が入った `main` の commit。公開 VPS への実際の apply は **12/27（日）午前の human owner ゴーの後**に行う。Stack の事前準備 PR（[mc-remote-stack PR #106](https://github.com/Naohiro2g/mc-remote-stack/pull/106)、`docs/provisional-lts-2400-3-and-beta-stop@1b732619eb35ff3142555ffeef44cc46cc6169ca`）および検証機確認は完了済み（下記 §3.4・§5）。
 
 ## 1. `#52`〜`#9` リリース全体計画（2026年12月〜2027年3月）
 
@@ -59,6 +59,13 @@
    - 読んだ knowledge commit、作成した Stack PR URL・branch・head commit・変更ファイル要約（preset 名と `content_sha256` 等）
    - 事前チェック結果・検証機での確認結果（`-beta` 停止後の `doctor` 出力、`scratch-lts` `mc-remote-runtime-config.json` 全文）および 12/27 当日実行コマンド／`-beta` DNS 整理手順
 
+### 3.4 Stack 事前準備の返却と照合（2026-12-27 朝確認）
+
+- **PR**: [mc-remote-stack PR #106](https://github.com/Naohiro2g/mc-remote-stack/pull/106)（OPEN、`docs/provisional-lts-2400-3-and-beta-stop@1b732619eb35ff3142555ffeef44cc46cc6169ca`、base `main@c1b3c0d`、参照 knowledge `291f973f5f0276f297722d9bb5447d12d46b7849`）
+- **実装・プリセット変更なし確認**: `#52` 仮 LTS の固定成果物（`mc-remote-2400.3.0.jar` / Scratch `v2400.2.0` + v2 契約 / Bridge・WireScope `v2400.0.0`）は既存 `public-web-paper@22`（`content_sha256 = 184583795e4801c0516f952c57d5a2d7fe01886518f76af1d4c50840de1408e5`）に完全収録済みのため、新規 preset / profile / renderer revision の追加は不要。現行 `vps-server@25` / `compose@27` のまま、operator 入力（`operator/lts-web/lts.toml`・`operator/public-routes/routes.toml`・`operator/connection-targets/targets.toml`・`operator/unity-sandboxes/sandboxes.toml`）の差し替えで完結する。PR #106 では `docs/dual-line-and-external-targets-guide_ja.md` を 2 系列構成・`-beta` 停止手順・`mcrctl doctor` `web-pairs=2` 出力へ更新済み。
+- **検証結果**: ローカルチェック（`uv sync --extra dev`、`rebuild-preset-catalog.py --check`、`pytest -q`、`ruff check .`、`git diff --check`）PASS。検証機での本番ドメインレンダリング・`Caddyfile` 検証・3 系列（旧 LTS `2321` + `-beta`）→ 2 系列（`web_pairs = []`・`public-web-paper@22` + 12/27 仮 LTS `notices`・Unity LTS `v2400.3.0` `:25586`）`mcrctl deployment update apply` 実機確認 PASS（`doctor` 全 11 行 PASS `web-pairs=2`、4 アプリ `/healthz` `2400.3.0` / `24.1.0`、6 ホスト `/ws/sync` Origin 許可 `101` / 欠落・不正 `403`、`/notebook`・`dotnet-sb`・`dotnet-sb-lts` `302`、`scratch-beta` / `wirescope-beta` TLS 拒否、TCP `25575` / `25585` / `25586` `hello(24.1.0)` `auth_required`、全 8 コンテナ `restarts=0`）。検証機残余物は完全撤去済み。
+- **apply 後 DNS・証明書整理方針**: Caddy 管理外の生 TCP 用 DNS 別名（`sb-beta.mc-remote.com`、必要に応じて `scratch-beta` / `wirescope-beta` DNS レコード）は apply 後に削除する。Caddy 既存証明書は手動削除不要で自然失効とする。
+
 ---
 
 ## 4. 12/27（日）午前の実施順序（人間ゴー後、12:00 JST までに完了）
@@ -67,3 +74,27 @@
 2. **coordinator 作業（ホームページ LTS 表記更新、`main` へ commit / push）**：`30-広告宣伝/homepage/`（トップ・`lts/`・`releases/`・`en/` 対応頁）の「LTS `2321`」表記を「仮 LTS `2400.3`（3月正式 LTS まで）」・`-beta` 終了反映へ更新して push する。
 3. **Stack 作業（PR マージ → 公開 VPS apply → `homepage sync`）**：準備済み PR をマージし、`unity-sandboxes` の `id = "lts"` 差し替えを含む公開 VPS apply を実施したあと、`homepage sync` を実行する。
 4. **外向き実機確認・記録**：`mcrctl doctor` PASS、`-beta` 3 ホスト停止確認、`scratch-lts` → `sb-lts:25575` ＆ `dotnet-sb-lts:25586`（`unity-app-lts` / `bevy-app-lts` `/healthz` `2400.3.0` / `24.1.0`）の実疎通・ペアリング確認を `14-evidence/` と `00-hub/release-train-notes_ja.md` に記録して完了とする。
+
+---
+
+## 5. Stack への公開 VPS `apply` ＋ `homepage sync` 実行依頼（2026-12-27 日曜午前）
+
+外部 `sb-lts` サーバーの `mc-remote-2400.3.0.jar` 差し替え・再起動が完了した後、`Naohiro2g/mc-remote-stack` 担当は次を実施して返却する。
+
+1. **PR #106 マージ**: [mc-remote-stack PR #106](https://github.com/Naohiro2g/mc-remote-stack/pull/106)（`1b732619eb35ff3142555ffeef44cc46cc6169ca`）を `main` へマージする。
+2. **公開 VPS `public-beta-2400-20261125` へ `deployment update apply`**:
+   - 現行 `vps-server@25` / `compose@27` を維持し、operator 入力を次のように更新する：
+     - `operator/lts-web/lts.toml`：`preset = "public-web-paper@22"`（`content_sha256 = 184583795e4801c0516f952c57d5a2d7fe01886518f76af1d4c50840de1408e5`）＋ §2.2 の仮 LTS `[[notices]]`（`heading = "ここは仮 LTS（2400.3）です"`、`body = "2026年12月27日に切り替えた仮のLTSです。2027年4月からの授業・講座には3月公開予定の正式なLTSをご利用ください。"`、`link = {href = "https://mc-remote.com/lts/#versions", label = "最新版とLTSについて"}`）
+     - `operator/public-routes/routes.toml`：`web_pairs = []`
+     - `operator/connection-targets/targets.toml`：`-beta` の `[[selections]]` を削除
+     - `operator/unity-sandboxes/sandboxes.toml`：`id = "lts"` を `ghcr.io/naohiro2g/mc-remote-unity-sandbox:v2400.3.0@sha256:495effd6c847b7dfa025d9a2568532d624c611e09348161d4d8fda9f38ad26f7`（外向き TCP `25586` 維持）へ差し替え
+   - 既存戻し先（旧 `mc-remote-2321.2.0.jar` / `v2321.2.0` イメージ等）は保持する。`/ws/sync` Origin 制限、`/notebook` `302` リダイレクト、`bevy-app` / `bevy-app-lts`（`preview-20261220`）、`latest` 側（`sb` / `dotnet-sb:25585` / `unity-app` / `scratch` / `wirescope`）は維持する。
+3. **`mcrctl homepage sync` 実行**:
+   - 本節と `30-広告宣伝/homepage/`（仮 LTS `2400.3`・`-beta` 終了・新規 `01-portal` favicon 一式 `favicon.svg` / `favicon.ico` / `apple-touch-icon.png`）を含む `mc-remote-knowledge` 最新 `origin/main` commit を同期し、公開 `mc-remote.com` で更新ページと favicon 3 ファイルの HTTP `200` を確認する。
+4. **外向き確認・後始末・記録**:
+   - `mcrctl doctor` 全項目 PASS（`web-pairs=2`）、`-beta` 3 ホスト停止（TLS 拒否）、4 アプリ `/healthz`（`2400.3.0` / `24.1.0`）、`scratch-lts` `mc-remote-runtime-config.json`（`schema_version: 2`・仮 LTS `notices`）、TCP `25575` / `25585` / `25586` の `hello(24.1.0)` `auth_required`、`/notebook` `302`、6 ホスト `/ws/sync` Origin 制限を確認する。
+   - Caddy 管理外の生 TCP 用 DNS 別名（`sb-beta.mc-remote.com`、および不要な `scratch-beta` / `wirescope-beta` DNS レコード）を整理し、Backstage 運用記録を更新する（Caddy 既存証明書は手動削除不要・自然失効）。
+5. **返却項目**:
+   - 参照した knowledge commit SHA、マージ後の `mc-remote-stack` `main` commit SHA、および `mc-remote-backstage` commit SHA
+   - `plan_id`、更新前後の `lock_identity`、実行時刻・停止時間（JST）、全コンテナ稼働状態（`restarts=0`）
+   - `mcrctl doctor` 結果・`scratch-lts` `mc-remote-runtime-config.json` 全文・`homepage sync`（favicon 3 ファイル配信含む）確認結果・`-beta` 停止／DNS 整理結果・戻し先保持確認

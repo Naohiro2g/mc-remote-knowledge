@@ -94,7 +94,7 @@
 				<section id="sb">
 					<h2>🔀 <code>sb.mc-remote.com</code> Moved to Current</h2>
 					<p>Since December 1, <code>sb.mc-remote.com</code> has pointed to the <strong>Current</strong> (<code>2400</code>) Public Minecraft Sandbox Server — a separate server with a fresh world compared to November 2026.</p>
-					<p>The pre-December world continues unchanged at <code>sb-lts.mc-remote.com</code> (<strong>LTS</strong>, <code>2321</code>). Connect to <code>sb-lts.mc-remote.com</code> if you want to continue on that world or keep using <code>2321</code> versions of Scratch and Python.</p>
+					<p>The pre-December world continues at <code>sb-lts.mc-remote.com</code> (<strong>Provisional LTS</strong>). On December 27, 2026, we updated <code>sb-lts.mc-remote.com</code> and the other public <code>-lts</code> endpoints from <code>2321</code> to <strong>Provisional LTS <code>2400.3</code></strong> (protocol <code>24.1.0</code> / <code>24.0.0</code>). If you keep a self-hosted Paper server pinned to the previous provisional LTS (<code>2321.2.0</code>), continue pairing it with <code>2321</code> Scratch LAN and Python releases.</p>
 				</section>
 
 				<section id="versions">
@@ -104,8 +104,8 @@
 						<li><strong>LTS (Long Term Support)</strong>: Designated twice a year (planned for March and September) and maintained for roughly one year so classes and workshops can pin one version throughout an academic term. LTS receives server-side security and bug fixes without breaking changes.</li>
 					</ul>
 					<h3>Provisional LTS During Trial Operation</h3>
-					<p>The current provisional LTS is the <code>2321</code> series released on November 26, 2026 (McRemote <code>2321.2.0</code>). The next provisional LTS switch is scheduled for <strong>December 26, 2026</strong>, moving <code>-lts</code> to <code>2400.3.0</code> (both are trial transitions before full schedule).</p>
-					<p>If you are planning courses or materials starting in April 2027, we recommend adopting the LTS designated in March 2027.</p>
+					<p>The current provisional LTS is the <code>2400.3</code> series switched on <strong>December 27, 2026</strong> (McRemote and .NET Sandbox / Unity Web App <code>2400.3.0</code>, Scratch and Python <code>2400.2.0</code>, WireScope <code>2400.0.0</code>). It replaces the initial provisional LTS (<code>2321</code> series from November 26), and the trial <code>-beta</code> hosts (<code>sb-beta</code>, <code>scratch-beta</code>, <code>wirescope-beta</code>) have been retired.</p>
+					<p>Use this provisional LTS for January–February trials. If you are planning courses or materials starting in April 2027, we recommend adopting the formal LTS designated in March 2027.</p>
 				</section>
 
 				<section id="servers">
@@ -116,7 +116,7 @@
 								<tr>
 									<th></th>
 									<th>Current (<code>2400</code>)</th>
-									<th>LTS (<code>2321</code>)</th>
+									<th>Provisional LTS (<code>2400.3</code>)</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -148,7 +148,7 @@
 								<tr>
 									<td>Python</td>
 									<td><code>uv add minecraft-remote-api</code> (<code>2400.2.0</code>)</td>
-									<td><code>uv add "minecraft-remote-api==2321.1.0"</code></td>
+									<td><code>uv add "minecraft-remote-api==2400.2.0"</code></td>
 								</tr>
 							</tbody>
 						</table>
@@ -158,11 +158,11 @@
 
 				<section id="sets">
 					<h2>🔌 Keeping Clients &amp; Sandboxes on the Same Track</h2>
-					<p>When the major protocol version differs between Current and LTS, Clients from one track cannot connect to Sandboxes on the other. While provisional LTS <code>2321</code> uses protocol <code>23</code> and Current uses protocol <code>24</code>, keep Current Clients paired with Current Sandboxes and LTS Clients with LTS Sandboxes.</p>
+					<p>When the major protocol version differs between Current and LTS, Clients from one track cannot connect to Sandboxes on the other. Immediately after the December 27, 2026 switch, both Current and Provisional LTS use protocol <code>24</code> (server <code>24.1.0</code>, client <code>24.0.0</code>); keep matching tracks together so your setup stays predictable as Current advances.</p>
 					<ul>
 						<li><strong>Scratch</strong>: Current <code>scratch.mc-remote.com</code> connects to Current servers; LTS <code>scratch-lts.mc-remote.com</code> connects to LTS servers. Only matching targets appear in the connection menu.</li>
-						<li><strong>Python</strong>: Installing without a version specifier pulls Current. To target the <code>2321</code> LTS servers, pin <code>uv add "minecraft-remote-api==2321.1.0"</code>.</li>
-						<li><strong>Your Own Minecraft Server</strong>: Match the Scratch LAN Package to your McRemote plugin version — use <code>2400.2.0</code> with McRemote <code>2400</code> series (such as <code>2400.3.0</code>), or <code>2321.1.0</code> with McRemote <code>2321.2.0</code> (LTS) (<a href="../../lan/scratch/">Scratch LAN Package (JA)</a>).</li>
+						<li><strong>Python</strong>: Installing without a version specifier pulls Current. To pin to the Provisional LTS (<code>2400.3</code> series) servers, run <code>uv add "minecraft-remote-api==2400.2.0"</code>.</li>
+						<li><strong>Your Own Minecraft Server</strong>: Match the Scratch LAN Package to your McRemote plugin version — use <code>2400.2.0</code> (and Python <code>2400.2.0</code>) with McRemote <code>2400.3.0</code> (Current / Provisional LTS), or <code>2321.1.0</code> (and Python <code>2321.1.0</code>) with the previous provisional LTS McRemote <code>2321.2.0</code> (<a href="../../lan/scratch/">Scratch LAN Package (JA)</a>).</li>
 					</ul>
 				</section>
 

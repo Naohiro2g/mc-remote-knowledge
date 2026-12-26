@@ -94,7 +94,7 @@
 				<section id="sb">
 					<h2>🔀 <code>sb.mc-remote.com</code> が変わりました</h2>
 					<p>12月1日から、<code>sb.mc-remote.com</code>は<strong>最新版</strong>（<code>2400</code>）のマイクラ箱庭サーバーです。11月までとは別のサーバーで、ワールドも別です。</p>
-					<p>11月30日までの<code>sb.mc-remote.com</code>のサーバーは、ワールドもそのままで、<code>sb-lts.mc-remote.com</code>（<strong>LTS</strong>、<code>2321</code>）として続きます。これまでのワールドで続けたいときや、<code>2321</code>の版のScratchやPythonを使い続けるときは、<code>sb-lts.mc-remote.com</code>につないでください。</p>
+					<p>11月30日までの<code>sb.mc-remote.com</code>のサーバーは、ワールドもそのままで、<code>sb-lts.mc-remote.com</code>（<strong>仮LTS</strong>）として続いています。2026年12月27日に、<code>sb-lts.mc-remote.com</code>を含む公開<code>-lts</code>サーバー群を<code>2321</code>から<strong>仮LTS <code>2400.3</code></strong>（プロトコル<code>24.1.0</code>／<code>24.0.0</code>）へ切り替えました（自分のPaperサーバーで旧仮LTS <code>2321.2.0</code>を固定して使う場合は、引き続き<code>2321</code>系のScratch LAN／Pythonと組み合わせて利用できます）。</p>
 				</section>
 
 				<section id="versions">
@@ -104,8 +104,8 @@
 						<li><strong>LTS</strong>（Long Term Support、長く使う版）：半年ごと（今の予定では3月と9月）に出し、1つのLTSを約1年使えます。授業や教材で、1年度のあいだ同じ版を使いたいときのための版です。LTSでは、サーバーの側の直し（安全のための直しなど）を続けます。</li>
 					</ul>
 					<h3>試験運用中の仮LTS</h3>
-					<p>現在の仮LTSは、2026年11月26日に公開した<code>2321</code>系列（McRemote <code>2321.2.0</code>）です。次は、2026年12月26日に<code>2400.3.0</code>を仮LTSに指定する予定です。どちらも試験運用のための仮LTSです。</p>
-					<p>2027年度の4月から授業や教材で使う場合は、2027年3月にLTS指定するバージョンをおすすめします。</p>
+					<p>現在の仮LTSは、2026年12月27日に切り替えた<code>2400.3</code>系列（McRemote・.NET箱庭／Unity Webアプリ <code>2400.3.0</code>、Scratch・Python <code>2400.2.0</code>、WireScope <code>2400.0.0</code>）です。11月26日からの最初の仮LTS <code>2321</code>系列から更新し、試験用の<code>-beta</code>系統（<code>sb-beta</code>・<code>scratch-beta</code>・<code>wirescope-beta</code>）は終了しました。</p>
+					<p>年明けのお試しにはこの仮LTSをご利用ください。2027年度の4月から授業や教材で使う場合は、2027年3月にLTS指定する正式なバージョンをおすすめします。</p>
 				</section>
 
 				<section id="servers">
@@ -116,7 +116,7 @@
 								<tr>
 									<th></th>
 									<th>最新版（<code>2400</code>）</th>
-									<th>LTS（<code>2321</code>）</th>
+									<th>仮LTS（<code>2400.3</code>）</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -148,7 +148,7 @@
 								<tr>
 									<td>Python</td>
 									<td><code>uv add minecraft-remote-api</code>（<code>2400.2.0</code>）</td>
-									<td><code>uv add "minecraft-remote-api==2321.1.0"</code></td>
+									<td><code>uv add "minecraft-remote-api==2400.2.0"</code></td>
 								</tr>
 							</tbody>
 						</table>
@@ -158,11 +158,11 @@
 
 				<section id="sets">
 					<h2>🔌 組をまたいでつなぐとき</h2>
-					<p>最新版とLTSで、プロトコル（マイクラとプログラムの間の通信の決まり）の大きな番号が違うときは、組をまたいではつながりません。<code>2321</code>が仮LTSの間は、最新版のプロトコルが<code>24</code>系列、仮LTSが<code>23</code>系列なので、最新版のクライアントは最新版のサーバー、仮LTSのクライアントは仮LTSのサーバーと組み合わせてください。</p>
+					<p>最新版とLTSで、プロトコル（マイクラとプログラムの間の通信の決まり）の大きな番号が違うときは、組をまたいではつながりません。2026年12月27日の切り替え時点では最新版・仮LTSともにプロトコル<code>24</code>系列（サーバー<code>24.1.0</code>、クライアント<code>24.0.0</code>）ですが、今後最新版が先に進んだときに混ざらないよう、同じ組どうしで組み合わせて使うことをおすすめします。</p>
 					<ul>
 						<li><strong>Scratch</strong>：最新版の<code>scratch.mc-remote.com</code>は最新版のサーバーへ、LTSの<code>scratch-lts.mc-remote.com</code>はLTSのサーバーへつなぎます。接続先のメニューには、同じ組のサーバーだけが出ます。</li>
-						<li><strong>Python</strong>：版を指定せずに入れると、最新版が入ります。LTSのサーバーにつなぐときは、<code>uv add "minecraft-remote-api==2321.1.0"</code>と版を指定します。</li>
-						<li><strong>自分のマイクラサーバー</strong>：Scratch LANパッケージは、McRemoteの版に合わせます。McRemote <code>2400</code>系（<code>2400.3.0</code> 等）には<code>2400.2.0</code>を、McRemote <code>2321.2.0</code>（LTS）には<code>2321.1.0</code>を使います（<a href="../lan/scratch/">Scratch LANパッケージ</a>）。</li>
+						<li><strong>Python</strong>：版を指定せずに入れると、最新版が入ります。仮LTS（<code>2400.3</code>系列）のサーバーに固定したいときは、<code>uv add "minecraft-remote-api==2400.2.0"</code>と版を指定します。</li>
+						<li><strong>自分のマイクラサーバー</strong>：Scratch LANパッケージは、McRemoteの版に合わせます。McRemote <code>2400.3.0</code>（最新版／仮LTS）には<code>2400.2.0</code>（Pythonも<code>2400.2.0</code>）、旧仮LTSのMcRemote <code>2321.2.0</code>には<code>2321.1.0</code>（Pythonも<code>2321.1.0</code>）を使います（<a href="../lan/scratch/">Scratch LANパッケージ</a>）。</li>
 					</ul>
 				</section>
 
