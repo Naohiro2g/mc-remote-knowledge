@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Full-bleed flat isometric red cube (no dark outer border) -->
+  <polygon points="16,1.4 29.4,8.7 16,16.0 2.6,8.7" fill="#E45A4A"/>
+  <polygon points="2.6,8.7 16,16.0 16,30.6 2.6,23.3" fill="#C6483C"/>
+  <polygon points="2.6,13.5 16,20.8 16,26.3 2.6,19.0" fill="#F0F2F6"/>
+  <polygon points="29.4,8.7 16,16.0 16,30.6 29.4,23.3" fill="#9B352D"/>
+  <polygon points="29.4,13.5 16,20.8 16,26.3 29.4,19.0" fill="#D2D7E0"/>
+  <!-- Front top-edge highlight -->
+  <polyline points="2.6,8.7 16,16.0 29.4,8.7" fill="none" stroke="#F6ABA1" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+
+  <!-- Fuse only: straight black line extending past upper-right edge to viewBox limit -->
+  <polyline points="16.0,8.7 19.8,10.8 15.6,13.1 9.8,9.8 25.6,1.2"
+            fill="none" stroke="#1D1E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -83,6 +83,7 @@ HOME/mc-remote/
 - `settings.json`は、版ごとの`<version>/`を「丸ごと捨てて良い実体」に保つため、1階層上のツール親フォルダ直下（`mc-remote-scratch-LAN/settings.json`）へ置く（`2026-12-27-02`）。`Downloads/`等へ直展開した際の親フォルダ汚染を防ぐため、親フォルダ名が`mc-remote-scratch-LAN`に一致するか既に`../settings.json`が存在する場合のみ`../settings.json`を使い、それ以外は`./settings.json`へフォールバックする（`../settings.json`未作成時に兄弟の旧`<version>/settings.json`があれば初回読み取りで引き継ぐ。`lan_open`等の公開トグルは`2026-12-20-01`のとおり永続化しない）。普段の編集の入口は設定画面
 - 版は版ごとのフォルダーに置く。版はフォルダー名のほか、「はじめに」と設定画面でも分かるようにする
 - 展開ツールが外側に同名のフォルダーを足すことがあるので、案内の到達点は「起動ファイルと`data/`が並ぶ場所」とする
+- **アイコン／favicon（`2026-12-27-04`）**：Scratchエディタ面（公開・LAN）は`00-hub/favicons/02-scratch-cat.svg`、ランチャー／設定画面と`はじめに.html`（data URI）は`06-launcher-settings.svg`を正本とする。同梱の公式`node.exe`バイナリは無改変を維持し、起動スクリプト（`.cmd`/`.command`/`.sh`）や標準ZIPフォルダへのカスタムアイコン細工は行わない
 
 ## 5. 起動と終了
 

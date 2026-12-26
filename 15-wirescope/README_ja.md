@@ -83,3 +83,7 @@ browserのnetwork namespaceが異なります。正しい分類軸は三者のad
 実装ownerは分かれます。共通appは`Naohiro2g/minecraft-remote-tooling`の`@mc-remote/live`、source adapterは各client、
 deployment実装は`mc-remote-stack`が所有します。本スポークへ実装や秘密の実値を複製しません。
 `Naohiro2g/minecraft-remote-tooling`（Protocol、Bridge、WireScope）は、当面Scratch担当が兼ねます（決定`2026-12-01-04`）。
+
+## アイコン／favicon（`2026-12-27-04`）
+
+公開・ローカルのWireScope Web UIのfaviconは、[`00-hub/favicons/07-wirescope.svg`](../00-hub/favicons/07-wirescope.svg)（導火線付き赤キューブを`<mask>`で透明ノックアウト＋大型ティール虫眼鏡・波形）を正本とし、派生形式（`favicon.ico`・`#EEF2F7`背景`apple-touch-icon.png`等）は`00-hub/favicons/README_ja.md`の共通規約に従って生成します。

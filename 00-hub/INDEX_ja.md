@@ -23,7 +23,7 @@ public 正本世代の入口です。ここに載る path は、このリポ内�
 | `00-hub/release-operations-responsibility-design_ja.md` | 公開runbook、物理host、deployment、component担当、gate coordinator、人間release ownerの責務、test tier／change cone／常設dev harness／gate manifest／release close、公開マイクラ箱庭の周辺プラグイン定例更新ルーチン（`2026-12-19-03`） |
 | `00-hub/release-gate-notes_ja.md` | 公開release gateの確認票、coordinator、phase、exact set、許可済み次操作の状態集約 |
 | `00-hub/release-train-notes_ja.md` | 横断の版（X.Y）の台帳。X.Yごとに出したcomponentと版、そのときのセット、protocolの版 |
-| `00-hub/provisional-lts-switch-instructions_ja.md` | `#52`（2026-12-26）の`2400.3`仮LTS切り替え・`-beta` 3系統停止の依頼と、`#9`（2027年3月本LTS `rc1`）までの週次リリース全体計画 |
+| `00-hub/provisional-lts-switch-instructions_ja.md` | `#52`（2026-12-27 日曜午前）の`2400.3`仮LTS切り替え・`-beta` 3系統停止の依頼と、`#9`（2027年3月本LTS `rc1`）までの週次リリース全体計画 |
 | `00-hub/23212-gate-scratch-unity-test-instructions_ja.md` | `2321.2`横断release gateで、凍結した`2321.2-set-1`のScratchとUnity箱庭を試すhuman owner向けの実施票（LANの接続先の一覧と切り替え、両方の接続先でのペアリングとerrorの表示、Unity箱庭の建築とプレイヤーとチャット、パレットとpicker、Windowsのランチャー） |
 | `00-hub/23212-gate-live-test-instructions_ja.md` | `2321.2`横断release gateで、McRemoteの候補をPaper 26.3で試すhuman owner向けの実施票（ゲーム内の文の言語、新しいreason、前のPythonとScratchがそのまま使えること） |
 | `00-hub/23211-gate-live-test-instructions_ja.md` | `2321.1`横断release gateで、mc-remote.comに置いた候補を試すhuman owner向けの実施票（HUDを1.21.11と26.3で、Scratchのパレットとpickerと作品、Pythonの`sb`への接続、公開の後のタブレット） |
@@ -49,6 +49,8 @@ public 正本世代の入口です。ここに載る path は、このリポ内�
 | `00-hub/b8-gate-live-test-sheet_ja.md` | b8横断release gateの凍結後、devの通常環境で行う統一実施票（環境準備、live-auto、Python、Scratch、live-human） |
 | `00-hub/terms-glossary_ja.md` | 横断語彙 |
 | `00-hub/sandbox-layers-guide_ja.md` | 考え方の正本「マイクラリモコンの「箱庭」とは何か」。日本語の部分と英語の部分。箱庭、参加アプリ、クライアントの3層（`2026-11-28-01`、`2026-11-30-01`） |
+| `00-hub/participant-apps-alignment-notes_ja.md` | 参加アプリ2種（`Unity Webアプリ`・`Bevy Webアプリ`）の違い・軸B比較表（`2026-12-05-01`②） |
+| `00-hub/favicons/README_ja.md` | `mc-remote`横断の赤キューブ系SVG favicon 7種マスター（`01-portal.svg`〜`07-wirescope.svg`）と派生形式規約（`2026-12-27-04`） |
 | `00-hub/external-facts_ja.md` | 決定が `F-<topic>` で参照する外部事実の生きた台帳（調査日・状態・次回確認を更新する） |
 | `00-hub/domain-knowledge-modules-design_ja.md` | 起案。領域知識を domain knowledge module として分離する方式（`2026-07-02-01` の起案正本） |
 | `00-hub/world-constants-facts_ja.md` | 旧世代 archive から carry。次元×世代別の世界定数実値表（`y_ground`/`y_sea`/`y_lava`/`y_cloud`/`y_steve_min`/`y_steve_max`）。domain knowledge の最初の実体候補 |
