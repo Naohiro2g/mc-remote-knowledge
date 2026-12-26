@@ -51,6 +51,7 @@ public 正本世代の入口です。ここに載る path は、このリポ内�
 | `00-hub/sandbox-layers-guide_ja.md` | 考え方の正本「マイクラリモコンの「箱庭」とは何か」。日本語の部分と英語の部分。箱庭、参加アプリ、クライアントの3層（`2026-11-28-01`、`2026-11-30-01`） |
 | `00-hub/participant-apps-alignment-notes_ja.md` | 参加アプリ2種（`Unity Webアプリ`・`Bevy Webアプリ`）の違い・軸B比較表（`2026-12-05-01`②） |
 | `00-hub/favicons/README_ja.md` | `mc-remote`横断の赤キューブ系SVG favicon 7種マスター（`01-portal.svg`〜`07-wirescope.svg`）と派生形式規約（`2026-12-27-04`） |
+| `00-hub/world-persistence-design_ja.md` | `.NET箱庭`・`Python箱庭`・`マイクラ箱庭`横断の3層世界データ永続化・`viewerPoses`/`flying`再現・しおり/Undo・`.mcrclip.json`作品クリップ＆集合展示設計（`2026-12-27-05`） |
 | `00-hub/external-facts_ja.md` | 決定が `F-<topic>` で参照する外部事実の生きた台帳（調査日・状態・次回確認を更新する） |
 | `00-hub/domain-knowledge-modules-design_ja.md` | 起案。領域知識を domain knowledge module として分離する方式（`2026-07-02-01` の起案正本） |
 | `00-hub/world-constants-facts_ja.md` | 旧世代 archive から carry。次元×世代別の世界定数実値表（`y_ground`/`y_sea`/`y_lava`/`y_cloud`/`y_steve_min`/`y_steve_max`）。domain knowledge の最初の実体候補 |

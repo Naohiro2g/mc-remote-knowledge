@@ -325,7 +325,7 @@ HOME/mc-remote/
 │   ├─ scratch/     （.sb3 と .sprite3 同居、中の整理は自己管理）
 │   └─ python/      （初期案内はこの2つまで。その先は学習者に任せる、`2026-12-27-01`）
 ├─ assets/      ← ★【守る】言語や作品をまたいで使う共通素材
-└─ (worlds/)    ← ★【将来予約】ローカル箱庭の保存ワールドデータ
+└─ worlds/      ← ★【守る】ローカル箱庭の保存ワールドデータ（`dotnet-sandbox/`・`python-sandbox/`、`2026-12-27-05`）
 ```
 
 - Scratch の作品とスプライトのファイルは、旧 `clients/scratch/projects/` と `sprites/` の分割をやめ、**`HOME/mc-remote/projects/scratch/` の 1 フォルダーに統合**して `.sb3` と `.sprite3` を同居させる。フォルダー内のサブフォルダー整理等は利用者側の自己管理に委ねる
