@@ -10,15 +10,17 @@
 
 ## 7 種マスター一覧
 
-| ファイル | 対象サーフェス | 識別特徴（`viewBox="0 0 32 32"`） | サイズ (bytes) | SHA-256 |
-| --- | --- | --- | ---: | --- |
-| [`01-portal.svg`](01-portal.svg) | 公式ホームページ（`mc-remote.com`） | 赤＋白帯キューブ・V字ハイライト `#F6ABA1`・右上へ伸びる黒単線導火線 `#1D1E24` | 955 | `cc0241e1b08b4cd412e700a4b2aae841df61cdae7ee98982edd1a4f3e2cf394d` |
-| [`02-scratch-cat.svg`](02-scratch-cat.svg) | Scratch（公開 `scratch` / `-lts`・`Scratch LAN` エディタ） | 3/4 丸顔猫・直立単色一体耳・同寸黒点目鼻・斜め黒 2 本ひげ | 1691 | `2166e3138da1784e6f1d691a4e4e711404c2f1a427a01cb2322473211340e8f7` |
-| [`03-unity-sandbox.svg`](03-unity-sandbox.svg) | `Unity Webアプリ`（`unity-app` / `-lts`・`unity-sb` / `-lts`・`.NET箱庭 LAN` `/`） | 草天面 `#1F9D45`＋緑の垂れ＋V字ハイライト `#86EFAC`＋上寄せ**黒**正方形 `#111318` | 1043 | `06a5571bb7594e6623c4af4a1a5bd174309c874363865317af8414e25becc13f` |
-| [`04-bevy-sandbox.svg`](04-bevy-sandbox.svg) | `Bevy Webアプリ`（`bevy-app` / `-lts`） | 草天面 `#1F9D45`＋緑の垂れ＋V字ハイライト `#86EFAC`＋上寄せ**白**正方形 `#FFFFFF` | 1043 | `d96c09a730f75c3f9c55a04fca4e98d4a4e608576c6e8ed7c913cfb61bf93f8d` |
-| [`05-pyxel-sandbox.svg`](05-pyxel-sandbox.svg) | `Python箱庭`／`Pyxelアプリ`（`2026-12-15-01`） | 草天面 `#1F9D45`＋緑の垂れ＋V字ハイライト `#86EFAC`＋上寄せ**水色**正方形 `#38BDF8` | 1048 | `82274a71560a93c235eedc3f4685035f624acba1f86ff9a37fcf893be8e05b98` |
-| [`06-launcher-settings.svg`](06-launcher-settings.svg) | LAN ランチャー／設定（`.NET箱庭 LAN` `/launcher`・`Scratch LAN` 設定・`はじめに.html` 等） | 導火線付き赤キューブ右下 `<mask>` 抜き＋大型スレートシルバー 6 枚歯車 `#7B899D` | 2143 | `a7fa2cbf4ba405f7502e8996607e43d088dc6bb99a35fa8638ccf3154074f47c` |
-| [`07-wirescope.svg`](07-wirescope.svg) | `WireScope`（公開・ローカル観測 UI） | 導火線付き赤キューブ `<mask>` 抜き＋大型ティール虫眼鏡 `#14B8A6`・波形 `#5EEAD4` | 1886 | `bab3130caac4e60e4abeb1a69536fde1a9d6641132ee1fdda4b45e2da5103bb3` |
+![mc-remote 7種 SVG favicon プレビュー（16px / 32px / 64px、ライト・ダーク背景）](preview-sheet.png)
+
+| アイコン | ファイル | 対象サーフェス | 識別特徴（`viewBox="0 0 32 32"`） | サイズ (bytes) | SHA-256 |
+| :---: | --- | --- | --- | ---: | --- |
+| <img src="01-portal.svg" width="32" height="32" alt="01-portal"> | [`01-portal.svg`](01-portal.svg) | 公式ホームページ（`mc-remote.com`） | 赤＋白帯キューブ・V字ハイライト `#F6ABA1`・右上へ伸びる黒単線導火線 `#1D1E24` | 955 | `cc0241e1b08b4cd412e700a4b2aae841df61cdae7ee98982edd1a4f3e2cf394d` |
+| <img src="02-scratch-cat.svg" width="32" height="32" alt="02-scratch-cat"> | [`02-scratch-cat.svg`](02-scratch-cat.svg) | Scratch（公開 `scratch` / `-lts`・`Scratch LAN` エディタ） | 3/4 丸顔猫・直立単色一体耳・同寸黒点目鼻・斜め黒 2 本ひげ | 1691 | `2166e3138da1784e6f1d691a4e4e711404c2f1a427a01cb2322473211340e8f7` |
+| <img src="03-unity-sandbox.svg" width="32" height="32" alt="03-unity-sandbox"> | [`03-unity-sandbox.svg`](03-unity-sandbox.svg) | `Unity Webアプリ`（`unity-app` / `-lts`・`unity-sb` / `-lts`・`.NET箱庭 LAN` `/`） | 草天面 `#1F9D45`＋緑の垂れ＋V字ハイライト `#86EFAC`＋上寄せ**黒**正方形 `#111318` | 1043 | `06a5571bb7594e6623c4af4a1a5bd174309c874363865317af8414e25becc13f` |
+| <img src="04-bevy-sandbox.svg" width="32" height="32" alt="04-bevy-sandbox"> | [`04-bevy-sandbox.svg`](04-bevy-sandbox.svg) | `Bevy Webアプリ`（`bevy-app` / `-lts`） | 草天面 `#1F9D45`＋緑の垂れ＋V字ハイライト `#86EFAC`＋上寄せ**白**正方形 `#FFFFFF` | 1043 | `d96c09a730f75c3f9c55a04fca4e98d4a4e608576c6e8ed7c913cfb61bf93f8d` |
+| <img src="05-pyxel-sandbox.svg" width="32" height="32" alt="05-pyxel-sandbox"> | [`05-pyxel-sandbox.svg`](05-pyxel-sandbox.svg) | `Python箱庭`／`Pyxelアプリ`（`2026-12-15-01`） | 草天面 `#1F9D45`＋緑の垂れ＋V字ハイライト `#86EFAC`＋上寄せ**水色**正方形 `#38BDF8` | 1048 | `82274a71560a93c235eedc3f4685035f624acba1f86ff9a37fcf893be8e05b98` |
+| <img src="06-launcher-settings.svg" width="32" height="32" alt="06-launcher-settings"> | [`06-launcher-settings.svg`](06-launcher-settings.svg) | LAN ランチャー／設定（`.NET箱庭 LAN` `/launcher`・`Scratch LAN` 設定・`はじめに.html` 等） | 導火線付き赤キューブ右下 `<mask>` 抜き＋大型スレートシルバー 6 枚歯車 `#7B899D` | 2143 | `a7fa2cbf4ba405f7502e8996607e43d088dc6bb99a35fa8638ccf3154074f47c` |
+| <img src="07-wirescope.svg" width="32" height="32" alt="07-wirescope"> | [`07-wirescope.svg`](07-wirescope.svg) | `WireScope`（公開・ローカル観測 UI） | 導火線付き赤キューブ `<mask>` 抜き＋大型ティール虫眼鏡 `#14B8A6`・波形 `#5EEAD4` | 1886 | `bab3130caac4e60e4abeb1a69536fde1a9d6641132ee1fdda4b45e2da5103bb3` |
 
 > ファイル名 `05-pyxel-sandbox.svg` は SHA-256 固定のため据え置き、SSOT 文書内の日本語呼称は確定名（`Python箱庭`／`Pyxelアプリ`、`2026-12-15-01`）に統一しています。
 
