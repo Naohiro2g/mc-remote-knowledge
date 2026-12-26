@@ -27,7 +27,7 @@
 
 | 対象 | 変更前（旧 `2321` LTS） | `#52` 切替後（`2400.3` 仮 LTS、protocol `24.1.0` / `24.0.0` 互換） | 備考・戻し先 |
 | --- | --- | --- | --- |
-| 外部 **`sb-lts.mc-remote.com:25575`**（マイクラ箱庭 LTS） | McRemote `2321.2.0` (`23.3.0`) | **`mc-remote-2400.3.0.jar`**（`366,926` bytes、`sha256:ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`） | Paper `26.3`＋周辺プラグイン 9 本（2026-12-20 最新化済み）および Minecraft ワールドデータは継続（`2026-12-03-03`③）。旧 JAR を戻し先保持 |
+| 外部 **`sb-lts.mc-remote.com:25575`**（マイクラ箱庭 LTS） | McRemote `2321.2.0` (`23.3.0`) | **`mc-remote-2400.3.0.jar`**（`366,926` bytes、`sha256:ee4d0d2dea013edced998a090735f5ab94d353023a4bac373a130c29570de2c6`） | Paper `26.3` 本体系統と Minecraft ワールドデータは継続（`2026-12-03-03`③）。周辺プラグイン 9 本は `2026-12-19-03` の定例ルーチンに従い当日最新確認・更新し `sb` と同一セットへ同期。旧 JAR 群を戻し先保持 |
 | 公開 VPS **`.NET箱庭` LTS**（`dotnet-sb-lts.mc-remote.com:25586` / `unity-sb-lts` / `unity-app-lts.mc-remote.com`） | `v2321.2.0` (`sha256:0737c28a…`) | **`ghcr.io/naohiro2g/mc-remote-unity-sandbox:v2400.3.0@sha256:495effd6c847b7dfa025d9a2568532d624c611e09348161d4d8fda9f38ad26f7`** | 外向き TCP `25586` 維持（`2026-12-17-01`）。旧 `v2321.2.0` を戻し先保持 |
 | 公開 VPS **`scratch-lts.mc-remote.com` ＋ LTS Bridge ＋ `wirescope-lts.mc-remote.com`** | Scratch `v2321.1.0` / Bridge `v2321.0.0` | **Scratch `v2400.2.0` ＋ `minecraft-remote-tooling v2400.0.0`**（`runtime-config` `schema_version: 2`） | `default_target_id`＋`connection_targets` は LTS 系列のみ（`sb-lts:25575` と LTS `.NET箱庭`）、`wirescope_url: "https://wirescope-lts.mc-remote.com/"`。告知は下記 2.2 の仮 LTS 文面へ更新 |
 | 公開 VPS **`bevy-app-lts.mc-remote.com`** | 配信ファイルは `preview-20261220`、裏が `v2321.2.0`（`/healthz` `2321.2.0`/`23.3.0`） | **引き続き `preview-20261220`**（`8,182,729` B、`ff910f51…`）＋裏 LTS `.NET箱庭` `v2400.3.0` | 裏コンテナが `v2400.3.0` へ上がることで `/healthz` も `2400.3.0` / `24.1.0` となり 39 種ブロック・5×5 区画へ揃う |
@@ -70,31 +70,38 @@
 
 ## 4. 12/27（日）午前の実施順序（人間ゴー後、12:00 JST までに完了）
 
-1. **human owner 作業（外部 `sb-lts`）**：外部 `sb-lts` サーバーの McRemote JAR を `2321.2.0` → `mc-remote-2400.3.0.jar`（`366,926` bytes、`sha256:ee4d0d2d…`）へ差し替えて再起動する（Minecraft 世界データは継続。Paper `26.3`・周辺プラグイン 9 本は 12/20 更新済みのまま）。
-2. **coordinator 作業（ホームページ LTS 表記更新、`main` へ commit / push）**：`30-広告宣伝/homepage/`（トップ・`lts/`・`releases/`・`en/` 対応頁）の「LTS `2321`」表記を「仮 LTS `2400.3`（3月正式 LTS まで）」・`-beta` 終了反映へ更新して push する。
-3. **Stack 作業（PR マージ → 公開 VPS apply → `homepage sync`）**：準備済み PR をマージし、`unity-sandboxes` の `id = "lts"` 差し替えを含む公開 VPS apply を実施したあと、`homepage sync` を実行する。
+1. **coordinator 作業（完了）**：`30-広告宣伝/homepage/`（日英 11 ページ）の「仮 LTS `2400.3`」・`-beta` 終了表記更新を `main` へ commit / push 済み。
+2. **Stack 作業（PR #106 マージ ＋ `2026-12-19-03` 周辺プラグイン 9 本最新確認・更新 ＋ 公開 VPS 一括 `apply` ＋ `homepage sync` ＋ `sb-lts` 用同一プラグインセット用意）**：Paper `26.3` 向け周辺プラグイン 9 本の 12/27 時点最新版を確認し、更新分があれば `operator/minecraft-plugins/plugins.toml`（SHA-256 固定）へ反映して `#52` 切り替え（`lts-web` `public-web-paper@22`＋仮 LTS `notices`、`-beta` 停止、`unity-sandboxes` `id = "lts"` `v2400.3.0` `:25586`）と一括で公開 VPS へ `deployment update apply` し、`homepage sync` を実行するとともに、外部 `sb-lts` 用の同一検証済み周辺プラグイン JAR セットを用意する。
+3. **human owner 作業（外部 `sb-lts` 更新・再起動）**：外部 `sb-lts` サーバーの `McRemote` を `2321.2.0` → `mc-remote-2400.3.0.jar`（`366,926` bytes、`sha256:ee4d0d2d…`）へ差し替え、あわせて周辺プラグインを本日の検証済み最新セットへ更新して再起動する（Paper `26.3` 本体と Minecraft ワールドデータは継続、旧 JAR 群は戻し先保持。※`mc-remote-2400.3.0.jar` 差し替えを先行し、Stack が用意した周辺プラグイン更新分を続けて反映しても、一括で差し替えてもよい）。
 4. **外向き実機確認・記録**：`mcrctl doctor` PASS、`-beta` 3 ホスト停止確認、`scratch-lts` → `sb-lts:25575` ＆ `dotnet-sb-lts:25586`（`unity-app-lts` / `bevy-app-lts` `/healthz` `2400.3.0` / `24.1.0`）の実疎通・ペアリング確認を `14-evidence/` と `00-hub/release-train-notes_ja.md` に記録して完了とする。
 
 ---
 
-## 5. Stack への公開 VPS `apply` ＋ `homepage sync` 実行依頼（2026-12-27 日曜午前）
+## 5. Stack への公開 VPS `apply` ＋ 周辺プラグイン定例最新化 ＋ `homepage sync` 実行依頼（2026-12-27 日曜午前）
 
-外部 `sb-lts` サーバーの `mc-remote-2400.3.0.jar` 差し替え・再起動が完了した後、`Naohiro2g/mc-remote-stack` 担当は次を実施して返却する。
+`Naohiro2g/mc-remote-stack` 担当は次を実施して返却する（外部 `sb-lts` 側は `mc-remote-2400.3.0.jar` 差し替えと並行、または本作業で用意する `sb-lts` 用同一プラグインセットを受けて反映する）。
 
 1. **PR #106 マージ**: [mc-remote-stack PR #106](https://github.com/Naohiro2g/mc-remote-stack/pull/106)（`1b732619eb35ff3142555ffeef44cc46cc6169ca`）を `main` へマージする。
-2. **公開 VPS `public-beta-2400-20261125` へ `deployment update apply`**:
-   - 現行 `vps-server@25` / `compose@27` を維持し、operator 入力を次のように更新する：
+2. **周辺プラグイン 9 本の定例最新化確認・`sb-lts` 用同一セット用意（`2026-12-19-03` 準拠）**:
+   - 現在稼働中の Paper `26.3` 向け周辺プラグイン 9 本の 12/27 時点最新版を確認する（新 Paper 系統への移行確認は対象外）：
+     - ①最優先：`Geyser-Spigot` / `Floodgate`
+     - ②準最優先：`ViaVersion` / `ViaBackwards`（`2026-11-21-04` の `block-versions` 設定を維持）
+     - ③機会ベース安定版：`LuckPerms` / `WorldEdit` / `AdvancedPortals` / `DiscordSRV` / `ServerBackup`
+   - 12/20 時点から更新があるプラグインは `operator/minecraft-plugins/plugins.toml` と content-addressed store（SHA-256 固定）を更新し、下記 3. の一括 `deployment update apply` に含めて公開 `sb` へ適用するとともに、外部 `sb-lts` 用の同一検証済み JAR セットを用意する（すべて最新で変更なしの場合も確認時刻・版・SHA-256 を報告）。
+3. **公開 VPS `public-beta-2400-20261125` へ一括 `deployment update apply`**:
+   - 現行 `vps-server@25` / `compose@27` を維持し、operator 入力を次のように更新する（2. で周辺プラグイン更新があれば同時に含める）：
      - `operator/lts-web/lts.toml`：`preset = "public-web-paper@22"`（`content_sha256 = 184583795e4801c0516f952c57d5a2d7fe01886518f76af1d4c50840de1408e5`）＋ §2.2 の仮 LTS `[[notices]]`（`heading = "ここは仮 LTS（2400.3）です"`、`body = "2026年12月27日に切り替えた仮のLTSです。2027年4月からの授業・講座には3月公開予定の正式なLTSをご利用ください。"`、`link = {href = "https://mc-remote.com/lts/#versions", label = "最新版とLTSについて"}`）
      - `operator/public-routes/routes.toml`：`web_pairs = []`
      - `operator/connection-targets/targets.toml`：`-beta` の `[[selections]]` を削除
      - `operator/unity-sandboxes/sandboxes.toml`：`id = "lts"` を `ghcr.io/naohiro2g/mc-remote-unity-sandbox:v2400.3.0@sha256:495effd6c847b7dfa025d9a2568532d624c611e09348161d4d8fda9f38ad26f7`（外向き TCP `25586` 維持）へ差し替え
-   - 既存戻し先（旧 `mc-remote-2321.2.0.jar` / `v2321.2.0` イメージ等）は保持する。`/ws/sync` Origin 制限、`/notebook` `302` リダイレクト、`bevy-app` / `bevy-app-lts`（`preview-20261220`）、`latest` 側（`sb` / `dotnet-sb:25585` / `unity-app` / `scratch` / `wirescope`）は維持する。
-3. **`mcrctl homepage sync` 実行**:
+   - 既存戻し先（旧 `mc-remote-2321.2.0.jar` / `v2321.2.0` イメージ / 更新前の周辺プラグイン JAR 群等）は保持する。`/ws/sync` Origin 制限、`/notebook` `302` リダイレクト、`bevy-app` / `bevy-app-lts`（`preview-20261220`）、`latest` 側（`sb` / `dotnet-sb:25585` / `unity-app` / `scratch` / `wirescope`）は維持する。
+4. **`mcrctl homepage sync` 実行**:
    - 本節と `30-広告宣伝/homepage/`（仮 LTS `2400.3`・`-beta` 終了・新規 `01-portal` favicon 一式 `favicon.svg` / `favicon.ico` / `apple-touch-icon.png`）を含む `mc-remote-knowledge` 最新 `origin/main` commit を同期し、公開 `mc-remote.com` で更新ページと favicon 3 ファイルの HTTP `200` を確認する。
-4. **外向き確認・後始末・記録**:
+5. **外向き確認・後始末・記録**:
    - `mcrctl doctor` 全項目 PASS（`web-pairs=2`）、`-beta` 3 ホスト停止（TLS 拒否）、4 アプリ `/healthz`（`2400.3.0` / `24.1.0`）、`scratch-lts` `mc-remote-runtime-config.json`（`schema_version: 2`・仮 LTS `notices`）、TCP `25575` / `25585` / `25586` の `hello(24.1.0)` `auth_required`、`/notebook` `302`、6 ホスト `/ws/sync` Origin 制限を確認する。
    - Caddy 管理外の生 TCP 用 DNS 別名（`sb-beta.mc-remote.com`、および不要な `scratch-beta` / `wirescope-beta` DNS レコード）を整理し、Backstage 運用記録を更新する（Caddy 既存証明書は手動削除不要・自然失効）。
-5. **返却項目**:
+6. **返却項目**:
    - 参照した knowledge commit SHA、マージ後の `mc-remote-stack` `main` commit SHA、および `mc-remote-backstage` commit SHA
+   - 周辺プラグイン 9 本の最新確認・更新結果（確認時刻、更新有無、各版・SHA-256、`sb-lts` 用同一セットの用意状況）
    - `plan_id`、更新前後の `lock_identity`、実行時刻・停止時間（JST）、全コンテナ稼働状態（`restarts=0`）
    - `mcrctl doctor` 結果・`scratch-lts` `mc-remote-runtime-config.json` 全文・`homepage sync`（favicon 3 ファイル配信含む）確認結果・`-beta` 停止／DNS 整理結果・戻し先保持確認
