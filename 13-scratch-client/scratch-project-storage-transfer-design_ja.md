@@ -313,14 +313,17 @@ script-writable storageを削除すると説明しており、Home Screen web ap
 ```text
 HOME/mc-remote/
 ├─ tools/       ← 【再取得可】配布ツール・ローカル箱庭本体
-│   ├─ mc-remote-scratch-LAN/<ver>/
-│   ├─ mc-remote-dotnet-sandbox-LAN/<ver>/
+│   ├─ mc-remote-scratch-LAN/
+│   │   ├─ settings.json（版をまたいで引き継ぐ設定、`2026-12-27-02`）
+│   │   └─ <ver>/
+│   ├─ mc-remote-dotnet-sandbox-LAN/
+│   │   ├─ settings.json（永続設定を保存する場合、`2026-12-27-02`）
+│   │   └─ <ver>/（`data/server/` と `data/webapps/unity-app/` に分離）
 │   └─ mc-remote-python-sandbox/
-├─ samples/     ← 【再取得可】公式サンプル・教材のお手本（mc_remote_samples 等）
+├─ samples/     ← 【再取得可】公式サンプル・ショーケース（`mc-remote-samples` 等、`2026-12-27-01`）
 ├─ projects/    ← ★【守る】自分の作品・コード
 │   ├─ scratch/     （.sb3 と .sprite3 同居、中の整理は自己管理）
-│   ├─ python/
-│   └─ rust/ ...
+│   └─ python/      （初期案内はこの2つまで。その先は学習者に任せる、`2026-12-27-01`）
 ├─ assets/      ← ★【守る】言語や作品をまたいで使う共通素材
 └─ (worlds/)    ← ★【将来予約】ローカル箱庭の保存ワールドデータ
 ```

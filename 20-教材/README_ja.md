@@ -1,6 +1,6 @@
 # 20-教材（スポーク）
 
-役割: 教材・サンプルコードの開発記録・決定ログ。`mc_remote_samples`、Jupyter デモノートブック、AI アシスト学習の方針などを扱う。
+役割: 教材・サンプルコードの開発記録・決定ログ。`mc-remote-samples`（`2026-12-27-01`；旧 `mc_remote_samples` は `1214` 世代アーカイブ予定）、Jupyter デモノートブック、AI アシスト学習の方針などを扱う。
 
 対象年齢: Scratch での入門者は「8〜80歳」を目標とする。
 
@@ -20,7 +20,7 @@
 
 ## Client sample
 
-各Client Library開発repoのREADME隣接examplesと、`mc_remote_samples`のconcept-firstな多言語比較面は役割を分ける。
+各Client Library開発repoのREADME隣接examplesと、`mc-remote-samples`のショーケース／コレクション（厳選重複・2軸一覧、`2026-12-27-01`）は役割を分ける。
 配置、owner、metadata、WireScopeのread-only境界は
 [Client sampleの配置と多言語学習UX](client-sample-learning-ux_ja.md)を参照する。
 

@@ -87,6 +87,7 @@ Bevy Webアプリの設計スポーク。.NET箱庭のserverへつなぐ2つ目�
 - 2回目・3回目の先行デプロイ（2026-12-15〜20、`00-hub/bevy-advance-deploy-instructions_ja.md`）：
   - `preview-20261215`（`4121317`、PR #7・#8）：Wasm WebSocket `onerror` 修正＋13 言語 L10N ＋構造化 HUD ブリッジを先行実装し、Stack が `bevy-app`・`bevy-app-lts` 双方へ適用・外向き照合した。
   - `preview-20261220`（`bd3200b`、PR #9・#10・#11）：英語 README 追加（`README_L10N/README.en.md`、`2026-12-17-04`）、`.NET箱庭 2400.3.0` 追従（39種ブロック・`16×16×16` 疎チャンク貪欲結合・5×5 区画・`800×800` 外周・HUD 札 `脚 L` / `照準 +`）と L10N 統一（`2026-12-19-01`・`2026-12-19-02`）、切替式タッチ操作・Pointer Lock 堅牢化・個人版昼夜ライティング＆夜間 `sea_lantern` / 不安定 TNT 発光を実装し、デスクトップ・iPad 第 6 世代・iPhone で実機確認したうえで、2026-12-20 に Stack が公開 VPS の `bevy-app`・`bevy-app-lts` 双方へ適用（lock `sha256:50e0bb96…`）し、coordinator が外向き照合を完了した。
+  - 2026-12-27 軸B比較点（`2026-12-27-03`、[Unity PR #9](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/9)）：`Unity Webアプリ` が `hi` を除く 12 ロケールで確定したため、`hi` を含む 13 ロケール全対応は HTML/CSS オーバーレイの `Bevy Webアプリ` が担う。`ja-Hira` 8 方位の訓読み（`みなみ・にし` 等）と Unity の音読み（`なんせい` 等）を比較分岐とし、`Legs` 下半身訳統一（`Gambe`/`Piernas`/`Jambes`/`Beine`/`Benen`/`Ben`/`Pernas`/`腿`）と中文（`zh-TW`/`zh-CN`）ネイティブ確認待ちを `00-hub/participant-apps-alignment-notes_ja.md` で揃える。先行開発は Bevy がタッチ・個人時刻昼夜・シャドウ／フォグを先行する。
 - 実験場: `Naohiro2g/bevy-sandbox`。human ownerが2026-11-26に作り、coordinatorがhello world（回る立方体、Bevy 0.20.1）を置いた
   （`a9a3c259eb12ace79f97853d11084d4b1ae512ea`）。マイクラリモコンの外の実験場として残す
 

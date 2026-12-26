@@ -20,7 +20,7 @@
 
 ## 表
 
-基準は.NET箱庭`2400.3.0`（2026-12-19、描画・区画仕様は`2400.1.0`から継続）。Unity Webアプリは`2400.3.0`、Bevy Webアプリは`preview-20261220`（公開VPSの`bevy-app`と`bevy-app-lts`、2026-12-20反映済み）。
+基準は.NET箱庭`2400.3.0`（2026-12-19、描画・区画仕様は`2400.1.0`から継続）。Unity Webアプリは`2400.3.0`（次期候補：[Unity PR #9](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/9) `54214c2`、`2026-12-27-03`）、Bevy Webアプリは`preview-20261220`（公開VPSの`bevy-app`と`bevy-app-lts`、2026-12-20反映済み）。`#1`〜1月の先行開発分担として、`Bevy Webアプリ`はタッチ操作・個人時刻の昼夜運行・シャドウ／フォグを先行し、`.NET箱庭`／`Unity Webアプリ`はワールド保存（自動保存・しおり・作品クリップ／集合展示）の設計を先行する（`2026-12-27-03`②）。
 
 | 項目 | Unity Webアプリ | Bevy Webアプリ (`preview-20261220`) | 事情と乗り越えの軌跡 |
 | --- | --- | --- | --- |
@@ -30,9 +30,9 @@
 | 地面と歩ける範囲 | 先行実装：外周 `800×800`（`[-400, 399]`）で停止 | **追従済み**：`±399.7` で外周停止、`y <= -100.0` で初期位置リスポーン | — |
 | HUDの札 | 先行実装：`脚 L` / `照準 +`（`Q`を2回で替わる） | **追従済み**：`脚 L` / `照準 +`（括弧なし、13 ロケールで `L`/`+` 統一） | 10 月以降使ってきた視認性の高い札表記へ両アプリで統一 |
 | UIの構成 | 意図的差分：Unity内UIを本線として保つハイブリッド（WebGLの文字入力・多言語描画等の難所のみ最小JSブリッジで補う、`2026-12-19-05`） | 意図的差分：ブラウザのHTML／CSSオーバーレイUI | BevyはWeb専用オーバーレイに割り切ってIMEと多言語を軽く越えた。UnityはEditor再生・単体ビルドでも動く「Unityアプリ制作入門の見本」の価値を守るためエンジン内UIを本線に残す |
-| L10N | 12/26 13ロケール試行予定（現在：日本語・英語、`🌐 Language` ラベル統一） | 先行実装：13ロケール更新（`🌐 Language` 固定、`mc-remote` 小文字統一、`Português (Brasil)`、`ja-Hira` やさしい日本語＋中黒 8 方位） | BevyはUIをHTMLとCSSで重ねているので先に増やせた（2026-12-03）。`2026-12-19-01` / `2026-12-19-02` に沿い Web オーバーレイ側で先行反映 |
+| L10N | **意図的差分（12ロケール・[Unity PR #9](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/9) `54214c2`、`2026-12-27-03`）**：`hi`除く12ロケール（`hi`・未対応は`en`）、水色地球儀＋`Language: <nativeName> ▼/▲`、`ja-Hira` 8方位は音読み（`なんせい`等）、`Legs`下半身訳統一（`Gambe`/`Piernas`/`Jambes`/`Beine`/`Benen`/`Ben`/`Pernas`/`腿`）、中文はネイティブ指摘待ち | 先行実装：13ロケール更新（`🌐 Language` 固定、`mc-remote` 小文字統一、`Português (Brasil)`、`ja-Hira` やさしい日本語＋中黒 8 方位） | Unityはハイブリッド（`2026-12-19-05`、IMGUI＋同梱`NotoSansJP-Subset.ttf`、フォント増0 B）維持のため結合文字の`hi`を見送り、13ロケール全対応はHTML/CSSオーバーレイのBevyが担う。`ja-Hira` 8方位は音読み／訓読みの比較分岐とし、中文訳語は全12ロケール対応表で直接照合・ネイティブ待ち |
 | タッチ操作 | 追従待ち | **先行実装**：切替式（`タッチ:ON/OFF`、仮想 D-pad＋飛行/上下＋ドラッグ視点）、iPad 第6世代・iPhone で実機確認 | 狭い画面でチャット/区画UIと干渉しないよう ON 時はパネル自動折りたたみで解決 |
 | 個人版の昼夜・夜間発光 | 追従待ち | **先行実装**：`0〜23999` tick 個人時刻（既定 20 ticks/s 進行 ON、南中 55°、1秒影更新）、太陽・月＋夜間 `sea_lantern` / 不安定 TNT 発光・近傍 `PointLight` | WebGL2 は単一カスケード `200m`＋`Gaussian`＋1秒ステップ更新で影ちらつきと GPU 負荷を両立 |
 
 出典：`14-evidence/records/2026-12-04-unity-2400-1-candidate-live-human_ja.md`、`00-hub/unity-2400-1-release-instructions_ja.md`の
-「Bevyの返却と照合（2026-12-05）」、`00-hub/bevy-advance-deploy-instructions_ja.md`の「Bevyの2回目の先行デプロイ返却と照合（`preview-20261215`、2026-12-15）」「Stackの`preview-20261215` apply返却と照合（2026-12-15〜16）」「Bevyの3回目の先行デプロイ返却と照合（`preview-20261220`、2026-12-20）」「Stackの`preview-20261220` apply返却と照合（2026-12-20）」。
+「Bevyの返却と照合（2026-12-05）」、`00-hub/bevy-advance-deploy-instructions_ja.md`の「Bevyの2回目の先行デプロイ返却と照合（`preview-20261215`、2026-12-15）」「Stackの`preview-20261215` apply返却と照合（2026-12-15〜16）」「Bevyの3回目の先行デプロイ返却と照合（`preview-20261220`、2026-12-20）」「Stackの`preview-20261220` apply返却と照合（2026-12-20）」、および`2026-12-27-03`（Unity確定搬送票 2026-12-21、[Unity PR #9](https://github.com/Naohiro2g/mc-remote-unity-sandbox/pull/9)）。

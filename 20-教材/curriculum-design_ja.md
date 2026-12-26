@@ -87,14 +87,10 @@
 アーカイブから持ち出した2つと、§7の教材プールの案は、どれもNOTESの段階の案で、決定ではない。今も合うかは、置き場所を
 決めるときに一緒に問う。
 
-## 7. まだ決めていないこと
+## 7. 置き場所（確定）とまだ決めていないこと
 
-- カリキュラムの置き場所（human owner 2026-11-26「まだきまっていない」）。候補：
-  - `mc_remote_samples`：同じconceptを言語ごとに比べる学習面（`2026-08-30-01`、
-    [Client sampleの配置と多言語学習UX](client-sample-learning-ux_ja.md)）
-  - 教材プール（2026-06-29のNOTES。アーカイブから持ち出した）：教材の実物の正本を「教材プールrepo」に集め、トピックと
-    カリキュラムの軸で並べ、Scratch、Pythonなどのclientはタグにする。dev repoのexamplesとブログは、そこから選んで写した
-    もの（投影）にする。却下していたのは、dev repoを教材の正本にする案（横断する題材の置き場が無くなる）と、教材の本体を
-    knowledgeに置く案（結論ものの境界が崩れる）
-- 12月末に何がそろえば完成とするか
-- `pygame_samples`と`pygame_mcpi_LCD_7seg`の「なつめもじ」をどうするか（human ownerが決める）
+- **置き場所（`2026-12-27-01`で確定）**：新規公開リポ`Naohiro2g/mc-remote-samples`（ハイフン統一）を創設し、旧`mc_remote_samples`（`1214`／Poetry世代）はアーカイブ化（冒頭に新リポ誘導バナー）する。`mc-remote-samples`は1つのZIPで全体像と動くお楽しみに出会えるショーケース箱として、各クライアント3個程度（**マイクラ課題**＋**お楽しみ要素2本**、スクショ・短いムービー・出典明記）の厳選重複収録を許容し、**クライアント一覧ページ**（詳細は各専門リポ）と**テーマ一覧ページ**（テーマ×クライアントのマトリクス、詳細は各テーマページ／専用リポ）の2軸で案内する。`$HOME/mc-remote/projects/`は`scratch/`と`python/`までを初期案内し、その先は学習者に任せる
+- **まだ決めていないこと**：
+  - 初期収録ラインナップの最終選定（特にScratch・Python・Rust以外の各クライアント3本と、`POCKET`／`pygame_samples-spiral`／`mc-remote-python-sandbox/examples/`からの選別）
+  - 12月末〜`#1`（2027-01-09）に何がそろえば一区切りとするか
+  - `pygame_samples`と`pygame_mcpi_LCD_7seg`の「なつめもじ」をどうするか（human ownerが決める。新`mc-remote-samples`には絶対に入れない）
