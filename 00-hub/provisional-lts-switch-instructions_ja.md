@@ -105,3 +105,13 @@
    - 周辺プラグイン 9 本の最新確認・更新結果（確認時刻、更新有無、各版・SHA-256、`sb-lts` 用同一セットの用意状況）
    - `plan_id`、更新前後の `lock_identity`、実行時刻・停止時間（JST）、全コンテナ稼働状態（`restarts=0`）
    - `mcrctl doctor` 結果・`scratch-lts` `mc-remote-runtime-config.json` 全文・`homepage sync`（favicon 3 ファイル配信含む）確認結果・`-beta` 停止／DNS 整理結果・戻し先保持確認
+
+---
+
+## 6. 公開適用・外部 `sb-lts` 更新・外向き照合の完了記録（2026-12-27）
+
+- **状態**: **完了（`#52` クローズ）**。詳細・全プラグイン SHA-256・外向き実測ログは [`14-evidence/records/2026-12-27-provisional-lts-2400-3-switch-live_ja.md`](../14-evidence/records/2026-12-27-provisional-lts-2400-3-switch-live_ja.md) を参照。
+- **コミット・ロック**: Stack `abf2da58e5840aefc79bf60ee1fa1c798821688c`（[PR #106](https://github.com/Naohiro2g/mc-remote-stack/pull/106) マージ）、Backstage `bf5b5c41822cb92d0e28f2612981a2b8b9b243c8`、`lock_identity` `sha256:50e0bb96…` → `sha256:6196072ce6d80625ec27386815ad02bc95f10e156947fe4c4f079b3109ce6630`（停止約 `53.7s`、全 8 コンテナ `restarts=0`、`mcrctl doctor` 全 11 行 PASS `web-pairs=2`）。
+- **周辺プラグイン更新・`sb-lts` 同期（`2026-12-19-03`）**: `Geyser-Spigot 2.13.0-b1357`・`LuckPerms 5.5.98`・`DiscordSRV 1.30.6` の 3 本を更新し、公開 `sb` 適用および外部 `sb-lts` 同期（`mc-remote-2400.3.0.jar`＋同一プラグインセット）を完了。
+- **ホームページ同期**: `00ecdbf06836ccc6af446efb545d3baf917c3930`（実行時 `main` `0f918840`、`30-広告宣伝/homepage/` 無変更）を同期（`546` ファイル）。日英更新頁の仮 LTS `2400.3` 表記と `01-portal` favicon 3 種（`/favicon.svg`・`/favicon.ico`・`/apple-touch-icon.png`）の HTTP `200`・SHA-256 完全一致を確認。
+- **外向き実測（`12:03 JST`）と `-beta` 停止**: 外部 `sb-lts:25575`（`24.1.0`・`24.0.0`→`auth_required`）、`sb:25575`・`dotnet-sb:25585`・`dotnet-sb-lts:25586`（`24.1.0`→`auth_required`）、`sb`／`sb-lts` Geyser `/v1/join`（HTTP `200`・`26.71`）、4 アプリ `/healthz`（`2400.3.0`／`24.1.0`）、`scratch-lts` `mc-remote-runtime-config.json`（`schema_version: 2`・仮 LTS `notices`）、および `-beta` 4 サブドメイン（`sb-beta` / `scratch-beta` / `wirescope-beta` / `bridge-beta`）の権威 DNS 応答 `NXDOMAIN` を確認した。
