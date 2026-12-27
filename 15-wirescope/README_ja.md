@@ -87,3 +87,6 @@ deployment実装は`mc-remote-stack`が所有します。本スポークへ実�
 ## アイコン／favicon（`2026-12-27-04`）
 
 公開・ローカルのWireScope Web UIのfaviconは、[`00-hub/favicons/07-wirescope.svg`](../00-hub/favicons/07-wirescope.svg)（導火線付き赤キューブを`<mask>`で透明ノックアウト＋大型ティール虫眼鏡・波形）を正本とし、派生形式（`favicon.ico`・`#EEF2F7`背景`apple-touch-icon.png`等）は`00-hub/favicons/README_ja.md`の共通規約に従って生成します。
+
+- 実装（`@mc-remote/live`）：[minecraft-remote-tooling PR #16](https://github.com/Naohiro2g/minecraft-remote-tooling/pull/16)（`main@531c04f52205eff1c04d94a56b79e4f1c8d597c2`）マージ済み（`index.html`の`<meta>` CSPへ`img-src 'self';`を追加、`station-attach-v1.json`固定契約は非変更）。
+- 公開配信面（`mc-remote-stack` Caddy）の要件：HTTPレスポンスヘッダの`Content-Security-Policy`と`<meta>` CSPの積集合で`/favicon.svg`等がブロックされないよう、`#1`（`2400.4.0`）デプロイ時にWireScope配信面のHTTP CSPヘッダへ`img-src 'self'`を追加します（`00-hub/2400-4-release-instructions_ja.md` §6）。

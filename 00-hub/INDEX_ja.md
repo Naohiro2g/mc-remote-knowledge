@@ -24,6 +24,7 @@ public 正本世代の入口です。ここに載る path は、このリポ内�
 | `00-hub/release-gate-notes_ja.md` | 公開release gateの確認票、coordinator、phase、exact set、許可済み次操作の状態集約 |
 | `00-hub/release-train-notes_ja.md` | 横断の版（X.Y）の台帳。X.Yごとに出したcomponentと版、そのときのセット、protocolの版 |
 | `00-hub/provisional-lts-switch-instructions_ja.md` | `#52`（2026-12-27 日曜午前）の`2400.3`仮LTS切り替え・`-beta` 3系統停止の依頼と、`#9`（2027年3月本LTS `rc1`）までの週次リリース全体計画 |
+| `00-hub/2400-4-release-instructions_ja.md` | `#1`「入門・参加アプリの完成形」（`2400.4.0`、2027年1月9日目標）の各リポ依頼・確定スコープ・PR現在地・Stack WireScope CSP要件 |
 | `00-hub/23212-gate-scratch-unity-test-instructions_ja.md` | `2321.2`横断release gateで、凍結した`2321.2-set-1`のScratchとUnity箱庭を試すhuman owner向けの実施票（LANの接続先の一覧と切り替え、両方の接続先でのペアリングとerrorの表示、Unity箱庭の建築とプレイヤーとチャット、パレットとpicker、Windowsのランチャー） |
 | `00-hub/23212-gate-live-test-instructions_ja.md` | `2321.2`横断release gateで、McRemoteの候補をPaper 26.3で試すhuman owner向けの実施票（ゲーム内の文の言語、新しいreason、前のPythonとScratchがそのまま使えること） |
 | `00-hub/23211-gate-live-test-instructions_ja.md` | `2321.1`横断release gateで、mc-remote.comに置いた候補を試すhuman owner向けの実施票（HUDを1.21.11と26.3で、Scratchのパレットとpickerと作品、Pythonの`sb`への接続、公開の後のタブレット） |

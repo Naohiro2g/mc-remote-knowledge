@@ -80,10 +80,10 @@ HOME/mc-remote/
 
 - 最上位は起動ファイルが見つかる数に絞る。`SOURCE_ja.md`は置かず、ソースへの案内はREADMEと「はじめに」に入れる
 - `はじめに.html`は、起動に失敗しても、Markdownを読むアプリが無くても読める案内。READMEと同じ元から作り、二重に管理しない
-- `settings.json`は、版ごとの`<version>/`を「丸ごと捨てて良い実体」に保つため、1階層上のツール親フォルダ直下（`mc-remote-scratch-LAN/settings.json`）へ置く（`2026-12-27-02`）。`Downloads/`等へ直展開した際の親フォルダ汚染を防ぐため、親フォルダ名が`mc-remote-scratch-LAN`に一致するか既に`../settings.json`が存在する場合のみ`../settings.json`を使い、それ以外は`./settings.json`へフォールバックする（`../settings.json`未作成時に兄弟の旧`<version>/settings.json`があれば初回読み取りで引き継ぐ。`lan_open`等の公開トグルは`2026-12-20-01`のとおり永続化しない）。普段の編集の入口は設定画面
+- `settings.json`は、版ごとの`<version>/`を「丸ごと捨てて良い実体」に保つため、1階層上のツール親フォルダ直下（`mc-remote-scratch-LAN/settings.json`）へ置く（`2026-12-27-02`、[scratch-editor PR #47](https://github.com/Naohiro2g/scratch-editor/pull/47) `develop@592b284`マージ済み）。`Downloads/`等へ直展開した際の親フォルダ汚染を防ぐため、親フォルダ名が`mc-remote-scratch-LAN`に一致するか既に`../settings.json`が存在する場合のみ`../settings.json`を使い、それ以外は`./settings.json`へフォールバックする（`../settings.json`未作成時に兄弟の旧`<version>/settings.json`があれば初回読み取りで引き継ぐ。`lan_open`等の公開トグルは`2026-12-20-01`のとおり永続化しない）。普段の編集の入口は設定画面
 - 版は版ごとのフォルダーに置く。版はフォルダー名のほか、「はじめに」と設定画面でも分かるようにする
 - 展開ツールが外側に同名のフォルダーを足すことがあるので、案内の到達点は「起動ファイルと`data/`が並ぶ場所」とする
-- **アイコン／favicon（`2026-12-27-04`）**：Scratchエディタ面（公開・LAN）は`00-hub/favicons/02-scratch-cat.svg`、ランチャー／設定画面と`はじめに.html`（data URI）は`06-launcher-settings.svg`を正本とする。同梱の公式`node.exe`バイナリは無改変を維持し、起動スクリプト（`.cmd`/`.command`/`.sh`）や標準ZIPフォルダへのカスタムアイコン細工は行わない
+- **アイコン／favicon（`2026-12-27-04`、[scratch-editor PR #47](https://github.com/Naohiro2g/scratch-editor/pull/47) `develop@592b284`マージ済み）**：Scratchエディタ面（公開・LAN、非loopback LANアクセス時も`02`を配信）は`00-hub/favicons/02-scratch-cat.svg`、ランチャー／設定画面と`はじめに.html`（inline SVG data URI）は`06-launcher-settings.svg`を正本とする。同梱の公式`node.exe`バイナリは無改変を維持し、起動スクリプト（`.cmd`/`.command`/`.sh`）や標準ZIPフォルダへのカスタムアイコン細工は行わない
 
 ## 5. 起動と終了
 
@@ -117,7 +117,7 @@ HOME/mc-remote/
 
 ### 5.1 LANに公開（明示LAN簡易モード）と管理境界（`2026-12-20-01`）
 
-1台のホストPCから教室・家庭LAN内のiPad・Chromebook・別PCへScratchを配信するため、`.NET箱庭 LAN`（`2400.3.0`）と同型のLAN公開機能を備える（実装：[scratch-editor PR #46](https://github.com/Naohiro2g/scratch-editor/pull/46)）。
+1台のホストPCから教室・家庭LAN内のiPad・Chromebook・別PCへScratchを配信するため、`.NET箱庭 LAN`（`2400.3.0`）と同型のLAN公開機能を備える（実装：[scratch-editor PR #46](https://github.com/Naohiro2g/scratch-editor/pull/46) `develop@aef9839`マージ済み）。
 
 - **既定値・非永続化とloopback管理境界**：ランチャー（`8601`／独立WireScope `8603`）は起動時に毎回`127.0.0.1`（このPCのみ）で待ち受け、PCを別ネットワーク（カフェ・別教室等）へ持ち出した次回起動時の意図しない外部公開を防ぐためLAN公開ON状態は`settings.json`へ永続化しない。設定画面および管理ルート（`GET/POST /target`、`GET /lan-status`、`POST /lan-mode`、`/setup.mjs`等）はloopbackソケット＋loopback `Host`ヘッダーの二重検証（DNS rebinding遮断）で保護して非loopbackからは`403`で拒否し、非loopbackからの`GET /`は`302`で直接エディター（`/editor/?extension=mcremote`）へ誘導する。
 - **無停止ホット切替とオフラインQRコード**：ホストPCの設定画面から`POST /lan-mode`で「LANに公開（`0.0.0.0`）」へ無停止ホット切替（失敗時ロールバック付き）でき、仮想NIC・リンクローカルを除外した物理LAN IPv4優先候補＋NIC選択UIと、追加npm依存なしのオフラインSVG QRコードおよびアクセスURL（`execCommand('copy')`フォールバック付きコピー）を表示する。
