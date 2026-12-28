@@ -75,7 +75,7 @@
     1. `packages/scratch-gui/src/lib/mcremote-l10n.js` 集約文言（約 200 キー）の 13 ロケール展開（`00-hub/terms-glossary_ja.md`・`2026-12-19-02` 準拠、`ja-Hira` やさしい日本語＋分かち書き）。
     2. 先行確定する `minecraft-remote-tooling v2400.4.0`（`07` favicon＋🌐 `Language` 13 ロケール＋`24.1.0` `dimension_constants`）の `mc-remote/tooling-lock.json` 取り込み。
   - **`#2`〜`#4`（1 月末期限）へ送る範囲**:
-    1. カタログピッカーのブロック名・クリエイティブタブ検索辞書多言語化（`mcremote-block-names/`・`mcremote-block-aliases/`）。
+    1. カタログピッカーのブロック名・クリエイティブタブ検索辞書多言語化（`mcremote-block-names/`・`mcremote-block-aliases/`）と一体で、**`#2`（`2027-01-16` 目標）向けに単一 ID 共通ピッカー基盤（`spawnEntity` エンティティピッカー先行＋`spawnParticle` パーティクルピッカー拡張）**を準備する（Mojang 言語アセットから `entity.minecraft.*` も同時抽出し、`particle` は公式キー有無を確認のうえ不在分を軽量ラベル／分類 alias で補完。設定レポーター接続保護およびデータ必須パーティクルの専用設定ブロック併用表示を含む）。
     2. 配信設定 JSON 側のお知らせ本文（`notices[].{heading,body,link}`）のロケール別マップ化（Stack スキーマ調整含む）。
     3. 保留ブランチ `docs/l10n-readme-and-block-reference`（`README_L10N/`・静的ブロックリファレンス多言語化）および `Scratch LAN` ローカル設定面（`setup.html`・`はじめに.html`）多言語化。
 - **`live-human` 実機確認（`2027-01-08` 金目安）の 3 部構成**:
