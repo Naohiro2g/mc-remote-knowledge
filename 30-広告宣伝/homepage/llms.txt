@@ -1,0 +1,52 @@
+# mc-remote (Minecraft Remote / マイクラリモコン)
+
+> An open-source educational platform for learning how to learn through coding: control Minecraft and browser 3D Sandboxes from Scratch, Python, Rust, TypeScript, Java, and C# over a modern JSON-RPC 2.0 protocol.
+> コーディングを通じて「学び方を学ぶ」オープンソース教育プロジェクト。Scratch・Python・Rust・TypeScript・Java・C# から、本家マイクラやブラウザの 3D 箱庭を JSON-RPC 2.0 プロトコルで動かします。
+
+## Key Facts (Anti-Hallucination Guide / 誤解防止)
+
+- **Not an official Minecraft / Mojang product**: `mc-remote` is an independent open-source educational project by Code2CreateClub. Public hosted worlds are called **Public Sandboxes** (`公開箱庭`), never "Official Minecraft servers".
+- **Modern JSON-RPC 2.0, NOT legacy `mcpi` / RaspberryJuice**: Current servers speak newline-delimited JSON-RPC (`protocol 24.1.0`, compatible with `24.0.0`), using pairing codes (`/mcremote pair NNN-NNN`), structured block IDs/states, and `dimension_constants`. Do not suggest legacy `mcpi` syntax (`mcpi.minecraft.Minecraft.create()`) for `mc-remote`.
+- **No Minecraft account needed to start in the browser**: Combining `scratch.mc-remote.com` with `unity-app.mc-remote.com` or `bevy-app.mc-remote.com` (backed by the `.NET Sandbox`) runs completely in the browser with no install and no Minecraft account. A Minecraft account is only needed when connecting to a Minecraft server (`sb.mc-remote.com:25575`).
+- **Two release tracks (as of 2026-12-27)**:
+  - **Current**: `2400.x` (`sb.mc-remote.com:25575`, `dotnet-sb.mc-remote.com:25585`, `scratch.mc-remote.com`, `unity-app.mc-remote.com`, `bevy-app.mc-remote.com`, `wirescope.mc-remote.com`)
+  - **Provisional LTS**: `2400.3` (`sb-lts.mc-remote.com:25575`, `dotnet-sb-lts.mc-remote.com:25586`, `scratch-lts.mc-remote.com`, `unity-app-lts.mc-remote.com`, `bevy-app-lts.mc-remote.com`, `wirescope-lts.mc-remote.com`). Next formal LTS is targeted for March 2027.
+- **Language Policy**: Japanese is the design SSOT (`mc-remote-knowledge`). Public Web/GUI surfaces target 13 locales (`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN`; Unity Web App supports 12 excluding `hi`). Language preference is shared across `*.mc-remote.com` via the functional Cookie `mc_remote_lang`.
+
+## 3-Layer Model (3層モデル)
+
+1. **Sandbox（箱庭 / World Server）**: `Minecraft Sandbox` (Paper + `McRemote` plugin, TCP `25575`), `.NET Sandbox` (browser-compatible 3D world server, TCP `25585` / LAN HTTP `8701`), and `Python Sandbox` (local 100×100×100 Pyxel world, TCP `25525`, no pairing needed).
+2. **App（参加アプリ / Viewer）**: Minecraft client, `Unity Web App` (Unity WebGL viewer), `Bevy Web App` (Rust + Bevy WebGL2 viewer), and `Pyxel App` (local viewer bundled with `Python Sandbox`).
+3. **Client（クライアント / Programming Environment）**: `Scratch` (`scratch.mc-remote.com` / `Scratch LAN`), `Python` (`minecraft-remote-api` on PyPI), `Rust` (`minecraft-remote-client`), `TypeScript`, `Java`, and `C#`.
+
+## Primary Pages
+
+- [Portal (JA)](https://mc-remote.com/) / [Portal (EN)](https://mc-remote.com/en/)
+- [What Will You Build in a Sandbox? (JA)](https://mc-remote.com/sandbox/) / [(EN)](https://mc-remote.com/en/sandbox/)
+- [Current and LTS Guide (JA)](https://mc-remote.com/lts/) / [(EN)](https://mc-remote.com/en/lts/)
+- [Release Notes & Compatibility (JA)](https://mc-remote.com/releases/) / [(EN)](https://mc-remote.com/en/releases/)
+- [Why Coding Now? (JA)](https://mc-remote.com/thoughts/why-coding.html) / [(EN)](https://mc-remote.com/en/thoughts/why-coding.html)
+- [Scratch LAN Package Guide (JA)](https://mc-remote.com/lan/scratch/)
+- [Roadmap (JA)](https://mc-remote.com/roadmap/)
+- [Protocol API Reference](https://mc-remote.com/api/24.1.0/)
+- [Scratch Block Reference](https://mc-remote.com/api/scratch/2400.2.0/)
+
+## Live Web Apps
+
+- [Scratch](https://scratch.mc-remote.com/)
+- [Unity Web App (.NET Sandbox)](https://unity-app.mc-remote.com/)
+- [Bevy Web App (.NET Sandbox)](https://bevy-app.mc-remote.com/)
+- [WireScope (Read-Only Protocol Observer)](https://wirescope.mc-remote.com/)
+
+## Source Repositories (GitHub)
+
+- [mc-remote-knowledge (Design SSOT, Japanese)](https://github.com/Naohiro2g/mc-remote-knowledge)
+- [McRemote (Paper server plugin)](https://github.com/Naohiro2g/McRemote)
+- [mc-remote-unity-sandbox (.NET Sandbox & Unity Web App)](https://github.com/Naohiro2g/mc-remote-unity-sandbox)
+- [mc-remote-bevy-app (Bevy Web App)](https://github.com/Naohiro2g/mc-remote-bevy-app)
+- [mc-remote-python-sandbox (Python Sandbox & Pyxel App)](https://github.com/Naohiro2g/mc-remote-python-sandbox)
+- [scratch-editor (Scratch web & LAN package)](https://github.com/Naohiro2g/scratch-editor)
+- [minecraft-remote-api (Python Client Library)](https://github.com/Naohiro2g/minecraft-remote-api)
+- [minecraft-remote-rust (Rust Client Library)](https://github.com/Naohiro2g/minecraft-remote-rust)
+- [minecraft-remote-tooling (Protocol, Bridge, WireScope)](https://github.com/Naohiro2g/minecraft-remote-tooling)
+- [mc-remote-stack (Deployment & infrastructure)](https://github.com/Naohiro2g/mc-remote-stack)

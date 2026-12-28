@@ -15,6 +15,7 @@
 - **翻訳の基準**：日本語正本からまず英語（`en`）を作成して固定対訳表と人間レビューで用語を固め、「日本語正本＋確定英語＋固定対訳表」を基準に他言語へ展開します（公開箱庭は Mojang ガイドラインに配慮し `Public Sandbox` と表記します）。
 - **対象ロケール**：画面内に言語切替 UI を持つ Web・GUI 面（ホームページ、Scratch、WireScope、Unity Webアプリ、Bevy Webアプリ；独自切替 UI ラベルは誤操作からの復帰しやすさを優先し地球儀アイコン＋全言語共通 `Language` に統一）は **`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` の 13 ロケール**（`ja-Hira` は子どもと日本語学習者の双方を想定し、**やさしい日本語＋文節ごとの分かち書き**・固有名詞の英字維持・定着カタカナ語維持で記述します）、OS ロケールに `ja-Hira` が存在しない文字コード系クライアント（Python、Rust、TypeScript、C#、Java 等）は `ja-Hira` を除く **12 ロケール**とし、未対応ロケールはすべて `en` へフォールバックします。
 - **各公開リポジトリの README 配置**：ルート直下は日本語正本の `README.md` 1 本（冒頭に言語切替リンク列）とし、翻訳版は直下の `README_L10N/README.<locale>.md`（リポ内相対リンクは `../` へ 1 段補正）へ順次配置します。
+- **言語選択状態の共有（`mc_remote_lang` Cookie）**：Web 画面・アプリ間で言語選択を引き継ぐため、ユーザー操作時のみ機能的 Cookie `mc_remote_lang`（公開時は `Domain=.mc-remote.com; SameSite=Lax; Secure`、LAN／ローカルは `Domain` なしホスト Cookie）と `localStorage` を併用します。言語別 URL を持つホームページは閲覧時の自動強制リダイレクトを行いません（`2026-12-28-01`）。
 
 ### 3. Issue / Pull Request での多言語参加を歓迎します
 
@@ -37,6 +38,7 @@ As the ecosystem grew to include browser Scratch, the .NET Sandbox / Unity Web A
 - **Translation workflow**: From the Japanese original, we first craft and human-review the English (`en`) text against a pinned glossary (including calling hosted worlds **Public Sandboxes** in accordance with Mojang guidelines), then translate other languages from the pair of Japanese original + verified English + glossary.
 - **Target locales**: Web and GUI surfaces with an in-app language switcher (website, Scratch, WireScope, Unity Web App, Bevy Web App; custom switchers use a universal globe icon + immutable `Language` label for easy recovery from accidental switches) target **13 locales** (`ja`, `ja-Hira`, `en`, `it`, `es`, `fr`, `de`, `nl`, `sv`, `pt-BR`, `hi`, `zh-TW`, `zh-CN` — where `ja-Hira` serves both young children and learners of Japanese using **Easy Japanese (`やさしい日本語`) with word-spaced hiragana**, keeping proper nouns in Latin script and established loanwords in katakana). Code-based Clients (Python, Rust, TypeScript, C#, Java, etc.) target **12 locales** excluding `ja-Hira` (since OS locales have no `ja-Hira`), with `en` as fallback.
 - **Repository README layout**: Each repository keeps only the canonical Japanese `README.md` at the root (with a top language-switcher bar) and places localized editions under `README_L10N/README.<locale>.md` (adjusting repo-internal relative links with `../`).
+- **Shared language preference (`mc_remote_lang` Cookie)**: To carry a user's explicit language selection across `*.mc-remote.com` subdomains and same-host LAN ports, Web surfaces store the functional Cookie `mc_remote_lang` (`Domain=.mc-remote.com; SameSite=Lax; Secure` on public HTTPS, host-only cookie on LAN/localhost) alongside `localStorage` only upon explicit user action. Localized static homepage URLs do not auto-redirect on load (`2026-12-28-01`).
 
 ### 3. Contributions in Your Native Language Are Always Welcome
 

@@ -45,3 +45,7 @@
    - 作品共有（Peers）は独自共有基盤を構えず、`.sb3`／`.py`ファイル保存＋各校既存のファイル共有（共有フォルダー・LMS等）で受け渡す形を案内する。
 6. **favicon／ブランドアイコン（`2026-12-27-04`）**:
    - 公式サイト（`mc-remote.com`）のfavicon正本は[`00-hub/favicons/01-portal.svg`](../00-hub/favicons/01-portal.svg)とし、`30-広告宣伝/homepage/`直下に`favicon.svg`・透過マルチサイズ`favicon.ico`（`16/32/48`）・`apple-touch-icon.png`（`180×180`、`#EEF2F7`不透明背景＋10%余白）を配置する（主要13頁へ`<link>`設定済み、`homepage-redesign`側でも同じ正本・派生規約を用いる）。
+7. **日英併記 OGP・言語 Cookie・検索／AI 向けメタデータ（`2026-12-28-01`）**:
+   - OGP 画像は [`00-hub/ogp/`](../00-hub/ogp/README_ja.md) の日英併記 `1200×630` 軽量 JPEG（`01-portal-ogp.jpg`）を `images/ogp.jpg` として `/`・`/en/` 全頁で共用する（`images/ogp-en.jpg` は後方互換控えとして同一画像を保持）。
+   - `lang-switcher.js` はユーザーが言語プルダウンを操作したときのみ機能的 Cookie **`mc_remote_lang`**（公開 HTTPS：`Domain=.mc-remote.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure`、LAN／ローカル：`Domain` なし同一ホストポート間共有）と `localStorage` に保存し、アプリ側へ引き継ぐ（言語別静的 URL の SEO・直リンク保護のため閲覧時の自動強制リダイレクトは行わない）。
+   - ルート直下に検索・AI ボットを明示許可する `robots.txt`、`hreflang` 付き `sitemap.xml`、および日英併記サマリー（誤解防止ガイド付き）`llms.txt` を配置する。

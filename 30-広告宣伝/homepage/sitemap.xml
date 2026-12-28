@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url>
+		<loc>https://mc-remote.com/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/en/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/sandbox/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/sandbox/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/sandbox/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/en/sandbox/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/sandbox/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/sandbox/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/lts/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/lts/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/lts/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/en/lts/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/lts/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/lts/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/releases/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/releases/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/releases/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/en/releases/</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/releases/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/releases/" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/thoughts/why-coding.html</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/thoughts/why-coding.html" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/thoughts/why-coding.html" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/en/thoughts/why-coding.html</loc>
+		<lastmod>2026-12-28</lastmod>
+		<xhtml:link rel="alternate" hreflang="ja" href="https://mc-remote.com/thoughts/why-coding.html" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://mc-remote.com/en/thoughts/why-coding.html" />
+	</url>
+	<url>
+		<loc>https://mc-remote.com/roadmap/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+	<url>
+		<loc>https://mc-remote.com/lan/scratch/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+	<url>
+		<loc>https://mc-remote.com/migration/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+	<url>
+		<loc>https://mc-remote.com/api/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+	<url>
+		<loc>https://mc-remote.com/api/24.1.0/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+	<url>
+		<loc>https://mc-remote.com/api/scratch/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+	<url>
+		<loc>https://mc-remote.com/api/scratch/2400.2.0/</loc>
+		<lastmod>2026-12-28</lastmod>
+	</url>
+</urlset>

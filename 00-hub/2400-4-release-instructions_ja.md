@@ -102,4 +102,20 @@
    - 凍結候補が揃い次第、`latest` 側（`scratch`・`wirescope`・Bridge・`dotnet-sb:25585`/`unity-app`・`bevy-app`）を `2400.4.0` へ差し替える新 preset / operator 入力を準備し、検証機で確認のうえ `2027-01-09` ゴー後に公開 VPS へ apply する。
    - `-lts` 系列（`2400.3` 仮 LTS）は据え置く。
 3. **定例周辺プラグイン確認とホームページ同期**:
-   - `2026-12-19-03` に基づき Paper `26.3` 向け周辺プラグイン 9 本の最新確認（更新分は `sb` 適用＋外部 `sb-lts` 用同一セット用意）を行い、大改訂ホームページの `mcrctl homepage sync` を実施する。
+   - `2026-12-19-03` に基づき Paper `26.3` 向け周辺プラグイン 9 本の最新確認（更新分は `sb` 適用＋外部 `sb-lts` 用同一セット用意）を行い、大改訂ホームページの `mcrctl homepage sync` を実施する。同期後は `/images/ogp.jpg`・`/robots.txt`・`/sitemap.xml`・`/llms.txt` の HTTP `200` も確認する（`2026-12-28-01`）。
+
+---
+
+## 7. 横断追補（`2026-12-28-01`）：日英併記 OGP・`mc_remote_lang` 共通 Cookie・検索／AI 向けメタデータ（`#1`〜`#2`）
+
+各開発リポ（Unity / Bevy / Scratch / tooling）は、`#1`（`2027-01-07` 凍結）に無理なく入るものから先行同梱し、間に合わないものは `#2` で合流して改善する（ホームページ側は `30-広告宣伝/homepage/` で反映済み）。
+
+- **日英併記 OGP 画像（`00-hub/ogp/`）**:
+  - Scratch：`02-scratch-ogp.jpg`（`103,790` B、`684d2917f574362c14ef2337e8dceecad914941a7a5cd979d99bf1b0ccb75a0a`）
+  - `Unity Webアプリ`：`03-unity-app-ogp.jpg`（`81,727` B、`77e473a5b4168b8bcfa9f3cb51ac71a03115381e3fb8e6fca9b773e483c906c6`）
+  - `Bevy Webアプリ`：`04-bevy-app-ogp.jpg`（`82,084` B、`19af56f289ddba41b5f3693a367a5f7b9a7ed50ffccf587c638c5385314a1946`）
+  - `WireScope`：`07-wirescope-ogp.jpg`（`73,359` B、`b9ebedb1ff4b29471bac71e92f20b027701089e8f5f2ec1f763c9aabc2eda5b9`）
+  - 組み込み用 `<meta>` テンプレートは `00-hub/ogp/README_ja.md` を参照（`og:image` / `twitter:image` は公開 HTTPS の絶対 URL）。
+- **共通言語 Cookie `mc_remote_lang`**:
+  - 書き込み：ユーザーが言語切替 UI を操作したときのみ保存（`*.mc-remote.com` は `Domain=.mc-remote.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure`、LAN／ローカルは `Domain` なしホスト Cookie）＋`localStorage` 併用。
+  - 読み取り（単一 URL アプリ）：`URL明示指定（?lang=等） → mc_remote_lang Cookie → localStorage → navigator.language → en`（Unity 等の未対応ロケール `hi` は `en` へフォールバック）。
