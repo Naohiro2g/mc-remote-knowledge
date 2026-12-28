@@ -1,6 +1,6 @@
 # `mc-remote` 横断・日英併記 OGP マスターカード（正本）
 
-マイクラリモコン（`mc-remote`）の公式ホームページおよび単一 URL Web アプリ（Scratch / `Unity Webアプリ` / `Bevy Webアプリ` / WireScope）で共通利用する、**日英併記 `1200×630` 軽量プログレッシブ JPEG** OGP カードの正本です。拘束は [DECISIONS_ja.md](../DECISIONS_ja.md) `2026-12-28-01` を参照してください。
+マイクラリモコン（`mc-remote`）の公式ホームページおよび単一 URL Web アプリ（Scratch / `Unity Webアプリ` / `Bevy Webアプリ` / WireScope）で共通利用する、**日英併記 `1200×630` 軽量プログレッシブ JPEG** OGP カードの正本です。拘束は [DECISIONS_ja.md](../DECISIONS_ja.md) `2026-12-28-01`・`2026-12-28-02` を参照してください。
 
 ## 設計方針
 
@@ -12,11 +12,11 @@
 
 | サーフェス | ファイル | プレビュー | サイズ (bytes) | SHA-256 |
 | --- | --- | --- | ---: | --- |
-| 公式ホームページ（`mc-remote.com`） | [`01-portal-ogp.jpg`](01-portal-ogp.jpg) | ![01-portal-ogp](01-portal-ogp.jpg) | 109496 | `c50777399a225320984396c6813d3eb99106cb9a98bd4aaa7f8d95e639914b3e` |
-| Scratch（`scratch.mc-remote.com`） | [`02-scratch-ogp.jpg`](02-scratch-ogp.jpg) | ![02-scratch-ogp](02-scratch-ogp.jpg) | 103790 | `684d2917f574362c14ef2337e8dceecad914941a7a5cd979d99bf1b0ccb75a0a` |
+| 公式ホームページ（`mc-remote.com`） | [`01-portal-ogp.jpg`](01-portal-ogp.jpg) | ![01-portal-ogp](01-portal-ogp.jpg) | 109503 | `820ffdf764af1debb9e3c1220f40d0f5b5c863cb2d56d4d9218545190cd1965c` |
+| Scratch（`scratch.mc-remote.com`） | [`02-scratch-ogp.jpg`](02-scratch-ogp.jpg) | ![02-scratch-ogp](02-scratch-ogp.jpg) | 103752 | `fccae57f618e4a58e29f0a899897638c970007c7a7d8006a4976f275790b7c11` |
 | `Unity Webアプリ`（`unity-app.mc-remote.com`） | [`03-unity-app-ogp.jpg`](03-unity-app-ogp.jpg) | ![03-unity-app-ogp](03-unity-app-ogp.jpg) | 81727 | `77e473a5b4168b8bcfa9f3cb51ac71a03115381e3fb8e6fca9b773e483c906c6` |
 | `Bevy Webアプリ`（`bevy-app.mc-remote.com`） | [`04-bevy-app-ogp.jpg`](04-bevy-app-ogp.jpg) | ![04-bevy-app-ogp](04-bevy-app-ogp.jpg) | 82084 | `19af56f289ddba41b5f3693a367a5f7b9a7ed50ffccf587c638c5385314a1946` |
-| `WireScope`（`wirescope.mc-remote.com`） | [`07-wirescope-ogp.jpg`](07-wirescope-ogp.jpg) | ![07-wirescope-ogp](07-wirescope-ogp.jpg) | 73359 | `b9ebedb1ff4b29471bac71e92f20b027701089e8f5f2ec1f763c9aabc2eda5b9` |
+| `WireScope`（`wirescope.mc-remote.com`） | [`07-wirescope-ogp.jpg`](07-wirescope-ogp.jpg) | ![07-wirescope-ogp](07-wirescope-ogp.jpg) | 73293 | `4d62b494c7a6e7aefa8a775fcc52a09910a5d07ead51e3a351df427a2c7e6479` |
 
 ## 各 Web アプリ HTML `<head>` 組み込みテンプレート
 

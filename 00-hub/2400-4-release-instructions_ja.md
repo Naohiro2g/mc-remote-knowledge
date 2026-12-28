@@ -33,6 +33,8 @@
      - `2027-01-07` 候補凍結時点で実機安定確認できた範囲まで `#1` に統合する。
   3. **Unity Editor 版（`2026-11-11-02`③）**:
      - **`#1`（`2400.4.0`）は実績のある `6000.6.8f1` を維持**する。Unity `6.7 LTS`（`6000.7.1f1`）への移行検証は、WebGL 照明・シェーダ・タッチ変更と混在させないよう `#1` 凍結後の別単独 PR で実施する。
+  4. **`06-launcher-settings.svg` グレー導火線更新（`2026-12-28-02`）**:
+     - `00-hub/favicons/06-launcher-settings.svg`（`2,166` B / `0351264fd35e033f14d1f1d3f31abebd1d0322f2320433f671439385e9bf9f21`）の `#505050` 6 点折れ線導火線更新に伴い、`.NET箱庭 LAN` の `/launcher`・`はじめに.html` inline data URI・Windows `.exe` `launcher-app.ico` を再生成・差し替える（`03-unity-sandbox.svg` と `03-unity-app-ogp.jpg` は変更なし。OGP／`mc_remote_lang` 等の次 PR と併せて実施可）。
 - **返却目安（`2027-01-07`）**: `VERSION=2400.4.0` の `candidate-<sha7>` GHCR digest 全桁、3 OS LAN ZIP の bytes・SHA-256、各 PR の merge SHA、実機確認結果、軸 B 更新 1〜2 行。
 
 ---
@@ -59,6 +61,7 @@
   - ② `packages/live/src/l10n.ts`（約 65 キー）：3 言語トグルを廃止し、地球儀アイコン＋全ロケール固定 `Language` ラベル＋統一 `nativeName` 13 ロケールプルダウンへ更新（`00-hub/terms-glossary_ja.md`・`2026-12-19-01`①・`2026-12-19-02` 準拠、`ja-Hira` やさしい日本語＋分かち書き）。
   - ③ **`protocol 24.1.0` `dimension_constants` ハンドシェイク受理・表示（重要バグ防止）**：現行 `packages/live/src/observer.ts` の `parseHello` が `exactFields` で未知キーを拒否するため、raw `24.1.0` `hello` を送る source 観察時に弾かれないよう、`@mc-remote/protocol` および WireScope で `24.0.0` `world_constants` と `24.1.0` `dimension_constants`（`2026-12-09-04`）を両立受理・表示する（Bridge の既存契約・挙動は無変更）。
   - ④ 英語 README を添える場合は `README_L10N/README.en.md`（相対リンク `../` 補正、`2026-12-17-04`②）。
+  - ⑤ **`07-wirescope.svg` グレー導火線更新（`2026-12-28-02`）**：`00-hub/favicons/07-wirescope.svg`（`1,909` B / `322a78916925b1c4e95f5cb58ea050de6ac8a4eee5026c6aaecf53392fa5236d`）の `#505050` 6 点折れ線導火線更新に伴い、`2027-01-05〜06` 凍結前に `favicon.svg`・透過 `16/32/48` `favicon.ico`・`#EEF2F7` `180×180` `apple-touch-icon.png` を再生成して差し替える（あわせて §7 の更新後 `07-wirescope-ogp.jpg` を参照）。
 - **返却目安（`2027-01-05〜06`）**: `release_version=v2400.4.0` で再凍結した `wirescope-app.zip` / `wirescope-app.manifest.json`（および更新がある場合の Bridge OCI）の確定 bytes・SHA-256 / digest。
 
 ---
@@ -74,6 +77,7 @@
   - **`#1`（`2400.4.0`、`2027-01-07` 凍結）収録**:
     1. `packages/scratch-gui/src/lib/mcremote-l10n.js` 集約文言（約 200 キー）の 13 ロケール展開（`00-hub/terms-glossary_ja.md`・`2026-12-19-02` 準拠、`ja-Hira` やさしい日本語＋分かち書き）。
     2. 先行確定する `minecraft-remote-tooling v2400.4.0`（`07` favicon＋🌐 `Language` 13 ロケール＋`24.1.0` `dimension_constants`）の `mc-remote/tooling-lock.json` 取り込み。
+    3. `00-hub/favicons/06-launcher-settings.svg`（`2,166` B / `0351264fd35e033f14d1f1d3f31abebd1d0322f2320433f671439385e9bf9f21`、`2026-12-28-02`）更新に伴う `Scratch LAN` 設定画面・`はじめに.html` の `06` 由来アイコン差し替え（`02-scratch-cat.svg` は変更なし）。
   - **`#2`〜`#4`（1 月末期限）へ送る範囲**:
     1. カタログピッカーのブロック名・クリエイティブタブ検索辞書多言語化（`mcremote-block-names/`・`mcremote-block-aliases/`）と一体で、**`#2`（`2027-01-16` 目標）向けに単一 ID 共通ピッカー基盤（`spawnEntity` エンティティピッカー先行＋`spawnParticle` パーティクルピッカー拡張）**を準備する（Mojang 言語アセットから `entity.minecraft.*` も同時抽出し、`particle` は公式キー有無を確認のうえ不在分を軽量ラベル／分類 alias で補完。設定レポーター接続保護およびデータ必須パーティクルの専用設定ブロック併用表示を含む）。
     2. 配信設定 JSON 側のお知らせ本文（`notices[].{heading,body,link}`）のロケール別マップ化（Stack スキーマ調整含む）。
@@ -102,7 +106,7 @@
    - 凍結候補が揃い次第、`latest` 側（`scratch`・`wirescope`・Bridge・`dotnet-sb:25585`/`unity-app`・`bevy-app`）を `2400.4.0` へ差し替える新 preset / operator 入力を準備し、検証機で確認のうえ `2027-01-09` ゴー後に公開 VPS へ apply する。
    - `-lts` 系列（`2400.3` 仮 LTS）は据え置く。
 3. **定例周辺プラグイン確認とホームページ同期**:
-   - `2026-12-19-03` に基づき Paper `26.3` 向け周辺プラグイン 9 本の最新確認（更新分は `sb` 適用＋外部 `sb-lts` 用同一セット用意）を行い、大改訂ホームページの `mcrctl homepage sync` を実施する。同期後は `/images/ogp.jpg`・`/robots.txt`・`/sitemap.xml`・`/llms.txt` の HTTP `200` も確認する（`2026-12-28-01`）。
+   - `2026-12-19-03` に基づき Paper `26.3` 向け周辺プラグイン 9 本の最新確認（更新分は `sb` 適用＋外部 `sb-lts` 用同一セット用意）を行い、大改訂ホームページの `mcrctl homepage sync` を実施する。同期後は更新済み `/favicon.svg`・`/favicon.ico`・`/apple-touch-icon.png`（`2026-12-28-02`）および `/images/ogp.jpg`・`/robots.txt`・`/sitemap.xml`・`/llms.txt` の HTTP `200` も確認する（`2026-12-28-01`）。
 
 ---
 
@@ -110,11 +114,11 @@
 
 各開発リポ（Unity / Bevy / Scratch / tooling）は、`#1`（`2027-01-07` 凍結）に無理なく入るものから先行同梱し、間に合わないものは `#2` で合流して改善する（ホームページ側は `30-広告宣伝/homepage/` で反映済み）。
 
-- **日英併記 OGP 画像（`00-hub/ogp/`）**:
-  - Scratch：`02-scratch-ogp.jpg`（`103,790` B、`684d2917f574362c14ef2337e8dceecad914941a7a5cd979d99bf1b0ccb75a0a`）
+- **日英併記 OGP 画像（`00-hub/ogp/`、`2026-12-28-02` で `01`/`02`/`07` 再生成済み）**:
+  - Scratch：`02-scratch-ogp.jpg`（`103,752` B、`fccae57f618e4a58e29f0a899897638c970007c7a7d8006a4976f275790b7c11`）
   - `Unity Webアプリ`：`03-unity-app-ogp.jpg`（`81,727` B、`77e473a5b4168b8bcfa9f3cb51ac71a03115381e3fb8e6fca9b773e483c906c6`）
   - `Bevy Webアプリ`：`04-bevy-app-ogp.jpg`（`82,084` B、`19af56f289ddba41b5f3693a367a5f7b9a7ed50ffccf587c638c5385314a1946`）
-  - `WireScope`：`07-wirescope-ogp.jpg`（`73,359` B、`b9ebedb1ff4b29471bac71e92f20b027701089e8f5f2ec1f763c9aabc2eda5b9`）
+  - `WireScope`：`07-wirescope-ogp.jpg`（`73,293` B、`4d62b494c7a6e7aefa8a775fcc52a09910a5d07ead51e3a351df427a2c7e6479`）
   - 組み込み用 `<meta>` テンプレートは `00-hub/ogp/README_ja.md` を参照（`og:image` / `twitter:image` は公開 HTTPS の絶対 URL）。
 - **共通言語 Cookie `mc_remote_lang`**:
   - 書き込み：ユーザーが言語切替 UI を操作したときのみ保存（`*.mc-remote.com` は `Domain=.mc-remote.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure`、LAN／ローカルは `Domain` なしホスト Cookie）＋`localStorage` 併用。

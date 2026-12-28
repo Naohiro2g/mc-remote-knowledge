@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>[01] mc-remote Favicon Live Preview</title>
+  <link id="live-favicon-svg" rel="icon" type="image/svg+xml" href="">
+  <link id="live-favicon-png" rel="alternate icon" type="image/png" href="">
+  <style>
+    :root {
+      --bg-light: #f4f6f9;
+      --bg-dark: #14171c;
+      --surface-light: #ffffff;
+      --surface-dark: #1d222a;
+      --surface-alt-light: #eef2f7;
+      --surface-alt-dark: #252b35;
+      --text-light: #161b22;
+      --text-dark: #edf1f7;
+      --muted-light: #526071;
+      --muted-dark: #9fb0c4;
+      --border-light: #d0d7e2;
+      --border-dark: #343d4b;
+      --accent-light: #1d4ed8;
+      --accent-dark: #7cc4ff;
+      --accent-bg-light: #e8f0ff;
+      --accent-bg-dark: #1c3148;
+      --ok-light: #166534;
+      --ok-dark: #86efac;
+      --warn-light: #92400e;
+      --warn-dark: #fcd34d;
+      --err-light: #991b1b;
+      --err-dark: #fca5a5;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-bg: var(--accent-bg-light);
+      --ok: var(--ok-light);
+      --warn: var(--warn-light);
+      --err: var(--err-light);
+      --scrollbar-track: #e6ebf2;
+      --scrollbar-thumb: #6b7280;
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-bg: var(--accent-bg-dark);
+        --ok: var(--ok-dark);
+        --warn: var(--warn-dark);
+        --err: var(--err-dark);
+        --scrollbar-track: #1f242d;
+        --scrollbar-thumb: #8a94a6;
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-bg: light-dark(var(--accent-bg-light), var(--accent-bg-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --err: light-dark(var(--err-light), var(--err-dark));
+        --scrollbar-track: light-dark(#e6ebf2, #1f242d);
+        --scrollbar-thumb: light-dark(#6b7280, #8a94a6);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    header, main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 4px;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+    }
+    h3 {
+      font-size: 0.92rem;
+      margin: 0 0 6px;
+      color: var(--muted);
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .icon-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      font-size: 0.84rem;
+    }
+    .icon-btn img {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+    }
+    .icon-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      font-weight: 600;
+    }
+    .icon-btn .meta {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn, .export-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.83rem;
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ctrl-btn.primary {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      font-weight: 600;
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .status-pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .surface-card {
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .surface-black { background: #000000; color: #f1f5f9; }
+    .surface-dark { background: #202124; color: #e8eaed; }
+    .surface-light { background: #dee1e6; color: #1f2328; }
+    .surface-white { background: #ffffff; color: #1f2328; }
+    .surface-ios { background: #eef2f7; color: #1f2328; }
+    .surface-label {
+      font-size: 0.74rem;
+      opacity: 0.85;
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .fake-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 8px 8px 0 0;
+      font-size: 0.78rem;
+      max-width: 100%;
+    }
+    .surface-black .fake-tab { background: #161618; border: 1px solid #303134; }
+    .surface-dark .fake-tab { background: #35363a; border: 1px solid #48494d; }
+    .surface-light .fake-tab { background: #ffffff; border: 1px solid #c7cbd1; }
+    .surface-white .fake-tab { background: #f3f4f6; border: 1px solid #d1d5db; }
+    .surface-ios .fake-tab { background: #ffffff; border: 1px solid #cbd5e1; }
+    .fake-tab img { width: 16px; height: 16px; flex: 0 0 16px; }
+    .sizes-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .size-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .inspector-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .inspector-layout { grid-template-columns: 1fr; }
+    }
+    .zoom-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .zoom-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .ios-preview {
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
+      background: #eef2f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .ios-preview img { width: 72px; height: 72px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--surface-alt); }
+    tbody tr[data-active="true"] { background: var(--accent-bg); }
+    td.cell-black { background: #000000; }
+    td.cell-dark { background: #202124; }
+    td.cell-light { background: #dee1e6; }
+    td.cell-ios { background: #eef2f7; }
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      font-size: 0.85rem;
+    }
+    .drop-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    textarea#svg-editor {
+      width: 100%;
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      resize: vertical;
+    }
+    .diag-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+    }
+    .diag-ok { color: var(--ok); }
+    .diag-warn { color: var(--warn); }
+    .diag-err { color: var(--err); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8em;
+    }
+    .hash-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin: 6px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mc-remote Favicon リアルタイム確認ページ</h1>
+    <p class="subtitle">ボタンを押す（またはキー <code>1</code>〜<code>8</code>）と、このページ自身のブラウザタブアイコンとタイトルが即座に切り替わります。<code>file://</code> オフライン閲覧・<code>http(s)://</code> 同階層 SVG 自動再読込の両対応です。</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="heading-selector">
+      <h2 id="heading-selector">1. ブラウザタブ実機切替（01〜07 / Custom）</h2>
+      <div id="selector-grid" class="selector-grid"></div>
+      <div class="toolbar">
+        <button type="button" class="ctrl-btn" data-tab-mode="svg" aria-pressed="true">SVG ベクター（標準）</button>
+        <button type="button" class="ctrl-btn" data-tab-mode="png16" aria-pressed="false">16×16 ICO相当ラスタ</button>
+        <button type="button" class="ctrl-btn" data-tab-mode="png32" aria-pressed="false">32×32 PNGラスタ</button>
+        <button type="button" class="ctrl-btn" id="btn-cycle" aria-pressed="false">自動巡回 (2s)</button>
+        <button type="button" class="ctrl-btn" id="btn-reload-files">同階層 SVG 再読込</button>
+        <span id="load-status" class="status-pill">内蔵スナップショット表示中</span>
+      </div>
+      <p id="active-hash" class="hash-line"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="heading-bg">
+      <h2 id="heading-bg">2. 背景別タブバー模擬 &amp; サイズ一覧（16〜256px）</h2>
+      <div id="bg-grid" class="bg-grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="heading-zoom">
+      <h2 id="heading-zoom">3. 16×16 実寸 / 8× 拡大ピクセル検証 &amp; 書き出し</h2>
+      <div class="inspector-layout">
+        <div class="zoom-wrap">
+          <div class="toolbar">
+            <button type="button" class="ctrl-btn" data-zoom-bg="#000000" aria-pressed="false">黒</button>
+            <button type="button" class="ctrl-btn" data-zoom-bg="#202124" aria-pressed="true">ダーク</button>
+            <button type="button" class="ctrl-btn" data-zoom-bg="#dee1e6" aria-pressed="false">ライト</button>
+            <button type="button" class="ctrl-btn" data-zoom-bg="#ffffff" aria-pressed="false">白</button>
+            <button type="button" class="ctrl-btn" id="btn-grid" aria-pressed="true">格子線</button>
+          </div>
+          <div class="zoom-box" id="zoom-box">
+            <div>
+              <canvas id="canvas-16" width="16" height="16" aria-label="16x16実寸"></canvas>
+              <div class="surface-label">16px</div>
+            </div>
+            <div>
+              <canvas id="canvas-zoom" width="128" height="128" aria-label="16x16を8倍拡大"></canvas>
+              <div class="surface-label">8× (128px)</div>
+            </div>
+            <div>
+              <div class="ios-preview">
+                <img id="ios-plate-img" alt="iOS apple-touch-icon preview" width="72" height="72">
+              </div>
+              <div class="surface-label">iOS #EEF2F7 (10%)</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>ワンクリック派生形式ダウンロード（Chromium Canvas 生成）</h3>
+          <div class="toolbar">
+            <button type="button" class="export-btn" id="btn-dl-svg">SVG 保存</button>
+            <button type="button" class="export-btn" id="btn-dl-favicon-ico">favicon.ico (16/32/48) 保存</button>
+            <button type="button" class="export-btn" id="btn-dl-app-ico">launcher-app.ico (16/24/32/48/256) 保存</button>
+            <button type="button" class="export-btn" id="btn-dl-apple">apple-touch-icon.png (180×180) 保存</button>
+          </div>
+          <p class="subtitle" style="margin-top:8px;">
+            透過 PNG-in-ICO 形式（<code>16/32/48</code> または Windows `.exe` 用 <code>16/24/32/48/256</code>）と、不透明 <code>#EEF2F7</code>＋10% 余白の iOS 用 PNG をその場で生成します。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="heading-matrix">
+      <h2 id="heading-matrix">4. 全 7 種 横並び比較（クリックでブラウザタブへ反映）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>アイコン</th>
+              <th>黒 16px</th>
+              <th>ダーク 16px</th>
+              <th>ライト 16px</th>
+              <th>iOS 32px</th>
+              <th>ダーク 32px</th>
+              <th>バイト数</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="heading-editor">
+      <h2 id="heading-editor">5. Custom / Inkscape SVG 試着・診断・自動整形</h2>
+      <div id="drop-zone" class="drop-zone">
+        ここに <code>.svg</code> をドラッグ＆ドロップ、または
+        <input id="file-input" type="file" accept=".svg,image/svg+xml" aria-label="SVGファイルを選択">
+      </div>
+      <div class="toolbar" style="margin-bottom:8px;">
+        <button type="button" class="ctrl-btn primary" id="btn-normalize">Inkscape SVG を 32×32 透過に自動整形</button>
+        <button type="button" class="ctrl-btn" id="btn-copy-active">現在選択中の SVG を試着欄へコピー</button>
+        <button type="button" class="ctrl-btn" id="btn-apply-custom">試着内容をタブへ反映</button>
+      </div>
+      <label for="svg-editor" class="subtitle" style="display:block;margin-bottom:4px;">SVG ソース（編集するとリアルタイムに反映）</label>
+      <textarea id="svg-editor" spellcheck="false"></textarea>
+      <ul id="diag-list" class="diag-list" aria-live="polite"></ul>
+      <details style="margin-top:10px;">
+        <summary>Inkscape で今後も綺麗に編集するコツ</summary>
+        <p class="subtitle" style="margin-top:6px;">
+          単体の <code>01-portal.svg</code> 等を直接開くか、書き出し前に背面の白台紙（<code>rect276</code> 等）を削除し、「ドキュメントのプロパティ → 表示単位 <code>px</code> / 幅 <code>32</code>・高さ <code>32</code> / スケール <code>1.0</code>」でプレーン SVG 保存すると、そのまま正本互換になります。うっかり一覧シートから書き出した場合も上の「自動整形」ボタンで除去・逆変換できます。
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const EMBEDDED_ITEMS = [{"code": "01", "filename": "01-portal.svg", "label": "公式ホームページ (mc-remote.com)", "shortName": "01-portal", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <!-- Full-bleed flat isometric red cube (no dark outer border) -->\n  <polygon points=\"16,1.4 29.4,8.7 16,16.0 2.6,8.7\" fill=\"#E45A4A\"/>\n  <polygon points=\"2.6,8.7 16,16.0 16,30.6 2.6,23.3\" fill=\"#C6483C\"/>\n  <polygon points=\"2.6,13.5 16,20.8 16,26.3 2.6,19.0\" fill=\"#F0F2F6\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,30.6 29.4,23.3\" fill=\"#9B352D\"/>\n  <polygon points=\"29.4,13.5 16,20.8 16,26.3 29.4,19.0\" fill=\"#D2D7E0\"/>\n  <!-- Front top-edge highlight -->\n  <polyline points=\"2.6,8.7 16,16.0 29.4,8.7\" fill=\"none\" stroke=\"#F6ABA1\" stroke-width=\"0.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.78\"/>\n\n  <!-- Fuse only: 6-point gray line (#505050) rising above top-right edge -->\n  <polyline points=\"15.88,7.83 13.24,5.54 9.89,8.69 14.81,12.24 22.14,9.92 21.34,2.23\"\n            fill=\"none\" stroke=\"#505050\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"}, {"code": "02", "filename": "02-scratch-cat.svg", "label": "Scratch エディタ", "shortName": "02-scratch-cat", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <defs>\n    <!-- Single unified path: 3/4 view upright ears seamlessly merged with rounded head (no outer dark border) -->\n    <path id=\"catTiltBody\"\n          d=\"M4.2,11.6 L4.2,2.4 Q4.2,0.8 6.0,2.0 L11.4,6.0 L19.6,6.0 L22.8,2.4 Q24.2,1.0 25.2,2.8 L26.6,11.6 C28.2,13.5 29.0,16.2 29.0,19.4 C29.0,26.4 25.0,30.8 17.6,30.8 L13.4,30.8 C6.0,30.8 2.0,26.4 2.0,19.4 C2.0,16.2 2.6,13.5 4.2,11.6 Z\"/>\n    <clipPath id=\"catTiltClip\">\n      <use href=\"#catTiltBody\"/>\n    </clipPath>\n  </defs>\n\n  <!-- Clipped 3/4 red cube shading & white horizontal band (solid ears without inner coloring) -->\n  <g clip-path=\"url(#catTiltClip)\">\n    <rect x=\"0\" y=\"0\" width=\"19.8\" height=\"32\" fill=\"#C6483C\"/>\n    <rect x=\"19.8\" y=\"0\" width=\"12.2\" height=\"32\" fill=\"#9B352D\"/>\n    <ellipse cx=\"14.2\" cy=\"8.4\" rx=\"13.5\" ry=\"5.2\" fill=\"#E45A4A\"/>\n    <rect x=\"0\" y=\"15.8\" width=\"19.8\" height=\"6.0\" fill=\"#F0F2F6\"/>\n    <rect x=\"19.8\" y=\"15.8\" width=\"12.2\" height=\"6.0\" fill=\"#D2D7E0\"/>\n  </g>\n\n  <!-- Eyes & round dot nose matching eye size -->\n  <circle cx=\"14.2\" cy=\"18.8\" r=\"1.5\" fill=\"#181211\"/>\n  <circle cx=\"22.4\" cy=\"18.8\" r=\"1.45\" fill=\"#181211\"/>\n  <circle cx=\"18.6\" cy=\"21.2\" r=\"1.5\" fill=\"#181211\"/>\n\n  <!-- 2 bold diagonal black whiskers (prominent on near cheek, shorter on far cheek) -->\n  <g fill=\"none\" stroke=\"#181211\" stroke-linecap=\"round\">\n    <line x1=\"10.8\" y1=\"18.2\" x2=\"1.2\" y2=\"14.2\" stroke-width=\"2.2\"/>\n    <line x1=\"10.8\" y1=\"21.8\" x2=\"1.2\" y2=\"25.6\" stroke-width=\"2.2\"/>\n    <line x1=\"25.6\" y1=\"18.4\" x2=\"30.8\" y2=\"16.0\" stroke-width=\"1.9\"/>\n    <line x1=\"25.6\" y1=\"21.6\" x2=\"30.8\" y2=\"24.0\" stroke-width=\"1.9\"/>\n  </g>\n</svg>\n"}, {"code": "03", "filename": "03-unity-sandbox.svg", "label": "Unity Webアプリ / .NET箱庭 LAN", "shortName": "03-unity-sandbox", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <!-- Full-bleed flat isometric red cube (no dark outer border) -->\n  <polygon points=\"2.6,8.7 16,16.0 16,30.6 2.6,23.3\" fill=\"#C6483C\"/>\n  <polygon points=\"2.6,14.6 16,21.9 16,27.1 2.6,19.8\" fill=\"#F0F2F6\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,30.6 29.4,23.3\" fill=\"#9B352D\"/>\n  <polygon points=\"29.4,14.6 16,21.9 16,27.1 29.4,19.8\" fill=\"#D2D7E0\"/>\n  <!-- Grass overhang along upper side edges -->\n  <polygon points=\"2.6,8.7 16,16.0 16,18.8 2.6,11.5\" fill=\"#178038\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,18.8 29.4,11.5\" fill=\"#12682D\"/>\n  <!-- Top face: simple 2-square layout, BLACK marker flush against top vertex & upper edges -->\n  <polygon points=\"16,1.4 29.4,8.7 16,16.0 2.6,8.7\" fill=\"#1F9D45\"/>\n  <polygon points=\"16,1.4 23.4,5.4 16,9.4 8.6,5.4\" fill=\"#111318\"/>\n  <!-- Front top-edge highlight -->\n  <polyline points=\"2.6,8.7 16,16.0 29.4,8.7\" fill=\"none\" stroke=\"#86EFAC\" stroke-width=\"0.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.78\"/>\n</svg>\n"}, {"code": "04", "filename": "04-bevy-sandbox.svg", "label": "Bevy Webアプリ", "shortName": "04-bevy-sandbox", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <!-- Full-bleed flat isometric red cube (no dark outer border) -->\n  <polygon points=\"2.6,8.7 16,16.0 16,30.6 2.6,23.3\" fill=\"#C6483C\"/>\n  <polygon points=\"2.6,14.6 16,21.9 16,27.1 2.6,19.8\" fill=\"#F0F2F6\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,30.6 29.4,23.3\" fill=\"#9B352D\"/>\n  <polygon points=\"29.4,14.6 16,21.9 16,27.1 29.4,19.8\" fill=\"#D2D7E0\"/>\n  <!-- Grass overhang along upper side edges -->\n  <polygon points=\"2.6,8.7 16,16.0 16,18.8 2.6,11.5\" fill=\"#178038\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,18.8 29.4,11.5\" fill=\"#12682D\"/>\n  <!-- Top face: simple 2-square layout, WHITE marker flush against top vertex & upper edges -->\n  <polygon points=\"16,1.4 29.4,8.7 16,16.0 2.6,8.7\" fill=\"#1F9D45\"/>\n  <polygon points=\"16,1.4 23.4,5.4 16,9.4 8.6,5.4\" fill=\"#FFFFFF\"/>\n  <!-- Front top-edge highlight -->\n  <polyline points=\"2.6,8.7 16,16.0 29.4,8.7\" fill=\"none\" stroke=\"#86EFAC\" stroke-width=\"0.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.78\"/>\n</svg>\n"}, {"code": "05", "filename": "05-pyxel-sandbox.svg", "label": "Python箱庭 / Pyxelアプリ", "shortName": "05-pyxel-sandbox", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <!-- Full-bleed flat isometric red cube (no dark outer border) -->\n  <polygon points=\"2.6,8.7 16,16.0 16,30.6 2.6,23.3\" fill=\"#C6483C\"/>\n  <polygon points=\"2.6,14.6 16,21.9 16,27.1 2.6,19.8\" fill=\"#F0F2F6\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,30.6 29.4,23.3\" fill=\"#9B352D\"/>\n  <polygon points=\"29.4,14.6 16,21.9 16,27.1 29.4,19.8\" fill=\"#D2D7E0\"/>\n  <!-- Grass overhang along upper side edges -->\n  <polygon points=\"2.6,8.7 16,16.0 16,18.8 2.6,11.5\" fill=\"#178038\"/>\n  <polygon points=\"29.4,8.7 16,16.0 16,18.8 29.4,11.5\" fill=\"#12682D\"/>\n  <!-- Top face: simple 2-square layout, LIGHT BLUE marker flush against top vertex & upper edges -->\n  <polygon points=\"16,1.4 29.4,8.7 16,16.0 2.6,8.7\" fill=\"#1F9D45\"/>\n  <polygon points=\"16,1.4 23.4,5.4 16,9.4 8.6,5.4\" fill=\"#38BDF8\"/>\n  <!-- Front top-edge highlight -->\n  <polyline points=\"2.6,8.7 16,16.0 29.4,8.7\" fill=\"none\" stroke=\"#86EFAC\" stroke-width=\"0.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.78\"/>\n</svg>\n"}, {"code": "06", "filename": "06-launcher-settings.svg", "label": "LAN ランチャー / 設定 / .exe", "shortName": "06-launcher-settings", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <defs>\n    <!-- Transparent knockout around the larger bottom-right gear silhouette -->\n    <mask id=\"cubeKnockoutMask\">\n      <rect width=\"32\" height=\"32\" fill=\"#FFFFFF\"/>\n      <g transform=\"translate(20.8,20.8)\" fill=\"#000000\">\n        <rect x=\"-4.0\" y=\"-12.2\" width=\"8.0\" height=\"24.4\" rx=\"2.0\"/>\n        <rect x=\"-4.0\" y=\"-12.2\" width=\"8.0\" height=\"24.4\" rx=\"2.0\" transform=\"rotate(60)\"/>\n        <rect x=\"-4.0\" y=\"-12.2\" width=\"8.0\" height=\"24.4\" rx=\"2.0\" transform=\"rotate(120)\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"10.2\"/>\n      </g>\n    </mask>\n    <!-- Transparent center hole inside the gear -->\n    <mask id=\"gearHoleMask\">\n      <rect width=\"32\" height=\"32\" fill=\"#FFFFFF\"/>\n      <circle cx=\"20.8\" cy=\"20.8\" r=\"3.6\" fill=\"#000000\"/>\n    </mask>\n  </defs>\n\n  <!-- Full-bleed red cube with 6-point gray fuse line, knocked out at bottom-right -->\n  <g mask=\"url(#cubeKnockoutMask)\">\n    <polygon points=\"16,1.4 29.4,8.7 16,16.0 2.6,8.7\" fill=\"#E45A4A\"/>\n    <polygon points=\"2.6,8.7 16,16.0 16,30.6 2.6,23.3\" fill=\"#C6483C\"/>\n    <polygon points=\"2.6,13.5 16,20.8 16,26.3 2.6,19.0\" fill=\"#F0F2F6\"/>\n    <polygon points=\"29.4,8.7 16,16.0 16,30.6 29.4,23.3\" fill=\"#9B352D\"/>\n    <polygon points=\"29.4,13.5 16,20.8 16,26.3 29.4,19.0\" fill=\"#D2D7E0\"/>\n    <polyline points=\"2.6,8.7 16,16.0 29.4,8.7\" fill=\"none\" stroke=\"#F6ABA1\" stroke-width=\"0.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.78\"/>\n    <polyline points=\"15.88,7.83 13.24,5.54 9.89,8.69 14.81,12.24 22.14,9.92 21.34,2.23\"\n              fill=\"none\" stroke=\"#505050\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  </g>\n\n  <!-- Larger slate-silver gear readable on both light and dark tab bars -->\n  <g mask=\"url(#gearHoleMask)\" fill=\"#7B899D\">\n    <g transform=\"translate(20.8,20.8)\">\n      <rect x=\"-2.9\" y=\"-11.0\" width=\"5.8\" height=\"22.0\" rx=\"1.2\"/>\n      <rect x=\"-2.9\" y=\"-11.0\" width=\"5.8\" height=\"22.0\" rx=\"1.2\" transform=\"rotate(60)\"/>\n      <rect x=\"-2.9\" y=\"-11.0\" width=\"5.8\" height=\"22.0\" rx=\"1.2\" transform=\"rotate(120)\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"8.2\"/>\n    </g>\n  </g>\n</svg>\n"}, {"code": "07", "filename": "07-wirescope.svg", "label": "WireScope 観測UI", "shortName": "07-wirescope", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <defs>\n    <!-- Transparent knockout separating the oversized magnifying glass from the red cube -->\n    <mask id=\"wireScopeCutout\">\n      <rect width=\"32\" height=\"32\" fill=\"#FFFFFF\"/>\n      <line x1=\"25.2\" y1=\"22.8\" x2=\"29.8\" y2=\"28.6\" stroke=\"#000000\" stroke-width=\"7.2\" stroke-linecap=\"round\"/>\n      <circle cx=\"19.6\" cy=\"14.2\" r=\"10.8\" fill=\"#000000\"/>\n    </mask>\n  </defs>\n\n  <!-- Full-bleed red cube with 6-point gray fuse line (no outer dark border) -->\n  <g mask=\"url(#wireScopeCutout)\">\n    <polygon points=\"16,1.4 29.4,8.7 16,16.0 2.6,8.7\" fill=\"#E45A4A\"/>\n    <polygon points=\"2.6,8.7 16,16.0 16,30.6 2.6,23.3\" fill=\"#C6483C\"/>\n    <polygon points=\"2.6,13.5 16,20.8 16,26.3 2.6,19.0\" fill=\"#F0F2F6\"/>\n    <polygon points=\"29.4,8.7 16,16.0 16,30.6 29.4,23.3\" fill=\"#9B352D\"/>\n    <polygon points=\"29.4,13.5 16,20.8 16,26.3 29.4,19.0\" fill=\"#D2D7E0\"/>\n    <polyline points=\"2.6,8.7 16,16.0 29.4,8.7\" fill=\"none\" stroke=\"#F6ABA1\" stroke-width=\"0.95\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.78\"/>\n    <polyline points=\"15.88,7.83 13.24,5.54 9.89,8.69 14.81,12.24 22.14,9.92 21.34,2.23\"\n              fill=\"none\" stroke=\"#505050\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  </g>\n\n  <!-- Oversized magnifying glass with teal frame + dark lens + bold pulse wave -->\n  <line x1=\"25.2\" y1=\"22.8\" x2=\"29.8\" y2=\"28.6\" stroke=\"#14B8A6\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n  <circle cx=\"19.6\" cy=\"14.2\" r=\"8.4\" fill=\"#0F262A\" stroke=\"#14B8A6\" stroke-width=\"2.6\"/>\n  <polyline points=\"13.2,14.4 16.0,14.4 17.8,9.8 20.0,18.8 22.0,14.4 25.8,14.4\"\n            fill=\"none\" stroke=\"#5EEAD4\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M14.2,9.8 A6.8,6.8 0 0,1 18.8,7.6\" fill=\"none\" stroke=\"#CCFBF1\" stroke-width=\"1.2\" stroke-linecap=\"round\" opacity=\"0.65\"/>\n</svg>\n"}];
+      const CUSTOM_ITEM = {
+        code: "Custom",
+        filename: "custom.svg",
+        label: "Custom (試着)",
+        shortName: "custom",
+        svg: EMBEDDED_ITEMS[0].svg,
+      };
+      const items = [...EMBEDDED_ITEMS.map((item) => ({ ...item })), CUSTOM_ITEM];
+
+      let activeIndex = 0;
+      let tabMode = "svg";
+      let zoomBg = "#202124";
+      let showGrid = true;
+      let cycleTimer = null;
+      let applyToken = 0;
+
+      const elSelectorGrid = document.getElementById("selector-grid");
+      const elBgGrid = document.getElementById("bg-grid");
+      const elMatrixBody = document.getElementById("matrix-body");
+      const elEditor = document.getElementById("svg-editor");
+      const elDiagList = document.getElementById("diag-list");
+      const elLoadStatus = document.getElementById("load-status");
+      const elActiveHash = document.getElementById("active-hash");
+      const elFaviconSvg = document.getElementById("live-favicon-svg");
+      const elFaviconPng = document.getElementById("live-favicon-png");
+      const elCanvas16 = document.getElementById("canvas-16");
+      const elCanvasZoom = document.getElementById("canvas-zoom");
+      const elZoomBox = document.getElementById("zoom-box");
+      const elIosPlateImg = document.getElementById("ios-plate-img");
+      const elDropZone = document.getElementById("drop-zone");
+      const elFileInput = document.getElementById("file-input");
+
+      function svgToDataUri(svgText) {
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+      }
+
+      // Pure-JS SHA-256 fallback so hashing works even on file:// or non-HTTPS LAN origins.
+      function sha256PureJs(bytes) {
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+        ];
+        const H = [
+          0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19,
+        ];
+        const len = bytes.length;
+        const bitLenHi = Math.floor((len * 8) / 0x100000000);
+        const bitLenLo = (len * 8) >>> 0;
+        const paddedLen = Math.ceil((len + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen);
+        buf.set(bytes);
+        buf[len] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(paddedLen - 8, bitLenHi, false);
+        dv.setUint32(paddedLen - 4, bitLenLo, false);
+        const w = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let off = 0; off < paddedLen; off += 64) {
+          for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        return H.map((v) => v.toString(16).padStart(8, "0")).join("");
+      }
+
+      async function sha256Hex(text) {
+        const bytes = new TextEncoder().encode(text);
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+            return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+          } catch (_) {}
+        }
+        return sha256PureJs(bytes);
+      }
+
+      function renderSvgToCanvas(svgText, size, bgColor, insetRatio) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            if (bgColor) {
+              ctx.fillStyle = bgColor;
+              ctx.fillRect(0, 0, size, size);
+            } else {
+              ctx.clearRect(0, 0, size, size);
+            }
+            const pad = Math.round(size * (insetRatio || 0));
+            const draw = size - pad * 2;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, pad, pad, draw, draw);
+            resolve(canvas);
+          };
+          img.onerror = () => reject(new Error("SVG を画像として読み込めませんでした"));
+          img.src = svgToDataUri(svgText);
+        });
+      }
+
+      function buildIcoBlob(pngEntries) {
+        const count = pngEntries.length;
+        const headerSize = 6 + count * 16;
+        let offset = headerSize;
+        const total = headerSize + pngEntries.reduce((acc, e) => acc + e.bytes.length, 0);
+        const out = new Uint8Array(total);
+        const dv = new DataView(out.buffer);
+        dv.setUint16(0, 0, true);
+        dv.setUint16(2, 1, true);
+        dv.setUint16(4, count, true);
+        for (let i = 0; i < count; i++) {
+          const { size, bytes } = pngEntries[i];
+          const pos = 6 + i * 16;
+          out[pos] = size >= 256 ? 0 : size;
+          out[pos + 1] = size >= 256 ? 0 : size;
+          out[pos + 2] = 0;
+          out[pos + 3] = 0;
+          dv.setUint16(pos + 4, 1, true);
+          dv.setUint16(pos + 6, 32, true);
+          dv.setUint32(pos + 8, bytes.length, true);
+          dv.setUint32(pos + 12, offset, true);
+          out.set(bytes, offset);
+          offset += bytes.length;
+        }
+        return new Blob([out], { type: "image/x-icon" });
+      }
+
+      function canvasToPngBytes(canvas) {
+        return new Promise((resolve) => {
+          canvas.toBlob(async (blob) => {
+            resolve(new Uint8Array(await blob.arrayBuffer()));
+          }, "image/png");
+        });
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function diagnoseSvg(svgText) {
+        const findings = [];
+        const byteLen = new TextEncoder().encode(svgText).length;
+        const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+        const parseErr = doc.querySelector("parsererror");
+        if (parseErr) {
+          findings.push({ level: "err", text: "XML 構文エラーがあります。" });
+          return { byteLen, findings, doc: null };
+        }
+        const root = doc.documentElement;
+        if (!root || root.localName !== "svg") {
+          findings.push({ level: "err", text: "ルート要素が <svg> ではありません。" });
+          return { byteLen, findings, doc: null };
+        }
+        findings.push({ level: "ok", text: `XML 正常 / ${byteLen.toLocaleString("ja-JP")} bytes` });
+
+        const vb = root.getAttribute("viewBox") || "";
+        if (vb.trim() === "0 0 32 32") {
+          findings.push({ level: "ok", text: 'viewBox="0 0 32 32"（正本一致）' });
+        } else {
+          findings.push({ level: "warn", text: `viewBox が "${vb || "(なし)"}" です（推奨: "0 0 32 32"）。` });
+        }
+
+        const w = root.getAttribute("width") || "";
+        const h = root.getAttribute("height") || "";
+        if (/mm|pt|cm|in/.test(w) || /mm|pt|cm|in/.test(h)) {
+          findings.push({ level: "warn", text: `物理単位の width="${w}" / height="${h}" があります（自動整形で除去推奨）。` });
+        }
+
+        const hasMatrix = Array.from(root.querySelectorAll("[transform]")).some((el) => /matrix\(/i.test(el.getAttribute("transform") || ""));
+        if (hasMatrix) {
+          findings.push({ level: "warn", text: 'transform="matrix(...)" が含まれています（自動整形で 32×32 座標へ展開可能）。' });
+        }
+
+        const bgRects = findFullCanvasBgRects(root);
+        if (bgRects.length > 0) {
+          const ids = bgRects.map((r) => r.getAttribute("id") || "<rect>").join(", ");
+          findings.push({ level: "err", text: `背景塗り潰し <rect> を検出（${ids}）。透過が消え、ダークタブで四角い枠が出ます。` });
+        } else {
+          findings.push({ level: "ok", text: "背景透過（<defs>/<mask> 外の全面塗り <rect> なし）" });
+        }
+
+        return { byteLen, findings, doc };
+      }
+
+      function parseStyleMap(styleText) {
+        const map = {};
+        if (!styleText) return map;
+        for (const part of styleText.split(";")) {
+          const idx = part.indexOf(":");
+          if (idx <= 0) continue;
+          map[part.slice(0, idx).trim().toLowerCase()] = part.slice(idx + 1).trim();
+        }
+        return map;
+      }
+
+      function findFullCanvasBgRects(root) {
+        const vbParts = (root.getAttribute("viewBox") || "0 0 32 32").trim().split(/[\s,]+/).map(Number);
+        const vbW = vbParts.length === 4 && vbParts[2] > 0 ? vbParts[2] : 32;
+        const vbH = vbParts.length === 4 && vbParts[3] > 0 ? vbParts[3] : 32;
+        const hits = [];
+        for (const rect of root.querySelectorAll("rect")) {
+          if (rect.closest("defs, mask, clipPath")) continue;
+          const style = parseStyleMap(rect.getAttribute("style") || "");
+          const fill = (style.fill || rect.getAttribute("fill") || "#000").toLowerCase();
+          if (fill === "none" || style["fill-opacity"] === "0") continue;
+          const rw = Number(rect.getAttribute("width") || 0);
+          const rh = Number(rect.getAttribute("height") || 0);
+          const rx = Number(rect.getAttribute("x") || 0);
+          const ry = Number(rect.getAttribute("y") || 0);
+          if (rw >= vbW * 0.95 && rh >= vbH * 0.95 && (rx <= 0.1 && ry <= 0.1)) {
+            hits.push(rect);
+          } else if (rw > vbW * 2 || rh > vbH * 2 || rx < -vbW || ry < -vbH) {
+            hits.push(rect);
+          }
+        }
+        return hits;
+      }
+
+      function fmtNum(n) {
+        const rounded = Math.round(n * 100) / 100;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0$/, "");
+      }
+
+      function parseMatrix(transformAttr) {
+        if (!transformAttr) return null;
+        const m = transformAttr.match(/matrix\(\s*([^)]+)\)/i);
+        if (!m) return null;
+        const vals = m[1].split(/[\s,]+/).map(Number);
+        if (vals.length !== 6 || vals.some((v) => !Number.isFinite(v))) return null;
+        return vals;
+      }
+
+      function pathRelativeToPolylinePoints(dAttr, offsetX, offsetY, scale) {
+        const tokens = dAttr.trim().match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/gi);
+        if (!tokens || tokens.length < 4) return null;
+        let i = 0;
+        let cmd = "";
+        let cx = 0;
+        let cy = 0;
+        const pts = [];
+        while (i < tokens.length) {
+          if (/^[a-zA-Z]$/.test(tokens[i])) {
+            cmd = tokens[i++];
+          }
+          if (cmd === "m" || cmd === "l") {
+            const x = Number(tokens[i++]);
+            const y = Number(tokens[i++]);
+            if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+            cx += x;
+            cy += y;
+            pts.push([(cx - offsetX) / scale, (cy - offsetY) / scale]);
+            if (cmd === "m") cmd = "l";
+          } else if (cmd === "M" || cmd === "L") {
+            const x = Number(tokens[i++]);
+            const y = Number(tokens[i++]);
+            if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+            cx = x;
+            cy = y;
+            pts.push([(cx - offsetX) / scale, (cy - offsetY) / scale]);
+            if (cmd === "M") cmd = "L";
+          } else {
+            return null;
+          }
+        }
+        return pts;
+      }
+
+      function normalizeInkscapeSvg(svgText) {
+        const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+        if (doc.querySelector("parsererror")) {
+          throw new Error("XML 構文エラーのため自動整形できません。");
+        }
+        const root = doc.documentElement;
+        for (const rect of findFullCanvasBgRects(root)) {
+          rect.remove();
+        }
+        const vbParts = (root.getAttribute("viewBox") || "0 0 32 32").trim().split(/[\s,]+/).map(Number);
+        const vbW = vbParts.length === 4 && vbParts[2] > 0 ? vbParts[2] : 32;
+        let scale = vbW !== 32 ? vbW / 32 : 1;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        // Detect uniform matrix transform emitted by Inkscape when importing 32x32 SVG.
+        for (const el of root.querySelectorAll("polygon[transform], polyline[transform]")) {
+          const mat = parseMatrix(el.getAttribute("transform"));
+          if (mat && Math.abs(mat[1]) < 1e-6 && Math.abs(mat[2]) < 1e-6 && Math.abs(mat[0] - mat[3]) < 1e-4) {
+            scale = mat[0];
+            offsetX = mat[4];
+            offsetY = mat[5];
+            break;
+          }
+        }
+
+        const outLines = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'];
+        for (const node of Array.from(root.childNodes)) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+          const tag = node.localName;
+          if (tag === "defs" && node.children.length === 0) continue;
+          if (tag === "metadata" || tag === "namedview") continue;
+
+          if (tag === "polygon" || tag === "polyline") {
+            const pts = node.getAttribute("points") || "";
+            const fill = (node.getAttribute("fill") || "none").toUpperCase();
+            const stroke = node.getAttribute("stroke");
+            const strokeW = node.getAttribute("stroke-width");
+            const lineCap = node.getAttribute("stroke-linecap");
+            const lineJoin = node.getAttribute("stroke-linejoin");
+            const opacity = node.getAttribute("opacity");
+            const attrs = [`points="${pts.trim().replace(/\s+/g, " ")}"`, `fill="${fill === "NONE" ? "none" : fill}"`];
+            if (stroke) attrs.push(`stroke="${stroke.toUpperCase()}"`);
+            if (strokeW) attrs.push(`stroke-width="${strokeW}"`);
+            if (lineCap) attrs.push(`stroke-linecap="${lineCap}"`);
+            if (lineJoin) attrs.push(`stroke-linejoin="${lineJoin}"`);
+            if (opacity) attrs.push(`opacity="${opacity}"`);
+            outLines.push(`  <${tag} ${attrs.join(" ")}/>`);
+          } else if (tag === "path" && !node.closest("defs")) {
+            const style = parseStyleMap(node.getAttribute("style") || "");
+            const fill = (style.fill || node.getAttribute("fill") || "none").toLowerCase();
+            const stroke = (style.stroke || node.getAttribute("stroke") || "").toUpperCase();
+            const swRaw = Number(style["stroke-width"] || node.getAttribute("stroke-width") || 0);
+            const sw = scale !== 1 ? swRaw / scale : swRaw;
+            const dAttr = node.getAttribute("d") || "";
+            const convertedPts = fill === "none" ? pathRelativeToPolylinePoints(dAttr, offsetX, offsetY, scale) : null;
+            if (convertedPts && convertedPts.length >= 2) {
+              const ptsStr = convertedPts.map(([x, y]) => `${fmtNum(x)},${fmtNum(y)}`).join(" ");
+              const cap = style["stroke-linecap"] || node.getAttribute("stroke-linecap") || "round";
+              const join = style["stroke-linejoin"] || node.getAttribute("stroke-linejoin") || "round";
+              const swOut = sw > 0 ? fmtNum(sw) : "2.1";
+              outLines.push(`  <polyline points="${ptsStr}" fill="none" stroke="${stroke || "#505050"}" stroke-width="${swOut}" stroke-linecap="${cap}" stroke-linejoin="${join}"/>`);
+            } else {
+              const clone = node.cloneNode(true);
+              clone.removeAttribute("id");
+              outLines.push("  " + new XMLSerializer().serializeToString(clone));
+            }
+          } else {
+            const clone = node.cloneNode(true);
+            clone.removeAttribute("id");
+            outLines.push("  " + new XMLSerializer().serializeToString(clone));
+          }
+        }
+        outLines.push("</svg>");
+        return outLines.join("\n") + "\n";
+      }
+
+      function renderSelector() {
+        elSelectorGrid.replaceChildren();
+        items.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "icon-btn";
+          btn.setAttribute("aria-pressed", String(idx === activeIndex));
+          const img = document.createElement("img");
+          img.src = svgToDataUri(item.svg);
+          img.alt = "";
+          img.width = 24;
+          img.height = 24;
+          const wrap = document.createElement("span");
+          const title = document.createElement("span");
+          title.textContent = `${item.code}: ${item.shortName}`;
+          const meta = document.createElement("span");
+          meta.className = "meta";
+          meta.textContent = item.label;
+          wrap.append(title, meta);
+          btn.append(img, wrap);
+          btn.addEventListener("click", () => selectItem(idx));
+          elSelectorGrid.appendChild(btn);
+        });
+      }
+
+      function renderBackgroundCards() {
+        const surfaces = [
+          { cls: "surface-black", name: "Pure Black (#000000)", title: "黒タブ模擬" },
+          { cls: "surface-dark", name: "Chrome Dark (#202124)", title: "ダークタブ模擬" },
+          { cls: "surface-light", name: "Chrome Light (#DEE1E6)", title: "ライトタブ模擬" },
+          { cls: "surface-white", name: "Pure White (#FFFFFF)", title: "白タブ模擬" },
+          { cls: "surface-ios", name: "iOS Plate (#EEF2F7)", title: "ホーム画面模擬" },
+        ];
+        const sizes = [16, 24, 32, 48, 64, 128, 256];
+        const active = items[activeIndex];
+        const uri = svgToDataUri(active.svg);
+
+        elBgGrid.replaceChildren();
+        for (const s of surfaces) {
+          const card = document.createElement("div");
+          card.className = `surface-card ${s.cls}`;
+          const lbl = document.createElement("div");
+          lbl.className = "surface-label";
+          lbl.textContent = s.name;
+          const tab = document.createElement("div");
+          tab.className = "fake-tab";
+          const tabImg = document.createElement("img");
+          tabImg.src = uri;
+          tabImg.alt = "";
+          const tabTxt = document.createElement("span");
+          tabTxt.textContent = `${active.code} ${s.title}`;
+          tab.append(tabImg, tabTxt);
+          const row = document.createElement("div");
+          row.className = "sizes-row";
+          const displaySizes = s.cls === "surface-ios" ? [16, 32, 48, 64] : sizes;
+          for (const sz of displaySizes) {
+            const cell = document.createElement("div");
+            cell.className = "size-cell";
+            const img = document.createElement("img");
+            img.src = uri;
+            img.alt = "";
+            img.width = sz;
+            img.height = sz;
+            img.style.width = sz + "px";
+            img.style.height = sz + "px";
+            if (s.cls === "surface-ios") {
+              const pad = Math.round(sz * 0.1);
+              img.style.padding = pad + "px";
+              img.style.background = "#eef2f7";
+              img.style.borderRadius = Math.round(sz * 0.22) + "px";
+              img.style.border = "1px solid #cbd5e1";
+            }
+            const cap = document.createElement("span");
+            cap.textContent = String(sz);
+            cell.append(img, cap);
+            row.appendChild(cell);
+          }
+          card.append(lbl, tab, row);
+          elBgGrid.appendChild(card);
+        }
+        elIosPlateImg.src = uri;
+      }
+
+      async function renderZoomInspector() {
+        const active = items[activeIndex];
+        elZoomBox.style.background = zoomBg;
+        elZoomBox.style.color = (zoomBg === "#000000" || zoomBg === "#202124") ? "#f1f5f9" : "#1f2328";
+        try {
+          const src16 = await renderSvgToCanvas(active.svg, 16, null, 0);
+          const ctx16 = elCanvas16.getContext("2d");
+          ctx16.clearRect(0, 0, 16, 16);
+          ctx16.drawImage(src16, 0, 0);
+
+          const ctxZ = elCanvasZoom.getContext("2d");
+          ctxZ.clearRect(0, 0, 128, 128);
+          ctxZ.imageSmoothingEnabled = false;
+          ctxZ.drawImage(src16, 0, 0, 128, 128);
+          if (showGrid) {
+            ctxZ.strokeStyle = (zoomBg === "#000000" || zoomBg === "#202124") ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)";
+            ctxZ.lineWidth = 1;
+            ctxZ.beginPath();
+            for (let i = 0; i <= 16; i++) {
+              const p = i * 8 + 0.5;
+              ctxZ.moveTo(p, 0); ctxZ.lineTo(p, 128);
+              ctxZ.moveTo(0, p); ctxZ.lineTo(128, p);
+            }
+            ctxZ.stroke();
+          }
+        } catch (_) {}
+      }
+
+      function renderMatrix() {
+        elMatrixBody.replaceChildren();
+        items.forEach((item, idx) => {
+          if (item.code === "Custom") return;
+          const tr = document.createElement("tr");
+          tr.dataset.active = String(idx === activeIndex);
+          tr.addEventListener("click", () => selectItem(idx));
+          const uri = svgToDataUri(item.svg);
+
+          const tdName = document.createElement("td");
+          tdName.textContent = `${item.code}: ${item.label}`;
+          tr.appendChild(tdName);
+
+          const cols = [
+            { cls: "cell-black", sz: 16 },
+            { cls: "cell-dark", sz: 16 },
+            { cls: "cell-light", sz: 16 },
+            { cls: "cell-ios", sz: 32 },
+            { cls: "cell-dark", sz: 32 },
+          ];
+          for (const c of cols) {
+            const td = document.createElement("td");
+            td.className = c.cls;
+            const img = document.createElement("img");
+            img.src = uri;
+            img.alt = "";
+            img.width = c.sz;
+            img.height = c.sz;
+            td.appendChild(img);
+            tr.appendChild(td);
+          }
+
+          const tdBytes = document.createElement("td");
+          tdBytes.textContent = String(new TextEncoder().encode(item.svg).length) + " B";
+          tr.appendChild(tdBytes);
+          elMatrixBody.appendChild(tr);
+        });
+      }
+
+      async function updateLiveBrowserTab(item) {
+        const token = ++applyToken;
+        document.title = `[${item.code}] ${item.shortName} - mc-remote Favicon`;
+        if (tabMode === "svg") {
+          elFaviconSvg.type = "image/svg+xml";
+          elFaviconSvg.href = svgToDataUri(item.svg);
+          try {
+            const c32 = await renderSvgToCanvas(item.svg, 32, null, 0);
+            if (token === applyToken) elFaviconPng.href = c32.toDataURL("image/png");
+          } catch (_) {}
+        } else {
+          const sz = tabMode === "png16" ? 16 : 32;
+          try {
+            const c = await renderSvgToCanvas(item.svg, sz, null, 0);
+            if (token === applyToken) {
+              const pngUrl = c.toDataURL("image/png");
+              elFaviconSvg.type = "image/png";
+              elFaviconSvg.href = pngUrl;
+              elFaviconPng.href = pngUrl;
+            }
+          } catch (_) {}
+        }
+      }
+
+      async function renderDiagnostics(svgText) {
+        const { byteLen, findings } = diagnoseSvg(svgText);
+        elDiagList.replaceChildren();
+        for (const f of findings) {
+          const li = document.createElement("li");
+          li.className = f.level === "ok" ? "diag-ok" : f.level === "warn" ? "diag-warn" : "diag-err";
+          li.textContent = f.text;
+          elDiagList.appendChild(li);
+        }
+        const hash = await sha256Hex(svgText);
+        elActiveHash.textContent = `表示中: ${items[activeIndex].filename} | ${byteLen} B | SHA-256: ${hash}`;
+      }
+
+      async function selectItem(idx) {
+        activeIndex = idx;
+        renderSelector();
+        renderBackgroundCards();
+        renderMatrix();
+        await renderZoomInspector();
+        const item = items[activeIndex];
+        await updateLiveBrowserTab(item);
+        const hash = await sha256Hex(item.svg);
+        const byteLen = new TextEncoder().encode(item.svg).length;
+        elActiveHash.textContent = `表示中: ${item.filename} | ${byteLen} B | SHA-256: ${hash}`;
+      }
+
+      async function applyCustomSvg(svgText) {
+        CUSTOM_ITEM.svg = svgText;
+        elEditor.value = svgText;
+        await renderDiagnostics(svgText);
+        await selectItem(items.length - 1);
+      }
+
+      async function tryFetchSiblingSvgs() {
+        if (location.protocol !== "http:" && location.protocol !== "https:") {
+          elLoadStatus.textContent = "file:// 内蔵スナップショット表示中（再読込不可）";
+          return;
+        }
+        let okCount = 0;
+        for (let i = 0; i < EMBEDDED_ITEMS.length; i++) {
+          const fname = items[i].filename;
+          try {
+            const res = await fetch(`./${fname}`, { cache: "no-store" });
+            if (res.ok) {
+              items[i].svg = await res.text();
+              okCount++;
+            }
+          } catch (_) {}
+        }
+        elLoadStatus.textContent = okCount > 0
+          ? `同階層 SVG ${okCount}/${EMBEDDED_ITEMS.length} 件を最新読込`
+          : "内蔵スナップショット表示中";
+        await selectItem(activeIndex);
+      }
+
+      document.querySelectorAll("button[data-tab-mode]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          tabMode = btn.dataset.tabMode;
+          document.querySelectorAll("button[data-tab-mode]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          await updateLiveBrowserTab(items[activeIndex]);
+        });
+      });
+
+      document.querySelectorAll("button[data-zoom-bg]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          zoomBg = btn.dataset.zoomBg;
+          document.querySelectorAll("button[data-zoom-bg]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          await renderZoomInspector();
+        });
+      });
+
+      document.getElementById("btn-grid").addEventListener("click", async (ev) => {
+        showGrid = !showGrid;
+        ev.currentTarget.setAttribute("aria-pressed", String(showGrid));
+        await renderZoomInspector();
+      });
+
+      document.getElementById("btn-cycle").addEventListener("click", (ev) => {
+        const btn = ev.currentTarget;
+        if (cycleTimer) {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+          btn.setAttribute("aria-pressed", "false");
+        } else {
+          btn.setAttribute("aria-pressed", "true");
+          cycleTimer = setInterval(() => {
+            selectItem((activeIndex + 1) % EMBEDDED_ITEMS.length);
+          }, 2000);
+        }
+      });
+
+      document.getElementById("btn-reload-files").addEventListener("click", tryFetchSiblingSvgs);
+
+      document.getElementById("btn-copy-active").addEventListener("click", () => {
+        applyCustomSvg(items[activeIndex].svg);
+      });
+
+      document.getElementById("btn-apply-custom").addEventListener("click", () => {
+        applyCustomSvg(elEditor.value);
+      });
+
+      document.getElementById("btn-normalize").addEventListener("click", () => {
+        try {
+          const cleaned = normalizeInkscapeSvg(elEditor.value);
+          applyCustomSvg(cleaned);
+        } catch (err) {
+          elDiagList.replaceChildren();
+          const li = document.createElement("li");
+          li.className = "diag-err";
+          li.textContent = err.message || String(err);
+          elDiagList.appendChild(li);
+        }
+      });
+
+      elEditor.addEventListener("input", () => {
+        CUSTOM_ITEM.svg = elEditor.value;
+        renderDiagnostics(elEditor.value);
+        if (activeIndex === items.length - 1) {
+          renderSelector();
+          renderBackgroundCards();
+          renderZoomInspector();
+          updateLiveBrowserTab(CUSTOM_ITEM);
+        }
+      });
+
+      function loadFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          CUSTOM_ITEM.filename = file.name || "custom.svg";
+          applyCustomSvg(String(reader.result || ""));
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      elFileInput.addEventListener("change", () => loadFile(elFileInput.files && elFileInput.files[0]));
+      elDropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        elDropZone.classList.add("drag-over");
+      });
+      elDropZone.addEventListener("dragleave", () => elDropZone.classList.remove("drag-over"));
+      elDropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        elDropZone.classList.remove("drag-over");
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        loadFile(f);
+      });
+
+      document.getElementById("btn-dl-svg").addEventListener("click", () => {
+        const item = items[activeIndex];
+        triggerDownload(new Blob([item.svg], { type: "image/svg+xml;charset=utf-8" }), item.filename);
+      });
+
+      document.getElementById("btn-dl-favicon-ico").addEventListener("click", async () => {
+        const item = items[activeIndex];
+        const entries = [];
+        for (const sz of [16, 32, 48]) {
+          const c = await renderSvgToCanvas(item.svg, sz, null, 0);
+          entries.push({ size: sz, bytes: await canvasToPngBytes(c) });
+        }
+        triggerDownload(buildIcoBlob(entries), "favicon.ico");
+      });
+
+      document.getElementById("btn-dl-app-ico").addEventListener("click", async () => {
+        const item = items[activeIndex];
+        const entries = [];
+        for (const sz of [16, 24, 32, 48, 256]) {
+          const c = await renderSvgToCanvas(item.svg, sz, null, 0);
+          entries.push({ size: sz, bytes: await canvasToPngBytes(c) });
+        }
+        triggerDownload(buildIcoBlob(entries), "launcher-app.ico");
+      });
+
+      document.getElementById("btn-dl-apple").addEventListener("click", async () => {
+        const item = items[activeIndex];
+        const c = await renderSvgToCanvas(item.svg, 180, "#eef2f7", 0.10);
+        c.toBlob((blob) => {
+          if (blob) triggerDownload(blob, "apple-touch-icon.png");
+        }, "image/png");
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "TEXTAREA" || tag === "INPUT") return;
+        const num = Number(e.key);
+        if (num >= 1 && num <= items.length) {
+          selectItem(num - 1);
+        }
+      });
+
+      elEditor.value = items[0].svg;
+      renderDiagnostics(items[0].svg);
+      selectItem(0);
+      tryFetchSiblingSvgs();
+    })();
+  </script>
+</body>
+</html>
