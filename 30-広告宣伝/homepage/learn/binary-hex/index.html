@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="robots" content="noindex, nofollow" />
+	<meta name="description" content="2進数・8進数・10進数・16進数の桁・位・重み、シフトの切り捨て、2進数・16進数の縦の筆算をブラウザで触って観察する学習実験場（マイクラリモコン／mc-remote）。" />
+	<title>2進数・16進数の実験場 — マイクラリモコン (mc-remote)</title>
+	<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+	<link rel="icon" href="../../favicon.ico" sizes="32x32" />
+	<link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180" />
+	<link rel="stylesheet" href="../../styles.css" />
+	<link rel="stylesheet" href="learn-binary-hex.css" />
+	<script src="learn-binary-hex.js" defer></script>
+</head>
+
+<body>
+	<a href="#main-content" class="skip-link visually-hidden" id="skip-link">本文へスキップ</a>
+
+	<header>
+		<div class="container nav-container">
+			<a href="../../" class="brand-group">
+				<img src="../../images/mc-remote_com_logo.png" alt="Minecraft Remote" class="brand-logo" />
+			</a>
+			<div class="header-actions">
+				<nav aria-label="メインメニュー" id="site-nav">
+					<ul>
+						<li><a href="../../#quickstart" data-i18n="navQuickstart">はじめる</a></li>
+						<li><a href="../../sandbox/" data-i18n="navSandbox">箱庭</a></li>
+						<li><a href="../../roadmap/" data-i18n="navRoadmap">ロードマップ</a></li>
+						<li><a href="../../releases/" data-i18n="navReleases">リリース</a></li>
+						<li><a href="https://discord.gg/xUqhhqWsuS" target="_blank" rel="noopener">Discord</a></li>
+					</ul>
+				</nav>
+				<div class="lang-switcher">
+					<label for="learn-lang-select" class="lang-switcher-label" lang="en"><span aria-hidden="true">🌐</span><span>Language</span></label>
+					<select id="learn-lang-select" class="lang-switcher-select" data-current-lang="ja">
+						<option value="ja" lang="ja" selected>日本語</option>
+						<option value="ja-Hira" lang="ja-Hira">にほんご</option>
+						<option value="en" lang="en">English</option>
+						<option value="it" lang="it" disabled>Italiano</option>
+						<option value="es" lang="es" disabled>Español</option>
+						<option value="fr" lang="fr" disabled>Français</option>
+						<option value="de" lang="de" disabled>Deutsch</option>
+						<option value="nl" lang="nl" disabled>Nederlands</option>
+						<option value="sv" lang="sv" disabled>Svenska</option>
+						<option value="pt-BR" lang="pt-BR" disabled>Português (Brasil)</option>
+						<option value="hi" lang="hi" disabled>हिन्दी</option>
+						<option value="zh-TW" lang="zh-TW" disabled>繁體中文</option>
+						<option value="zh-CN" lang="zh-CN" disabled>简体中文</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="container lab-page">
+		<p class="lab-trail">
+			<a href="../../" data-i18n="trailHome">マイクラリモコン</a>
+			<span aria-hidden="true">／</span>
+			<span data-i18n="trailTrack">デジタル時計ルート ①</span>
+			<span aria-hidden="true">／</span>
+			<span data-i18n="trailCurrent">2進数・16進数の実験場</span>
+		</p>
+
+		<div class="lab-intro">
+			<h1 id="main-content" tabindex="-1" data-i18n="pageTitle">2進数・16進数の実験場</h1>
+			<p class="lab-lead" data-i18n="pageLead">ボタンを押したり各桁を動かしたりして、2進数・8進数・10進数・16進数の「桁・位・重み」とシフトの動きを観察する実験場です。</p>
+			<p class="lab-trial-note" data-i18n="trialNote">※ 教材の試作ページです（トップページからは未リンク）。</p>
+		</div>
+
+		<!-- Part 1: 4-base linked explorer -->
+		<section class="lab-card" aria-labelledby="explorer-heading">
+			<div class="section-head">
+				<h2 id="explorer-heading" data-i18n="explorerTitle">1. 4つの進数を同時に動かしてみよう</h2>
+			</div>
+
+			<div class="control-toolbar">
+				<fieldset class="control-group">
+					<legend data-i18n="bitWidthLegend">ビット幅</legend>
+					<div class="seg-buttons">
+						<button type="button" class="seg-btn" id="btn-width-8" data-width="8" aria-pressed="true" data-i18n="width8">8ビット (0〜255)</button>
+						<button type="button" class="seg-btn" id="btn-width-16" data-width="16" aria-pressed="false" data-i18n="width16">16ビット (0〜65,535)</button>
+					</div>
+				</fieldset>
+
+				<fieldset class="control-group">
+					<legend data-i18n="groupLegend">2進数の区切り色ガイド</legend>
+					<div class="seg-buttons">
+						<button type="button" class="seg-btn" id="btn-group-4" data-group="4" aria-pressed="true" data-i18n="group4">4桁区切り（16進と対応）</button>
+						<button type="button" class="seg-btn" id="btn-group-3" data-group="3" aria-pressed="false" data-i18n="group3">3桁区切り（8進と対応）</button>
+						<button type="button" class="seg-btn" id="btn-group-0" data-group="0" aria-pressed="false" data-i18n="group0">区切りなし</button>
+					</div>
+				</fieldset>
+			</div>
+
+			<div class="control-toolbar control-toolbar-row2">
+				<fieldset class="control-group">
+					<legend data-i18n="overflowLegend">上限を超えたとき</legend>
+					<div class="seg-buttons">
+						<button type="button" class="seg-btn" id="btn-ov-clamp" data-overflow="clamp" aria-pressed="true" data-i18n="ovClamp">上限で止める</button>
+						<button type="button" class="seg-btn" id="btn-ov-wrap" data-overflow="wrap" aria-pressed="false" data-i18n="ovWrap">あふれ切り捨て（Nビット固定）</button>
+					</div>
+				</fieldset>
+
+				<div class="auto-counter-card" id="auto-counter-card" role="group" aria-labelledby="auto-count-heading" data-running="true">
+					<div class="auto-counter-head">
+						<span class="auto-status-dot" aria-hidden="true"></span>
+						<span class="auto-counter-title" id="auto-count-heading" data-i18n="autoCountLegend">自動カウント</span>
+						<span class="auto-rate-badge" id="auto-rate-badge">+1倍 (1.0s)</span>
+					</div>
+					<div class="transport-bar">
+						<button type="button" class="transport-btn" data-auto-rate="4" aria-pressed="false">
+							<span class="transport-sym" aria-hidden="true">&lt;&lt;&lt;</span>
+							<span class="transport-sub" data-i18n="ratePlus4">+4倍</span>
+						</button>
+						<button type="button" class="transport-btn" data-auto-rate="2" aria-pressed="false">
+							<span class="transport-sym" aria-hidden="true">&lt;&lt;</span>
+							<span class="transport-sub" data-i18n="ratePlus2">+2倍</span>
+						</button>
+						<button type="button" class="transport-btn" data-auto-rate="1" aria-pressed="true">
+							<span class="transport-sym" aria-hidden="true">&lt;</span>
+							<span class="transport-sub" data-i18n="ratePlus1">+1倍</span>
+						</button>
+						<button type="button" class="transport-btn transport-pause" data-auto-rate="0" aria-pressed="false">
+							<span class="transport-sym" aria-hidden="true">||</span>
+							<span class="transport-sub" data-i18n="ratePause">停止</span>
+						</button>
+						<button type="button" class="transport-btn" data-auto-rate="-1" aria-pressed="false">
+							<span class="transport-sym" aria-hidden="true">&gt;</span>
+							<span class="transport-sub" data-i18n="rateMinus1">-1倍</span>
+						</button>
+						<button type="button" class="transport-btn" data-auto-rate="-2" aria-pressed="false">
+							<span class="transport-sym" aria-hidden="true">&gt;&gt;</span>
+							<span class="transport-sub" data-i18n="rateMinus2">-2倍</span>
+						</button>
+						<button type="button" class="transport-btn" data-auto-rate="-4" aria-pressed="false">
+							<span class="transport-sym" aria-hidden="true">&gt;&gt;&gt;</span>
+							<span class="transport-sub" data-i18n="rateMinus4">-4倍</span>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="preset-bar" role="group" aria-labelledby="preset-label">
+				<span class="preset-label" id="preset-label" data-i18n="presetLabel">プリセット：</span>
+				<button type="button" class="preset-btn preset-reset" data-preset="0" data-i18n="presetZero">0 リセット</button>
+				<button type="button" class="preset-btn" data-preset="1">1</button>
+				<button type="button" class="preset-btn" data-preset="7">7 (0111)</button>
+				<button type="button" class="preset-btn" data-preset="10">10</button>
+				<button type="button" class="preset-btn" data-preset="15">15 (0F)</button>
+				<button type="button" class="preset-btn" data-preset="16">16 (10)</button>
+				<button type="button" class="preset-btn" data-preset="42">42</button>
+				<button type="button" class="preset-btn" data-preset="85">85 (0101…)</button>
+				<button type="button" class="preset-btn" data-preset="170">170 (1010…)</button>
+				<button type="button" class="preset-btn" data-preset="max" id="btn-preset-max" data-i18n="presetMax">最大 (全1)</button>
+				<button type="button" class="preset-btn preset-invert" id="btn-invert-bits" data-i18n="presetInvert">ビット反転 (~)</button>
+			</div>
+
+			<!-- 4 Base Rows (rendered & updated by JS) -->
+			<div class="base-rows" id="base-rows"></div>
+
+			<!-- Observation & Weight Sum -->
+			<div class="observe-panel">
+				<div class="observe-box">
+					<h3 class="observe-title" data-i18n="observeTitle">いま起きたこと</h3>
+					<div class="observe-text-wrap">
+						<p class="observe-text" id="observe-text" data-i18n="observeInitial">0 から 1秒ごとに自動でカウントアップしています。ボタンや桁を押すとその値から動き続けます（入力欄を選ぶと一時停止）。</p>
+						<button type="button" class="inline-expand-btn" id="btn-expand-16" hidden data-i18n="expand16Btn">16ビットに広げる</button>
+					</div>
+				</div>
+				<div class="weights-box">
+					<h3 class="observe-title" data-i18n="weightsTitle">重みの内訳（たし算で確かめる）</h3>
+					<dl class="weights-list" id="weights-list"></dl>
+				</div>
+			</div>
+		</section>
+
+		<!-- Part 2: Vertical Column Arithmetic -->
+		<section class="lab-card" aria-labelledby="arith-heading">
+			<div class="section-head">
+				<h2 id="arith-heading" data-i18n="arithTitle">2. 縦の筆算（2進数・16進数の足し算・引き算）</h2>
+			</div>
+
+			<div class="control-toolbar arith-toolbar">
+				<fieldset class="control-group">
+					<legend data-i18n="arithBaseLegend">進数</legend>
+					<div class="seg-buttons">
+						<button type="button" class="seg-btn" id="btn-arith-bin" data-arith-base="2" aria-pressed="true" data-i18n="arithBase2">2進数の筆算 (BIN)</button>
+						<button type="button" class="seg-btn" id="btn-arith-hex" data-arith-base="16" aria-pressed="false" data-i18n="arithBase16">16進数の筆算 (HEX)</button>
+					</div>
+				</fieldset>
+
+				<fieldset class="control-group">
+					<legend data-i18n="arithOpLegend">計算</legend>
+					<div class="seg-buttons">
+						<button type="button" class="seg-btn" id="btn-arith-add" data-arith-op="add" aria-pressed="true" data-i18n="arithOpAdd">＋ 足し算</button>
+						<button type="button" class="seg-btn" id="btn-arith-sub" data-arith-op="sub" aria-pressed="false" data-i18n="arithOpSub">− 引き算</button>
+					</div>
+				</fieldset>
+
+				<fieldset class="control-group">
+					<legend data-i18n="arithModeLegend">表示モード</legend>
+					<div class="seg-buttons">
+						<button type="button" class="seg-btn" id="btn-arith-observe" data-arith-mode="observe" aria-pressed="true" data-i18n="arithModeObserve">繰り上がり・答えを見る</button>
+						<button type="button" class="seg-btn" id="btn-arith-practice" data-arith-mode="practice" aria-pressed="false" data-i18n="arithModePractice">自分で入力して確かめる</button>
+					</div>
+				</fieldset>
+			</div>
+
+			<div class="preset-bar arith-presets" role="group" aria-labelledby="arith-preset-label">
+				<span class="preset-label" id="arith-preset-label" data-i18n="arithPresetLabel">例題：</span>
+				<div class="arith-preset-list" id="arith-preset-list"></div>
+			</div>
+
+			<div class="bridge-bar">
+				<button type="button" class="bridge-btn" id="btn-send-a" data-i18n="bridgeToA">上の値を A にセット</button>
+				<button type="button" class="bridge-btn" id="btn-send-b" data-i18n="bridgeToB">上の値を B にセット</button>
+				<button type="button" class="bridge-btn bridge-btn-primary" id="btn-send-result" data-i18n="bridgeResultUp">答えを上の実験場へ送る</button>
+			</div>
+
+			<div class="arith-inputs-row">
+				<div class="arith-operand-box">
+					<label for="arith-input-a" id="arith-label-a" data-i18n="operandALabel">上の数 A</label>
+					<div class="operand-ctrl">
+						<button type="button" class="step-btn" id="btn-a-dec" aria-label="A -1">-1</button>
+						<input type="text" id="arith-input-a" class="operand-input" inputmode="text" autocomplete="off" spellcheck="false" data-error="arith-error-a" aria-invalid="false" />
+						<button type="button" class="step-btn" id="btn-a-inc" aria-label="A +1">+1</button>
+					</div>
+					<div id="arith-error-a" class="input-error" hidden></div>
+				</div>
+
+				<div class="arith-op-symbol" id="arith-op-symbol" aria-hidden="true">＋</div>
+
+				<div class="arith-operand-box">
+					<label for="arith-input-b" id="arith-label-b" data-i18n="operandBLabel">下の数 B</label>
+					<div class="operand-ctrl">
+						<button type="button" class="step-btn" id="btn-b-dec" aria-label="B -1">-1</button>
+						<input type="text" id="arith-input-b" class="operand-input" inputmode="text" autocomplete="off" spellcheck="false" data-error="arith-error-b" aria-invalid="false" />
+						<button type="button" class="step-btn" id="btn-b-inc" aria-label="B +1">+1</button>
+					</div>
+					<div id="arith-error-b" class="input-error" hidden></div>
+				</div>
+			</div>
+
+			<!-- Shown only when op === 'sub' && A < B -->
+			<div class="swap-alert" id="swap-alert" hidden>
+				<p id="swap-alert-text" data-i18n="swapAlertText">A より B のほうが大きいため答えはマイナスになります。筆算の繰り下がりを観察するときは「大きい数 − 小さい数」にしてみましょう。</p>
+				<button type="button" class="swap-btn" id="btn-swap-ab" data-i18n="swapBtn">A と B を入れ替える</button>
+			</div>
+
+			<div class="arith-stage">
+				<div class="arith-board-wrap">
+					<div class="arith-board" id="arith-board"></div>
+
+					<div class="practice-actions" id="practice-actions" hidden>
+						<button type="button" class="seg-btn" id="btn-check-practice" data-i18n="practiceCheck">答え合わせ</button>
+						<button type="button" class="seg-btn" id="btn-toggle-hint" aria-pressed="false" data-i18n="practiceHint">ヒント（繰り上がり・繰り下がり）</button>
+						<button type="button" class="seg-btn" id="btn-clear-practice" data-i18n="practiceClear">入力をクリア</button>
+					</div>
+
+					<div class="col-explain-box" id="col-explain-box">
+						<h3 class="observe-title" id="col-explain-title" data-i18n="colExplainTitle">この桁の計算</h3>
+						<p id="col-explain-text"></p>
+					</div>
+				</div>
+
+				<aside class="decimal-check-box" aria-labelledby="dec-check-title">
+					<h3 id="dec-check-title" class="observe-title" data-i18n="decCheckTitle">10進数での検算</h3>
+					<p class="dec-check-eq" id="dec-check-eq"></p>
+					<p class="dec-check-note" id="dec-check-note"></p>
+				</aside>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container">
+			<div class="footer-logos">
+				<img src="../../images/MinecraftRemote-blue.png" alt="Minecraft Remote Logo" />
+				<img src="../../images/maikura_rimokon-logo.png" alt="マイクラ リモコン ロゴ" />
+			</div>
+			<p style="margin-top: 12px; font-size: 0.85rem;">
+				Minecraft Remote Project &mdash; Run by Code2CreateClub.<br />
+				Minecraft is a trademark of Mojang Synergies AB. This project is not affiliated with or endorsed by Mojang or Microsoft.
+			</p>
+			<p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">
+				Copyright &copy; Code2CreateClub All Rights Reserved.
+			</p>
+		</div>
+	</footer>
+
+	<div id="polite-announcer" class="visually-hidden" aria-live="polite"></div>
+</body>
+
+</html>
